@@ -4,8 +4,13 @@
 //   node shoot.mjs --url http://localhost:3000 --out hero.png --width 390 --height 844
 //   node shoot.mjs --url https://... --frames 16 --wheel 700 --out frames/   # the scroll journey
 // --frames N scrolls with real wheel events (works with smooth/virtual scroll) and saves
-// f00.png..; --wheel auto spreads the frames over the whole page; --sheet file.png also tiles
-// them into one filmstrip; --click x,y first dismisses an "enter" screen.
+// f00.png..; --sheet file.png also tiles them into one filmstrip; --click x,y first dismisses an
+// "enter" screen. --wheel auto covers the whole page: by its height when it scrolls natively,
+// otherwise (virtual scroll) by wheeling until it stops changing and sampling evenly, so both
+// kinds of site get a fair strip.
+//   --clean            remove cookie walls and award badges from the DOM (reference sites)
+//   --remove "a,.b"    also remove these selectors
+//   --no-js, --reduced-motion, --full (whole page): the states a visitor may really get
 // A page that renders asynchronously sets window.__ready = true when the frame is final;
 // pass --wait-ready to wait for it. CHROME_PATH overrides browser discovery.
 import { spawn } from "node:child_process";
@@ -98,6 +103,8 @@ try {
   const call = (method, params) => send(method, params, sessionId);
   await call("Page.enable"); await call("Runtime.enable"); await call("Log.enable");
   await call("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: Number(args.scale ?? 1), mobile: width < 600 });
+  if (args["no-js"]) await call("Emulation.setScriptExecutionDisabled", { value: true });
+  if (args["reduced-motion"]) await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await call("Page.navigate", { url });
 
   const evaluate = async (expression) => (await call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value;
@@ -107,7 +114,7 @@ try {
     if (Date.now() - started > timeout) throw new Error(`timed out waiting for ${ready}\n${errors.join("\n")}`);
     await new Promise((r) => setTimeout(r, 200));
   }
-  await evaluate("document.fonts.ready.then(() => true)");
+  if (!args["no-js"]) await evaluate("document.fonts.ready.then(() => true)");
   if (args.scroll) await evaluate(`window.scrollTo(0, ${Number(args.scroll)})`);
   await new Promise((r) => setTimeout(r, Number(args.settle ?? 1200)));
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -118,40 +125,96 @@ try {
     await mouse("mouseReleased", { x, y, button: "left", clickCount: 1 });
     await pause(2500);
   }
-  const capture = async (file) => {
-    const { data } = await call("Page.captureScreenshot", { format: "png" });
+  /* Cookie walls, consent managers and award badges are not part of a site's design. */
+  const removed = new Set();
+  const tidy = async () => {
+    if (!args.clean && !args.remove) return;
+    const found = await evaluate(`(() => {
+      const out = [], kill = (e) => { out.push(e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\\s+/)[0] : "")); e.remove(); };
+      const extra = ${JSON.stringify(typeof args.remove === "string" ? args.remove : "")};
+      if (extra) document.querySelectorAll(extra).forEach(kill);
+      if (${Boolean(args.clean)}) {
+        document.querySelectorAll('a[href*="awwwards.com"], #onetrust-consent-sdk, #CybotCookiebotDialog, #CybotCookiebotDialogBodyUnderlay, #usercentrics-root, #usercentrics-cmp-ui, #didomi-host, #cookiescript_injected, .cc-window, .cky-consent-container').forEach(kill);
+        for (const e of document.querySelectorAll("body *")) {
+          if (!e.isConnected) continue;
+          const position = getComputedStyle(e).position;
+          if (position !== "fixed" && position !== "sticky" && e.tagName !== "DIALOG") continue;
+          const text = (e.innerText || "").slice(0, 1200);
+          // a shop may sell cookies: the word alone is not enough, it has to ask for consent
+          if (text.length < 1200 && /cookie/i.test(text) && /accept|reject|allow|consent|preferenc|privacy|aceptar|rechazar|permitir|privacidad|rejeitar|accetta|rifiuta|akzeptieren/i.test(text)) kill(e);
+        }
+        for (const e of [document.documentElement, document.body]) if (getComputedStyle(e).overflow === "hidden") e.style.overflow = "";
+      }
+      return out;
+    })()`);
+    found?.forEach((f) => removed.add(f));
+  };
+  const shot = async (extra = {}) => { await tidy(); return (await call("Page.captureScreenshot", { format: "png", ...extra })).data; };
+  const save = async (file, data) => {
     await mkdir(dirname(resolve(file)), { recursive: true });
     await writeFile(file, Buffer.from(data, "base64"));
   };
+
   if (args.frames) {
-    const frames = Number(args.frames);
-    let step = Number(args.wheel ?? height * 0.8);
-    if (args.wheel === "auto") {
-      const length = await evaluate("document.documentElement.scrollHeight - innerHeight");
-      step = length > height ? length / (frames - 1) : height;   // virtual scroll reports no length
+    const frames = Number(args.frames), gap = Number(args.gap ?? 900);
+    const wheel = async (distance) => {
+      for (let k = 0; k < 6; k++) { await mouse("mouseWheel", { deltaX: 0, deltaY: distance / 6 }); await pause(60); }
+      await pause(gap);
+    };
+    const length = await evaluate("document.documentElement.scrollHeight - innerHeight");
+    let pictures = [], step = Number(args.wheel ?? height * 0.8);
+    if (args.wheel === "auto" && !(length > height)) {
+      /* Virtual scroll reports no length: walk until it stops changing, then sample evenly. */
+      const { targetId: helper } = await send("Target.createTarget", { url: "about:blank", background: true });
+      const { sessionId: lab } = await send("Target.attachToTarget", { targetId: helper, flatten: true });
+      const thumb = async (data) => (await send("Runtime.evaluate", { awaitPromise: true, returnByValue: true, expression:
+        `(async () => { const i = new Image(); i.src = "data:image/png;base64,${data}"; await i.decode();
+          const c = new OffscreenCanvas(48, 30), g = c.getContext("2d"); g.drawImage(i, 0, 0, 48, 30);
+          const d = g.getImageData(0, 0, 48, 30).data; return Array.from({ length: 1440 }, (_, k) => (d[k * 4] + d[k * 4 + 1] + d[k * 4 + 2]) / 3); })()` }, lab)).result.value;
+      const all = [await shot()];
+      let previous = await thumb(all[0]), still = 0;
+      for (let i = 0; i < frames * 5 && still < 4; i++) {
+        await wheel(height * 0.8);
+        const data = await shot(), now = await thumb(data);
+        const change = now.reduce((sum, v, k) => sum + Math.abs(v - previous[k]), 0) / now.length;
+        previous = now;
+        if (change < 2) still++;
+        else { still = 0; all.push(data); }
+      }
+      if (still < 4) console.log(`note: the page never came to rest (a loop or constant motion); sampled the first ${all.length} steps`);
+      const count = Math.min(frames, all.length);
+      pictures = Array.from({ length: count }, (_, i) => all[Math.round((i * (all.length - 1)) / Math.max(1, count - 1))]);
+      console.log(`virtual scroll: ${all.length} distinct steps, kept ${count}`);
+    } else {
+      if (args.wheel === "auto") step = length / Math.max(1, frames - 1);
+      for (let i = 0; i < frames; i++) {
+        pictures.push(await shot());
+        await wheel(step);
+      }
     }
-    for (let i = 0; i < frames; i++) {
-      await capture(join(args.out, `f${String(i).padStart(2, "0")}.png`));
-      for (let k = 0; k < 6; k++) { await mouse("mouseWheel", { deltaX: 0, deltaY: step / 6 }); await pause(60); }
-      await pause(Number(args.gap ?? 900));
-    }
-    console.log(`saved ${frames} frames to ${args.out} (${width}x${height}, wheel ${Math.round(step)}px)`);
+    for (let i = 0; i < pictures.length; i++) await save(join(args.out, `f${String(i).padStart(2, "0")}.png`), pictures[i]);
+    console.log(`saved ${pictures.length} frames to ${args.out} (${width}x${height})`);
     if (args.sheet) {
       const cell = 480, cellHeight = Math.round((cell * height) / width), across = width < height ? 6 : 4;
-      const images = [];
-      for (let i = 0; i < frames; i++) images.push((await readFile(join(args.out, `f${String(i).padStart(2, "0")}.png`))).toString("base64"));
-      await call("Emulation.setDeviceMetricsOverride", { width: across * (cell + 6), height: Math.ceil(frames / across) * (cellHeight + 6), deviceScaleFactor: 1, mobile: false });
+      await call("Emulation.setScriptExecutionDisabled", { value: false });
+      await call("Emulation.setDeviceMetricsOverride", { width: across * (cell + 6), height: Math.ceil(pictures.length / across) * (cellHeight + 6), deviceScaleFactor: 1, mobile: false });
       await call("Page.navigate", { url: "about:blank" });
       await evaluate(`document.body.style.cssText = "margin:0;background:#e0245e;display:grid;gap:6px;grid-template-columns:repeat(${across},${cell}px)";
-        Promise.all(${JSON.stringify(images)}.map((d) => { const i = new Image(); i.width = ${cell}; i.src = "data:image/png;base64," + d; document.body.append(i); return i.decode(); })).then(() => true)`);
-      await capture(args.sheet);
+        Promise.all(${JSON.stringify(pictures)}.map((d) => { const i = new Image(); i.width = ${cell}; i.src = "data:image/png;base64," + d; document.body.append(i); return i.decode(); })).then(() => true)`);
+      await save(args.sheet, (await call("Page.captureScreenshot", { format: "png" })).data);
       console.log(`saved filmstrip ${args.sheet}`);
     }
   } else {
-    await capture(args.out);
-    console.log(`saved ${args.out} (${width}x${height})`);
+    let extra = {};
+    if (args.full) {
+      await tidy();
+      const { cssContentSize } = await call("Page.getLayoutMetrics");
+      extra = { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(16000, cssContentSize.height), scale: 1 } };
+    }
+    await save(args.out, await shot(extra));
+    console.log(`saved ${args.out} (${width}x${extra.clip?.height ?? height})`);
   }
-  if (errors.length) console.log(`page errors (${errors.length}):\n  ${errors.slice(0, 8).join("\n  ")}`);
+  if (removed.size) console.log(`removed from the page: ${[...removed].join(", ")}`);
   ws.close();
 } catch (error) {
   console.error(String(error.message ?? error));

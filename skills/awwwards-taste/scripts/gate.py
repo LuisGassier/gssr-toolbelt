@@ -2,16 +2,21 @@
 """Quality gates for an Awwwards build. State lives in .awwwards/ so a phase cannot be skipped
 by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 = usage.
 
-    gate.py init --mode guided|oneshot
+    gate.py init --mode guided|oneshot --boldness sober|expressive|extreme
     gate.py asset --name oak --kind texture --file assets/oak/color.jpg --license CC0 --source URL
     gate.py comp  --id a --file shots/a.png --world "Talavera sign wall"
     gate.py jury-pack --round comps                      # anonymises the comps
     gate.py jury-pack --round hero --build hero.png --ref r1.png --ref r2.png --ref r3.png
     gate.py jury-record --round hero --verdict verdict.json --reviewer subagent
-    gate.py jury-pack --round journey --build sheet.png --ref s1.png --ref s2.png --ref s3.png   # filmstrips
+    gate.py jury-pack --round journey --build strip.png --ref s1.png --ref s2.png --ref s3.png
+    gate.py evidence --name nojs --file .awwwards/captures/nojs.png      # also: --name reduced
     gate.py approve --comp a --by user --quote "the user's own words"
     gate.py check comps|build|ship
     gate.py status
+
+A verdict belongs to the code it judged: editing any source or asset file closes the gate again.
+For the same code the worst verdict counts, and the build has to rank in the top half.
+Keep captures in .awwwards/ or shots/ (not counted as code).
 
 Pillow is optional; with it, jury images are normalised and near-duplicate comps are rejected.
 """
@@ -21,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import shutil
 import sys
@@ -37,7 +43,14 @@ FILE_KINDS = ["photo", "screenshot", "render", "model", "texture", "hdri", "illu
 CODE_KINDS = ["type", "shader", "geometry"]  # made by the code itself: no file, no licence
 MIN_COMPS = 2
 MIN_REFERENCES = 3
-MAX_HERO_ROUNDS = 3
+MAX_ROUNDS = 3  # per hero / journey; more needs the user's words (--reopen)
+BOLDNESS = ["sober", "expressive", "extreme"]
+CODE_SUFFIXES = {".html", ".htm", ".css", ".scss", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".astro",
+                 ".glsl", ".vert", ".frag", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2",
+                 ".hdr", ".glb", ".gltf", ".bin", ".mp4", ".webm"}
+NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".astro", ".git", ".awwwards", "shots", "comps",
+            "coverage", ".playwright-mcp", "__pycache__"}
+EVIDENCE = {"nojs": "shoot.mjs --no-js", "reduced": "shoot.mjs --reduced-motion"}
 
 
 def load() -> dict:
@@ -58,6 +71,28 @@ def digest(path: str) -> str:
 def dhash(path: str) -> int:
     pixels = list(Image.open(path).convert("L").resize((9, 8)).getdata())
     return sum(1 << i for i, (r, c) in enumerate((r, c) for r in range(8) for c in range(8)) if pixels[r * 9 + c] > pixels[r * 9 + c + 1])
+
+
+def code_files() -> list[Path]:
+    found = []
+    for root, dirs, files in os.walk("."):
+        dirs[:] = sorted(d for d in dirs if d not in NOT_CODE)
+        found += [Path(root) / f for f in sorted(files) if Path(f).suffix.lower() in CODE_SUFFIXES and f != "package-lock.json"]
+    return found
+
+
+def code_hash() -> str:
+    total = hashlib.sha256()
+    for path in code_files():
+        total.update(path.as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
+    return total.hexdigest()
+
+
+def stale(capture: str) -> str | None:
+    """The newest source file that is younger than the capture, if any."""
+    taken = Path(capture).stat().st_mtime
+    newer = [p for p in code_files() if p.stat().st_mtime > taken + 1]
+    return max(newer, key=lambda p: p.stat().st_mtime).as_posix() if newer else None
 
 
 def need_file(path: str) -> str:
@@ -117,26 +152,36 @@ def approval_problems(state: dict) -> list[str]:
     return []
 
 
+def required_rounds(state: dict) -> list[str]:
+    scrolls = not state.get("static") and state.get("boldness") != "sober"
+    return ["hero", "journey"] if scrolls else ["hero"]
+
+
 def ship_problems(state: dict) -> list[str]:
-    required = ["hero"] if state.get("static") else ["hero", "journey"]
-    return [p for name in required for p in round_problems(state, name)]
-
-
-def round_problems(state: dict, name: str) -> list[str]:
-    rounds = [r for r in state["jury"] if r["round"] == name and r.get("ranking")]
-    if not rounds:
-        return [f"the {name} has not faced the jury (`gate.py jury-pack --round {name}`, then `jury-record`)"]
-    last = rounds[-1]
-    problems = []
-    if not Path(last["build"]).is_file() or digest(last["build"]) != last["build_sha256"]:
-        problems.append(f"the {name} capture changed after the verdict: run the jury again")
-    if last["reviewer"] == "self":
-        problems.append(f"{name}: a self-review does not count: use a fresh reviewer or a person")
-    position, total = last["position"], len(last["ranking"])
-    if position == total:
-        advice = "stop and tell the user" if len(rounds) >= MAX_HERO_ROUNDS else "rework the idea or the focal image, not the details"
-        problems.append(f"jury ranked the {name} last ({position}/{total}), round {len(rounds)}: {advice}")
+    code = code_hash()
+    problems = [p for name in required_rounds(state) for p in round_problems(state, name, code)]
+    for name, how in EVIDENCE.items():
+        item = state.get("evidence", {}).get(name)
+        if not item:
+            problems.append(f"no '{name}' capture: take it with {how}, look at it, then `gate.py evidence --name {name} --file …`")
+        elif item["code_sha"] != code:
+            problems.append(f"the code changed after the '{name}' capture: take it again")
     return problems
+
+
+def round_problems(state: dict, name: str, code: str) -> list[str]:
+    rounds = [r for r in state["jury"] if r["round"] == name and r.get("ranking") and r["reviewer"] != "self"]
+    if not rounds:
+        return [f"the {name} has not faced an outside jury (`gate.py jury-pack --round {name}`, then `jury-record`)"]
+    current = [r for r in rounds if r.get("code_sha") == code]
+    if not current:
+        return [f"{name}: the code changed after the last verdict: capture again and run a new round"]
+    worst = max(current, key=lambda r: r["position"] / len(r["ranking"]))  # no re-rolling until it passes
+    position, total = worst["position"], len(worst["ranking"])
+    if position > total // 2:
+        advice = "stop and tell the user" if len(rounds) >= MAX_ROUNDS else "rework the idea or the focal image, not the details"
+        return [f"jury ranked the {name} {position}/{total}; it needs the top half ({total // 2} or better): {advice}"]
+    return []
 
 
 GATES = {
@@ -159,7 +204,7 @@ def check(state: dict, gate: str) -> int:
 
 # ---------------------------------------------------------------- jury
 
-def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str]) -> None:
+def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str], reopen: str | None = None) -> None:
     if round_name == "comps":
         if problems := comps_problems(state):
             raise SystemExit("\n".join(problems))
@@ -167,11 +212,19 @@ def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str]) 
     else:
         if not build or len(refs) < MIN_REFERENCES:
             raise SystemExit(f"{round_name} round needs --build and at least {MIN_REFERENCES} --ref captures of awarded sites")
-        entries = [("build", need_file(build))] + [(f"ref{i}", need_file(r)) for i, r in enumerate(refs, 1)]
+        done = sum(1 for r in state["jury"] if r["round"] == round_name and r.get("ranking"))
+        if done >= MAX_ROUNDS and not (reopen or "").strip():
+            raise SystemExit(f"{done} {round_name} rounds already. Tell the user; only with their words: --reopen \"…\"")
+        need_file(build)
+        if younger := stale(build):
+            raise SystemExit(f"the capture is older than {younger}: capture the build again")
+        entries = [("build", build)] + [(f"ref{i}", need_file(r)) for i, r in enumerate(refs, 1)]
     number = len(state["jury"]) + 1
     pack = HOME / "jury" / f"round-{number}"
     shutil.rmtree(pack, ignore_errors=True)
     pack.mkdir(parents=True)
+    if not Image:
+        print("WARNING: Pillow is not installed: images are copied as they are and near-duplicate comps are not detected", file=sys.stderr)
     random.SystemRandom().shuffle(entries)
     key = {}
     for letter, (name, path) in zip("ABCDEFGH", entries):
@@ -185,11 +238,11 @@ def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str]) 
         key[letter] = name
     record = {"round": round_name, "number": number, "pack": str(pack), "key": key}
     if round_name != "comps":
-        record.update(build=build, build_sha256=digest(build))
+        record.update(build=build, build_sha256=digest(build), code_sha=code_hash(), reopen=reopen or "")
     state["jury"].append(record)
     save(state)
-    print(f"give the reviewer only this folder and references/15-blind-jury.md: {pack}")
-    print("do not show them .awwwards/state.json, design.md or your reasoning")
+    print(f"pack ready: {pack}")
+    print("give the reviewer a copy of this folder and only the reviewer prompt from references/15-blind-jury.md")
 
 
 def jury_record(state: dict, round_name: str, verdict: str, reviewer: str) -> None:
@@ -224,6 +277,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     i = sub.add_parser("init")
     i.add_argument("--mode", choices=["guided", "oneshot"], default="guided")
+    i.add_argument("--boldness", choices=BOLDNESS, required=True, help="ask the user how far to go (SKILL.md, boldness dial)")
     i.add_argument("--static", action="store_true", help="a page that is not meant to be scrolled through: no journey round")
     a = sub.add_parser("asset")
     a.add_argument("--name", required=True)
@@ -239,6 +293,10 @@ def main() -> int:
     p.add_argument("--round", required=True, choices=["comps", "hero", "journey"])
     p.add_argument("--build")
     p.add_argument("--ref", action="append", default=[])
+    p.add_argument("--reopen", help="the user's words asking for another round after the limit")
+    e = sub.add_parser("evidence")
+    e.add_argument("--name", required=True, choices=list(EVIDENCE))
+    e.add_argument("--file", required=True)
     r = sub.add_parser("jury-record")
     r.add_argument("--round", required=True, choices=["comps", "hero", "journey"])
     r.add_argument("--verdict", required=True)
@@ -254,8 +312,10 @@ def main() -> int:
     if args.command == "init":
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists")
-        save({"mode": args.mode, "static": args.static, "assets": [], "comps": [], "jury": [], "approval": None})
-        print(f"initialised ({args.mode})")
+        save({"mode": args.mode, "boldness": args.boldness, "static": args.static, "assets": [], "comps": [],
+              "jury": [], "evidence": {}, "approval": None})
+        (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\n**/*ref-*\n")
+        print(f"initialised ({args.mode}, {args.boldness})")
         return 0
 
     state = load()
@@ -273,7 +333,13 @@ def main() -> int:
         state["comps"].append({"id": args.id, "file": need_file(args.file), "world": args.world, "sha256": digest(args.file)})
         save(state)
     elif args.command == "jury-pack":
-        jury_pack(state, args.round, args.build, args.ref)
+        jury_pack(state, args.round, args.build, args.ref, args.reopen)
+    elif args.command == "evidence":
+        need_file(args.file)
+        if younger := stale(args.file):
+            raise SystemExit(f"the capture is older than {younger}: capture it again")
+        state.setdefault("evidence", {})[args.name] = {"file": args.file, "sha256": digest(args.file), "code_sha": code_hash()}
+        save(state)
     elif args.command == "jury-record":
         jury_record(state, args.round, args.verdict, args.reviewer)
     elif args.command == "approve":
@@ -288,7 +354,7 @@ def main() -> int:
     elif args.command == "check":
         return check(state, args.gate)
     elif args.command == "status":
-        print(f"mode: {state['mode']} · assets: {len(state['assets'])} · comps: {len(state['comps'])}")
+        print(f"mode: {state['mode']} · boldness: {state.get('boldness', '?')} · assets: {len(state['assets'])} · comps: {len(state['comps'])}")
         return max(check(state, gate) for gate in GATES)
     return 0
 
