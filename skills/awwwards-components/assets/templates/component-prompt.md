@@ -13,8 +13,16 @@ PURPOSE
 - Primary action / outcome: [what the user does with it, if anything].
 - Where it sits: [hero / section / footer / nav / overlay], viewport context [size].
 
+WORLD / TERRITORY
+- Micro-world: [audience's real cultural/technical world, material, mood; 1–2 sentences].
+- References: [2–3 concrete references — what to borrow: material, structure, mood, not layout].
+- Anti-references / refusals: [looks, motifs, category stereotypes this must NOT resemble].
+- This must not look like a component library or a trend kit; no AI-era tics (gradient-clipped
+  headings, glass-pill nav, spotlight card, magnetic CTA, `01/02/03` pills, mono/HUD costume,
+  fake terminals, purple/blue glows, generic bento) unless genuinely world-derived and custom.
+
 CONTENT
-- Real content: [headline, items, labels, media; no lorem ipsum].
+- Real content: [headline, items, labels, media; no lorem ipsum, no "Acme"/"John Doe"].
 - Content variability: [short/long labels, 3–12 items, missing image fallback].
 - Copy voice: [3 attributes].
 

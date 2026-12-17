@@ -4,7 +4,7 @@ description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL ex
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -25,6 +25,14 @@ networks.
   would make a good poster. "Generic noise gradient + chrome sphere" is not a direction unless
   it is explicitly the brand concept — and then it still needs art direction (palette, grain,
   composition, type).
+- **No primitives-kit scenes.** A protagonist built from icosahedron/torus/sphere/cylinder/box
+  primitives + generic particles + sprite glow is a rejected Three.js demo, not art direction.
+  Either pick a non-primitive approach or earn primitives as a strict conceptual system meeting
+  the craft floor in `references/09-craft-floor-and-primitives-ban.md`; pass the demo smell test.
+- **Asset- or shader-first, proven before coding.** Decide what carries the image (authored
+  imagery/GLB vs. custom GLSL/typography/texture planes), build a reference board and world
+  derived from the audience, and pass the hero still / poster test before writing scene code.
+  Full rules, craft floor and review rubric: `references/09-craft-floor-and-primitives-ban.md`.
 - **DOM owns content.** Headings, copy, links, CTAs, prices live in semantic HTML; the canvas
   is `aria-hidden` decoration/presentation, with a real DOM link/image for media it depicts.
 - **Poster and fallback always.** A static poster/frame renders before load, for WebGL failure,
@@ -49,7 +57,19 @@ Answer: concept/metaphor, hero frame, palette + material, composition with DOM, 
 (pointer and scroll), tempo, camera/FOV, type overlay, budget, fallback. If the brief does not
 justify WebGL, say so and propose a lighter direction (CSS, typography, photography).
 
-### 2. Pick a signature blueprint
+### 2. Pass the craft floor and art-direction proof (mandatory before a blueprint)
+
+Load `references/09-craft-floor-and-primitives-ban.md`. Before choosing any blueprint or
+geometry: (a) run the **primitives-kit / Three.js demo smell test** — if only default primitives
+plus particles/glow would carry the scene, switch to an asset-first or shader/texture-first
+approach or make WebGL an accent/none; (b) write the **art-direction proof**: 3–5 analysed real
+references, a world derived from the brand's audience (not the category default), palette and
+material thesis, lighting direction, DOM typography composition, one signature gesture; (c)
+make the **asset-vs-shader decision**; (d) produce and judge a **hero still / poster** — if it
+would be screenshotted as a Three.js demo, rework it before coding. If the concept does not need
+3D, return WebGL: none/accent and propose type/editorial/photography/CSS/canvas instead.
+
+### 3. Pick a signature blueprint
 
 Choose **one** blueprint from `references/08-scene-blueprints.md`: atmospheres/mesh gradient,
 liquid object hero, editorial distortion gallery, scroll story stage, kinetic 3D type, curved
@@ -57,7 +77,7 @@ draggable gallery, fluid/ink bloom, orbital data/globe, or product stage/turntab
 secondary WebGL use is low-cost (grain, one hover distortion). Avoid stacking bloom + DoF +
 chromatic aberration + fluid + particles unless the concept and budget truly support it.
 
-### 3. Choose stack and setup once
+### 4. Choose stack and setup once
 
 Inspect `package.json` and framework. Greenfield React/Next default: **R3F + drei + three**
 (plus `@react-three/postprocessing` only when needed), dynamic-imported with `ssr: false` /
@@ -67,7 +87,7 @@ WebGL/OGL plane is often lighter than a full three scene. Verified versions, Nex
 integration, and shader setup live in `references/01-stack-and-setup.md` and
 `references/02-shader-fundamentals.md`.
 
-### 4. Build in layers
+### 5. Build in layers
 
 1. **Static composition** — DOM content + the poster/hero still (an image or CSS gradient) at
    desktop and mobile. The page must already look designed here.
@@ -83,7 +103,7 @@ integration, and shader setup live in `references/01-stack-and-setup.md` and
 6. **Fallbacks** — reduced motion, touch/low-power, context loss, no-WebGL, slow load: the
    page remains complete and intentional.
 
-### 5. Budget and verify
+### 6. Budget and verify
 
 Set the budget before tuning: DPR cap, canvas pixel area, texture dimensions/formats
 (WebP/AVIF/KTX2), particle/instance counts, post passes, JS KB, target 60fps on mid mobile and
@@ -121,6 +141,8 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
   cost) → `references/06-materials-and-postprocessing.md`
 - **Performance, fallbacks, a11y, robustness** → `references/07-performance-and-fallbacks.md`
 - **Signature scene blueprints + code skeletons** → `references/08-scene-blueprints.md`
+- **Craft floor, primitives/demo ban, asset-vs-shader, art-direction proof, scene review
+  rubric, non-3D alternatives** → `references/09-craft-floor-and-primitives-ban.md`
 
 ## Working inside a larger build
 
@@ -147,7 +169,13 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 
 ## Quality gate
 
-- [ ] Concept justified for the brand; hero still works as a poster; not a generic Three demo.
+- [ ] Concept justified for the brand; hero still / poster test passed before coding; asset-first
+      or shader/texture-first decision recorded with licensing; world derived from the audience.
+- [ ] Primitives-kit ban respected and Three.js demo smell test passed: no icosahedron/torus/
+      sphere/cylinder/box + particles + sprite-glow protagonist; any primitives earned as a
+      conceptual system with custom material/composition; fresh-eyes scene rubric (09) ≥ 10/14.
+- [ ] Craft floor met: custom materials/light/env, bespoke composition with DOM typography,
+      one focal motion, shared grain/dither, disciplined camera/FOV, designed fallback poster.
 - [ ] Palette/material/grain match the site; DOM typography composed with the scene; text
       contrast verified over the busiest frames.
 - [ ] Canvas is `aria-hidden`; all content/links/CTAs exist in semantic DOM; LCP independent

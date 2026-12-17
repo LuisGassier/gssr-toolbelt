@@ -84,3 +84,38 @@ The gap should name the *one or two* moves that would most shift the verdict:
 - **Derivative-signature cap:** if nothing is brand-specific and every effect could be
   swapped in from a recent award site, apply the cap and say *Strong but derivative* at best
   — do not inflate with strong craft scores.
+- **Pattern-collage / AI-era template cap:** when the site is a collage of the clichés in
+  section 5 with no ownable concept, apply the pattern-collage cap (Art direction ≤ 2; Motion/
+  Scroll/WebGL ≤ 2 if timid; verdict ≤ 7.9; overall ≤ 6.4 and label *AI-era template with
+  craft* if it also fails the "one-fifth of Awwwards" test). Full protocol and scoring example
+  in `references/06-frontier-calibration.md`.
+
+## 5. AI-era Awwwards clichés (2024–2026)
+
+These are the tells of the current award-site / AI-generated "designed" look. They are
+symptoms, not automatic defects: each one needs concrete evidence from the site, and the
+**ownership rule** applies — a trait is only a cliché when it is borrowed costume that could
+be swapped onto another brand without changing its meaning. List owned traits in the keep-list
+instead of penalizing them.
+
+| # | Tell | Evidence to cite | Counter-case / ownership rule |
+| ---: | --- | --- | --- |
+| 1 | **Dark-tech HUD costume** | Graphite/black + orange or purple/indigo palette, glow/scanlines, crosshairs, status LEDs, fake terminal chrome | Owned when the brand/product is genuinely technical and the HUD maps to real state/data (not a skin around a plain form) |
+| 2 | **Type trio costume** | Huge grotesk/condensed caps + serif italic accent word + uppercase tracked mono labels in fixed hierarchy | Owned when the pairing comes from brand voice/editorial system and micro-typography is authored (line breaks, numerals, captions) |
+| 3 | **Bracketed chapter labels** | `[CAP. 03]`, `[ 01 — MANIFESTO ]`, `[ SCROLL ]` eyebrows on each section | Owned if labels index real product editions/chapters/content the user navigates |
+| 4 | **Numbering & fake precise metadata** | `01 / 02 / 03` on every card, coordinates (`40.4168° N`), `EST. 2019`, local-time widget with no function | Owned when coordinates/time/indices are real project data or a functional map/locator |
+| 5 | **Fake availability / urgency** | "Q1 2027", "Booking Q3", "2 slots left", "Limited projects" with no real scheduling meaning | Owned when connected to a real booking system/capacity that changes |
+| 6 | **Mono as costume** | Monospace only for uppercase tracked eyebrow labels and metadata; no code/archival/technical voice | Owned when mono reflects the product domain (code, data, terminal, industrial spec) and body/captions follow a real hierarchy |
+| 7 | **Grid + grain + hairline surface kit** | Grain overlay, visible grid, hairline rules, corner ticks and `↗` arrows as the entire surface system without brand material logic | Owned when the material references something specific (print process, blueprint, OS, archive) and is carried into imagery/states |
+| 8 | **`↗` button & marquee dressing** | Arrow pills on every CTA, scrolling marquee strips, pill tag rows used as default chrome | Owned when interaction has a matching mechanic or the marquee carries real content |
+| 9 | **Canonical agency order** | Manifesto → services → process → selected cases → console/CTA, all equal full-width stacks | Owned when section rhythm varies by content and each section has a distinct compositional job |
+| 10 | **AI copy cadence** | Aphoristic two-line fragments ("No X. Y.", "Cero teatro. Solo resultado.", "Menos ruido. Más señal."), em-dash/colon rhythm filler, vague slogans ("Hagamos algo que aguante", "Where craft meets purpose") | Owned when the voice is specific to a real brand, backed by proof, and consistent in microcopy/errors/case studies |
+| 11 | **Proof-free claims** | Untraceable project/award counts, founder-less "team", invented case metrics, generic outcomes | Owned when numbers/names link to verifiable work or the site is clearly a labeled prototype |
+| 12 | **Primitive 3D prop** | Box/sphere/torus hero object with stock lights/materials, no custom shader/texture/meaning; "cool Three.js demo" frame | Owned when 3D is an authored asset/shader/data scene serving the concept, with poster-worthy stills and fallbacks |
+| 13 | **Vertical-only sticky 3D section** | One pinned/vertical section as the only 3D beat, fade reveals around it; no spatial/direction change | Owned when the sticky beat is one of several purposeful mechanics with scroll-linked meaning and mobile adaptation |
+| 14 | **Uniform reveal grammar** | Every element fades up ~20px with the same easing/duration; animation library defaults | Owned when motion has hierarchy, multiple choreographed behaviors and a designed reduced-motion variant |
+| 15 | **Fake "interactive" console/HUD** | Terminal prompt or HUD overlay wrapping a standard contact form/list; controls that only animate labels | Owned when the console/interface actually manipulates real content, data or state with keyboard/touch parity |
+
+**How to use in an audit:** cite the exact strings/locations for every tell you flag, mark
+each *owned* or *borrowed*, then apply `references/06-frontier-calibration.md` (list generic
+traits before scoring, run the frontier tests, apply the pattern-collage cap if fired).

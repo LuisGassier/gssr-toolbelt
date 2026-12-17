@@ -30,6 +30,16 @@ score.
   - **Derivative signature** — no signature moment or brand-specific idea; all motion/
     interaction could come from any recent SOTD → Motion, Scroll, WebGL/Media and Interaction
     each capped at **2**; verdict must be *Strong but derivative* or lower.
+  - **Pattern collage / AI-era template** — the site is a collage of recognizable 2021–2026
+    award/AI patterns (dark-tech HUD, graphite+orange or purple, huge caps + serif italic +
+    mono labels, `[CAP. 0x]`/eyebrows, 01/02/03, coordinates, fake availability, grid+grain,
+    bracket chrome, ↗ buttons, manifesto→services→process→cases→console order, primitive-kit
+    3D) without a singular ownable concept → Art direction & identity ≤ **2**; Motion, Scroll
+    and WebGL/Media ≤ **2** if technically timid (vertical-only sticky + fade reveals +
+    primitives); verdict ≤ *Strong but derivative* (**7.9**). If it also fails the frontier
+    "one-fifth of Awwwards" test → overall capped at **6.4**, label **"AI-era template with
+    craft."** Single traits are not banned; the cap is about the unowned combination and
+    requires cited evidence. See `references/06-frontier-calibration.md`.
 
 ## 2. Site profiles and weights
 
@@ -69,6 +79,9 @@ State the profile at the top of every report. Pick by the site's job, not by the
 | 6.0–6.9 | **Competent / inconsistent** | Solid baseline with template tells, missing states, or a11y/perf debt; Honorable Mention at best after fixes. |
 | 4.5–5.9 | **Generic template** | Stock structure, motion and copy; needs art direction and a real concept, not more polish. |
 | 0–4.4 | **Broken or unfinished** | Core experience unreliable, inaccessible in practice, or visibly incomplete. |
+
+A site can land in 4.5–5.9 with clean craft: label it **"AI-era template with craft"** when the
+pattern-collage cap fired and the frontier test failed.
 
 ## 4. Dimension anchors (all 13)
 
@@ -226,5 +239,20 @@ say so and report the median of multiple mobile runs. FID is retired; use INP.
 - Do not let one strong dimension halo into others (a stunning hero does not make the
   performance or accessibility dimension good).
 - Restraint is not penalized: a quiet editorial site can score 4 in art direction.
+- **No 3 in Art direction & identity for derivative-without-own-world.** Tidy, polished and
+  genre-recognizable (dark-tech HUD, type trio, grid+grain) is a 2 unless the audit names a
+  specific visual world that could only belong to this brand.
+- **A 4 in Art direction & identity requires reference-level comparison:** name the live
+  Awwwards site(s) it equals or beats, with the compared frames/dates. No reference, no 4.
+- **Motion/Scroll/WebGL from video or frame sequence only.** Stills cannot justify > 2 without
+  `[inferred]` labeling and lower confidence.
+- **List generic/AI-patterned traits before scoring**, run the frontier tests, and apply caps
+  explicitly (see `references/06-frontier-calibration.md`).
 - Show the weighted math in the report (table with weights × scores) so the total is
   auditable.
+
+**Frontier calibration pointer:** before finalizing any score or verdict, read
+`references/06-frontier-calibration.md` — benchmark against 3 live Awwwards references side
+by side, apply the pattern-collage cap, run the dimension frontier tests (world/swap, scroll
+mechanics, primitive-kit, console-skin, costume-combo, AI-tic tests), and include the
+"Frontier gap" line in the report.

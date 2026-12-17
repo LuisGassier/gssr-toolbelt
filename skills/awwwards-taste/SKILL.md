@@ -4,7 +4,7 @@ description: "Creative director and orchestrator for building or redesigning Aww
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -24,14 +24,27 @@ visitor.
 
 ## Non-negotiables
 
-- **One specific idea per site.** If the concept could fit ten random brands, it is not a
-  direction yet. Name the concept, the signature moment and the refusals.
+- **World before style.** A style family is vocabulary, not a direction. Build a concrete
+  world from the audience's real cultural world (see `references/10-world-building-and-frontier-territories.md`);
+  reject the category rut and the "edgy AI default". If three or more AI-era tells appear
+  together, the world is a costume — rewrite it, don't recolor it.
+- **Craft floor is absolute.** Load `references/09-craft-floor-and-bans.md` immediately
+  before any UI edit and obey its bans: no eyebrow/kicker labels, no decorative `CAP./01–02`
+  chrome, no fake telemetry/coordinates/availability, no mono-as-costume, no primitives-kit
+  3D, no aforistic AI copy cadence, no dark HUD/glass/spotlight-card starter pack.
+- **One specific idea per site.** If the concept could fit ten random brands (logo-removal
+  test), it is not a direction yet. Name the concept, the weird constraint, the signature
+  moment and the refusals.
 - **Typography and composition lead.** Choose a real type system and a compositional stance;
   color, motion and 3D support them instead of decorating around defaults.
 - **Real content only.** No lorem ipsum, no fake proof, no "Elevate your brand". Use actual
   facts or clearly labeled sample content; write copy before/during layout, not after.
-- **Restraint.** One focal point per view, 1–2 signature moments per page, one accent family,
-  one material story. Quiet sections make loud ones work.
+- **Scroll must change meaning or space.** A vertical page with a fixed 3D background is not
+  scrollytelling. Showcase pages combine ≥3 distinct scroll mechanics including at least one
+  direction/space change with explicit chapter handoffs. Verify motion by frame
+  sequence/contact sheet/video, not stills only.
+- **Restraint.** One focal point per view, one authored motion moment per act, one accent
+  family, one material story. Quiet sections make loud ones work.
 - **Boldness with usability.** Novel interactions keep visible affordances, keyboard/SR
   semantics, touch and reduced-motion paths. Never trade access or speed for spectacle.
 - **Performance is part of the art.** Declare budgets (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 at
@@ -74,36 +87,54 @@ TypeScript, Tailwind v4 tokens, `next/font`, Motion 15, GSAP 3.15 + ScrollTrigge
 only when the concept needs scroll choreography, three 0.187/R3F 9.8/drei 10.7 only when
 WebGL is protagonist.
 
-### 2. Choose the startup mode
+### 2. World-building and comps (mandatory before lock on new work)
 
-All three are supported:
+First write the **category rut** and its predictable opposite, then run
+`references/10-world-building-and-frontier-territories.md`:
 
-- **Explore → Choose → Build** (default for greenfield/open briefs): write **three genuinely
-  different directions** (concept/layout/type/motion differ, not palette swaps) using the
-  format in `assets/templates/direction-card.md`; recommend one with audience/goal reasoning;
-  wait for the pick unless the user explicitly wants you to decide.
-- **Direct build** (explicit "hazlo directo", follow-ups, tight brief): pick the direction,
-  write the direction card, state key choices in 5–8 bullets, proceed.
-- **Image-first** (visual ambiguity, user asks for mockups, or world-building): write 1–3
-  mockup prompts from `assets/templates/mockup-prompt.md`, generate images if an
-  image-generation tool exists (otherwise build static HTML style frames or save prompts),
-  analyze composition/type/palette/material, then lock the direction and build to match.
+1. List **7 concrete visual systems/artifacts/rituals** from the audience's real world across
+   at least 3 material families (at most one from the tools the audience operates — a
+   terminal/console/dashboard is a costume, not a world).
+2. Turn them into **complete worlds**: first viewport, visitor path with scroll mechanics,
+   signature 3D/shader or print/type move (asset-first or shader-first), content-derived
+   interaction, **one weird constraint**, five refusals, honest risk.
+3. Filter every direction with the obviousness, logo-removal, costume and cost tests.
+4. Produce **2–3 comps / style frames** (image-gen, static HTML frame or reference board)
+   and analyze them before production code. A comp that looks like the category rut fails.
+
+**Startup modes** (all three supported; chosen after/with world-building):
+
+- **Explore → Choose → Build** (default for greenfield/open briefs): present three directions
+  that are **different worlds**, not three atlas families or palette swaps, using
+  `assets/templates/direction-card.md`; at least one must be genuinely risky. Recommend one
+  with audience/goal reasoning; wait for the pick unless the user tells you to decide.
+- **Direct build** ("hazlo directo", follow-ups, tight brief): do the world-building and comp
+  internally, state the world card + key choices in 5–8 bullets, proceed.
+- **Image-first**: world-building *is* the mockup pass — generate 1–3 comps from
+  `assets/templates/mockup-prompt.md`, analyze composition/type/palette/material, then lock
+  the direction and build to match (world and scroll story together).
 
 Full protocol: `references/00-workflow-and-modes.md`.
 
 ### 3. Lock the direction
 
-Fill `assets/templates/direction-card.md`: one-line thesis, audience/job, concept + signature
-moment + refusals, palette tokens, typography roles, grid/composition stance, material/surface,
-imagery/3D art direction, radii/borders/shadows, motion concept + tokens, scroll narrative,
-UX ambition (which default patterns are replaced, boldness budget), WebGL role, accessibility
-contract, stack decisions and budgets. For redesigns: include what works and must be kept.
+Fill `assets/templates/direction-card.md`: world/territory + rut left behind, one-line thesis,
+weird constraint, audience/job, concept + signature moment + refusals, palette tokens,
+typography roles, grid/composition stance, material/surface, imagery/3D approach
+(asset-first/shader-first), radii/borders/shadows, motion concept + tokens, **scroll
+composition** (≥3 mechanics + handoffs), UX ambition (content-derived move, boldness budget),
+WebGL role, accessibility contract, comp path, stack decisions and budgets. For redesigns:
+include what works and must be kept.
 
-Pick the style family from `references/01-style-atlas.md` (or a deliberate blend with a clear
-ratio) and role-specific guidance:
+`references/01-style-atlas.md` is a vocabulary of 13 art-direction families (cues, exemplars,
+pitfalls, starter palettes/type, selection matrix) — use it only after the world is chosen,
+or to name a guest trait; never let "family + patterns" replace the world. Then load:
 
-- `references/01-style-atlas.md` — 13 art-direction families with cues, exemplars, pitfalls,
-  starter palettes/type, selection matrix; how to blend/invent a family.
+- `references/09-craft-floor-and-bans.md` — **hard bans + craft floor + verification loop**
+  (read immediately before any UI edit; the arbiter of taste).
+- `references/10-world-building-and-frontier-territories.md` — world-building method, 14
+  frontier territories, comps and filters.
+- `references/01-style-atlas.md` — style families, blending rules, selection matrix.
 - `references/02-typography.md` — voice, pairing formulas, fluid scale, expressive treatments,
   sourcing, loading, QA.
 - `references/03-color-and-surface.md` — color thesis, starter palettes, contrast, gradient
@@ -119,8 +150,10 @@ ratio) and role-specific guidance:
 
 Use `assets/templates/section-beat-sheet.md`. A page has 6–10 beats, each with a distinct job
 (hook → tension → story → proof → offer → action), layout stance, focal element, real content,
-UX move, motion beat, WebGL/media role and signature-moment marker (max 1–2 per page). Define
-the mobile recomposition and reduced-motion/no-JS fallback per beat before coding.
+UX move, motion beat, WebGL/media role, **scroll mechanic + handoff to the next beat**, and
+signature-moment marker (max 1–2 per page). Follow the world's objects (plates, scenes,
+folios, rooms) if numbering/labels come from the world. Define the mobile recomposition and
+reduced-motion/no-JS fallback per beat before coding.
 
 ### 5. Build in a safe, authored order
 
@@ -145,9 +178,11 @@ the mobile recomposition and reduced-motion/no-JS fallback per beat before codin
 
 ### 6. Run the quality gates
 
-Work through `references/06-quality-gates.md` and fix what fails:
+Work through `references/06-quality-gates.md` and `references/09-craft-floor-and-bans.md`
+and fix what fails. Verify by looking at the rendered result at desktop + mobile and by
+walking the scroll sequence (frame sequence/contact sheet/video), not by reading code:
 
-1. Concept/specificity (would it fit ten other brands?)
+1. World/specificity + craft floor (banned tells? logo test? category rut? any three AI-era tells → rewrite)
 2. Visual craft (type, color/surface, composition, imagery)
 3. UX & interaction (clarity, affordance, keyboard/SR, states, mobile)
 4. Motion & scroll (purpose, tokens, interruptibility, reduced motion, native scroll)
@@ -178,8 +213,9 @@ stated in the direction card with a ratio and a reason — not accidental collag
 
 ## Deliverables (scale to the ask)
 
-- **Direction artifact(s):** 3 directions (Explore) or a full direction card; image-first
-  prompts/analysis when used.
+- **Direction artifact(s):** 3 world-based directions (Explore) or a full direction card with
+  world/territory, weird constraint, scroll composition and refusals; comps/style frames and
+  image-first prompts/analysis when used.
 - **Beat sheet:** beats, content, layout, UX/motion/WebGL roles, signature moments, mobile and
   reduced-motion notes.
 - **Build:** code + tokens + content + assets; custom interaction specs; motion/3D
@@ -192,15 +228,27 @@ note, a 2–3 row beat sheet and the relevant gates still apply.
 
 ## Quality gate summary
 
-- [ ] Direction card exists; concept is specific, with a signature moment and refusals.
-- [ ] Type system, palette tokens, material story and composition stance are coherent and
-      actually implemented; no template skeleton remains.
-- [ ] Real copy (or labeled placeholders) and art-directed imagery; no fake proof.
+- [ ] Direction card exists with world/territory, rut left behind, weird constraint,
+      signature moment and refusals; logo-removal and obviousness tests pass.
+- [ ] **Craft floor (`09`) passes:** no eyebrow/kicker labels, no decorative `CAP./01–02`
+      chrome, no fake telemetry/coordinates/availability, no mono-as-costume, no aforistic
+      AI copy cadence, no dark-HUD/glass/spotlight-card starter pack; three-tell rule clear.
+- [ ] Type system, palette tokens, material story and composition stance grow from the world
+      and are actually implemented; no template skeleton remains.
+- [ ] Real copy (or labeled placeholders) and art-directed assets/media; no fake proof.
 - [ ] Hero answers what/for whom/why in ≤ 3s; primary action obvious; copy in brand voice.
-- [ ] 1–2 bold UX moments at most; forms/nav/checkout remain predictable and accessible.
-- [ ] Motion has a score, tokens, hierarchy, cleanup, reduced-motion and no-JS parity.
-- [ ] WebGL (if used) is art-directed, lazy, budgeted, fallback-protected, LCP-independent.
-- [ ] Contrast AA, keyboard path, focus visibility, labels, target sizes, zoom/reflow pass.
+- [ ] One content-derived interaction move; forms/nav/checkout remain predictable and
+      accessible; no HUD-console gimmick.
+- [ ] Scroll composition uses ≥3 distinct mechanics incl. one direction/space change, with
+      explicit chapter handoffs; verified by frame sequence/contact sheet/video.
+- [ ] Motion has a score, tokens, one authored moment per act, cleanup, reduced-motion and
+      no-JS parity; no identical entrance on every section.
+- [ ] WebGL (if used) is asset-first/shader-first (no primitives kit), passes poster/demo
+      tests, lazy, budgeted, fallback-protected, LCP-independent.
+- [ ] Contrast AA, keyboard path, focus visibility, labels, target sizes, zoom/reflow pass;
+      browser surfaces (selection, caret, scrollbar, focus ring) themed from the palette.
 - [ ] Mobile is recomposed, no horizontal overflow 360–1920, `dvh/svh` used properly.
-- [ ] Budgets respected and heaviest libs code-split; build/dev checked when tooling allows.
-- [ ] Handoff states what is real vs sample, known limits, and what remains to swap.
+- [ ] Budgets respected and heaviest libs code-split; build/dev checked when tooling allows;
+      rendered result inspected (not inferred from code only).
+- [ ] Handoff states what is real vs sample, known limits, verification evidence and what
+      remains to swap.

@@ -4,7 +4,7 @@ description: "Critique, score, and plan improvements for modern websites at Awww
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -83,22 +83,34 @@ scoring from source/HTML only or ask for screenshots.
   `references/00-rubric.md`). If you can't measure, don't score measured performance as if
   you did; use observable proxies and mark confidence.
 
-### Step 2 — Score with anchors
+### Step 2 — Calibrate and score with anchors
+
+**First calibrate against the frontier** (`references/06-frontier-calibration.md`):
+benchmark side by side against **3 live Awwwards references** (URL + date, not memory), judge
+the first 5 seconds and the full scroll sequence, and require video/frame-sequence evidence
+for Motion/Scroll/WebGL (stills cannot justify > 2 without `[inferred]` labeling). List
+generic/AI-patterned traits as *owned* or *borrowed* **before** scoring.
 
 Score each rubric dimension 0–4 using the anchors (0 absent/broken/template; 1 default; 2
 competent conventional; 3 authored with few gaps; 4 exceptional/jury-level). Write a one-line
 observed justification and why it is not one point higher. Mark dimensions not observable as
-"n/v" and exclude or flag in the weighted total. Compute the weighted score with the profile
-and map it to a band (`references/00-rubric.md`). Never inflate: a site that looks generic in
-the hero rarely deserves 4 in art direction.
+"n/v" and exclude or flag in the weighted total. Apply caps explicitly, including the
+**pattern-collage / AI-era template cap**: Art direction ≤ 2, Motion/Scroll/WebGL ≤ 2 if timid,
+verdict ≤ *Strong but derivative* (7.9), and overall ≤ 6.4 labeled "AI-era template with
+craft" when the frontier one-fifth test fails. Compute the weighted score with the profile and
+map it to a band (`references/00-rubric.md`). Never inflate: no 3 in Art direction without an
+ownable world, no 4 without a named live reference-level comparison; tidy + derivative = 2.
 
 ### Step 3 — Identify signals
 
 - **Award-level signals present** (which ones, where).
-- **Generic delators present** (specific evidence from
-  `references/02-award-signals-and-generic-delators.md`: template hero, default palette/type,
-  equal card rows, hover-only craft, generic copy, stock imagery, default animations, AI-ish
-  filler, default form/pricing patterns).
+- **Generic delators and AI-era slop tells present** with exact evidence from
+  `references/02-award-signals-and-generic-delators.md` (including the 2024–2026 cliché list:
+  HUD costume, type trio, `[CAP. 0x]`, fake Q1 2027 availability, mono as costume, primitive
+  3D, AI copy cadence, proof-free claims) — mark each trait *owned* or *borrowed*; don't
+  flag brand-owned traits.
+- **Frontier gap**: what a 9+ site in this category has that this site doesn't, grounded in
+  the 3 live references; answer "is this Awwwards level?" plainly, without rubric inflation.
 - **Signature gap**: the 1–2 moves that would most change a jury's verdict (concept, focal
   moment, typographic identity, scroll narrative, bold interaction model, art-directed WebGL).
 
@@ -125,10 +137,15 @@ choreography · Scroll & storytelling · WebGL/3D & media craft · UX & interact
 Usability & accessibility · Performance · Responsive & mobile · Content & copy · Clarity &
 conversion.
 
+Caps (apply after raw math; state which fired): critical usability blocker ≤ 6.4 ·
+placeholder content ≤ 6.4 · mobile broken ≤ 6.9 · CWV fail −0.5 · derivative signature ≤ 7.9 ·
+**pattern collage / AI-era template** → Art ≤ 2, Motion/Scroll/WebGL ≤ 2 if timid, verdict
+≤ 7.9, and ≤ 6.4 ("AI-era template with craft") if the frontier "one-fifth" test fails.
+
 Reference files:
 
-- `references/00-rubric.md` — full 0–4 anchors, profiles/weights, bands, Core Web Vitals and
-  WCAG 2.2 baseline, confidence rules.
+- `references/00-rubric.md` — full 0–4 anchors, profiles/weights, bands, caps, Core Web Vitals
+  and WCAG 2.2 baseline, confidence and frontier scoring discipline.
 - `references/01-evidence-and-modes.md` — what to inspect per mode, screenshot/runtime/code
   evidence checklist, how to write evidence-backed findings, limits/assumptions.
 - `references/02-award-signals-and-generic-delators.md` — award signals vs generic tells with
@@ -138,6 +155,9 @@ Reference files:
 - `references/04-report-templates.md` — report shapes per mode and scoring math examples.
 - `references/05-static-scanner.md` — scanner usage, detectors, severities, false-positive
   caveats, exit codes.
+- `references/06-frontier-calibration.md` — why audits over-score, live-reference benchmark
+  protocol, pattern-collage cap, dimension frontier tests, AI-slop tell checklist, rescored
+  calibration case, Frontier gap reporting rule.
 - `assets/templates/audit-report.md` — fill-in report template.
 - `scripts/awwwards_scan.py` — dependency-free static heuristic scanner (Python 3.9+ stdlib).
 
@@ -153,8 +173,9 @@ Reference files:
 ## Deliverables
 
 - **Report** (markdown, user's language) following `assets/templates/audit-report.md`:
-  verdict + band, scorecard with evidence, strengths/keep list, generic delators, signature
-  gap, ranked findings, Now/Next/Later plan, redesign directions when needed, limits.
+  verdict + band + fired caps, **Frontier gap** line, scorecard with evidence, strengths/keep
+  list, generic delators / AI-slop tells (*owned* vs *borrowed*), signature gap, ranked
+  findings, Now/Next/Later plan, redesign directions when needed, limits.
 - **Scanner summary** if code was scanned (command, counts, verified top findings, dismissed
   false positives).
 - **Optional fix log** with verification and new score only if fixes were requested.
@@ -162,7 +183,20 @@ Reference files:
 ## Quality gate for your own audit
 
 - [ ] Profile, scope, evidence, and limits are stated before the score.
-- [ ] Every dimension score has observed evidence and a reason it is not higher.
+- [ ] Benchmarked side by side against **3 live Awwwards references** (URLs + date viewed);
+  first 5 seconds and full scroll sequence judged.
+- [ ] **Video/frame-sequence evidence** used for Motion/Scroll/WebGL; stills-only scores
+  labeled `[inferred]`/provisional and capped at 2.
+- [ ] Generic/AI-patterned traits listed *before* scoring, marked *owned* vs *borrowed* with
+  evidence; brand-owned traits not flagged.
+- [ ] **AI-slop tells** explicitly listed when present (with exact strings/locations) or
+  stated "none found".
+- [ ] Caps checked and fired caps stated (pattern collage → Art ≤ 2, Motion/Scroll/WebGL ≤ 2
+  if timid, verdict ≤ 7.9, overall ≤ 6.4 "AI-era template with craft" when applicable).
+- [ ] **Frontier gap** line included (what a 9+ site has that this site doesn't + 3 references);
+  "is this Awwwards level?" answered plainly.
+- [ ] No inflated scores: no Art 3 without an ownable world, no Art 4 without reference-level
+  comparison; every dimension score has observed evidence and a reason it is not higher.
 - [ ] No invented metrics/checks; inferred items are labeled.
 - [ ] Strengths and keep-list included; findings are specific and actionable (not generic).
 - [ ] Top findings ranked by impact × effort; plan has Now/Next/Later and observable outcomes.

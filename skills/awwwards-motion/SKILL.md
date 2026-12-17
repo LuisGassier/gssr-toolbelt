@@ -4,7 +4,7 @@ description: "Direct award-level motion and scrollytelling for modern websites: 
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -23,6 +23,12 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   spatial, emotion). If it has none, delete it.
 - **One focal motion per view, 1–2 signature scroll moments per page.** Supporting motion is
   quieter. Not every section splits text, tilts, or scrubs.
+- **Compose the scroll at page level.** A full-page/signature/showcase page combines **at least
+  3 distinct scroll mechanics** and at least one direction- or space-changing act (pinned
+  horizontal pan, zoom-through/mask into the next chapter, scrubbed 3D camera journey, sticky
+  stacked sheets, sideways/diagonal rail, typographic scale/morph transition). A vertical-only
+  stack of sticky sections and fade reveals is not scrollytelling; see
+  `references/09-scroll-composition-and-handoffs.md`.
 - **Content visible without motion.** No `opacity: 0` trap waiting for JS/scroll; the page
   reads with JS disabled, reduced motion, or a failed shader.
 - **Reduced motion is a designed mode.** Swap scrub/parallax/autoplay/pins for instant or
@@ -44,11 +50,19 @@ If a beat sheet exists, use it; otherwise outline the page sections and their jo
 the entrance moment, the signature scroll story (if any), transitions, and micro-interactions.
 Decide what stays still (aim for calm sections between focal ones).
 
-### 2. Write the motion score
+### 2. Write the motion score (and the scroll composition map)
 
-Fill `assets/templates/motion-score.md` before coding: per beat — purpose, trigger and scroll
-range, element/property, from → to values, duration/stagger/scrub, easing token, focal point,
-reduced-motion substitute, cleanup/perf notes. This prevents animating by vibes and makes
+For full-page, signature, showcase, campaign, or editorial work, fill
+`assets/templates/scroll-composition.md` before or alongside the motion score: per chapter —
+scroll axis/direction, trigger/pin/scrub, what changes in space or state, handoff into the next
+chapter, focal motion, reduced-motion substitute, mobile behavior. Require **≥3 distinct scroll
+mechanics**, **≥1 direction/space-changing act**, one authored moment per chapter, and an explicit
+handoff contract (zoom-through, wipe, overlap/sticky stack, shared-element carry, or cut) at every
+seam. Details and code in `references/09-scroll-composition-and-handoffs.md`.
+
+Then fill `assets/templates/motion-score.md` before coding: per beat — purpose, trigger and
+scroll range, element/property, from → to values, duration/stagger/scrub, easing token, focal
+point, reduced-motion substitute, cleanup/perf notes. This prevents animating by vibes and makes
 reduced-motion a first-class branch.
 
 ### 3. Choose the stack deliberately
@@ -107,6 +121,8 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 - **Reduced motion & a11y** → `references/06-reduced-motion-and-a11y.md`
 - **Performance & pitfalls** → `references/07-performance-and-pitfalls.md`
 - **Score template, tuning & QA** → `references/08-motion-score-and-qa.md`
+- **Page-level scroll composition, chapter handoffs, direction budget & blueprints** →
+  `references/09-scroll-composition-and-handoffs.md`
 
 ## Working inside a larger build
 
@@ -132,8 +148,8 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 
 ## Deliverables
 
-1. **Motion score** (compact for small tasks) with triggers, values, tokens and reduced-motion
-   substitutions.
+1. **Scroll composition map** (full-page/signature work) and **motion score** (compact for small
+   tasks) with triggers, values, tokens and reduced-motion substitutions.
 2. **Implementation** with scroll setup, patterns, cleanup, and responsive/reduced branches.
 3. **Fallback notes**: what happens with reduced motion, JS off, low-power/touch, and failed
    WebGL.
@@ -144,6 +160,12 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 
 - [ ] Each motion has a named purpose; at most one focal motion per view; 1–2 signature beats.
 - [ ] Tokens used consistently; chosen library fits the project and no duplicate stacks exist.
+- [ ] Full-page/signature work has a scroll composition map: ≥3 distinct scroll mechanics,
+      ≥1 direction/space-changing act, explicit handoff contract at every chapter seam; no
+      vertical-only showcase, no gimmick axes, no dead scroll gaps or double-pinning conflicts.
+- [ ] Scroll sequence verified in browser via recorded frames/contact sheet or video (or every
+      key scroll state captured), including handoff seams and reverse scroll — not only code
+      review or per-section screenshots.
 - [ ] Scroll effects pin/release cleanly; fast scroll, reverse, resize, anchors, back/forward
       all work; no horizontal overflow; native scroll not hijacked.
 - [ ] Reduced-motion, touch, no-JS, and failure paths preserve content and usability.

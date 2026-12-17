@@ -1,7 +1,15 @@
 # Mechanism Bank: 57 reusable page and interaction mechanics from award-winning sites
 
-Use this file after the direction is locked (family from `01-style-atlas.md`) and while writing
-the beat sheet and motion score. A **mechanism** is one concrete, reusable move — not a library
+> **v1.1 caution:** a mechanic is not a direction. Do **not** assemble a museum of these
+> mechanisms into a dark-tech/editorial collage — that is exactly how AI-era templates are
+> born. Use the bank only after a world is locked (`10-world-building-and-frontier-territories.md`),
+> pick **one** signature mechanic + support, and check `09-craft-floor-and-bans.md`. Many
+> mechanisms listed as "top" (HUD chrome, split reveals, sticky pins, marquees, counters) are
+> now clichés unless the world makes them inevitable.
+
+Use this file after the world is locked (from `10-world-building-and-frontier-territories.md`,
+named with `01-style-atlas.md`) and while writing the scroll composition, beat sheet and
+motion score. A **mechanism** is one concrete, reusable move — not a library
 and not a style. Every entry below was observed in the 2026 teardown of 12 live Awwwards
 sites; none is code to copy.
 

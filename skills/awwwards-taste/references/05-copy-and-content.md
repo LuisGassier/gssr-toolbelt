@@ -5,6 +5,39 @@ brands" loses to a quieter site that says something specific in an unmistakable 
 half of art direction: it determines line lengths, headline shapes, rhythm, and whether the
 site feels real.
 
+## 0. Banned AI-era copy tics (v1.1, read first)
+
+These patterns make specific brands sound like the same model wrote them. Treat them as
+**bans** in deliverable copy; the only exception is an irony-free quotation the brand really
+uses and can source.
+
+- **The aforistic two-beat cadence:** "No vendemos horas. Construimos sistemas que…", "No es
+  X. Es Y.", "Cuatro fases. Cero teatro.", "El software es una máquina." + single coloured
+  period, "Hagamos algo que aguante.", "Menos X. Más Y." It reads as a copywriting model, not
+  a person. Replace with a concrete claim, number, process detail or fact.
+- **Punchy fragments as a whole page:** sentence fragments of 2–4 words stacked as headings
+  in every section; rule-of-three lists everywhere; one-sentence paragraphs engineered to be
+  screenshotted. Vary sentence lengths and let some headings be plain descriptions.
+- **Em-dash rhythm:** every paragraph built as "X — Y — Z". Use commas/parentheses/periods.
+- **Fake data chrome in copy:** availability quarters (`DISPONIBLES · Q1 2027`), coordinates,
+  local-time footers, telemetry labels (`MOD. 02 — PLATAFORMAS`), barcodes, editions,
+  `CAP. 03`, `[ ... ]` bracketed brand taglines. Only if the world supplies real data.
+- **Eyebrow/kicker labels:** small uppercase label above every heading. **Banned** — the
+  heading carries itself. No `MANIFIESTO`, `CAP. 02`, `SECCIÓN 01` over headings unless the
+  label is real navigation/content the reader uses.
+- **Generic tech/agency filler:** "elevate", "unlock", "seamless", "next-level", "cutting-edge",
+  "transformamos ideas en experiencias", "empoderamos", "llevamos tu marca al siguiente
+  nivel", "a medida" as a paragraph.
+- **Manufactured importance:** "No es solo X. Es Y.", "Esto no es una agencia.", "Olvida
+  todo lo que sabes de…".
+- **Fake specificity:** invented percentages, "trusted by thousands", fake awards, invented
+  deadlines/availability. Use real facts or clearly labelled sample content.
+
+**Replacement rule:** every section must contain at least one **checkable specific** — a real
+number with context, a named tool/method, a concrete deliverable, a real constraint, a place,
+a date, an example. If the brief has none, invent *plausible sample content* and label it as
+sample in the handoff (`content.md`), not as proof.
+
 ## 1. Voice before words
 
 Define a **voice card** in the direction lock:
@@ -64,10 +97,11 @@ category. One unexpected word is worth ten superlatives.
 
 Hero copy anatomy:
 
-- **Eyebrow (optional)**: a real category or context: "Independent design studio — Lisbon".
-  Never stack badge + eyebrow + subtitle + rating row before the H1.
+- **Eyebrow/kicker**: **banned above headings** (craft floor). If orientation is genuinely
+  needed, let the H1/sub carry it or place context in real navigation/meta, not a decorative
+  label.
 - **H1**: usually 2–9 words (display faces get huge; long headlines must still wrap
-  intentionally).
+  intentionally). It must make a specific claim or set a concrete scene, not a slogan.
 - **Sub**: 1–2 lines (15–30 words) explaining what/who/where; add one concrete detail.
 - **CTA**: one primary with a verb-object label + optional quiet secondary ("View index" or
   scroll cue). Never more than two actions.

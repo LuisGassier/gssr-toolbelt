@@ -46,38 +46,50 @@ wins) and what fails. A redesign is not a blank slate.
 
 ### Mode A — Explore → Choose → Build (default for greenfield and open briefs)
 
-1. Write the intake summary + assumptions (≤ 10 lines).
-2. Produce **three genuinely different directions** using the format in
+1. Write the intake summary + assumptions (≤ 10 lines), then name the **category rut** and
+   its predictable opposite (see `10-world-building-and-frontier-territories.md`).
+2. Run world-building: list 7 concrete visual systems from the audience's real world across
+   ≥3 material families; build **three complete worlds** using the format in
    `assets/templates/direction-card.md` ("Direction-set format"). The differences must be in
-   concept/layout/type/motion, not just palette. Cover a range: e.g. one editorial/cinematic,
-   one bold interactive/UX-led, one experimental/WebGL-led — tailored to the brief.
-3. Recommend one and say why in terms of audience and goal.
-4. Wait for the user to pick or ask them to combine explicitly. Then fill the full direction
-   card and proceed.
+   world/concept/layout/type/motion/scroll mechanics, not palette or atlas family. At least
+   one direction must be genuinely risky; apply obviousness, logo-removal, costume and cost
+   filters before presenting.
+3. Produce **2–3 comps/style frames** for the directions (image-gen, static HTML frames or
+   reference boards) when tools exist so the user chooses between visual worlds, not just
+   paragraphs.
+4. Recommend one and say why in terms of audience and goal.
+5. Wait for the user to pick or ask them to combine explicitly. Then fill the full direction
+   card, scroll composition map, beat sheet and build.
 
-If the user is clearly in "just do it, you choose" mode, run the three-direction thinking
-internally, state the chosen direction card, and build without waiting. Never show three
-directions and then build none.
+If the user is clearly in "just do it, you choose" mode, do the world-building + comp
+thinking internally, state the chosen world/direction card, and build without waiting. Never
+show three directions and then build none.
 
 ### Mode B — Direct build (explicit "hazlo directo", tight deadline, or follow-up work)
 
-1. Infer the direction from the brief and any references; write the full direction card.
-2. State the key choices in 5–8 bullets (concept, palette, type, motion, UX move, risk).
-3. Proceed to beat sheet and build. No waiting for approval unless a genuine blocker exists.
+1. Run the world-building + filters internally; choose a world that escapes the category
+   rut, write the full direction card (world, weird constraint, refusals, scroll mechanics,
+   3D/asset approach, comp notes).
+2. State the key choices in 5–8 bullets (world, first viewport, signature moment, scroll
+   story, UX move, risk). Sketch/define at least the hero comp before production code.
+3. Proceed to scroll composition, beat sheet and build. No waiting for approval unless a
+   genuine blocker exists.
 
 ### Mode C — Image-first (visual ambiguity is high, user asks for mockups, or brand world
 needs exploring before code)
 
-1. Write 1–3 mockup prompts with `assets/templates/mockup-prompt.md` (different directions).
+1. Complete the world-building list and write 1–3 mockup prompts with
+   `assets/templates/mockup-prompt.md` for genuinely different worlds (not palette swaps).
 2. If an image-generation tool is available, generate the image(s); otherwise build minimal
    static HTML/CSS style frames (1440×900) and screenshot them, or save the prompts and ask.
 3. Analyze each image with the checklist in that template: composition, type scale, palette,
-   material, details, tokens.
-4. Pick/ask, fill the direction card, beat sheet, and build to match the composition and
-   tokens (not as a pasted background). Image ≠ specification for interactions; decide those
-   from the direction card.
+   material, details, tokens, and what it promises for the scroll story.
+4. Pick/ask, fill the direction card, scroll composition, beat sheet, and build to match the
+   composition and tokens (not as a pasted background). Image ≠ specification for
+   interactions or scroll; decide those from the direction card + scroll composition.
 
-For redesigns, an image-first pass can compare "current vs proposed" hero at the same viewport.
+For redesigns, an image-first pass can compare "current vs proposed" hero at the same viewport
+and must replace the incumbent world, not split the difference with it.
 
 ## 4. Stack detection and setup
 
@@ -104,17 +116,20 @@ the direction uses. See `references/07-stack-and-scaffold.md` for the concrete s
 
 | Step | Output artifact | Quality bar |
 | --- | --- | --- |
-| 1. Intake | Intake notes + assumptions | Facts vs assumptions separated; keep-list for redesigns |
-| 2. Direction set (Explore) | 3 direction summaries + recommendation | Different concepts, not variations |
-| 3. Direction lock | `direction-card.md` (full) | Tokens, type, grid, motion, UX, WebGL role, refusal list |
-| 4. Beat sheet | `section-beat-sheet.md` | 6–10 distinct beats, 1–2 signature moments, mobile + reduced motion notes |
-| 5. UX concepts | Interaction specs for any bold flow | Job preserved, states, keyboard/SR semantics, mobile fallback, microcopy |
-| 6. Motion score | Motion table per beat | Trigger/range, property, easing/duration, reduced-motion behavior |
-| 7. WebGL blueprint (if any) | Scene blueprint + fallback | Budget, lazy mount, pause rules, static fallback, a11y |
-| 8. Component specs | Selected patterns + API/props | Original, token-driven, accessible, no dead props |
-| 9. Build | Code + content + assets | Sections composed per beat sheet; tokens consumed; semantic DOM first |
-| 10. Verify | Gate report + fixes | Actually render/inspect at desktop + mobile; run available checks; state limits |
-| 11. Handoff | Summary + how to run + swap list | What was built, what to replace, how to extend, known caveats |
+| 1. Intake + rut | Intake notes + assumptions + category rut/opposite | Facts vs assumptions separated; keep-list for redesigns; no AI-era starter pack |
+| 2. World-building | 7 visual systems + 3 complete worlds | ≥3 material families; weird constraints; obviousness/logo/costume tests passed |
+| 2b. Comps | 2–3 comps/style frames (1440×900) + analysis | World and scroll story legible at first viewport; not category template |
+| 3. Direction set (Explore) | 3 world directions + recommendation | Different worlds, not palette/style-family variations |
+| 4. Direction lock | `direction-card.md` (full) | World, weird constraint, tokens, type, grid, motion, scroll mechanics, UX, WebGL approach, refusals |
+| 5. Scroll composition | Scroll map (chapters, mechanics, handoffs) | ≥3 distinct mechanics incl. one direction/space change; mobile/reduced plan |
+| 6. Beat sheet | `section-beat-sheet.md` | 6–10 beats, 1–2 signature moments, scroll mechanic + handoff per beat |
+| 7. UX concepts | Interaction specs for any bold flow | Content-derived (anti-gimmick test passed); states, keyboard/SR, fallback, microcopy |
+| 8. Motion score | Motion table per beat | Trigger/range, property, easing/duration, reduced-motion, handoff behavior |
+| 9. WebGL blueprint (if any) | Asset/shader-first scene blueprint + fallback | World fit, poster/demo tests, budget, lazy mount, pause, static fallback, a11y |
+| 10. Component specs | Selected patterns + API/props | World-fit, original, token-driven, accessible, no dead props |
+| 11. Build | Code + content + assets | Semantic first; render/look after every significant pass; fix by class |
+| 12. Verify | Gate report + fixes | Render desktop + mobile, walk scroll frames/contact sheet, craft floor + tests; state limits |
+| 13. Handoff | Summary + how to run + swap list | What was built, real vs sample, verification evidence, known caveats |
 
 Keep artifacts short and in the user's language for deliverables; internal notes can be
 compact. For small asks (one section, one page tweak), scale the ceremony down: direction
@@ -139,15 +154,22 @@ stack versions, constraints. Do not ask them to invent a separate art direction.
 
 ## 7. Build order that avoids rework
 
-1. Tokens + fonts + base layout shell (`page.tsx`, header/footer placeholders, noise overlay,
-   skip link, metadata).
+0. **Read `09-craft-floor-and-bans.md` again.** Write the world, weird constraint and
+   refusals at the top of the working notes; ban the category/AI-era tells by name.
+1. Tokens + fonts + base layout shell (`page.tsx`, header/footer placeholders, world-specific
+   surface treatment, skip link, metadata).
 2. Semantic content structure for every beat (real copy, headings, links, alt text) — works
    without JS or motion.
 3. Core visual compositions per beat (grid, type, imagery) at desktop + mobile.
 4. Interaction/UX models with keyboard + fallback states.
 5. Motion layer (first the few signature beats, then supporting micro-interactions).
 6. WebGL layer last (lazy, behind fallback), wired to scroll/motion only when stable.
-7. Polish: states, focus, reduced-motion variants, responsive pass, perf pass, gates.
+7. Polish: states, focus, reduced-motion variants, responsive pass, perf pass, browser
+   surfaces themed from the palette, gates.
+8. **Verify by looking:** render desktop 1440×900, mobile 390×844, one middle breakpoint and
+   the scroll sequence (frame sequence/contact sheet or video); run craft-floor + a11y checks;
+   get a fresh-eyes critique. If it reads as a polished template, return to world-building —
+   do not micro-polish a costume.
 
 Building "content and composition first, theatrics second" ensures a failed shader or slow
 network never leaves an empty page, and ensures motion enhances a layout that already works.

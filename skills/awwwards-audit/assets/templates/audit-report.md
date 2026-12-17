@@ -14,9 +14,14 @@ runtime measurements] · **Date:** [YYYY-MM-DD]
 inferred vs verified]
 
 ## Verdict
-**Score:** X.X / 10 · **Band:** [Awwwards contender | Strong, needs a signature | Solid craft,
-derivative | Generic template | Broken/blocked]
+**Score:** X.X / 10 · **Band:** [Awwwards contender | Shortlist-ready with gaps | Strong but
+derivative | AI-era template with craft | Generic template | Broken or unfinished] · **Caps
+fired:** [which cap + effect, or none]
 **One-sentence read:** [The honest jury sentence: what this site is and what holds it back.]
+**Frontier gap:** [What a 9+ site in this category has that this site doesn't; 3 live Awwwards
+references compared side by side (URL + date viewed); answer "is this Awwwards level?" plainly.]
+**Generic / AI-era tells (owned vs borrowed):** [Exact traits with evidence; mark owned ones.]
+**Motion/WebGL evidence:** [video/frame-sequence captured + what it showed, or provisional]
 **What it already does well (keep):**
 - [Strength 1 with evidence]
 - [Strength 2 with evidence]

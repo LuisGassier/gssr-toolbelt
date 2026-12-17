@@ -1,6 +1,12 @@
 # The Style Atlas: art-direction families for award-level sites
 
-Use this file after intake and before writing a direction card. Pick **one** family as the host; each family is a full system (concept → type → palette → composition → material → motion → interaction) that predicts every section of the page.
+> **v1.1 caution:** families below are vocabulary, not worlds. Do **not** pick a family by
+> default or assemble a collage of them: run `10-world-building-and-frontier-territories.md`
+> first, then use the atlas to name a host/guest trait. The visual habits in several observed
+> families (dark HUD, mono labels, giant caps + serif italic) are now AI-era tells — check
+> `09-craft-floor-and-bans.md` before applying them literally.
+
+Use this file after world-building and before writing a direction card. Pick **one** world as the host; each family is a full system (concept → type → palette → composition → material → motion → interaction) that predicts every section of the page.
 
 **How this file relates to the others**
 

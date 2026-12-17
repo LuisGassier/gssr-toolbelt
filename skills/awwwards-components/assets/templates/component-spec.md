@@ -13,6 +13,10 @@ navigation | scroll section | hero block | overlay/feedback | WebGL/media]
 lightest tool that achieves the effect.
 
 ## Fit
+- **World / territory:** [micro-world this component speaks in; make, material, audience].
+- **Anti-references / refusals:** [looks, motifs, category clichés it must not resemble].
+- **This must not look like a component library:** [why it could only belong to this brand —
+  logo-removal test, 2024-catalog test, content-derived interaction].
 - **Use when:** [...]
 - **Avoid when:** [...]
 - **Pairs with:** [other patterns/tokens from the design direction]
@@ -96,6 +100,9 @@ Condense the component to a portable spec any stack can implement:
 Include a short demo page snippet and realistic content (not lorem ipsum).
 
 ## QA checklist (★)
+- [ ] Passes the world-fit tests in `references/10-world-fit-and-anti-slop.md` (logo removal,
+  no library look or AI-era tics, content-derived interaction, necessity).
+- [ ] Rendered result and all states inspected in a browser (or unverified risk stated).
 - [ ] Looks intentional in the target direction (not generic card + gradient).
 - [ ] Keyboard-only, screen reader, touch, reduced-motion paths verified by reasoning/test.
 - [ ] No layout shift; clamped fluid sizes; no horizontal overflow at 360px.

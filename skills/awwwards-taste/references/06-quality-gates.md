@@ -4,19 +4,48 @@ Run these gates before declaring a page, section, or redesign finished. A failed
 finding with a fix, not a note for later. Gates are ordered by what kills award-level work
 fastest.
 
+## Gate 0 — Craft floor and world (v1.1, run before Gate 1)
+
+Load `references/09-craft-floor-and-bans.md`. This gate is pass/fail on the **rendered
+result**, not on code or intentions.
+
+- [ ] World/territory is named from the audience's real cultural world (not a style-atlas
+      family or category rut); category rut + predictable opposite were written and avoided.
+- [ ] Weird constraint + refusals exist and are visible in the page; comp/style frames were
+      made and analyzed before production code.
+- [ ] **Bans clear:** no eyebrow/kicker labels; no decorative `CAP./01–02`/coordinates/fake
+      availability/telemetry; no mono-as-costume; no aforistic AI copy cadence; no dark
+      graphite+orange/mint HUD skin, purple gradients, glass starter pack; no
+      spotlight/magnetic/marquee/bento component collage; no grid+grain without world reason.
+- [ ] **Three-tell rule clear:** if three or more AI-era tells appear together, the world is
+      a costume → return to world-building, do not recolor.
+- [ ] Logo-removal test passes: without the logo the page could only belong to this brand.
+- [ ] No primitives-kit 3D; if WebGL is used, it is asset-first or shader-first and passes
+      the poster + "Three.js demo?" tests.
+- [ ] Browser surfaces (selection, caret, scrollbar, focus ring, underline) are themed from
+      the palette; no emoji icons; real/sample-labelled content only.
+
+**Fix if failed:** return to `references/10-world-building-and-frontier-territories.md` and
+build a new world/comp; changing accent colors or adding effects will not pass Gate 0.
+
 ## Gate 1 — Concept and specificity ("would this fit ten other brands?")
 
-- [ ] Direction card exists and every section traces to it.
+- [ ] Direction card exists and every section traces to the world + weird constraint.
 - [ ] One-sentence thesis is specific enough that swapping the logo would break it.
 - [ ] At least one **signature moment** a visitor could describe to a friend.
-- [ ] At most 1–2 ambitious UX/motion/WebGL moments; the rest is disciplined support.
+- [ ] One authored motion moment per act; at most 1–2 ambitious UX/motion/WebGL moments; the
+      rest is disciplined support.
+- [ ] **Scroll composition:** ≥3 distinct scroll mechanics including at least one
+      direction/space change (pinned horizontal, zoom-through/mask handoff, scroll-scrubbed
+      camera/space change, sticky stack, curved/diagonal travel…), with explicit handoffs
+      between chapters; a fixed 3D background behind a vertical page fails.
 - [ ] No template skeleton: centered hero + gradient + feature cards + logo cloud is gone or
-      transformed beyond recognition.
+      transformed beyond recognition; sections vary in composition/rhythm.
 - [ ] No generic claims, fake proof, lorem ipsum, or "placeholder" presented as final.
 - [ ] The content (headlines, labels, imagery) could only belong to this project.
 
-**Fix if failed:** return to `references/01-style-atlas.md` and the direction card. Change
-the concept/layout/type system, not the gradient colors.
+**Fix if failed:** return to `references/10-world-building-and-frontier-territories.md` and
+the comp. Change the world/concept/layout/type/scroll system, not the gradient colors.
 
 ## Gate 2 — Visual craft
 
@@ -52,7 +81,10 @@ the concept/layout/type system, not the gradient colors.
 
 ## Gate 4 — Motion and scroll
 
-- [ ] Motion has a purpose per beat; one focal motion per view; no animation on everything.
+- [ ] Motion has a purpose per beat; **one authored moment per act**; not one identical
+      fade-up entrance on every section; no animation on everything.
+- [ ] **Scroll composition:** ≥3 distinct scroll mechanics incl. one direction/space change;
+      chapter handoffs are designed (mask/zoom/overlay/continuity), no dead scroll gaps.
 - [ ] Choreography uses shared tokens (durations/easings/stagger) and transitions are
       interruptible/reversible.
 - [ ] Animates transform/opacity (clip-path/mask for reveals) — no layout-property animation.
@@ -62,7 +94,11 @@ the concept/layout/type system, not the gradient colors.
       and browser back/forward work; no horizontal overflow.
 - [ ] Page load is not blocked by a long preloader (aim ≤ ~1.5s of intentional transition, with
       skip); LCP content appears early.
-- [ ] Mobile scroll is native-feeling; heavy pins disabled or simplified where they cause jank.
+- [ ] Mobile scroll is native-feeling; heavy pins/horizontal acts disabled or simplified
+      where they cause jank, with an intentional mobile equivalent.
+- [ ] Verified by walking the **scroll sequence** (frame sequence/contact sheet or video),
+      including reverse scroll, resize, transition seams, reduced motion and mobile — not
+      only still screenshots.
 
 ## Gate 5 — WebGL / 3D / heavy media (if used)
 
@@ -92,6 +128,9 @@ the concept/layout/type system, not the gradient colors.
 
 ## Gate 7 — Accessibility (WCAG 2.2 AA baseline)
 
+- [ ] **Browser surfaces themed:** `::selection`, caret-color, scrollbar, focus-visible ring,
+      underline offset, placeholder and disabled states derive from the palette; no default
+      browser surfaces left untouched where the world sets a visual tone.
 - [ ] Semantic landmarks (`header`, `nav`, `main`, `footer`), one H1, logical heading order.
 - [ ] Keyboard-only run-through passes for every interactive element and flow.
 - [ ] Screen-reader names for icon buttons, custom controls, form fields, canvas fallbacks,

@@ -6,8 +6,18 @@ traceable to a line here; if a new idea does not fit, revise the card explicitly
 ```markdown
 # Direction: [Name — 2–4 evocative words]
 **One-line thesis:** [What the site is and the single feeling/idea it sells, ≤ 20 words.]
-**Mode:** [greenfield | redesign] · **Stack:** [Next.js 15 / React 19 / Tailwind v4 / Motion /
+**Mode:** [greenfield | redesign] · **Stack:** [Next.js 16 / React 19 / Tailwind v4 / Motion /
 GSAP / Lenis / R3F — or detected stack] · **Site type:** [showcase | product | e-commerce]
+
+## World & rut
+- **World / territory:** [Concrete cultural world: print shop, treatise plates, film title
+  sequence, wayfinding, cartography, museum catalogue… + material family/families.]
+- **Category rut left behind:** [What 90% of this category/AI default ships — and how this
+  avoids it.]
+- **Weird constraint:** [One rule only this world would produce.]
+- **References analyzed:** [3–5 real references/objects with what specifically you take
+  structurally, not to copy.]
+- **Comp / style frame:** [path or description of generated/static comp analyzed]
 
 ## Audience & job
 - Who lands here: [...]
@@ -16,11 +26,12 @@ GSAP / Lenis / R3F — or detected stack] · **Site type:** [showcase | product 
 - What must stay (redesigns): [...]
 
 ## Concept
-- **Idea:** [The creative mechanism that makes the site specific — e.g. "an editorial issue
-  that unfolds as a single continuous scroll".
-- **Metaphor / world:** [magazine issue, museum wing, lab terminal, film reel, fabric bolt…]
-- **Signature moment:** [The one thing people remember and screenshot.]
-- **What we refuse:** [3–5 concrete clichés to avoid for this project.]
+- **Idea:** [The creative mechanism that makes the site specific — e.g. "a printed treatise
+  whose plates come alive as you turn them".
+- **Metaphor / world:** [what the page *is* physically/culturally, not just a mood]
+- **Signature moment:** [The one thing people remember and screenshot — one authored motion
+  moment per act.]
+- **What we refuse (bans):** [5 concrete clichés/AI-era tells this direction never uses.]
 
 ## Visual system
 - **Style family:** [from style atlas + any blend, with the exact mix]
@@ -37,9 +48,12 @@ GSAP / Lenis / R3F — or detected stack] · **Site type:** [showcase | product 
 - **Motion concept (one line):** [e.g. "pages arrive like sheets pulled from a press"]
 - **Tokens:** durations [micro / UI / reveal / cinematic] · easings [primary out-expo,
   secondary in-out, spring for pointer]
-- **Scroll narrative:** [which sections pin, scrub, stack, pan; what triggers each]
+- **Scroll composition:** [≥3 distinct scroll mechanics incl. one direction/space change;
+  chapter → mechanic → what changes in space/state → handoff to next chapter; see
+  `awwwards-motion` scroll composition map]
 - **Signature interactions:** [cursor states, magnetic elements, hover media previews…]
-- **WebGL role:** [none | accent | protagonist — scene, budget, fallback]
+- **WebGL role / approach:** [none | accent | protagonist — asset-first or shader-first;
+  world-specific visual (not primitives kit); poster/fallback; budget]
 - **Reduced motion:** [what changes: no scrub/parallax, opacity/instant, static poster]
 
 ## UX ambition
@@ -59,15 +73,20 @@ GSAP / Lenis / R3F — or detected stack] · **Site type:** [showcase | product 
 
 Offer **three genuinely different directions**, not three shades of one. Each is 6–10 lines:
 
-1. **Name** + archetype (e.g. "Issue 04 — editorial/cinematic, type-led")
-2. **Thesis** (one sentence)
-3. **Why it fits the brief** (audience/goal link, not just taste)
-4. **Palette + type + material** (one line each)
-5. **Motion/scroll idea + signature moment**
-6. **UX move** (one bold interaction)
-7. **Risk / cost** (build complexity, perf, content needs)
-8. **Best if…** (the condition under which it wins)
+1. **Name** + **world/territory** (concrete place/artifact, e.g. "Taller de láminas —
+   treatise plates + risograph ink") — not just an atlas family.
+2. **Thesis** (one sentence) + **weird constraint** (one rule only this world would produce).
+3. **Why it fits the brief** (audience's real scene/cultural home + goal, not just taste)
+4. **First viewport** (what fills 1440×900, what is understood in 3 seconds)
+5. **Palette + type + material** (one line each; from the world, not category default)
+6. **Visitor path / scroll composition** (≥3 mechanics incl. direction/space change + chapter
+   handoffs) + **signature moment** (one authored motion moment per act)
+7. **3D/WebGL or craft move** (asset-first/shader-first; or type/print/canvas if 3D isn't
+   needed; never primitives kit)
+8. **UX move** (content-derived interaction; passes anti-gimmick test)
+9. **Refusals** (what this direction never does, incl. AI-era tells it leaves behind)
+10. **Comp / risk / cost** (comp path, build/perf/content needs) + **Best if…**
 
 End with a recommendation: "I recommend **X** because…". Then wait for the user's choice in
 Explore mode; in Direct mode, pick and proceed while stating the choice. Never present three
-directions that share the same layout skeleton and palette.
+directions that share the same world skeleton, palette or scroll mechanics.

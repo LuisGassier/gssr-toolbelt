@@ -10,8 +10,9 @@ the `redesign_brief_template` in the rubric. Write deliverables in the user's la
 # Quick critique — [Site / page]
 **Profile:** showcase | product | e-commerce · **Evidence:** [screenshots viewed + viewport]
 **Confidence:** quick (screenshots only; runtime/code not verified)
-**Verdict:** X.X / 10 — [Band]
+**Verdict:** X.X / 10 — [Band] · **Caps fired:** [which + effect, or none]
 **One-sentence read:** [what it is + what holds it back]
+**Frontier gap:** [what a 9+ site in this category has that this site doesn't · 3 live refs + date viewed]
 
 ## Scorecard (0–4 → weighted)
 | Dimension | Score | Evidence (`[seen]`/`[inferred]`) | Why not higher |
@@ -52,10 +53,12 @@ Screenshots only; performance/a11y/interaction provisional; no code inspected.
 
 ## 2. Deep audit output
 
-Use `assets/templates/audit-report.md` (verdict, scorecard with evidence, strengths/keep,
-generic delators, signature gap, ranked findings with evidence/fix/effort, scanner summary,
+Use `assets/templates/audit-report.md` (verdict + caps + Frontier gap line, scorecard with
+evidence, 3 live references compared, strengths/keep, generic/AI-era delators marked
+owned/borrowed, signature gap, ranked findings with evidence/fix/effort, scanner summary,
 Now/Next/Later plan, redesign direction if needed, limits). Fill every field; do not include
-empty boilerplate sections.
+empty boilerplate sections. Motion/Scroll/WebGL scores cite video/frame-sequence evidence or
+are labeled provisional. Scoring and caps: `references/06-frontier-calibration.md`.
 
 ## 3. Finding format and priority
 
@@ -92,7 +95,8 @@ caps). If mobile is broken (cap 6.9) the result is unchanged; if placeholder con
 content score would be ≤ 1 and overall capped at 6.4.
 
 Checklist for caps before finalizing: critical usability blocker? placeholder content? mobile
-broken? CWV fail? derivative signature? Apply each and state the cap in the report.
+broken? CWV fail? derivative signature? pattern collage / AI-era template (and frontier
+one-fifth test)? Apply each and state the cap in the report.
 
 ## 5. Redesign brief output
 

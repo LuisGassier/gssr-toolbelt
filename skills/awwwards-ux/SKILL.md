@@ -4,7 +4,7 @@ description: "Reinvent interaction design for award-level websites: replace defa
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -79,6 +79,14 @@ mobile behavior, and conversion risk; recommend one.
 Aim at *original for this brand*, not novelty for its own sake. Pull tactics from the domain
 atlases below and adapt them; do not paste a pattern that contradicts the direction.
 
+**Anti-gimmick gate (before spec):** load `references/08-anti-gimmick-ux.md` and run its
+gimmick-vs-reinvention test on every surviving concept. Strip the styling — is a different
+mechanism left, or just a techy skin over the default form? Is the metaphor derived from the
+brand's real world, not developer aesthetics? Does the content demand it? If it is a costume
+("scope console" = form with chips, chat wrapper over a 4-field form, fake command palette,
+HUD labels with no data), discard it or rewrite the mechanism. If the honest conventional form
+is better, ship it and put the boldness into the visual/scroll world.
+
 ### 4. Spec before building
 
 Fill `assets/templates/interaction-spec.md`: job, default → concept, anatomy, every state
@@ -147,6 +155,8 @@ Load the reference for the surface you are reinventing:
   notifications, consent, plus microcopy patterns for bold interactions.
 - `references/07-accessibility-contracts.md` — ARIA/APG mappings, keyboard maps, fallbacks,
   reduced motion, touch, testing, and when native is the right answer.
+- `references/08-anti-gimmick-ux.md` — costume vs. reinvention test, world-derived interaction,
+  content-first rule, frontier UX bar, and when to ship the calmer honest interaction.
 
 ## Working inside a larger build
 
@@ -177,4 +187,7 @@ Load the reference for the surface you are reinventing:
 - [ ] Keyboard, screen reader semantics, direct-input fallback, error recovery verified.
 - [ ] Mobile, reduced motion, and no-JS paths designed; targets and contrast pass.
 - [ ] Microcopy specific (labels, hints, errors with recovery, success, empty states).
+- [ ] Anti-gimmick gate passed (`references/08-anti-gimmick-ux.md`): strip test and content test
+      pass; interaction comes from the brand's real world, not a terminal/HUD/console costume;
+      frontier UX bar met (≥ 9/12, no zero) — otherwise the calmer honest interaction shipped.
 - [ ] The result feels like this brand's interaction, not a renamed library toy.

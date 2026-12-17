@@ -4,7 +4,7 @@ description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI compo
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -51,14 +51,24 @@ Tailwind v4 / `motion/react` / GSAP / Lenis / R3F on greenfield; detect v3 or no
 constraints. If the brief is just a component name, make defensible assumptions and state them
 in one line — don't interrogate.
 
-### 2. Choose pattern + signature detail
+### 2. Lock the world-fit gate, then choose pattern + signature detail
 
-Pick the family from the taxonomy (`references/01-taxonomy-text.md` through
+Before touching the taxonomy, run the world-fit gate in
+`references/10-world-fit-and-anti-slop.md`: state the **micro-world** (or inherit the locked
+direction from `awwwards-taste`), its references, and an explicit **anti-reference/refusal
+list**. Reject the default library look (React Bits / 21st.dev / shadcn aesthetics) and the
+AI-era tics (eyebrow badges, gradient-clipped headings, glass pills, spotlight cards, magnetic
+CTAs, mono/HUD costume, `01/02/03` pills, generic bento, fake terminals, purple/blue glows)
+unless they are truly content-derived and custom-crafted. If the brief is generic, derive the
+micro-world from the brand's real audience and content; never dress the category costume.
+
+Then pick the family from the taxonomy (`references/01-taxonomy-text.md` through
 `references/05-taxonomy-scroll-and-webgl.md`) and the specific pattern(s) that fit.
 State the **one memorable behaviour** (e.g. "words decode from noise on in-view, settle with a
-left-to-right mask" or "border light follows the pointer while the card lifts with spring
-tilt"). If the request names a famous component, invent an original take that fits *this*
-brand rather than cloning its exact look.
+left-to-right mask" or "a mechanical detent ticks as the index advances and snaps on rest").
+If the request names a famous component, invent an original translation into *this* brand's
+world rather than cloning its exact look. Ask whether typography/layout alone would be the
+stronger move before adding a component effect.
 
 ### 3. Pick the technique tier and fallback
 
@@ -112,6 +122,7 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 | Flagship recipes | Build-ready guides + code for the most requested signature components | `references/06-flagship-recipes.md` |
 | Non-React / vanilla | Portable spec format + runnable HTML/CSS/JS recipes | `references/07-agnostic-specs-and-vanilla.md` |
 | Generation prompts | Compact copy-ready briefs per component family, registry adaptation, port and polish pass | `references/09-generation-prompts.md` |
+| World fit & anti-slop | Components inherit a world; AI-era tics to refuse; world-fit tests; craft floor; 0–2 rubric; brief contract | `references/10-world-fit-and-anti-slop.md` |
 
 ## Using external registries (optional, never default)
 
@@ -133,6 +144,14 @@ Default remains: **generate a bespoke component** that fits the direction.
 
 ## Quality gate
 
+- [ ] World-fit gate passed (`references/10-world-fit-and-anti-slop.md`): micro-world stated,
+      anti-references/refusals listed, logo-removal test passed, no library look / AI-era tics,
+      not a restatement of the category stereotype; component is one idea from this world.
+- [ ] Rubric ≥ 10/12 with no 0 in world-fit, craft/states, or a11y/motion/perf; demo uses
+      real brief content (no "Acme"/"John Doe"), no primitive WebGL kits.
+- [ ] Rendered result inspected in a browser (idle/hover/focus/active/disabled/loading/
+      error/reduced-motion) plus browser surfaces (`::selection`, scrollbar, caret); or
+      unverified areas explicitly stated.
 - [ ] One sentence names the idea; the component is not a generic card/button with a gradient.
 - [ ] Looks derived from the direction tokens; works in a real layout at mobile and desktop.
 - [ ] Small typed API; defaults look excellent; no dead props, `any`, or console logs.
