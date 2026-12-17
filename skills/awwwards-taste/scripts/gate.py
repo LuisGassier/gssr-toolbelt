@@ -158,7 +158,7 @@ def comps_problems(state: dict) -> list[str]:
                         problems.append(f"comps '{a}' and '{b}' share one layout: make a different world, not a recolour")
     # One idea re-skinned is not three worlds. Opt-in for old states; required by the skill docs:
     # every comp declares its interface form and its focal carrier, and none may repeat.
-    if any(c.get("form") or c.get("focal") for c in comps):
+    if state.get("schema", 1) >= 2 or any(c.get("form") or c.get("focal") for c in comps):
         missing = [c["id"] for c in comps if not (c.get("form") and c.get("focal"))]
         if missing:
             problems.append(f"comp(s) {', '.join(missing)}: declare --form and --focal on every comp "
@@ -349,7 +349,7 @@ def main() -> int:
     if args.command == "init":
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists")
-        save({"mode": args.mode, "boldness": args.boldness, "static": args.static, "assets": [], "comps": [],
+        save({"schema": 2, "mode": args.mode, "boldness": args.boldness, "static": args.static, "assets": [], "comps": [],
               "jury": [], "evidence": {}, "approval": None})
         (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\n**/*ref-*\n")
         print(f"initialised ({args.mode}, {args.boldness})")

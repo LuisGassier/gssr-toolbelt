@@ -9,6 +9,7 @@
 
 - **Brand / project:** [name, what it is, language]
 - **Primary job:** [what the visitor must understand and do]
+- **Mechanism sentence (no materials, colours, fonts or props):** [what the interface does differently for the user; how the product's work becomes structure/behaviour]
 - **Status:** [production | demo / sample content — say exactly what is sample and label it in the UI]
 - **This version's ambition:** [what must change vs previous version / competitors; one sentence]
 - **Hard refusals:** [5–8 concrete clichés, AI-era tells, "tempting but generic" moves]
@@ -18,6 +19,8 @@
 
 - **World sentence (no genre nouns):** "[Visitor] [does X] through [one continuous place/object] to [outcome]."
 - **One-line thesis:** [What the site is and the single feeling/idea it sells, ≤ 20 words.]
+- **Idea-survival test (style swap):** [if the style were replaced by a neutral theme, what distinct interaction model, spatial logic, data model or signature behaviour remains? If only the look is lost, it is a skin.]
+- **Working-screen test:** [at working size (and 390px) can someone do the job at a glance, or is it a staged concept shot? list any prop/frame that forces microtext or hides actions]
 - **Continuity object / device:** [the thing that persists across chapters: thread, dial, corridor, stage, rail — or "none, chapters are discrete"]
 - **Category rut left behind:** [what 90% of this category / the AI default would ship]
 - **Weird constraint:** [one rule only this world would produce]

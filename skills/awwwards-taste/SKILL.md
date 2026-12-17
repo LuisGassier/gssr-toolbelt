@@ -93,8 +93,12 @@ level.
 
 List seven concrete systems or objects from the audience's world, turn them into complete
 worlds (ref 10), then run the producibility table (ref 14, phase 0). Keep three that pass.
-Image generation, if available, can produce plates and comps (`awwwards-visuals`); record it
-as a source.
+For each direction write its **mechanism sentence** before any moodboard or visual choice: what
+the interface does differently for the user, with no material, colour, font or prop named.
+Any style — skeuomorphism, glass, dark HUD, editorial — is valid when the metaphor generates
+navigation, controls, data and states; if stripping the style leaves nothing, it is costume
+(ref 09, idea-survival test). Image generation, if available, can produce plates and comps
+(`awwwards-visuals`); record it as a source.
 
 ### 3. Comps → approval
 

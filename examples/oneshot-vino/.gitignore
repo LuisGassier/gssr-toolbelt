@@ -1,7 +1,0 @@
-node_modules/
-dist/
-.awwwards/tmp/
-# capturas de sitios de terceros y packs de jurado: solo locales, para comparar
-.awwwards/jury/
-.awwwards/captures/ref-*
-.awwwards/captures/strip-ref-*

@@ -1,0 +1,15 @@
+{
+  "name": "tepetlapa-riego",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Módulo de Riego Tepetlapa — tablero operativo de demostración para un sistema comunitario de agua (marca y datos de muestra)",
+  "scripts": {
+    "dev": "vite --port 4334 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4334 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

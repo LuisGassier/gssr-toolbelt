@@ -1,9 +1,0 @@
-node_modules/
-dist/
-frames/
-# capturas de sitios de referencia y packs del jurado: solo locales
-.awwwards/jury/
-.awwwards/captures/ref-*
-.awwwards/captures/strip-ref-*
-.awwwards/captures/frames-*/
-.awwwards/captures/dev-*
