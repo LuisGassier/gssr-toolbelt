@@ -10,7 +10,7 @@ building any non-standard control.
 - **Complexity:** S = hours–1 day · M = 1–3 days · L = 3–7 days · XL = 1–3+ weeks incl. assets/perf.
 - **Tactic** names match the framework: exchange the control / flow / container / metaphor / medium /
   choreography, compress & anticipate, add character, ritualize.
-- **Budget:** 1–2 L2+ moments per page. Auth, payment, legal disclosures and error recovery stay
+- **Budget:** L2+ moments follow the boldness level. Auth, payment, legal disclosures and error recovery stay
   conventional, with a "prefer typing?" path reachable from any bold intake.
 
 ---

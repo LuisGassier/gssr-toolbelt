@@ -5,14 +5,15 @@
       "id": 0,
       "name": "redesign-generic-saas-landing",
       "prompt": "Redesign the Nimbus landing page in this repo into an Awwwards-level site for a design-forward B2B workspace brand. Propose three genuinely different creative directions, recommend one, lock the direction card and beat sheet, then build the new landing page. Keep the product's job and real content constraints; replace the template hero, feature cards, stats, testimonials, pricing and contact form with an authored experience.",
-      "expected_output": "Three distinct directions with a recommendation, a concrete direction card (thesis, tokens, type, material, motion, UX, refusals), a 6-10 beat sheet with 1-2 signature moments, rewritten specific copy, and a rebuilt page with motion/scroll/UX/3D decisions, reduced-motion/mobile/a11y/performance handling.",
+      "expected_output": "Three distinct directions with a recommendation, a concrete direction card (thesis, tokens, type, material, motion, UX, refusals), a 6-10 beat sheet with signature moments matching the boldness level, rewritten specific copy, and a rebuilt page with motion/scroll/UX/3D decisions, reduced-motion/mobile/a11y/performance handling.",
       "files": [
         "evals/fixtures/generic-landing"
       ],
       "assertions": [
         "Offers three directions that differ in concept/layout/type/motion, not palette swaps",
+        "Asks how bold to go (or states the level it read from the request) before building",
         "Locks a direction card with specific tokens, typography, material, motion and refusals",
-        "Writes a beat sheet with distinct jobs, focal points and at most 1-2 signature moments",
+        "Writes a beat sheet with distinct jobs, focal points and signature moments matching a stated boldness level",
         "Replaces the generic hero, 3-card feature row, stats, testimonials and 3-card pricing",
         "Writes specific copy and removes lorem ipsum, fake proof and generic CTAs",
         "Defines concrete motion, scroll and optionally WebGL roles with reduced-motion/no-JS fallbacks",

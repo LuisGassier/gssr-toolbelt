@@ -8,7 +8,7 @@ control*; the native control remains the contract.
 **How to read the tables**
 - **Level:** L1 restyle · L2 interaction-model change · L3 new metaphor/ritual.
 - **Complexity:** S = hours–1 day · M = 1–3 days · L = 3–7 days · XL = 1–3+ weeks.
-- **Budget:** 1–2 L2+ moments per page. A single picker is rarely worth an L3; the strongest L2 here
+- **Budget:** L2+ moments follow the boldness level. A single picker is rarely worth an L3; the strongest L2 here
   is usually *availability made visible* (date/time) or *options made visual* (swatches/sizes).
 
 ---

@@ -17,7 +17,7 @@
         "Specifies full state coverage including error recovery and success",
         "Covers keyboard path, ARIA/native semantics, direct input fallback and drag/gesture alternatives",
         "Covers mobile recomposition, reduced motion and no-JS fallback",
-        "Keeps boldness budget (1-2 ambitious moments; predictable nav/critical steps) and concrete microcopy"
+        "Matches ambitious moments to the boldness level and keeps critical steps predictable and concrete microcopy"
       ]
     }
   ]

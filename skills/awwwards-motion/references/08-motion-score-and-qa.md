@@ -17,7 +17,7 @@ micro-interactions) and complete for full pages.
    reduced-motion strategy.
 2. **Read the page as beats.** List sections in DOM order; name the job of each (orient,
    narrative, causal, continuity, spatial, emotion). Mark calm sections explicitly — “no motion”
-   is a valid row. Identify at most 1–2 signature scroll moments for the whole page.
+   is a valid row. Identify the signature scroll moments; how many follows the boldness level.
 3. **One row per beat.** Fill every column; a row with no named purpose gets deleted.
 4. **Commit to numbers from tokens.** Durations, easings, stagger, travel come from
    `tokens.ts`; if a value is new, add it to the token set instead of scattering magic values.
@@ -177,7 +177,7 @@ Total sequence length = duration + stagger × (n − 1). Keep above-the-fold seq
 
 **Choreography**
 - [ ] Every row in the motion score implemented; each motion has a named purpose; one focal
-      motion per view; 1–2 signature scroll moments per page.
+      motion at a time; signature moments match the boldness level.
 - [ ] Tokens used consistently; easing families feel related across CSS/Motion/GSAP; exits
       faster than enters; no overshoot on text/curtains.
 - [ ] Stagger totals and hero timing verified against the score (first readable CTA ≤ ~1.6 s);
@@ -219,7 +219,7 @@ Total sequence length = duration + stagger × (n − 1). Keep above-the-fold seq
 
 | Critique | Likely cause | Fix |
 | --- | --- | --- |
-| “Every section fades up — it feels noisy” | Same entrance applied everywhere; no focal hierarchy | Keep motion on 1–2 signature beats; leave other sections static; lower amplitude/duration on supporting elements |
+| “Every section fades up — it feels noisy” | Same entrance applied everywhere; no focal hierarchy | Keep motion on the signature beats; leave other sections static; lower amplitude/duration on supporting elements |
 | “The hero takes forever” | Sequential beats, long stagger, curtain waited on before hero | Overlap handoffs; cut hero sequence to ≤ ~1.6 s to CTA; stagger 0.07–0.08 s on lines; drop chars |
 | “Scroll feels laggy / sticky” | Layout reads or state updates in scroll handlers; too many layers; `backdrop-filter`/`filter` animating | Move work to setup/`onUpdate` math only; remove filters; reduce animated nodes; use `quickTo`; raise `scrub` slightly |
 | “Pins jump or leave big gaps” | Stale measurements after fonts/images; hard-coded end values; pin on wrong element | `invalidateOnRefresh: true` + function-based `end`; refresh on fonts/images; pin the section, translate the track |

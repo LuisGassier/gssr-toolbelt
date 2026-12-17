@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>El Mandado · Cante su antojo — vino de mercado para comer con las manos</title>
+  <meta name="description" content="Vinatería de mercado (sitio de muestra): diga qué va a comer —tacos, carnitas, mariscos, antojitos, comida corrida— y le decimos qué botella se lleva. Cante su carta, arme su mandado y mándelo por WhatsApp.">
+  <meta name="theme-color" content="#b01f2b">
+  <meta property="og:title" content="El Mandado · Cante su antojo">
+  <meta property="og:description" content="Vino para comer con las manos: elija su carta, le cantamos la botella. Sitio de demostración con marca y datos de muestra.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='%23f7edd6' stroke='%231c1410' stroke-width='5'/%3E%3Crect x='11' y='11' width='42' height='42' rx='4' fill='%23e23a1e'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffc21a' stroke='%231c1410' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  {{defs}}
+
+  <header class="top" id="arriba">
+    <a class="brand" href="#inicio" aria-label="El Mandado, vinatería de mercado. Ir al inicio">
+      <svg class="brand__board" viewBox="0 0 336 86" width="230" height="59" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="330" height="80" rx="7" fill="#f4e6c8" stroke="#1c1410" stroke-width="5"/>
+        <rect x="3" y="3" width="330" height="80" rx="7" fill="url(#plyTex)" opacity=".38"/>
+        <circle cx="16" cy="16" r="4" fill="#3b2c20" stroke="#1c1410" stroke-width="2"/><circle cx="320" cy="16" r="4" fill="#3b2c20" stroke="#1c1410" stroke-width="2"/>
+        <text x="168" y="47" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="37" fill="#e23a1e" stroke="#1c1410" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round" letter-spacing=".5">EL MANDADO</text>
+        <text x="168" y="68" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="11" fill="#1c1410" letter-spacing="2.2">VINATERÍA DE MERCADO</text>
+      </svg>
+      <span class="sr">El Mandado, inicio</span>
+    </a>
+    <nav class="nav" aria-label="Secciones del puesto">
+      <a href="#inicio" class="nav__a is-on" data-nav="inicio">La lotería</a>
+      <a href="#canto" class="nav__a" data-nav="canto">El canto</a>
+      <a href="#mesas" class="nav__a" data-nav="mesas">Las mesas</a>
+      <a href="#botellas" class="nav__a" data-nav="botellas">Las botellas</a>
+      <a href="#mandado" class="nav__a" data-nav="mandado">El mandado</a>
+    </nav>
+    <div class="top__right">
+      <span class="demo-tag" title="La marca, los precios, el teléfono y la dirección son inventados para esta demostración.">Datos de muestra</span>
+      <a class="bagbtn" href="#mandado" aria-label="Ver tu mandado">
+        <svg viewBox="0 0 28 30" width="20" height="22" aria-hidden="true" focusable="false"><path d="M5 10 h18 l2 17 H3 Z" fill="#e23a1e" stroke="#1c1410" stroke-width="3" stroke-linejoin="round"/><path d="M9 10 Q9 3 14 3 Q19 3 19 10" fill="none" stroke="#1c1410" stroke-width="3"/></svg>
+        <span>Tu mandado</span><b id="bag-count" aria-live="polite" aria-atomic="true">0</b>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ══════════ ACTO 0 · LA MESA (HERO) ══════════ -->
+    <section id="inicio" class="hero" aria-labelledby="h-hero">
+      <div class="hero__cloth" aria-hidden="true"></div>
+      <div class="hero__in">
+        <div class="banner">
+          <h1 id="h-hero">Cante <em>su</em> antojo</h1>
+          <div class="banner__side">
+            <span class="banner__puesto">El Mandado</span>
+            <p>Vino para comer con las manos.<br>Tacos, carnitas, mariscos y antojitos.</p>
+          </div>
+        </div>
+
+        <div class="tabla" id="tabla-hero" role="list" aria-label="Cartas de la lotería del mandado: seis antojos y cuatro botellas">
+          {{hero-cards}}
+        </div>
+
+        <div class="hero__bottom">
+          <a class="cta" href="#canto"><span>Cante su carta</span>
+            <svg viewBox="0 0 46 30" width="42" height="28" aria-hidden="true" focusable="false"><path d="M4 15 H36 M25 4 L38 15 L25 26" fill="none" stroke="#1c1410" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="hero__note">Toque una carta —o el botón— y le cantamos qué botella le va, por qué y cuánto cuesta. Sin registro, sin solemnidad.</p>
+          <p class="hero__sample">Sitio de muestra: la marca, el mercado, los precios y el WhatsApp son inventados.</p>
+        </div>
+      </div>
+      <span class="stamp stamp--hero-lot" aria-hidden="true">¡LOTERÍA!</span>
+      {{hero-overlays}}
+    </section>
+
+    <!-- ══════════ ACTO 1 · EL CANTO (INTERACTIVO) ══════════ -->
+    <section id="canto" class="canto" aria-labelledby="h-canto">
+      <div class="wrap">
+        <header class="sec-head sec-head--light">
+          <h2 id="h-canto">Primero el antojo,<br>luego la botella</h2>
+          <ol class="steps">
+            <li><b>Elija su carta.</b> Tacos, quesadillas, carnitas, mariscos, birria o pozole.</li>
+            <li><b>Diga cuánto.</b> Piezas, kilos, órdenes o platos: la casa tiene su medida.</li>
+            <li><b>Cante.</b> Le sale la botella que le va, el porqué y el total. Y se apunta en su mandado.</li>
+          </ol>
+        </header>
+
+        <!-- Interactivo (se muestra con JS; sin JS queda la tabla de cantos) -->
+        <div class="canto__app js-only" id="canto-app">
+          <div class="picks" role="group" aria-labelledby="picks-label">
+            <p class="picks__label" id="picks-label">Elija su carta</p>
+            <div class="picks__grid">
+              {{canto-picks}}
+            </div>
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="stage__slot">
+              <span class="stage__tag">Tu antojo</span>
+              <div class="stage__card" id="slot-food" data-empty="true">
+                <div class="cardback">
+                  <svg viewBox="0 0 240 286" width="100%" height="100%" aria-hidden="true" focusable="false"><g id="back-food"></g></svg>
+                  <span>Elija una carta<br>de las de la izquierda</span>
+                </div>
+              </div>
+            </div>
+            <div class="stage__arrow" aria-hidden="true">
+              <svg viewBox="0 0 70 44" width="64" height="40"><path d="M6 22 H54 M40 8 L56 22 L40 36" fill="none" stroke="#ffc21a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stage__slot">
+              <span class="stage__tag">Le va</span>
+              <div class="stage__card stage__card--wine" id="slot-wine" data-empty="true">
+                <div class="cardback cardback--wine">
+                  <svg viewBox="0 0 240 286" width="100%" height="100%" aria-hidden="true" focusable="false"><g id="back-wine"></g></svg>
+                  <span>Aquí cae<br>la botella que le toca</span>
+                </div>
+              </div>
+            </div>
+            <span class="stamp stamp--canto" id="stamp-canto" aria-hidden="true">¡LOTERÍA!</span>
+          </div>
+
+          <div class="ticketbox" aria-label="Ticket del canto">
+            <div class="ticket" id="ticket" aria-live="polite">
+              <div class="ticket__hd">EL MANDADO<small>VINATERÍA DE MERCADO · PASILLO 3</small></div>
+              <div class="ticket__rule"></div>
+              <div class="ticket__row ticket__row--folio"><span id="t-folio">FOLIO 0000</span><span>CANTO DE MUESTRA</span></div>
+              <div class="ticket__anjoy" id="t-antojo">— ESPERANDO CANTO —</div>
+              <div class="ticket__rule"></div>
+              <p class="ticket__lead">LE VA:</p>
+              <p class="ticket__wine" id="t-wine">Elija una carta</p>
+              <p class="ticket__calc" id="t-calc"></p>
+              <p class="ticket__why" id="t-why"></p>
+              <div class="ticket__rule"></div>
+              <p class="ticket__total"><span>TOTAL DEL MANDADO</span><b id="t-total">$0</b></p>
+              <span class="stamp stamp--ticket" id="t-stamp" aria-hidden="true">VA BIEN</span>
+            </div>
+            <div class="ticketctrl">
+              <div class="qty" role="group" aria-label="Cantidad del antojo">
+                <button type="button" class="qty__btn" id="qty-minus" aria-label="Quitar una porción" disabled>−</button>
+                <output class="qty__val" id="qty-val" for="qty-minus qty-plus">—</output>
+                <button type="button" class="qty__btn" id="qty-plus" aria-label="Agregar una porción" disabled>+</button>
+              </div>
+              <p class="ticketctrl__rule" id="qty-rule">La casa calcula una botella por cada porción base.</p>
+              <div class="ticketctrl__actions">
+                <button type="button" class="btn btn--go" id="add-canto" disabled>Agregar a mi mandado</button>
+                <button type="button" class="btn btn--ghost" id="reset-canto" hidden>Otro canto</button>
+              </div>
+            </div>
+          </div>
+          <p class="sr" id="canto-live" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="tabla-cantos-wrap">
+          <h3 class="tc-title">La tabla de cantos</h3>
+          {{tabla-cantos}}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ACTO 2 · LAS CUATRO MESAS (PASILLO HORIZONTAL) ══════════ -->
+    <section id="mesas" class="mesas" aria-labelledby="h-mesas">
+      <div class="mesas__pin" id="mesas-pin">
+        <div class="mesas__bar">
+          <h2 id="h-mesas">Las mesas</h2>
+          <p class="mesas__hint">Cuatro mesas armadas con lo que se vende en el mercado. <span class="mesas__hint-x">Recorra el pasillo de lado a lado.</span></p>
+          <p class="mesas__count" id="mesas-count" aria-hidden="true">Mesa 1 de 4</p>
+        </div>
+        <div class="mesas__track" id="mesas-track">
+          {{mesas}}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ACTO 3 · LAS SEIS BOTELLAS ══════════ -->
+    <section id="botellas" class="botellas" aria-labelledby="h-botellas">
+      <div class="botellas__wall" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="sec-head sec-head--light">
+          <h2 id="h-botellas">Las seis botellas</h2>
+          <p class="lede lede--light">Todas entre $95 y $190; ninguna pasa de $200. Son de 750 ml y se venden por botella, no por caja ni por compromiso. ¿No sabe cuál? <a href="#canto">Cante su antojo</a> y la casa le dice.</p>
+        </header>
+        <div class="bgrid">
+          {{botellas}}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ACTO 4 · EL MANDADO (PEDIDO) ══════════ -->
+    <section id="mandado" class="mandado" aria-labelledby="h-mandado">
+      <div class="mandado__wood" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="h-mandado">Armar el mandado</h2>
+          <p class="lede">Lo que apuntó en la tabla de cantos, en las mesas y en las botellas cae aquí. Ajústelo, póngale nombre y mándelo por WhatsApp: se abre la app con el mensaje ya escrito.</p>
+        </header>
+
+        <div class="mandado__grid">
+          <div class="bolsa">
+            <div class="bolsa__art" aria-hidden="true">{{bag}}</div>
+            <div class="lista" id="lista">
+              <div class="lista__hd">
+                <h3>Tu mandado</h3>
+                <button type="button" class="linkbtn js-only" id="vaciar" hidden>Vaciar bolsa</button>
+              </div>
+              <ul class="lista__items" id="lista-items" aria-live="polite"></ul>
+              <div class="lista__empty" id="lista-empty">
+                <p><b>La bolsa está vacía.</b> Vaya a la tabla de cantos, a las mesas o a las botellas y agregue lo que se le antoje.</p>
+                <p class="lista__links"><a class="btn btn--ghost btn--sm" href="#canto">Cantar mi antojo</a> <a class="btn btn--ghost btn--sm" href="#botellas">Ver las botellas</a></p>
+              </div>
+              <div class="lista__total" id="lista-total" hidden>
+                <span>Total de la bolsa</span><b id="total">$0</b>
+              </div>
+              <p class="lista__fine">Precios de muestra en pesos mexicanos. El total no incluye entrega; se confirma por WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="pedido">
+            <div class="nojs-note" id="nojs-note">
+              <p><b>El pedido se arma con JavaScript.</b> Sin él, apunte su mandado en papel y mándenos un WhatsApp de muestra al <a href="https://wa.me/525500000000" rel="noopener">+52 55 0000 0000</a> (número inventado, no recibe mensajes). Toda la información de vinos, precios y porciones está en la tabla de cantos y en las seis botellas de arriba.</p>
+            </div>
+
+            <form class="form js-only" id="pedido-form" novalidate>
+              <div class="form__hd">
+                <h3>Apunte su pedido</h3>
+                <span class="form__folio">FOLIO <b id="form-folio">0412</b></span>
+              </div>
+              <p class="form__intro">El pedido se manda por WhatsApp con el resumen ya escrito. El número de la tienda es de muestra (+52 55 0000 0000): el mensaje se abre en su app, pero no le llega a nadie. Sus datos no salen de este navegador.</p>
+
+              <div class="field">
+                <label for="f-nombre">¿Cómo le decimos? <span aria-hidden="true">*</span></label>
+                <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required minlength="2" maxlength="40" placeholder="Doña Mari, Beto, la de los tacos…" aria-describedby="e-nombre">
+                <p class="err" id="e-nombre" role="alert" hidden></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-cuando">¿Para cuándo?</label>
+                  <select id="f-cuando" name="cuando">
+                    <option value="Hoy, si alcanza el tiempo">Hoy, si alcanza el tiempo</option>
+                    <option value="Mañana en la mañana">Mañana en la mañana</option>
+                    <option value="El fin de semana">El fin de semana</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-entrega">¿Cómo lo quiere?</label>
+                  <select id="f-entrega" name="entrega">
+                    <option value="Lo recojo en el Pasillo 3">Lo recojo en el Pasillo 3</option>
+                    <option value="Que me lo lleven (zona del mercado, de muestra)">Que me lo lleven (zona del mercado)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-notas">Notas para el puesto <span class="opt">(opcional)</span></label>
+                <textarea id="f-notas" name="notas" rows="2" maxlength="200" placeholder="Con hielo, sin prisa, que no sea tan dulce…" aria-describedby="e-notas"></textarea>
+                <p class="err" id="e-notas" role="alert" hidden></p>
+              </div>
+
+              <p class="err err--form" id="e-form" role="alert" hidden></p>
+              <button type="submit" class="btn btn--go btn--big" id="enviar">Mandar pedido por WhatsApp</button>
+              <p class="form__fine">Al continuar se abre WhatsApp (o la app que tenga para wa.me) con el mensaje listo. Recuerde: es un sitio de muestra.</p>
+            </form>
+
+            <div class="exito" id="exito" hidden tabindex="-1" aria-labelledby="exito-t">
+              <span class="stamp stamp--exito" aria-hidden="true">QUEDÓ APUNTADO</span>
+              <h3 id="exito-t">Su mandado está listo</h3>
+              <p id="exito-resumen">Ya armamos el mensaje. Ábralo en WhatsApp para mandarlo (el número es de muestra y no recibe mensajes).</p>
+              <dl class="exito__dl" id="exito-dl"></dl>
+              <pre class="exito__msg" id="exito-msg" tabindex="0" aria-label="Mensaje del pedido"></pre>
+              <div class="exito__actions">
+                <a class="btn btn--go btn--big" id="wa-open" href="#" target="_blank" rel="noopener">Abrir WhatsApp con el mensaje</a>
+                <button type="button" class="btn btn--ghost" id="copiar">Copiar mensaje</button>
+                <button type="button" class="btn btn--ghost" id="otro">Hacer otro pedido</button>
+              </div>
+              <p class="exito__fine" id="copiar-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="pie">
+    <div class="foot__in">
+      <div class="foot__brand">
+        <p class="foot__logo">EL MANDADO</p>
+        <p>Vinatería de mercado. Vino para la comida de todos los días y para comer con las manos.</p>
+      </div>
+      <div class="foot__col">
+        <h2>El puesto (de muestra)</h2>
+        <p>Pasillo 3, local 14<br>Mercado de la Explanada<br>Martes a domingo, 8:00 a 16:00</p>
+        <p>WhatsApp de muestra:<br><a href="https://wa.me/525500000000" rel="noopener">+52 55 0000 0000</a> (no recibe mensajes)</p>
+      </div>
+      <div class="foot__col">
+        <h2>Por el puesto</h2>
+        <ul>
+          <li><a href="#inicio">La lotería</a></li>
+          <li><a href="#canto">La tabla de cantos</a></li>
+          <li><a href="#mesas">Las mesas</a></li>
+          <li><a href="#botellas">Las seis botellas</a></li>
+          <li><a href="#mandado">Armar el mandado</a></li>
+        </ul>
+      </div>
+      <div class="foot__col foot__col--fine">
+        <h2>Sea claro: esto es una demostración</h2>
+        <p>El Mandado es una marca inventada para este sitio. El mercado, la dirección, el horario, los vinos, los precios, las porciones, el teléfono y el WhatsApp son datos de muestra. Ningún pedido llega a un negocio real. Sin cookies ni rastreadores.</p>
+        <p>Texturas: Poly Haven (CC0). Tipos: Bowlby One, Passion One, Archivo y Courier Prime (SIL OFL). Ilustraciones y letreros: SVG hecho en casa.</p>
+      </div>
+    </div>
+  </footer>
+
+  {{data}}
+</body>
+</html>

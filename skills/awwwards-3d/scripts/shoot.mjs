@@ -5,7 +5,8 @@
 //   node shoot.mjs --url https://... --frames 16 --wheel 700 --out frames/   # the scroll journey
 // --frames N scrolls with real wheel events (works with smooth/virtual scroll) and saves
 // f00.png..; --sheet file.png also tiles them into one filmstrip; --click x,y first dismisses an
-// "enter" screen. --wheel auto covers the whole page: by its height when it scrolls natively,
+// "enter" screen (several: x,y;x,y), --click-text "Enter,Yes" presses entry/age buttons by their
+// label, in order. --wheel auto covers the whole page: by its height when it scrolls natively,
 // otherwise (virtual scroll) by wheeling until it stops changing and sampling evenly, so both
 // kinds of site get a fair strip.
 //   --clean            remove cookie walls and award badges from the DOM (reference sites)
@@ -94,7 +95,8 @@ try {
   };
   const send = (method, params = {}, sessionId) => new Promise((done, fail) => {
     const id = ++seq;
-    pending.set(id, { done, fail });
+    const timer = setTimeout(() => { pending.delete(id); fail(new Error(`${method} got no answer in ${timeout / 1000}s`)); }, timeout);
+    pending.set(id, { done: (r) => { clearTimeout(timer); done(r); }, fail: (e) => { clearTimeout(timer); fail(e); } });
     ws.send(JSON.stringify({ id, method, params, sessionId }));
   });
 
@@ -119,11 +121,24 @@ try {
   await new Promise((r) => setTimeout(r, Number(args.settle ?? 1200)));
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   const mouse = (type, extra) => call("Input.dispatchMouseEvent", { type, x: width / 2, y: height / 2, ...extra });
-  if (args.click) {
-    const [x, y] = String(args.click).split(",").map(Number);
+  const press = async (x, y) => {
+    await mouse("mouseMoved", { x, y });
     await mouse("mousePressed", { x, y, button: "left", clickCount: 1 });
     await mouse("mouseReleased", { x, y, button: "left", clickCount: 1 });
-    await pause(2500);
+    await pause(Number(args["click-wait"] ?? 3500));
+  };
+  for (const point of args.click ? String(args.click).split(";") : []) await press(...point.split(",").map(Number));
+  for (const label of typeof args["click-text"] === "string" ? args["click-text"].split(",") : []) {
+    const at = await evaluate(`(() => {
+      const want = ${JSON.stringify(label.trim().toLowerCase())};
+      const hit = [...document.querySelectorAll("button, a, [role=button], div, span, p")]
+        .filter((e) => (e.innerText || "").trim().toLowerCase() === want && e.getBoundingClientRect().width > 0).pop();
+      if (!hit) return null;
+      const r = hit.getBoundingClientRect();
+      return [r.x + r.width / 2, r.y + r.height / 2];
+    })()`);
+    if (at) await press(...at);
+    else console.log(`note: nothing on screen says "${label}"`);
   }
   /* Cookie walls, consent managers and award badges are not part of a site's design. */
   const removed = new Set();
@@ -168,12 +183,15 @@ try {
       const { targetId: helper } = await send("Target.createTarget", { url: "about:blank", background: true });
       const { sessionId: lab } = await send("Target.attachToTarget", { targetId: helper, flatten: true });
       const thumb = async (data) => (await send("Runtime.evaluate", { awaitPromise: true, returnByValue: true, expression:
-        `(async () => { const i = new Image(); i.src = "data:image/png;base64,${data}"; await i.decode();
+        `(async () => { // createImageBitmap works in a tab that is not being painted; img.decode() may never resolve
+          const bytes = Uint8Array.from(atob("${data}"), (ch) => ch.charCodeAt(0));
+          const i = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
           const c = new OffscreenCanvas(48, 30), g = c.getContext("2d"); g.drawImage(i, 0, 0, 48, 30);
           const d = g.getImageData(0, 0, 48, 30).data; return Array.from({ length: 1440 }, (_, k) => (d[k * 4] + d[k * 4 + 1] + d[k * 4 + 2]) / 3); })()` }, lab)).result.value;
       const all = [await shot()];
       let previous = await thumb(all[0]), still = 0;
-      for (let i = 0; i < frames * 5 && still < 4; i++) {
+      const deadline = Date.now() + 180000;                  // a looping site must not walk forever
+      for (let i = 0; i < frames * 5 && still < 4 && Date.now() < deadline; i++) {
         await wheel(height * 0.8);
         const data = await shot(), now = await thumb(data);
         const change = now.reduce((sum, v, k) => sum + Math.abs(v - previous[k]), 0) / now.length;
@@ -185,6 +203,7 @@ try {
       const count = Math.min(frames, all.length);
       pictures = Array.from({ length: count }, (_, i) => all[Math.round((i * (all.length - 1)) / Math.max(1, count - 1))]);
       console.log(`virtual scroll: ${all.length} distinct steps, kept ${count}`);
+      if (all.length < 3) console.log("WARNING: nothing moved. Open f00.png: an entry screen needs --click-text, a loader a longer --settle");
     } else {
       if (args.wheel === "auto") step = length / Math.max(1, frames - 1);
       for (let i = 0; i < frames; i++) {

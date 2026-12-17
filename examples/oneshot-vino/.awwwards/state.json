@@ -1,0 +1,138 @@
+{
+  "mode": "oneshot",
+  "boldness": "extreme",
+  "static": false,
+  "assets": [
+    {
+      "name": "fuentes-OFL-bowlby-passion-archivo-courier",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "fontsource: Bowlby One, Passion One, Archivo Variable, Courier Prime"
+    },
+    {
+      "name": "ilustraciones-rotulado-svg",
+      "kind": "geometry",
+      "file": null,
+      "license": "obra propia (codigo del proyecto)",
+      "source": "src/art.js: botellas, platos, bascula, caja y letreros dibujados en SVG"
+    },
+    {
+      "name": "lamina-verde-muro",
+      "kind": "texture",
+      "file": "public/tex/wall.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/corrugated_iron_02"
+    },
+    {
+      "name": "lamina-roja-rotulada",
+      "kind": "texture",
+      "file": "public/tex/redmetal.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/box_profile_metal_sheet"
+    },
+    {
+      "name": "madera-mostrador",
+      "kind": "texture",
+      "file": "public/tex/wood.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/wood_table_worn"
+    },
+    {
+      "name": "madera-letreros",
+      "kind": "texture",
+      "file": "public/tex/plywood.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/plywood"
+    },
+    {
+      "name": "tablas-mercado",
+      "kind": "texture",
+      "file": "public/tex/planks.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/weathered_brown_planks"
+    }
+  ],
+  "comps": [
+    {
+      "id": "a",
+      "file": ".awwwards/comps/a.png",
+      "world": "La Báscula: muro de lámina verde rotulada, báscula de platos colgante con tacos contra botellas, mostrador con huacal y bolsa de mandado",
+      "sha256": "29316a28505319cd41156e3c922080b02cce21eba628f4dbaf39f7f0bd5fd7c4"
+    },
+    {
+      "id": "b",
+      "file": ".awwwards/comps/b.png",
+      "world": "El Ticket: mostrador de madera visto de cerca, caja registradora teal y tira térmica morada con sellos de goma",
+      "sha256": "2622e0d655435532ae2efd335f7a4356e74fc914089da37d6669d3c79094a9db"
+    },
+    {
+      "id": "c",
+      "file": ".awwwards/comps/c.png",
+      "world": "La Lotería: mantel de hule rojo con tabla de cartas ilustradas a cinco tintas, botellas físicas encima y sello de Lotería",
+      "sha256": "c2661ecac7e7b3d855eac89f416c0e31bf0e579f7c6631e7664a80d799fc3e70"
+    }
+  ],
+  "jury": [
+    {
+      "round": "comps",
+      "number": 1,
+      "pack": ".awwwards/jury/round-1",
+      "key": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "ranking": [
+        "C",
+        "B",
+        "A"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The main button 'Pesa tu antojo' has a default blue link underline under red lettering.",
+          "The dark red panel behind the headline is empty for roughly its lower third, under 'SU ANTOJO'.",
+          "Three red rounded bars hang below the red panel at different lengths and read as stray rectangles; one touches the first line of body copy.",
+          "On the dial, 'POCO' and 'MUCHO' run into the rim, and the final O of 'MUCHO' is clipped by it.",
+          "On both bottle labels the taco icon sits on top of the name, covering part of 'TINTO' and 'ROCÍO'.",
+          "Under the two bottles, a white wavy shape with two blue strokes does not read as any object.",
+          "The beam is tilted while both gauge needle and caption say 'VA BIEN', and the straight-line cords do not attach convincingly to the pans.",
+          "The oranges and green olives or limes are identical flat circles repeated, floating over the basket and the counter edge.",
+          "The food, bottles and bag are flat outlined clip art with one highlight each, set against textured wood, metal and drop shadows from a different rendering style.",
+          "The 'VA BIEN' stamp covers the bottom of the receipt below the total, and repeats the words already on the dial.",
+          "The secondary links are two unrelated styles side by side: a yellow underline and a small black tag reading 'o tómese su tiempo'."
+        ],
+        "B": [
+          "The cash register is cut off by the left edge, slicing through its keypad.",
+          "The pink bottle lies sideways in mid-air at the right edge, cut off, with its label unreadable.",
+          "The four coins marked 5, 10, 2, 1 float in a tidy cluster on the right with no surface or shadow relation to anything.",
+          "A blue stamp at the bottom left is cut off by the viewport and hidden behind the footer bar.",
+          "The 'VA BIEN' stamp overlaps the bottom of the ticket and tablecloth as a flat translucent box.",
+          "The footer strip sits on top of the tablecloth and stamps as an opaque dark bar.",
+          "The navigation is pushed into the top left with no brand mark beside it; the name appears only on the register and the ticket.",
+          "The yellow torn-paper block behind the headline and the cream button with offset shadow are stock sticker devices unrelated to the register and ticket.",
+          "The plate of food is cut off by the bottom edge, leaving the lower right as scattered leftovers around a large empty brown area.",
+          "The register, food and bottle are flat outlined vectors, while the background is a photographic-style dark wood with soft glow."
+        ],
+        "C": [
+          "The '¡LOTERÍA!' stamp lies across cards 03 and 04 and collides with the carnitas plate.",
+          "The sparkling wine bottle is pasted over card 05 and the header banner, covering part of the card and its own label.",
+          "The large pink bottle at the bottom left is cut off by the viewport and covers the bottom of card 07 and the area below card 06.",
+          "Loose lime wedges and a radish slice are dropped over card 06, hiding part of 'LA BIRRIA'.",
+          "Beige tape strips are repeated on cards 01, 02 and 05 and one floats at the right edge attached to nothing visible.",
+          "The bottle cards (04, 08, 09, 10) hold a tiny narrow bottle in a mostly empty field, much weaker than the food cards.",
+          "Every card uses the same template of colour band, numbered circle, inner keyline and tilt of a degree or two.",
+          "The brand block at the top right is three centred lines in the same weight squeezed onto the banner beside a much larger headline."
+        ]
+      }
+    }
+  ],
+  "evidence": {},
+  "approval": {
+    "comp": "c",
+    "sha256": "c2661ecac7e7b3d855eac89f416c0e31bf0e579f7c6631e7664a80d799fc3e70",
+    "by": "jury",
+    "quote": ""
+  }
+}

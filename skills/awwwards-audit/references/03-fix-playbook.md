@@ -114,8 +114,8 @@ public API, URLs, analytics events, CMS fields and tests. One finding at a time.
   inside transformed ancestors, ensure footer reachable, release pins on mobile.
 - **Reveal fatigue:** animate only key content per section; remove per-element reveals below
   the fold where they add no meaning.
-- **No narrative:** turn generic sections into a paced 6–10 beat arc with 1–2 signature scroll
-  moments; alternate dense and quiet; add chapter progress if long.
+- **No narrative:** turn generic sections into a paced 6–10 beat arc with signature scroll
+  moments that match the intended boldness level; alternate dense and quiet; add chapter progress if long.
 - **Horizontal/scroll-driven galleries:** keep native scroll-snap or keyboard arrows as
   fallback; ensure touch works; measure with ResizeObserver; test resize while pinned.
 - **Verification:** anchors, back/forward, refresh mid-page, footer reachable, mobile native

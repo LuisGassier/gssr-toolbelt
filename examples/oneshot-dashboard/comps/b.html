@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro de Aguas · La Ceja — comp B</title>
+<style>
+@font-face{font-family:"Bevan";src:url("assets/fonts/bevan-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Chivo";src:url("assets/fonts/chivo-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Chivo";src:url("assets/fonts/chivo-latin-wght-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:block}
+@font-face{font-family:"Mansalva";src:url("assets/fonts/mansalva-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Chivo",system-ui,sans-serif;color:#16211f;overflow:hidden}
+.board{position:relative;width:1440px;height:900px;overflow:hidden;
+  background:#2c5a51 url("assets/green_rough_planks.jpg") center/cover no-repeat;}
+.board::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(820px 560px at 8% 0%, rgba(255,226,168,.36), transparent 64%),
+  linear-gradient(180deg, rgba(8,22,20,.34) 0%, rgba(8,22,20,.08) 22%, rgba(6,18,16,.2) 78%, rgba(4,14,12,.62) 100%),
+  radial-gradient(1200px 800px at 52% 46%, transparent 46%, rgba(2,12,10,.62) 118%);}
+.board::after{content:"";position:absolute;left:-6%;top:-30%;width:70%;height:90%;transform:rotate(-14deg);pointer-events:none;
+  background:linear-gradient(90deg, transparent, rgba(255,232,180,.09) 40%, transparent 82%);filter:blur(10px)}
+
+/* ---------- cabecera ---------- */
+.top{position:absolute;left:36px;right:36px;top:16px;height:74px;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.brand{display:flex;align-items:center;gap:16px}
+.brand h1{font-family:"Bevan";font-weight:400;font-size:42px;line-height:1;margin:0;color:#f5ecd4;letter-spacing:-.005em;text-shadow:0 3px 0 rgba(4,20,17,.55), 0 1px 0 rgba(4,20,17,.6)}
+.plate-demo{background:#b8402a;color:#fbf0da;font-weight:900;font-size:11px;letter-spacing:.13em;padding:5px 9px 4px;border-radius:2px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(4,20,17,.4);text-align:center;line-height:1.25}
+.plate-demo small{display:block;font-size:9px;letter-spacing:.06em;opacity:.9;font-weight:700}
+nav{display:flex;gap:7px;align-items:flex-start}
+.tab{height:38px;padding:10px 15px 0;font-size:13.5px;font-weight:800;background:#eadfc4;color:#1e3b35;border-radius:3px;text-decoration:none;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(4,20,17,.5), 0 6px 8px rgba(4,16,14,.34), inset 0 0 0 1px rgba(120,95,50,.25);position:relative}
+.tab::before{content:"";position:absolute;left:5px;top:5px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #b9b3a2, #4a463c 70%);box-shadow:inset 0 -1px 1px rgba(0,0,0,.5)}
+.tab{padding-left:19px}
+.tab:nth-child(1){transform:rotate(-.7deg)} .tab:nth-child(2){transform:rotate(.5deg)} .tab:nth-child(3){transform:rotate(-.4deg)} .tab:nth-child(4){transform:rotate(.7deg)} .tab:nth-child(5){transform:rotate(-.5deg)}
+.tab.active{background:#b8402a;color:#fbf0da;height:44px;padding-top:13px;box-shadow:0 3px 0 rgba(60,12,4,.6), 0 7px 10px rgba(4,16,14,.4), inset 0 0 0 1px rgba(255,200,170,.2)}
+
+/* ---------- rejilla principal ---------- */
+.grid{position:absolute;left:36px;right:36px;top:104px;height:724px;display:grid;grid-template-columns:306px 1fr 320px;gap:22px;z-index:2}
+.panel{position:relative;background:#d9d3bd url("assets/distressed_painted_planks.jpg") center/cover no-repeat;border-radius:3px;
+  box-shadow:0 0 0 3px #21443d, 0 0 0 5px rgba(6,20,17,.55), 0 16px 22px rgba(2,12,10,.55), inset 0 0 44px rgba(40,44,32,.3);}
+.panel::before{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(160deg, rgba(255,246,220,.34), transparent 40%, rgba(30,40,30,.2) 100%);pointer-events:none;z-index:2}
+.left::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(180deg,rgba(247,239,217,.84),rgba(240,230,204,.74) 55%,rgba(234,222,194,.7));pointer-events:none;z-index:0}
+.left > *{position:relative;z-index:1}
+.screw{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #e6e2d2, #8a8574 45%, #3c3a32 78%);box-shadow:0 2px 3px rgba(0,0,0,.55), inset 0 -1px 1px rgba(0,0,0,.4)}
+.screw::after{content:"";position:absolute;left:1px;right:1px;top:5px;height:1.5px;background:rgba(30,28,22,.75);transform:rotate(24deg)}
+.screw.tl{left:9px;top:9px}.screw.tr{right:9px;top:9px}.screw.bl{left:9px;bottom:9px}.screw.br{right:9px;bottom:9px}
+
+/* columna izquierda */
+.left{padding:20px 20px 16px;display:flex;flex-direction:column}
+.paint-k{font-family:"Bevan";font-size:12.5px;letter-spacing:.08em;color:#a33620;text-shadow:0 1px 0 rgba(255,245,220,.5)}
+.left h2{font-family:"Bevan";font-weight:400;font-size:31px;line-height:1;margin:3px 0 0;color:#1d3630}
+.presa{display:grid;grid-template-columns:96px 1fr;gap:12px;margin-top:14px;align-items:stretch}
+.tube{position:relative;height:268px;border-radius:9px;padding:9px;background:linear-gradient(90deg,#9aa39a 0%,#e4e2d2 18%,#8e978d 42%,#cfcdbd 58%,#6f7a72 82%,#a7a89a 100%);
+  box-shadow:0 5px 8px rgba(20,24,16,.5), inset 0 0 0 1px rgba(20,30,26,.5)}
+.tube-glass{position:relative;height:100%;border-radius:5px;overflow:hidden;background:linear-gradient(180deg, rgba(240,238,220,.9), rgba(214,216,196,.82));box-shadow:inset 0 3px 8px rgba(20,30,26,.5), inset 0 0 0 2px rgba(24,36,32,.75)}
+.tube-water{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,#5fb0cd 0%, #2f8fb5 14%, #1c6d8e 70%, #14526e 100%)}
+.tube-water::before{content:"";position:absolute;left:-6px;right:-6px;top:-6px;height:13px;background:#8fd0e4;border-radius:50%;box-shadow:0 2px 0 rgba(12,50,66,.45)}
+.tube-water::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg, transparent 0 23px, rgba(6,34,48,.35) 23px 25px, transparent 25px 26px)}
+.tube .glare{position:absolute;left:19px;top:12px;bottom:14px;width:7px;border-radius:4px;background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.2));pointer-events:none}
+.tube .redline{position:absolute;left:9px;right:9px;top:calc(9px + 38% - 1px);border-top:2px dashed #b8402a;z-index:3}
+.ticks{position:absolute;right:-1px;top:9px;bottom:9px;width:9px;background:repeating-linear-gradient(180deg, #1d3630 0 1.6px, transparent 1.6px 25.9px);opacity:.8}
+.tube-scale{position:relative;font-size:10px;font-weight:800;color:#2a403a;height:268px}
+.tube-scale span{position:absolute;right:0;transform:translateY(-50%)}
+.presa-info{padding-top:2px}
+.big-pct{font-family:"Bevan";font-size:64px;line-height:.82;color:#1d3630;text-shadow:0 2px 0 rgba(255,246,224,.55);margin-top:22px}
+.big-pct small{font-size:28px}
+.mts{font-family:"Bevan";font-size:27px;line-height:1;color:#a33620;margin-top:12px}
+.mts-sub{font-size:15px;font-weight:800;color:#2a403a;margin-top:2px}
+.m3{font-size:12.5px;font-weight:700;color:#2a403a;line-height:1.35;margin-top:10px;border-top:1.5px solid rgba(29,54,48,.35);padding-top:7px}
+.m3 b{font-size:15px;font-weight:900;color:#1d3630;display:block}
+.paint-line{height:9px;margin:12px -20px 0;background:linear-gradient(180deg,#b8402a,#96311f);box-shadow:0 2px 0 rgba(40,12,6,.45), inset 0 1px 0 rgba(255,190,160,.3);opacity:.94}
+.tanda{margin:13px -4px 0;position:relative;background:#f2e6cb;padding:11px 14px 10px;border-radius:2px;transform:rotate(-.7deg);
+  box-shadow:0 5px 8px rgba(20,24,16,.42), 0 1px 0 rgba(255,250,235,.6) inset;
+  -webkit-mask:radial-gradient(circle at 0 50%, transparent 4px, #000 4.5px) left/51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 4px, #000 4.5px) right/51% 100% no-repeat;}
+.tanda .row{display:flex;justify-content:space-between;align-items:flex-start}
+.tanda .k{font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#a33620}
+.tanda .no{font-family:"Bevan";font-size:27px;line-height:1;color:#1d3630}
+.tanda .who{font-family:"Mansalva";font-size:23px;line-height:1.05;color:#16211f;margin-top:1px}
+.tanda .what{font-size:12px;font-weight:700;color:#2a403a;line-height:1.35;margin-top:2px;max-width:172px}
+.tanda .what b{font-weight:900;color:#16211f}
+.tanda .encurso{position:absolute;right:10px;top:52px;border:2px solid #a33620;color:#a33620;font-size:10px;font-weight:900;letter-spacing:.12em;padding:2px 6px;transform:rotate(6deg);border-radius:3px;background:rgba(242,230,203,.7)}
+.next{margin-top:10px;display:flex;gap:8px;align-items:baseline;font-size:12px;font-weight:700;color:#253c36}
+.next b{font-family:"Bevan";font-weight:400;font-size:12px;letter-spacing:.04em;color:#f5ecd4;background:#21443d;padding:3px 6px 2px;border-radius:2px;white-space:nowrap}
+.hand{margin-top:auto;font-family:"Mansalva";font-size:19px;line-height:1.12;color:#962e1b;transform:rotate(-1.2deg);transform-origin:left center;padding-top:8px}
+.who2{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#2a403a;margin-top:6px}
+.who2 i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#21443d;color:#f5ecd4;font-style:normal;font-size:10px}
+
+/* columna central: hoja del croquis */
+.center{position:relative}
+.sheet{position:absolute;left:0;right:0;top:2px;height:640px;background-color:#f2e7cd;border-radius:2px;transform:rotate(-.45deg);
+  padding:20px 18px 12px 22px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(300px 220px at 90% 8%, rgba(150,105,45,.16), transparent 70%),
+    radial-gradient(260px 220px at 4% 94%, rgba(110,76,30,.2), transparent 70%),
+    linear-gradient(170deg,#f6ecd4, #efe2c4 60%, #e7d6b2);
+  box-shadow:0 16px 20px rgba(2,12,10,.55), 0 2px 0 rgba(255,250,235,.5) inset;}
+.tape{position:absolute;width:96px;height:26px;background:rgba(226,208,166,.78);box-shadow:0 2px 3px rgba(30,20,8,.28);z-index:4;border-left:1px dashed rgba(120,96,52,.35);border-right:1px dashed rgba(120,96,52,.35)}
+.tape.t1{left:-22px;top:10px;transform:rotate(-38deg)}
+.tape.t2{right:-24px;bottom:26px;transform:rotate(-36deg)}
+.pin{position:absolute;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 34% 30%, #ffd9c8, #c24027 42%, #6e1c10 85%);box-shadow:0 4px 4px rgba(6,20,17,.5);z-index:5}
+.pin.p1{left:50%;top:4px;margin-left:-8px}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 2px 6px}
+.map-head h2{font-family:"Mansalva";font-weight:400;font-size:31px;line-height:1;margin:0;color:#1a2a2a}
+.map-head span{font-size:10.5px;font-weight:800;letter-spacing:.09em;color:#42504a;text-transform:uppercase}
+.mapa{display:block;width:100%;height:auto}
+.pend{margin-top:2px;border-top:2px dashed rgba(40,50,40,.45);padding:9px 8px 0 6px}
+.pend-t{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#a33620}
+.pend-t span{letter-spacing:.02em;text-transform:none;font-weight:700;color:#42504a;font-size:10.5px}
+.pend-row{display:grid;grid-template-columns:16px auto 1fr;gap:8px;align-items:baseline;padding:4px 0 3px;border-bottom:1px dotted rgba(40,50,40,.35);font-size:12px;color:#1f2f2c}
+.pend-row i{width:12px;height:12px;border:1.8px solid #1f2f2c;border-radius:2px;display:block;transform:translateY(1px) rotate(-2deg);position:relative}
+.pend-row i.done::after{content:"";position:absolute;left:1px;top:-3px;width:10px;height:6px;border-left:2.4px solid #a33620;border-bottom:2.4px solid #a33620;transform:rotate(-42deg)}
+.pend-row b{font-family:"Mansalva";font-weight:400;font-size:17px;line-height:1;color:#16211f}
+.pend-row span{font-size:11px;font-weight:600;color:#42504a;text-align:right}
+.hint{position:absolute;left:0;right:0;bottom:-2px;display:flex;justify-content:center;align-items:center;gap:10px;color:#f3ead2;font-size:13px;font-weight:700;text-shadow:0 1px 2px rgba(4,16,14,.7)}
+.hint b{font-family:"Bevan";font-weight:400;font-size:11px;letter-spacing:.06em;background:#b8402a;color:#fbf0da;padding:4px 8px 3px;border-radius:2px;text-shadow:none;box-shadow:0 2px 0 rgba(50,10,4,.5)}
+
+/* estilos del croquis (versión tablero: tinta más fuerte, agua viva) */
+.mapa text{font-family:"Chivo",sans-serif;fill:#16211f}
+.presa-lago{fill:#cfe0dd;stroke:#16211f;stroke-width:2.8;filter:url(#rough)}
+.presa-agua{fill:#2f8fb5}
+.presa-borde{fill:none;stroke:#16211f;stroke-width:3.6;filter:url(#rough)}
+.presa-cortina{fill:#26302c;stroke:#16211f;stroke-width:2;filter:url(#rough)}
+.presa-nivel line{stroke:#b8402a;stroke-width:1.8}
+.presa-title{font-size:16px!important;font-weight:900;letter-spacing:.05em}
+.presa-data{font-family:"Bevan"!important;font-size:30px!important}
+.ch-casing{stroke:#16211f;stroke-width:13.5;filter:url(#rough)}
+.ch-bed{stroke:#e2d0aa;stroke-width:8.5}
+.ch-water{stroke:#2f8fb5;stroke-width:6.5;filter:url(#rough)}
+.ch-water-thin{stroke-width:4.2}
+.ch-shine{stroke:#d6eef6;stroke-width:1.7;stroke-dasharray:7 12;opacity:.9}
+.ch-shine-thin{stroke-width:1.2;stroke-dasharray:5 14}
+.ch-dry{stroke:#16211f;stroke-opacity:.55;stroke-dasharray:10 7;stroke-width:9}
+.ch-bed-dry{stroke:#e2d0aa;stroke-width:6}
+.repartidor rect{fill:#f4ead2;stroke:#16211f;stroke-width:2.8;filter:url(#rough)}
+.p-base{opacity:.72}
+.p-line{fill:none;stroke:#16211f;stroke-width:2.4;filter:url(#rough);stroke-linejoin:round}
+.p-line-turno{stroke-dasharray:8 5;stroke:#b8402a;stroke-width:3.2}
+.p-name{font-family:"Mansalva",cursive!important;font-size:19px;fill:#12201d!important}
+.p-meta{font-size:11px;font-weight:700;fill:#1f2f2c!important}
+.p-user{font-size:10.5px;font-weight:600;fill:#2c3e39!important}
+.p-id{font-size:10px;font-weight:900;fill:#2c3e39!important}
+.glyph path{fill:none;stroke:#16211f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.g-post{fill:#26302c;stroke:#16211f;stroke-width:1.4}
+.g-plank{fill:#b0753d;stroke:#16211f;stroke-width:1.6}
+.g-stem{stroke:#16211f;stroke-width:2}
+.g-wheel{fill:none;stroke:#16211f;stroke-width:2.2}
+.badge circle{stroke:#16211f;stroke-width:2}
+.badge text{font-size:14px;font-weight:900;fill:#f7eed8}
+.badge.is-open circle{fill:#2280a6}
+.badge.is-closed circle{fill:#f2e7cd}
+.badge.is-closed text{fill:#16211f}
+.ch-label{font-family:"Mansalva",cursive!important;font-size:15px;fill:#1c6585!important}
+.map-labels .gate-label{font-size:11px;font-weight:800;fill:#16211f!important;paint-order:stroke;stroke:#f2e7cd;stroke-width:4px;stroke-linejoin:round}
+.escala path{stroke:#16211f;stroke-width:1.8;fill:none}
+.escala text{font-size:10px;font-weight:700;fill:#42504a!important}
+.norte path{stroke:#16211f;stroke-width:2;fill:none}
+.norte text{font-size:12px;font-weight:900}
+
+/* columna derecha: compuertas */
+.right{display:flex;flex-direction:column;gap:12px}
+.right-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px;height:30px}
+.right-head h2{font-family:"Bevan";font-weight:400;font-size:22px;line-height:1;margin:0;color:#f5ecd4;text-shadow:0 2px 0 rgba(4,20,17,.55)}
+.right-head span{font-size:11px;font-weight:800;letter-spacing:.06em;color:#e8dcbd;text-transform:uppercase;text-shadow:0 1px 2px rgba(4,16,14,.7)}
+.unit{position:relative;height:200px;border-radius:4px;padding:13px 13px 12px;display:grid;grid-template-columns:82px 1fr;gap:12px;
+  background:linear-gradient(165deg,#2a4d46 0%,#1c3a34 55%,#16302b 100%);
+  box-shadow:0 0 0 2px #0f231f, 0 0 0 4px #3a5f56, 0 10px 14px rgba(2,12,10,.55), inset 0 1px 0 rgba(255,255,255,.12)}
+.unit::after{content:"";position:absolute;inset:0;border-radius:4px;background:radial-gradient(120px 80px at 12% 10%, rgba(255,236,190,.16), transparent 70%);pointer-events:none}
+.slot{position:relative;height:100%;border-radius:3px;overflow:hidden;background:#0c1a18;box-shadow:inset 0 4px 10px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.12);border:2px solid #0c1a18}
+.slot .water{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#63b7d3 0%, #2f8fb5 30%, #1a6685 100%)}
+.slot .water::before{content:"";position:absolute;left:-4px;right:-4px;top:-5px;height:11px;background:#93d3e6;border-radius:50%}
+.slot .water.low{height:100%}
+.slot .plank{position:absolute;left:5px;right:5px;height:62px;border-radius:2px;background:
+  linear-gradient(180deg, rgba(255,225,180,.34), transparent 26%, rgba(40,16,4,.34) 100%),
+  url("assets/dark_wood.jpg") center/cover no-repeat;box-shadow:0 4px 5px rgba(0,0,0,.55), inset 0 0 0 2px #3a2412, inset 0 0 0 3px rgba(255,210,150,.22);z-index:2}
+.slot .plank::before,.slot .plank::after{content:"";position:absolute;left:8px;right:8px;height:6px;background:linear-gradient(180deg,#6f7b78,#2c3634);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.slot .plank::before{top:9px}.slot .plank::after{bottom:9px}
+.slot .stem{position:absolute;left:50%;width:6px;margin-left:-3px;background:linear-gradient(90deg,#5b6460,#d9d6c8 45%,#5b6460);z-index:3;top:0}
+.slot .lane{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.12)}
+.u-body{display:flex;flex-direction:column;min-width:0}
+.u-tag{display:flex;align-items:baseline;gap:8px}
+.u-tag .no{font-family:"Bevan";font-size:30px;line-height:.9;color:#f5ecd4;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.u-tag .nm{font-size:13px;font-weight:900;letter-spacing:.07em;color:#f5ecd4;line-height:1.1;text-transform:uppercase}
+.u-tag .nm small{display:block;font-size:10px;letter-spacing:.01em;font-weight:600;color:#b9cdc3;text-transform:none;margin-top:2px;white-space:nowrap}
+.u-state{display:flex;align-items:baseline;gap:6px;margin-top:7px;font-size:12.5px;font-weight:700;color:#cfe0d6}
+.u-state b{font-size:19px;font-weight:900;color:#8fd0e4}
+.u-state.off b{color:#ffb59c}
+.u-flow{font-family:"Bevan";font-size:27px;line-height:1;color:#f5ecd4;margin-top:3px}
+.u-flow small{font-family:"Chivo";font-size:11.5px;font-weight:700;color:#b9cdc3;margin-left:3px}
+.u-btn{margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 11px;border-radius:3px;font-weight:900;font-size:13.5px;letter-spacing:.02em;
+  background:linear-gradient(180deg,#cf4e32,#a33620);color:#fff3e2;box-shadow:0 3px 0 #5f1b0e, 0 6px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,210,180,.45)}
+.u-btn::before{content:"";width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d2c0 45%,#5d584c 80%);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.u-btn.open{background:linear-gradient(180deg,#43a3c8,#237c9f);box-shadow:0 3px 0 #0e4257, 0 6px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(210,245,255,.5)}
+
+/* pie */
+.foot{position:absolute;left:36px;right:36px;bottom:14px;height:30px;display:flex;justify-content:space-between;align-items:center;z-index:3;color:#f0e4c8;font-size:11.5px;font-weight:700;text-shadow:0 1px 2px rgba(2,10,8,.8)}
+.foot .r{display:flex;align-items:center;gap:14px}
+.foot .reset{background:#eadfc4;color:#1e3b35;padding:5px 10px 4px;border-radius:2px;font-weight:900;box-shadow:0 2px 0 rgba(4,16,14,.55);text-shadow:none}
+</style>
+</head>
+<body>
+<div class="board">
+  <header class="top">
+    <div class="brand">
+      <h1>Libro de Aguas</h1>
+      <div class="plate-demo">MÓDULO LA CEJA<small>demo · datos de muestra · lugar ficticio</small></div>
+    </div>
+    <nav aria-label="Secciones">
+      <a class="tab" href="#">La mesa</a>
+      <a class="tab active" href="#">Acequias y compuertas</a>
+      <a class="tab" href="#">Tandas</a>
+      <a class="tab" href="#">Usuarios y parcelas</a>
+      <a class="tab" href="#">Libro de aguas</a>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <!-- IZQUIERDA -->
+    <section class="panel left">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="paint-k">LA PRESA</div>
+      <h2>El Sabino</h2>
+      <div class="presa">
+        <div class="tube">
+          <div class="tube-glass">
+            <div class="tube-water"></div>
+            <div class="redline"></div>
+          </div>
+          <div class="glare"></div>
+          <div class="ticks"></div>
+        </div>
+        <div class="presa-info">
+          <div class="big-pct">62<small>%</small></div>
+          <div class="mts">3.10 m</div>
+          <div class="mts-sub">de 5.00 m de bordo</div>
+          <div class="m3"><b>118 400 m³</b>de 190 000 m³<br>Salida: 250 L/s<br>Sin lluvia: 23 días</div>
+        </div>
+      </div>
+      <div class="paint-line"></div>
+      <div class="tanda">
+        <div class="row"><span class="k">TANDA EN CURSO</span><span class="no">T-014</span></div>
+        <div class="who">Rosa Isidro</div>
+        <div class="what"><b>El Nopalito</b> · nopal · 1.4 ha<br>16:00 a 19:00<br>quedan 2 h 40 min</div>
+        <div class="encurso">EN CURSO</div>
+      </div>
+      <div class="next"><b>SIGUE T-015</b><span>Genaro Palma · La Piedra · maíz · 3 h</span></div>
+      <div class="hand">Hoy riega El Nopalito. El Aguaje, hasta el jueves.</div>
+      <div class="who2"><i>MT</i> Regidora: Marisol Terán · corte 17:00</div>
+    </section>
+
+    <!-- CENTRO -->
+    <section class="center" aria-label="Croquis de acequias y compuertas">
+      <div class="sheet">
+        <div class="tape t1"></div><div class="tape t2"></div><div class="pin p1"></div>
+        <div class="map-head"><h2>Croquis de las acequias</h2><span>La Ceja · muestra</span></div>
+        <div id="map"></div>
+        <div class="pend">
+          <div class="pend-t">Pendientes de la asamblea <span>sesión del 15 de diciembre</span></div>
+          <div class="pend-row"><i></i><b>Revisar la fuga del km 2</b><span>antes del jueves, con C3 cerrada</span></div>
+          <div class="pend-row"><i></i><b>Cobrar cuota a El Chilar</b><span>$240 · 1.6 ha a $150</span></div>
+          <div class="pend-row"><i class="done"></i><b>Asentar la tanda 13 en el libro</b><span>hecho · acta 27</span></div>
+        </div>
+      </div>
+      <div class="hint"><b>ASÍ SE OPERA</b> Toca una compuerta del tablero o del croquis para abrirla o cerrarla</div>
+    </section>
+
+    <!-- DERECHA -->
+    <section class="right" aria-label="Compuertas de los ramales">
+      <div class="right-head"><h2>COMPUERTAS</h2><span>3 ramales</span></div>
+
+      <article class="unit">
+        <div class="slot">
+          <div class="stem" style="height:2px"></div>
+          <div class="water"></div>
+          <div class="plank" style="top:2px"></div>
+        </div>
+        <div class="u-body">
+          <div class="u-tag"><span class="no">C1</span><span class="nm">Los Pilares<small>4 parcelas · 4.5 ha</small></span></div>
+          <div class="u-state">abierta <b>100 %</b></div>
+          <div class="u-flow">160<small>L/s</small></div>
+          <div class="u-btn">Cerrar compuerta</div>
+        </div>
+      </article>
+
+      <article class="unit">
+        <div class="slot">
+          <div class="stem" style="height:55px"></div>
+          <div class="water"></div>
+          <div class="plank" style="top:58px"></div>
+        </div>
+        <div class="u-body">
+          <div class="u-tag"><span class="no">C2</span><span class="nm">La Nopalera<small>4 parcelas · 5.0 ha · riega T-014</small></span></div>
+          <div class="u-state">abierta <b>50 %</b></div>
+          <div class="u-flow">90<small>L/s</small></div>
+          <div class="u-btn">Cerrar compuerta</div>
+        </div>
+      </article>
+
+      <article class="unit">
+        <div class="slot">
+          <div class="stem" style="height:0"></div>
+          <div class="water" style="display:none"></div>
+          <div class="plank" style="top:112px"></div>
+        </div>
+        <div class="u-body">
+          <div class="u-tag"><span class="no">C3</span><span class="nm">El Aguaje<small>3 parcelas · 3.0 ha</small></span></div>
+          <div class="u-state off">cerrada <b>0 %</b></div>
+          <div class="u-flow">0<small>L/s</small></div>
+          <div class="u-btn open">Abrir compuerta</div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>Datos de muestra · el ejido, las personas, las parcelas y las cifras son ficticios</span>
+    <span class="r"><span>Obra de toma C0: abierta 60 % · 250 L/s</span><span class="reset">Reiniciar demo</span></span>
+  </footer>
+</div>
+<script src="map.js"></script>
+<script>document.getElementById('map').innerHTML = buildMap(); document.fonts.ready.then(() => { window.__ready = true; });</script>
+</body>
+</html>

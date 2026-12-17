@@ -168,7 +168,7 @@ should not depend on WebGL succeeding.
 - [ ] One compositional stance and material story holds across the page.
 - [ ] Beat sheet exists; each section has a distinct job; no interchangeable filler.
 - [ ] Hero communicates what/for whom/why in ≤ 3 seconds and works without WebGL/JS motion.
-- [ ] At most 1–2 signature moments; each section has a clear focal element.
+- [ ] Signature moments match the boldness level (SKILL.md); each screen has a clear focal element.
 - [ ] Grid, margins, and spacing scale are consistent yet rhythmically varied.
 - [ ] No accidental horizontal overflow from 360 to 1920; sticky/overflow interactions checked.
 - [ ] Mobile is recomposed, not squeezed; hover-only content has touch equivalents.

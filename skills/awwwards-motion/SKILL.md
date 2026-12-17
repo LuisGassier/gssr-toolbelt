@@ -21,7 +21,8 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
 
 - **Purpose per beat.** Every animation names its job (orient, narrative, causal, continuity,
   spatial, emotion). If it has none, delete it.
-- **One focal motion per view, 1–2 signature scroll moments per page.** Supporting motion is
+- **One focal motion at a time; signature moments follow the boldness level** (`awwwards-taste`:
+  sober one, expressive two or three, extreme the whole journey). Supporting motion is
   quieter. Not every section splits text, tilts, or scrubs. Pick **one heavy cinematic carrier**
   (pre-rendered frame-sequence film, real-time camera rail, rotary scroll scene, scrubbed short
   video or depth-parallax) and keep the rest lighter.
@@ -183,7 +184,7 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 
 ## Quality gate
 
-- [ ] Each motion has a named purpose; at most one focal motion per view; 1–2 signature beats.
+- [ ] Each motion has a named purpose; one focal motion at a time; signature beats match the boldness level.
 - [ ] Tokens used consistently; chosen library fits the project and no duplicate stacks exist.
 - [ ] Full-page/signature work has a scroll composition map: each mechanic justified by its
       chapter, explicit handoff contract at every seam; no decorative variety, no gimmick axes, no dead scroll gaps or double-pinning conflicts.

@@ -15,8 +15,8 @@ sites; none is code to copy.
 
 **How to use it**
 
-- Mark **1–2 signature mechanics** on the beat sheet with their `Mxx` ids. Everything else is
-  quiet support and should be `T1` or low-intensity `T2`.
+- Mark the **signature mechanics** on the beat sheet with their `Mxx` ids, as many as the
+  boldness level allows. Everything else is quiet support and should be `T1` or low-intensity `T2`.
 - For each chosen mechanic, write the five states in the motion/UX spec: default, hover/focus,
   active/scrub, reduced-motion, mobile. A mechanic without those five states is not specified.
 - Cross-check `02` (type), `03` (surface), `04` (layout), `06` (gates). Mechanics never

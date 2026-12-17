@@ -63,7 +63,7 @@ exclusions; if it conflicts with usability, name the conflict and adjust the spe
   conversational agent, generative toy). At most one per page/site, only where brand and
   audience support it.
 
-**Boldness budget:** 1–2 L2+ moments per page. Keep navigation, payment, confirmation, auth,
+**Boldness budget:** the number of L2+ moments follows the boldness level (`awwwards-taste`: sober one, expressive two or three, extreme as many as the journey carries). Keep navigation targets, payment, confirmation, auth,
 and error recovery conventional so the bold moments feel intentional, not exhausting. One
 polished signature interaction beats five half-working gimmicks.
 
@@ -199,7 +199,7 @@ Load the reference for the surface you are reinventing:
 - [ ] Job and required data preserved; no dark pattern, forced action, or hidden essential step.
 - [ ] Visible affordance, hint, and progress; not hover-only; label names the value.
 - [ ] Three concepts considered for the signature flow (or explicit reason not to).
-- [ ] Boldness budget respected: 1–2 L2+ moments; navigation and critical steps stay predictable.
+- [ ] L2+ moments match the boldness level; critical steps stay predictable.
 - [ ] Keyboard, screen reader semantics, direct-input fallback, error recovery verified; for
       custom controls a state workbench covers idle/hover/focus/active/selected/disabled/
       loading/error/success/empty/partial states with product-shaped fixtures, and an

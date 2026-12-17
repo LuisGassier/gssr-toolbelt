@@ -10,7 +10,10 @@ refuses to open a phase whose evidence is missing. Run it from the project root.
 | `guided` | The user | Default. One stop, the cheapest place to change direction. |
 | `oneshot` | A blind jury | The user asked for no stops ("hazlo de una", "one shot", unattended run). |
 
-Both end with the hero in front of the jury. In `oneshot`, tell the user in the final message
+Set the boldness dial (SKILL.md) together with the mode:
+`gate.py init --mode guided|oneshot --boldness sober|expressive|extreme`.
+
+Both end with the hero (and, above `sober`, the journey) in front of the jury. In `oneshot`, tell the user in the final message
 which comp won, what the others were, and that they never saw them.
 
 ## Phase 0 — Producibility (before any comp)
@@ -37,7 +40,8 @@ Declare each carrier: `gate.py asset --name … --kind … --file … --license 
 ## Phase 1 — Comps (no production code yet)
 
 Make 3 first-viewport comps (2 minimum) as 1440×900 captures, each a **different world**:
-different material, composition and light, not three palettes. Comps may be rough in code and
+different material, composition and light, not three palettes. Give every comp the same number of passes: a
+favourite polished five times against two drafts is not a choice. Comps may be rough in code and
 must be finished in appearance: real copy, real assets, final lighting. A wireframe cannot be
 judged.
 
@@ -65,9 +69,11 @@ with the approved comp: composition, type scale, colour, material, light, the mo
 action. Models reliably believe their build matches when it does not; look at both images,
 list the differences, fix, repeat. Motion comes after the still matches.
 
-Then run the jury on the hero (ref 15). `gate.py check ship` stays blocked while the build
-ranks below every reference. After three rounds, stop and report what the jury keeps naming;
-do not argue with the verdict.
+Then run the jury on the hero (ref 15). `gate.py check ship` needs the build in the **top half**
+of the ranking (1st or 2nd of 4). For the same code the worst verdict counts, so asking again
+changes nothing; editing any source or asset file voids the verdict and needs a new capture and
+round. After three rounds, stop and report what the jury keeps naming; a fourth needs the
+user's words (`--reopen`).
 
 ## Phase 3 — The rest of the page
 
@@ -79,9 +85,20 @@ hero? Flat cards on a flat ground after a rich hero is the usual failure.
 
 ## Phase 4 — Verify and ship
 
-Record the whole scroll of your build and of the references as filmstrips (ref 16), and run the
-`journey` jury round; `check ship` needs it as well as the hero round (`init --static` only for
-pages nobody is meant to travel through). Then Gates 1–9 in ref 06, the craft floor in ref 09, 390px, keyboard,
+Above `sober`, record the whole scroll of your build and of the references as filmstrips
+(ref 16) and run the `journey` jury round (`init --static` only for pages nobody is meant to
+travel through). Look at the page as other visitors get it, and register both captures:
+
+```bash
+shoot.mjs --url … --no-js --full --out .awwwards/captures/nojs.png
+shoot.mjs --url … --reduced-motion --frames 12 --wheel auto --out .awwwards/captures/reduced --sheet .awwwards/captures/reduced.png
+python3 scripts/gate.py evidence --name nojs --file .awwwards/captures/nojs.png
+python3 scripts/gate.py evidence --name reduced --file .awwwards/captures/reduced.png
+```
+
+A full-page capture cannot show a fixed canvas below the first screen; that is why reduced
+motion is recorded as a scroll. Phone layouts are not gated yet: record the 390px strip and
+read it yourself. Then Gates 1–9 in ref 06, the craft floor in ref 09, 390px, keyboard,
 reduced motion, no-JS. `gate.py check ship` must print `OPEN`; if it does not, say so plainly
 in the handoff with the reason. Never report a blocked build as finished.
 
@@ -102,6 +119,6 @@ of world-building.
 
 ## Limits of the gates
 
-The script checks that evidence exists, has not changed and was judged. It cannot judge the
-image, and it cannot detect a quote or a verdict that was made up. Inventing either is lying to
+The script checks that evidence exists, matches the current code and was judged. It cannot
+judge the image or see whether an evidence capture is any good, and it cannot detect a quote or a verdict that was made up. Inventing either is lying to
 the user.

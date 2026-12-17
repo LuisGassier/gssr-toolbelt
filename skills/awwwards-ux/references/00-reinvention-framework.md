@@ -65,7 +65,7 @@ Score every screen before choosing a level:
   physical metaphor, conversational agent, generative toy). **At most 1 per page/site**, and
   only where brand/audience/context support it.
 
-**Boldness budget:** a page can sustain 1–2 L2+ moments. The hero/primary flow usually earns
+**Boldness budget:** how many L2+ moments a page carries follows the boldness level (`awwwards-taste`: sober one, expressive two or three, extreme as many as the journey carries). The hero/primary flow usually earns
 the first. Keep navigation, legal, checkout confirmation, and error recovery conventional so
 the bold moments feel intentional rather than exhausting. One signature interaction executed
 with polish beats five half-working gimmicks.

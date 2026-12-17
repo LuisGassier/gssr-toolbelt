@@ -231,8 +231,8 @@ put `'use client'` on the whole page just to animate one heading.
 - **Media:** hero image ideally ≤ ~150–250 KB AVIF/WebP at served size; no 52 preload links;
   video compressed + poster; image sequences budgeted by frame count/size and loaded around
   the viewport.
-- **Motion/WebGL:** no more than 1–2 signature animated systems on first load; pause
-  offscreen/hidden; DPR clamp; reduced-motion and no-JS paths verified.
+- **Motion/WebGL:** one heavy animated system alive at a time (the same one may carry the whole
+  journey); pause offscreen/hidden; DPR clamp; reduced-motion and no-JS paths verified.
 
 ## 9. Setup verification
 

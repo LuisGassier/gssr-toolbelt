@@ -32,9 +32,9 @@ visitor.
    light; Blender is never required.
 3. **Images before code.** 2–3 finished-looking comps in different worlds, judged by the user
    or a blind jury. You never approve your own work.
-4. **Bold and continuous by default.** One world, one cast of objects, re-formed as the visitor
-   scrolls, taken to its most extreme honest version (ref 16). A tidy stack of sections under a
-   good hero is a 6/10. Restraint applies to palette and material, not to ambition.
+4. **Ambition follows the boldness dial** (below). At `extreme`, one world and one cast of
+   objects re-form as the visitor scrolls (ref 16); a tidy stack of sections under a good hero
+   fails. Restraint applies to palette and material, not to the chosen ambition.
 5. **World before style.** Grow it from the audience's real world (ref 10); refuse the
    category rut and its predictable opposite. Logo-removal test must fail for other brands.
 6. **Craft floor** (ref 09) before any UI edit. Passing its bans is necessary and proves
@@ -44,6 +44,27 @@ visitor.
    390px recomposed, LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1, LCP text in HTML.
 9. **Original.** Study live sites; never copy their source, assets or layouts.
 10. **Honest handoff.** What is real, what is sample, what the jury said, what is unverified.
+
+## Boldness dial
+
+How far to go is the user's choice, and every limit in the sibling skills reads from it.
+
+| Level | What it means | Signature moments | Page shape |
+| --- | --- | --- | --- |
+| `sober` | Clear and well made; for places people use under pressure | one | conventional |
+| `expressive` | A strong art direction with authored moments | two or three | recognisably a site, with some rules broken |
+| `extreme` | One cast re-formed through the whole visit (ref 16) | the whole journey is one | navigation, cursor, hover and layout come from the world |
+
+**Ask before building**, with three short options and an example of each in the client's own
+terms, unless the request already answers it. "Awwwards", "muy creativo", "atrevido", "que no
+parezca un sitio normal" mean `extreme`. In one-shot do not ask: read it from the request, and
+for a showcase site with no hint use `extreme`; state the level in the handoff. A shop checkout,
+dashboard or service portal stays `sober` in those flows whatever the landing page does.
+Record it: `gate.py init --boldness …`.
+
+At every level usability, accessibility and performance do not move, and there is one focal
+motion **at a time**: the dial changes how much of the visit is authored, not how many things
+compete at once.
 
 ## Workflow
 
@@ -62,7 +83,8 @@ visitor.
 
 Read the brief, repo and current site first. Ask at most 5 questions, only if the answer
 changes the direction; ask for product screenshots and photos here. Detect the stack (ref 07)
-and reuse it. Choose the mode: `guided` unless the user asked for one shot.
+and reuse it. Choose the mode (`guided` unless the user asked for one shot) and the boldness
+level.
 
 ### 2. Worlds and producibility
 

@@ -79,13 +79,17 @@ all materials grey: if the form disappears, texture was hiding weak geometry.
 ## A living cast for scrollytelling
 
 `assets/cast/journey.js` re-forms one set of instanced objects as the visitor scrolls (see
-`awwwards-taste` ref 16). Copy it with `stage.js`. To review motion, record the page scrolling:
+`awwwards-taste` ref 16). It assumes three.js and a perspective scene; for a flat or top-down
+piece with thousands of small items, keep the idea (`readJourney`) and write the renderer that
+suits it. Copy it with `stage.js`. To review motion, record the page scrolling:
 
 ```bash
 node scripts/shoot.mjs --url http://localhost:3000 --frames 24 --wheel auto --out frames/ --sheet strip.png --wait-ready
 ```
 
-It sends real wheel events, so it also works on sites with smooth or virtual scroll.
+It sends real wheel events, so it also works on sites with smooth or virtual scroll. For other
+people's sites add `--clean` (cookie walls, award badges) and `--click-text "Enter,Yes"` for
+entry screens; `--no-js`, `--reduced-motion` and `--full` show what other visitors get.
 
 ## Delivery
 

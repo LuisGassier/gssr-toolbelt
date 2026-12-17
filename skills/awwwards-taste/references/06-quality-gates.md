@@ -33,8 +33,8 @@ build a new world/comp; changing accent colors or adding effects will not pass G
 - [ ] Direction card exists and every section traces to the world + weird constraint.
 - [ ] One-sentence thesis is specific enough that swapping the logo would break it.
 - [ ] At least one **signature moment** a visitor could describe to a friend.
-- [ ] One authored motion moment per act; at most 1–2 ambitious UX/motion/WebGL moments; the
-      rest is disciplined support.
+- [ ] The number of signature moments matches the boldness level; one focal motion at a time,
+      everything else is disciplined support.
 - [ ] **Journey (ref 16):** recorded frames show distinct states that turn into one another; no
       run of frames that is the same page moving up.
 - [ ] No template skeleton: centered hero + gradient + feature cards + logo cloud is gone or

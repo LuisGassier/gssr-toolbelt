@@ -20,7 +20,8 @@ in the motion score.
 | Opacity | Don't fade below ~0.2 for legibility; avoid text at opacity 0 waiting for JS | Prefer mask/clip for typographic reveals |
 | `will-change` | Only after observing a real jump/stutter; remove when idle | Motion tokens drive durations/eases |
 
-**Rule of one:** one focal motion per view; one heavy cinematic carrier per page (see refs 09 &
+**Rule of one:** one focal motion at a time; one heavy cinematic carrier per page, which at the
+`extreme` level runs through the whole visit (see refs 09 &
 10). Supporting reveals are quieter and restricted to semantic transitions — not every card,
 heading and image entering with the same y+opacity tween.
 

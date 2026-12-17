@@ -64,7 +64,7 @@ GSAP / Lenis / R3F — or detected stack] · **Site type:** [showcase | product 
 ## UX ambition
 - **Default patterns being replaced:** [e.g. contact form → one-question-at-a-time dialogue]
 - **Ambition level per flow:** [L1 restyle / L2 interaction-model change / L3 ritual]
-- **Boldness budget:** [at most 1–2 L2+ moments: where]
+- **Boldness level:** [sober | expressive | extreme, and where the signature moments are]
 - **Accessibility contract:** [keyboard path, SR semantics, touch/mobile fallbacks]
 
 ## Build

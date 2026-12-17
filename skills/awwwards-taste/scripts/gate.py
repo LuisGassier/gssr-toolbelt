@@ -50,7 +50,7 @@ CODE_SUFFIXES = {".html", ".htm", ".css", ".scss", ".js", ".mjs", ".cjs", ".ts",
                  ".hdr", ".glb", ".gltf", ".bin", ".mp4", ".webm"}
 NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".astro", ".git", ".awwwards", "shots", "comps",
             "coverage", ".playwright-mcp", "__pycache__"}
-EVIDENCE = {"nojs": "shoot.mjs --no-js", "reduced": "shoot.mjs --reduced-motion"}
+EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet"}
 
 
 def load() -> dict:

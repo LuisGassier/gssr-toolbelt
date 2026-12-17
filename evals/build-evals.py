@@ -438,13 +438,14 @@ EVALS = {
             "expected_output": (
                 "Three distinct directions with a recommendation, a concrete direction card "
                 "(thesis, tokens, type, material, motion, UX, refusals), a 6-10 beat sheet with "
-                "1-2 signature moments, rewritten specific copy, and a rebuilt page with motion/"
+                "signature moments matching the boldness level, rewritten specific copy, and a rebuilt page with motion/"
                 "scroll/UX/3D decisions, reduced-motion/mobile/a11y/performance handling."
             ),
             "assertions": [
                 "Offers three directions that differ in concept/layout/type/motion, not palette swaps",
+                "Asks how bold to go (or states the level it read from the request) before building",
                 "Locks a direction card with specific tokens, typography, material, motion and refusals",
-                "Writes a beat sheet with distinct jobs, focal points and at most 1-2 signature moments",
+                "Writes a beat sheet with distinct jobs, focal points and signature moments matching a stated boldness level",
                 "Replaces the generic hero, 3-card feature row, stats, testimonials and 3-card pricing",
                 "Writes specific copy and removes lorem ipsum, fake proof and generic CTAs",
                 "Defines concrete motion, scroll and optionally WebGL roles with reduced-motion/no-JS fallbacks",
@@ -590,7 +591,7 @@ EVALS = {
             "Specifies full state coverage including error recovery and success",
             "Covers keyboard path, ARIA/native semantics, direct input fallback and drag/gesture alternatives",
             "Covers mobile recomposition, reduced motion and no-JS fallback",
-            "Keeps boldness budget (1-2 ambitious moments; predictable nav/critical steps) and concrete microcopy",
+            "Matches ambitious moments to the boldness level and keeps critical steps predictable and concrete microcopy",
         ],
     },
     "awwwards-motion": {
@@ -603,14 +604,14 @@ EVALS = {
             "detail the key patterns with React/Next + GSAP/Motion/Lenis and their cleanup."
         ),
         "expected_output": (
-            "A motion score for the page with 1-2 signature scroll beats, consistent duration/"
+            "A motion score for the page with signature scroll beats that match the requested boldness, consistent duration/"
             "easing/stagger tokens, tool selection with versions/APIs, canonical Lenis+GSAP "
             "integration and cleanup, explicit reduced-motion and mobile/no-JS substitutions, "
             "performance rules and a QA checklist."
         ),
         "assertions": [
             "Starts from a motion score with purpose, trigger/range, values and reduced-motion substitute",
-            "Keeps at most 1-2 signature scroll moments and one focal motion per view",
+            "Matches signature scroll moments to the requested boldness, with one focal motion at a time",
             "Chooses tools deliberately and avoids stacking Lenis with ScrollSmoother or duplicate rAF loops",
             "Shows cleanup (useGSAP/gsap.context, Lenis destroy, observers/listeners/rAF) and SSR safe patterns",
             "Specifies reduced-motion substitutions that keep content visible and usable",

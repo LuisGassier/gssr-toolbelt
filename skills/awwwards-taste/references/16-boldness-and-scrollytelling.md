@@ -1,8 +1,8 @@
 # Boldness and scrollytelling
 
+This is what `extreme` on the boldness dial (SKILL.md) means; `expressive` borrows parts of it.
 A tidy page with one nice moment scores as a good template. Showcase work is one continuous
-piece: the visitor travels through it. This is the default for whole-site work unless the brief
-is operational (a shop checkout, a dashboard, a service page people use under pressure).
+piece: the visitor travels through it.
 
 ## One cast, many formations
 

@@ -1,0 +1,147 @@
+{
+  "mode": "oneshot",
+  "boldness": "extreme",
+  "static": true,
+  "assets": [
+    {
+      "name": "bevan",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fontsource.org/fonts/bevan"
+    },
+    {
+      "name": "chivo",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fontsource.org/fonts/chivo"
+    },
+    {
+      "name": "mansalva",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fontsource.org/fonts/mansalva"
+    },
+    {
+      "name": "dark-wood",
+      "kind": "texture",
+      "file": "comps/assets/dark_wood.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/dark_wood"
+    },
+    {
+      "name": "distressed-painted-planks",
+      "kind": "texture",
+      "file": "comps/assets/distressed_painted_planks.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/distressed_painted_planks"
+    },
+    {
+      "name": "green-rough-planks",
+      "kind": "texture",
+      "file": "comps/assets/green_rough_planks.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/green_rough_planks"
+    },
+    {
+      "name": "paper-grain",
+      "kind": "shader",
+      "file": null,
+      "license": "propia",
+      "source": "SVG feTurbulence inline en el CSS; sin archivo externo"
+    },
+    {
+      "name": "croquis-acequias",
+      "kind": "geometry",
+      "file": null,
+      "license": "propia",
+      "source": "SVG dibujado en código (comps/map.js -> src/map.js)"
+    }
+  ],
+  "comps": [
+    {
+      "id": "a",
+      "file": ".awwwards/comps/a.png",
+      "world": "Libro de aguas abierto sobre mesa de madera (tinta y papel rayado)",
+      "sha256": "d0d0df202da47e1c1b471713560980de9c3d998724f4c17ebf97959ad4dd8aed"
+    },
+    {
+      "id": "b",
+      "file": ".awwwards/comps/b.png",
+      "world": "Tablero de campo con compuertas de tablón sobre madera pintada",
+      "sha256": "7cd88d8cd792abb331cbd98979999295e3b102a6ae5572d24b26291548004c6b"
+    },
+    {
+      "id": "c",
+      "file": ".awwwards/comps/c.png",
+      "world": "Hoja impresa a dos tintas y boletas de tanda sobre papel salmón",
+      "sha256": "a73a996bd5e4bc6a0d758784f9f7874ab5b979e546560d295803f76acd51b34f"
+    }
+  ],
+  "jury": [
+    {
+      "round": "comps",
+      "number": 1,
+      "pack": ".awwwards/jury/round-1",
+      "key": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "ranking": [
+        "C",
+        "B",
+        "A"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "Every object gets its own stock prop: four screw heads on the reservoir panel, two tape strips and a red sphere pushpin on the map, a nail dot on each nav tab, a rubber stamp on the turn ticket",
+          "The top-left tape strip on the map covers the first letter of the 'Croquis de las acequias' heading",
+          "The three gate cards on the right are one component repeated, each with the same wood-grain square, the same two grey bars and the same button with a white dot; the gate reads as a drawer front",
+          "The reservoir gauge is a glossy CSS test tube with a single white highlight stripe and flat horizontal bands for water",
+          "62 % and 3.10 m appear twice side by side, in the left panel and again under the reservoir on the map, with two different drawings of the same water",
+          "Parcel owner and crop lines inside the coloured map boxes are too small to read, especially in the four middle boxes",
+          "The 'C2 · 50 %' label sits on top of the El Nopalito parcel box",
+          "An 'ASÍ SE OPERA' instruction bar below the map explains how to use the interface",
+          "Blank band in the left panel between the 'SIGUE T-015' row and the red handwritten note",
+          "Peeling-paint photo texture behind flat vector panels, with no shared light direction between the background and the objects on it"
+        ],
+        "B": [
+          "Hard offset drop shadow on 'LIBRO DE AGUAS' and again on '62%', red on some words and teal on others",
+          "Title leading is so tight that the shadow of each line runs into the line below",
+          "The 0 to 5 m scale box at top right is a black bar with numbers and no water level marked on it, so it reads as an unfinished component",
+          "A pale vertical stripe down the middle of the map card imitates a book fold on something that is otherwise a flat bordered box",
+          "The three gate cards under the map are identical boxes with a radio-button style dot, and the three receipts on the left repeat the same pattern",
+          "Parcel owner and crop lines inside the map boxes are too small to read",
+          "The 'C2 · 50 %' label sits on top of the El Nopalito parcel box",
+          "62 % and 3.10 m are printed large in the header and again on the map directly below",
+          "Three things compete to be the focal point: the giant title, the giant 62% and the giant T-014",
+          "The red handwritten note floats alone at bottom left, and the left column ends at a different height from the gate cards on the right"
+        ],
+        "C": [
+          "The pencil at the left edge is a plain yellow striped bar with no tip or eraser, cut off by the frame",
+          "Marisol Terán's signature is a regular sine wave",
+          "The three gate rows use phone-style toggle switches labelled 'sí' and 'NO' on a paper ledger page",
+          "Ruled lines on the left page run at a fixed spacing unrelated to the text and cut across rows; the right page has none",
+          "The 'MÓDULO LA CEJA' stamp repeats the running header just above it and is squeezed beside the title",
+          "Handwritten note on the left page wraps to leave 'llueve.' alone on the second line",
+          "Nav tabs are flat rounded buttons laid over the bottom of the book, with the red ribbon poking out under tab 5 as a detached triangle",
+          "Three identical receipt cards in an even row at the foot of the right page",
+          "Map labels and parcel details are pale and too small to read, so the drawing is weaker than the book around it",
+          "Initials-in-a-circle 'MT' avatar, an app component inside the ledger",
+          "Dark wood backdrop is a uniform generic texture, with the 'demo' line floating on it at bottom right"
+        ]
+      }
+    }
+  ],
+  "evidence": {},
+  "approval": {
+    "comp": "a",
+    "sha256": "d0d0df202da47e1c1b471713560980de9c3d998724f4c17ebf97959ad4dd8aed",
+    "by": "jury",
+    "quote": ""
+  }
+}

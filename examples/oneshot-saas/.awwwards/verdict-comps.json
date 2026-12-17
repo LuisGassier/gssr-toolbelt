@@ -1,0 +1,45 @@
+{
+  "ranking": ["B", "A", "C"],
+  "tells": {
+    "A": [
+      "The headline has a tilted highlighter slab behind it twice (lime under 'Tu radio', pink under 'cuadro chico'), and the lime one stops short of the word shapes and reads as a placed rectangle",
+      "Scrapbook props are stacked as decoration: punch holes, red margin line, two tape strips, rubber-stamp boxes, handwritten notes and hand-drawn arrows all in one viewport",
+      "Two handwritten annotation-plus-arrow pairs do the same job ('sin tarjeta, 15 días' beside 'Ver planes' and '¡la de las 06:00 ya salió al aire!' under the sheet)",
+      "The three curved strokes at the right of the 06:00 row cross the card border and the sponsor column and look like stray marks, not a broadcast signal",
+      "The tape strip at top right and the schedule sheet crowd into the 'Pedir prueba' button, so the header and focal object collide",
+      "The focal image is a tilted table of nine identical rows (colour time block, title, script subtitle, sponsor column) with flat fills and one soft shadow, with little material or depth",
+      "The two-cell stat strip under the buttons ('1 cabina o 6 estaciones' / 'Del lunes al informe') is a stock hero filler and ends above a large empty lower-left area",
+      "The 'DEMO DATOS DE MUESTRA' stamp sits in the navigation at the same visual weight as a button"
+    ],
+    "B": [
+      "White glare blobs and streaks are pasted over the poster: an oval across the top right near 'DE MUESTRA', a vertical bar through the 'T' of 'Tu', ovals along the bottom edge. They read as CSS overlays, not paper or paste",
+      "The gloss gradient washes out the 'Cuadro Chico' wordmark, leaving it grey and soft compared with the rest of the type",
+      "The page curl at the bottom right is a hard-edged grey square with a radial gradient and a cream triangle, visibly fake",
+      "The antenna is flat clip art: a stroked lattice tower, concentric arcs, and two trapezoids of dot pattern that do not connect to anything",
+      "The same translucent beige tape strip is reused on the poster corner and the small 06:00 card, and a thin line stands in for it on the pink card corner",
+      "The same offset drop-shadow lettering is repeated on 'AL AIRE', '12' and 'menciones al mes'",
+      "The brick wall is a uniform, repeating backdrop lit unlike the paper; the sheets sit on it with generic box shadows",
+      "The numbered 01/02/03 list with hairline rules is a landing-page feature template dropped inside the poster",
+      "The pink card says '12 menciones al mes' but also 'lunes a viernes, 06:40 y 07:40', which would be about 40 a month; the sample copy does not add up",
+      "There is no navigation and no clear button; 'cuadrochico.mx · demo' is the nearest thing to an action, so it reads as a poster mockup more than a site"
+    ],
+    "C": [
+      "Ghost white lettering is printed across the dial at the 06, 12, 18 and 00 positions, breaking the hour numerals: it looks like a rendering bug",
+      "Programme names are cut off with ellipses ('El Boletín de la Esc…', 'Salud en la Comun…', 'herbol…')",
+      "Strips run off the frame: 'Recreo Musical' off the top, 'Palabra de M…' and 'Deportes del Pue…' off the right, 'Cierre y Mañana' off the bottom",
+      "The 21:00 strip lies on top of the dial and covers the coloured ring and hour marks",
+      "The radial strips are rotated so their text reads sideways or near vertical, and their positions do not clearly line up with their hours on the ring",
+      "The 'paint' segments are flat vector arcs with an identical white highlight line and identical lollipop-shaped drips",
+      "'06:00 · AL AIRE' is stated twice (the floating pink tag and the pill inside the dial), plus again in the handwritten note",
+      "The wood is a flat repeating texture and the torn paper panel and identical screw heads look like stickers placed on it",
+      "Two loose captions at bottom left and centre ('PINTADO EN LA CABINA, NO EN EXCEL', 'la tira de las 06:00 ya está al aire') float on the wood with no anchor to the layout"
+    ]
+  },
+  "context_seen": [
+    "The session context included the user's account email address (not reproduced here)",
+    "The working directory path (…/opencode/jury-comps-1) and the local home directory name in the memory path were visible",
+    "Session setup carried a commit attribution line naming a Claude model, and tool and skill listings; none of it says who made the screenshots",
+    "All three images show the same brand, 'Cuadro Chico', with demo/sample-data labels; no designer or studio credit is visible in them",
+    "None of this context was used to rank"
+  ]
+}
