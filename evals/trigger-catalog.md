@@ -38,6 +38,10 @@ Creative director and orchestrator for building or redesigning Awwwards-level we
 
 Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters, and data displays with bold original interaction models that keep the job-to-be-done and accessibility. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive, or Awwwards-level without breaking usability.
 
+## awwwards-visuals
+
+Image-first visual direction pipeline for Awwwards-level websites: lock a Direction Lock and reusable Style Anchor, plan a section pack (one horizontal style frame per section, 6–8 frames) with a falsifiable Composition Variety Check, write copy-paste section prompts, review every render at 50% legibility, regenerate failed frames fresh (never crop), and extract layout, type, palette, objects and motion into design.md or code. Use when asked for style frames, mockups, visual direction, creative concepts or image-first comps; one-frame-per-section or visual section packs; prompt packs for section visuals; an art-direction review or re-generating inconsistent comps; an image-first or image-to-code handoff; or static HTML/CSS style frames when image generation is unavailable.
+
 ## awwwards-webgl
 
 Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: shader hero backgrounds, image/video displacement and reveals, curved galleries, scroll-driven 3D scenes, kinetic 3D type, fluid/ink, GPU particles, glass/chrome material accents, shader transitions and post-processing — with strict performance budgets, lazy loading, static fallbacks, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, or when WebGL is meant to be the signature moment of a site.

@@ -25,12 +25,13 @@ with YAML frontmatter and optional `references/`, `scripts/`, and `evals/`.
 
 ## Craft and design
 
-- awwwards-taste — creative director for Awwwards-level websites: directions, style atlas, tokens, beat sheet, quality gates.
-- awwwards-ux — reinvent interaction models: forms, pricing, booking, navigation, data displays beyond restyled inputs/cards.
-- awwwards-motion — award-level scrollytelling, choreography, reveals, transitions, cleanup, reduced motion and performance.
-- awwwards-webgl — art-directed Three.js / R3F / GLSL scenes with budgets, lazy loading, fallbacks and accessibility.
-- awwwards-components — generate original React Bits / 21st.dev / Awwwards-style components, specs, vanilla recipes and registry guidance.
-- awwwards-audit — jury-grade critique, evidence-based scoring, prioritized plan, optional fixes and static scanner.
+- awwwards-taste — creative director for Awwwards-level websites: directions, world-building, mandatory design.md before code, persistent system.md/tokens.json with computed-contrast preview, beat sheet, quality gates.
+- awwwards-visuals — image-first visual direction: Direction Lock + Style Anchor, one style frame per section (section packs), Composition Variety Check, regenerate fresh, 50%-legibility review, 5-axis image-to-code, static HTML/CSS frame fallback, visual_pack.py validator/contact sheets.
+- awwwards-ux — reinvent interaction models: forms, pricing, booking, navigation, data displays; chrome UX contracts, state workbench, adversarial stress, one-axis variants.
+- awwwards-motion — award-level scrollytelling, scroll cinema (frame sequences/camera rails/rotary), continuous life, house motion defaults, 0.1× slow-motion QA, cleanup, reduced motion and performance.
+- awwwards-webgl — art-directed Three.js / R3F / GLSL multi-act worlds, asset-first cut-outs/hardware/GLB pipelines, deterministic film-frame capture/encode scripts, runtime hygiene, adaptive tiers and fallbacks.
+- awwwards-components — original React Bits / 21st.dev / Awwwards-style components, world-object chrome (masthead/menu/footer/CTA/forms/tabs), semantic tokens, specs, vanilla recipes and registry guidance.
+- awwwards-audit — jury-grade critique with Frontier calibration, chrome/dynamic-life/scroll-cinema audits, executable Playwright+axe/overflow/payload/contact-sheet scripts, "What is NOT slop" exemptions, diff-scoped repair-never-redesign fixes and static scanner.
 - anti-ai-slop — remove generic, templated, AI-looking output.
 - clear-writing — docs, errors, PRs, and microcopy that are specific and useful.
 - pr-craft — reviewable, reversible commits and pull requests.

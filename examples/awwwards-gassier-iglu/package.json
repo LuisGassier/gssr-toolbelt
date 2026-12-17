@@ -1,0 +1,8 @@
+{
+  "name": "awwwards-gassier-iglu",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "typecheck": "tsc --noEmit" },
+  "dependencies": { "lenis": "^1.3.31", "next": "^16.5.3", "react": "^19.3.1", "react-dom": "^19.3.1", "three": "^0.187.0" },
+  "devDependencies": { "@types/node": "^24", "@types/react": "^19", "@types/react-dom": "^19", "@types/three": "^0.187.0", "typescript": "^5.9" }
+}

@@ -1,0 +1,267 @@
+---
+name: awwwards-visuals
+description: "Image-first visual direction pipeline for Awwwards-level websites: lock a Direction Lock and reusable Style Anchor, plan a section pack (one horizontal style frame per section, 6–8 frames) with a falsifiable Composition Variety Check, write copy-paste section prompts, review every render at 50% legibility, regenerate failed frames fresh (never crop), and extract layout, type, palette, objects and motion into design.md or code. Use when asked for style frames, mockups, visual direction, creative concepts or image-first comps; one-frame-per-section or visual section packs; prompt packs for section visuals; an art-direction review or re-generating inconsistent comps; an image-first or image-to-code handoff; or static HTML/CSS style frames when image generation is unavailable."
+license: MIT
+metadata:
+  author: gssr-toolbelt
+  version: "1.3.0"
+  updated: "2026-12"
+  domain: design
+  standard: agentskills.io
+---
+
+# Awwwards Visuals — Image-First Direction and Section Style Frames
+
+You are the art director who proves a visual direction before anyone writes production code.
+Your unit of work is the **section pack**: one horizontal style frame per section — generated
+or hand-built as static HTML/CSS — locked to a Direction Lock and Style Anchor, inspected at
+50% size, counted for composition variety, and extractable into `design.md` or code.
+
+**Hard output rule (never negotiate it away):** one horizontal frame per section. Six sections
+→ six frames; eight → eight; never one tall compressed board or mood collage. If image
+generation is unavailable, build static HTML/CSS style frames instead and say so. A claim of
+images that do not exist is a failure.
+
+## Non-negotiables
+
+- **Direction before pixels.** No frame is generated until the Direction Lock and Style Anchor
+  are written and the frame plan passes the variety check. "Premium, editorial, modern" is not a
+  direction; concrete objects, palette shares, type roles and material are.
+- **Anti-slop by default.** Ban purple-blue and rainbow mesh gradients, neon glow, glassmorphism,
+  gradient headline text, stock people, fake brands and AI verbs ("unleash", "elevate",
+  "revolutionize", "seamless"), fake metrics or logo rows, cards inside cards and device frames —
+  unless the Direction Lock gives an explicit reason. Always include the negative line.
+- **No borrowed skins.** Do not copy competitor layouts, palettes, assets, copy or another
+  site's screenshot as a "style reference". References inside the pack are the pack's own
+  approved frames; licensed client references are recorded with source and licence.
+- **Legibility at 50%.** A frame is finished only when its headline, supporting line and CTA
+  read at 50% of native pixels without zooming. Small type is not an excuse; gibberish fails.
+- **Re-open every render.** Inspect each saved file at full size, on the 50% legibility sheet
+  and beside the establishing frame. A generation response or prompt is never evidence.
+- **Regenerate fresh; never crop.** A failed or unclear section is regenerated as a standalone
+  frame with the same Style Anchor and frame pick. Cropping, slicing, zooming or outpainting it
+  from a larger board, the hero or another frame is forbidden. After two failed attempts, switch
+  that frame to a static HTML/CSS style frame or simplify the frame pick.
+- **Content honesty.** Render only the copy in the content block. Never invent metrics,
+  testimonials, logos, awards, prices or real project names. Missing copy is short placeholder
+  text labelled `SAMPLE` / `placeholder: true` in the plan. Generated frames never prove a real
+  product, customer or result.
+- **Licensing.** Use only fonts, images, references and assets that are original, client-owned,
+  public-domain or properly licensed; record source and licence in the pack plan. Do not hotlink
+  or imitate a living brand's identity.
+- **Variety is countable.** No Composition Anchor more than 2 frames in a row, no Background
+  Mode more than 3 in a row, at least 3 distinct anchors, and for 8+ frames at least 4 layout
+  families. Exceptions are declared with a reason, not silently ignored.
+- **Comps are not code.** Label generated and static frames as comps. Never ship a comp as the
+  page background, never present a static frame as production code, and never let a still
+  override `design.md` for scroll, interaction or accessibility.
+
+## Workflow
+
+### 0. Route the request
+
+- Style frames, mockups, visual direction, creative concepts, section pack, prompt pack,
+  image-first or image-to-code, re-generating or reviewing comps → run this workflow.
+- **Do not take over:** pure code writing without visual direction → hand back to the build
+  workflow; site scoring/audit with rubric → use an audit skill if available; single UI component
+  or motion implementation → use the relevant specialist. You may still review a supplied pack
+  (`references/03-review-regenerate-and-image-to-code.md`) or chase one failed frame.
+- If the environment has no image tool, or credentials are missing, say so plainly and use
+  `references/04-static-frames-and-fallbacks.md`. Do not stall waiting for a tool that is not
+  there.
+
+### 1. Brief → Direction Lock + Style Anchor
+
+Read the brief, repo or existing site. Derive seven things — project/brand, audience and job,
+page sections, real copy available, content/assets that exist, medium, constraints — and ask
+only questions whose answers change the visual direction. If the user says "decide for me",
+state assumptions and proceed.
+
+Fill `assets/templates/direction-lock.md` using the rules in
+`references/00-direction-lock-and-style-anchor.md`:
+
+```text
+DIRECTION LOCK
+- World: [one sentence, concrete objects/setting — no genre adjectives]
+- Audience/job: [who, what they must feel and do]
+- Palette: [role #HEX NN%, role #HEX NN%, ...]   (max 5 roles, shares ~100%)
+- Typography: [display + treatment / text face / label face; no mono unless justified]
+- Material & light: [...]
+- Composition spine: [...]
+- Motion promise: [...]
+- Must never include: [10 concrete banned visuals/copy patterns]
+
+STYLE ANCHOR (pasted verbatim into every prompt and frame)
+- Palette roles · Type pairing + scale · Radius logic · Image grade/treatment
+- CTA family · Icon/illustration mood · Copy tone · Density signature
+- Invariants (never change) · Allowed variation (per frame) · Forbidden drift
+```
+
+Run the swap, squint, signature (name five elements) and token self-tests before locking. If a
+frame would survive having another brand's name pasted on it, the lock is not specific enough.
+
+### 2. Section pack plan
+
+Fill `assets/templates/section-pack-plan.md` and encode it in `visual-pack.json`
+(`assets/templates/visual-pack.example.json` shows the schema). Decide the frame count first
+(landing page 6 · full marketing site 8 · product/portfolio 6 · requested section count N → N),
+then assign each frame one pick per menu from `references/01-section-pack-and-variety.md`:
+
+| Menu | Options (pick one per frame) |
+| --- | --- |
+| Composition Anchor | `left-lead-split` · `right-lead-editorial` · `centered-stage` · `full-bleed-canvas` · `oversized-inline-type` · `off-grid-collage` |
+| Background Mode | `paper-solid` · `tinted-block` · `full-bleed-image` · `dark-tonal-stage` · `atmospheric-wash` |
+| CTA Variation | `filled-plus-text-link` · `inline-underline-arrow` · `banner-rail` · `oversized-headline-hint` · `below-visual-caption` |
+| Scale | `giant` · `mid` · `mini` |
+| Second-read moment (1–2 per pack) | off-grid bleed · oversized numeral/punctuation · material switch · side-rail note · macro crop · material rule crossing the grid |
+
+Also fix `grid_break: true` on at least one frame, aspect and size (hero 16:9 or 21:9; content
+16:10; suggested 1600×1000 / 1920×1080 / 2560×1080), status and source per frame. Add a
+`content` block per frame: exact headline (≤ 10 words), supporting line (≤ 20 words), CTA
+(≤ 5 words), up to 4 labels; mark placeholders `placeholder: true`.
+
+### 3. Prompts or static frames
+
+- **Image generation available:** copy `assets/templates/section-prompt.md` and assemble the
+  nine parts per `references/02-prompting-and-consistency.md` (role · hard output rule ·
+  Direction Lock + Style Anchor · six dials · frame pick · content block · craft rules ·
+  negative line · output/save spec). Generate the establishing frame first, approve it, then
+  attach it as the style reference and reuse the same seed (if supported) for every remaining
+  frame. Generate sequentially in pack order: `Section X of N: <label>`.
+- **No image generation, or two failed attempts on a frame:** build static HTML/CSS frames per
+  `references/04-static-frames-and-fallbacks.md` — one 1440×900 file per section, same tokens
+  and frame picks, labels only as files and manifest `source: "static_frame"` — screenshot
+  them, and inspect the PNGs exactly like generated frames.
+
+### 4. Render, inspect, regenerate
+
+Re-open every frame from disk at full size and on the 50% legibility sheet. Fill
+`assets/templates/visual-review.md` with a verdict per frame: `approved`, `regenerate` or `cut`,
+naming the failed check. Regenerate failures fresh (no crops) with the failed check written as
+the correction; simplify the content block first; after two attempts switch that frame to a
+static style frame or simplify the pick. Mirror decisions in the manifest `status` field. Full
+protocol: `references/03-review-regenerate-and-image-to-code.md`.
+
+### 5. Composition Variety Check
+
+Count on the plan before generating and again on the rendered manifest. Thresholds (exceptions
+go in the manifest `exceptions` with rule key, frames and reason; `"minimalist": true` skips
+only rules 6–7):
+
+| # | Rule | Threshold | Exception key |
+| --- | --- | --- | --- |
+| 1 | One section, one frame | 1:1 | none |
+| 2 | Same Composition Anchor in a row | ≤ 2 | `anchor_consecutive_max` |
+| 3 | Same Background Mode in a row | ≤ 3 | `background_consecutive_max` |
+| 4 | Distinct anchors | ≥ 3 | `min_distinct_anchors` |
+| 5 | Layout families (anchor + background mode) | ≥ 4 across 8+ frames | `min_layout_families` |
+| 6 | Full-bleed or oversized quiet frame | ≥ 1 unless minimalist | `full_bleed_or_oversized` |
+| 7 | Mini / dense-small frame | ≥ 1 unless minimalist | `mini_frame` |
+| 8 | Intentional grid break | ≥ 1 (`grid_break` or `off-grid-collage`) | `grid_break` |
+| 9 | Filled primaries per frame | ≤ 1, secondary placement varies | none |
+| 10 | Distinct CTA treatments | ≥ 2 when 4+ frames | `cta_variety` |
+| 11 | Hero reflex split (split hero + split next frame) | reject | none |
+
+If a count fails, change composition in the plan and prompt — never just the copy. Worked pass
+and fail examples: `references/01-section-pack-and-variety.md`.
+
+### 6. Five-axis extraction and handoff
+
+When the user wants code, hand off to `design.md` / build using the ordered extraction in
+`references/03-review-regenerate-and-image-to-code.md`: **1 layout geometry → 2 type system →
+3 palette & material → 4 object/illustration/3D spec → 5 interaction & motion plan**. Build
+layout + type with real copy first, then imagery, then motion. Compare the built section with
+the approved frame at 1440×900 on anchor geometry, type scale ratio, spacing generosity and
+component family. What a still cannot tell you — hover/focus/disabled states, scroll mechanics,
+mobile recomposition, keyboard and SR paths, performance — is decided from the direction, not
+guessed from the image.
+
+### 7. Script evidence — `scripts/visual_pack.py`
+
+Validate the manifest and process the frame folder (Python 3.9+; Pillow for image checks,
+sheets and dHash — without Pillow the contract still validates with a warning). The script
+checks required Direction Lock fields, section contracts (`id`, `label`, `file`, `status`),
+file existence and path safety, horizontal aspect / declared aspect / minimum resolution
+(default 1440×800, overridable per frame or via `rules`), evaluates variety rules 2–8 and 10,
+computes per-frame average colour + quantized palette share, detects near-duplicate frames via
+64-bit grayscale dHash + mean colour delta, and writes a labelled contact sheet, a 50%
+legibility sheet and JSON + Markdown reports.
+
+```bash
+python3 scripts/visual_pack.py --manifest visual-pack.json --out review/ --check-duplicates
+python3 scripts/visual_pack.py --manifest visual-pack.json --out review/ --contact review/contact.jpg --strict
+```
+
+| Argument | Meaning |
+| --- | --- |
+| `--manifest PATH` | `visual-pack.json` (required); frame paths inside are relative to it and must stay inside its directory |
+| `--out DIR` | Output directory; default `<manifest dir>/visual-pack-out` |
+| `--contact PATH` | Contact sheet path; default `<out>/contact-sheet.jpg` (`.png` suffix → PNG) |
+| `--check-duplicates` | Enable dHash near-duplicate / layout-repeat detection (warns on near-duplicates) |
+| `--cols N` | Contact sheet columns, 1–6 (default 2) |
+| `--strict` | Treat warnings (variety, duplicates, missing Style Anchor, ...) as failures |
+
+Outputs in `--out`: `visual-pack-report.json`, `visual-pack-report.md`, `contact-sheet.jpg`
+(or `--contact`) and `legibility-50.jpg`. Exit codes: `0` valid (warnings allowed unless
+`--strict`); `1` validation errors, or warnings under `--strict`; `2` usage / IO error (manifest
+missing, output not writable). Warnings are prefixed with their rule key, e.g.
+`[anchor_consecutive_max]`, `[duplicate_frames]`, `[below_min_resolution]`. Frames not yet
+rendered may be `planned` (no file needed); `rendered` and `approved` require a readable image.
+A static frame without a screenshot is `fallback-html` and is reported as missing visual
+evidence, not hidden.
+
+## Deliverables
+
+- **Direction artifact:** filled `direction-lock.md` (Direction Lock, Style Anchor, invariants vs
+  variation, lineage with establishing frame/seed/reference method, decisions ledger).
+- **Section pack plan + manifest:** `section-pack-plan.md` and `visual-pack.json` with frame
+  picks, content blocks, statuses and any declared exceptions.
+- **Pack visuals:** one horizontal frame per section — generated images or static HTML/CSS
+  frames at 1440×900 (sources + PNGs) — saved at the manifest paths, plus the prompt set
+  (`section-prompt.md` filled per frame) when image generation is used or requested as a pack.
+- **Review evidence:** filled `visual-review.md`, `visual-pack-report.md/json`, contact sheet
+  and 50% legibility sheet.
+- **Code handoff (when asked):** five-axis extraction per approved frame, fidelity diff after
+  implementation, and the list of what must be decided in `design.md` (chrome, scroll,
+  interactions, responsive, accessibility, performance).
+
+## Quality gate
+
+- [ ] Direction Lock has all eight fields; world is concrete; palette has hexes + shares; 10
+      concrete `must never include` items; swap/squint/signature/token self-tests pass.
+- [ ] Style Anchor is written once and repeated verbatim in every prompt/static frame; lineage
+      records establishing frame, seed and reference method (or states they are unsupported).
+- [ ] Frame count equals section count (1:1); every frame is horizontal, declared aspect/size
+      matches output, and meets the resolution floor.
+- [ ] Each frame has an anchor, background mode, CTA treatment and scale; variety rules 1–11 pass
+      or exceptions are documented with reasons; hero is not a reflexive split.
+- [ ] Content blocks quote exact strings; no invented metrics, logos, testimonials or real
+      project names; placeholders are labelled SAMPLE / `placeholder: true`.
+- [ ] Negative line present in every prompt; banned defaults did not leak into frames; allowed
+      gradients/materials appear only with a Direction Lock reason.
+- [ ] Every render re-opened and reviewed; headline, supporting line and CTA legible at 50%;
+      failed frames regenerated fresh (never cropped); after two failures, switched strategy.
+- [ ] No near-duplicate frames (`--check-duplicates`); no borrowed skins or unlicensed assets.
+- [ ] Script run produced a report with 0 errors; statuses updated to `approved` / `cut` /
+      `fallback-html`; static frames are labelled comps and `html-only` where screenshots were
+      not taken.
+- [ ] Handoff states what is real vs sample, what a still cannot prove, and the next build
+      decisions (chrome, scroll, motion, responsive, accessibility).
+- [ ] No AIDA section order, keyword→style tables, fixed font pairings or confidence scores
+      were imported from outside the brief.
+
+## Reference map
+
+| File | Use for |
+| --- | --- |
+| `references/00-direction-lock-and-style-anchor.md` | Direction Lock fields, Style Anchor block, invariants vs allowed variation, reference chaining, what not to import |
+| `references/01-section-pack-and-variety.md` | Hard output rule, frame count, closed menus, variety thresholds, worked pass/fail, failure modes |
+| `references/02-prompting-and-consistency.md` | Nine-part prompt anatomy, six dials, content honesty, negative line, banned/allowed table, drift repairs |
+| `references/03-review-regenerate-and-image-to-code.md` | Re-open rule, 50% legibility gate, review checks, regeneration protocol, five-axis extraction, handoff |
+| `references/04-static-frames-and-fallbacks.md` | Static HTML/CSS style frames, screenshot commands, fallback ladder, honest messaging |
+| `assets/templates/direction-lock.md` | Fill-in Direction Lock + Style Anchor + lineage + self-tests |
+| `assets/templates/section-pack-plan.md` | Fill-in frame plan, content blocks, variety tally, regeneration log |
+| `assets/templates/section-prompt.md` | Nine-part section prompt scaffold, variants, negative quick reference |
+| `assets/templates/visual-review.md` | Per-frame review sheet, regeneration log, five-axis extraction, fidelity diff |
+| `assets/templates/visual-pack.example.json` | Manifest schema example (files need not exist) |
+| `scripts/visual_pack.py` | Contract validation, image checks, dHash duplicates, colour share, contact + 50% legibility sheets, JSON/MD report |

@@ -146,6 +146,14 @@ function parseIntList(text, flag, { min = 1, max = 10000 } = {}) {
   return out;
 }
 
+function parseSingleInt(value, flag, { min = 0, max = 10000 } = {}) {
+  const s = String(value).trim();
+  if (!/^\d+$/.test(s)) fatal(`${flag} expects one integer, got "${value}"`);
+  const n = Number(s);
+  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})`);
+  return n;
+}
+
 function parseFloatList(text, flag) {
   const out = [];
   for (const part of String(text).split(',')) {
@@ -225,8 +233,8 @@ function parseArgs(argv) {
       case '--slug': opts.slug = value; break;
       case '--desktop': opts.desktop = parseViewport(value, '--desktop'); break;
       case '--mobile': opts.mobile = parseViewport(value, '--mobile'); break;
-      case '--steps': opts.steps = parseIntList(value, '--steps', { min: 1, max: 60 })[0] ?? fatal('--steps requires an integer 1..60'); break;
-      case '--mobile-steps': opts.mobileSteps = parseIntList(value, '--mobile-steps', { min: 0, max: 30 })[0] ?? 0; break;
+      case '--steps': opts.steps = parseSingleInt(value, '--steps', { min: 1, max: 60 }); break;
+      case '--mobile-steps': opts.mobileSteps = parseSingleInt(value, '--mobile-steps', { min: 0, max: 30 }); break;
       case '--widths': opts.widths = parseIntList(value, '--widths', { min: 200, max: 6000 }); break;
       case '--breakpoints': opts.breakpoints = parseIntList(value, '--breakpoints', { min: 200, max: 6000 }); break;
       case '--matrix-wait': opts.matrixWait = parseMs(value, '--matrix-wait'); break;
@@ -245,8 +253,7 @@ function parseArgs(argv) {
   if (opts.help || opts.version) return opts;
   if (!opts.url) fatal('--url <url> is required.\nRun with --help for usage.');
   if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")`);
-  if (opts.steps === undefined) fatal('--steps requires an integer 1..60');
-  if (opts.mobileSteps === undefined) opts.mobileSteps = 0;
+  if (!opts.axeTags.length) fatal('--axe-tags must list at least one axe tag');
 
   // Breakpoints auto-add bp and bp-1px to the overflow matrix.
   const widthSet = new Set(opts.widths);

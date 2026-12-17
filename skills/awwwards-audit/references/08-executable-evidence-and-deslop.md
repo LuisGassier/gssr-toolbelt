@@ -31,8 +31,8 @@ verified** — never fabricate results.
   abort) fallback state.
 
 The script does **not** know product-specific interactions (menu, tabs, forms, dials). Those
-remain manual checks listed in `audit-report.md` / handoff — mark each `Fixed`, `Left for you`
-or `Fixed, not verified` after you actually run it.
+remain manual checks listed in `audit-report.md` / handoff — mark each **`Fixed / Left for you / Fixed, not verified`**
+(or `Fixed` / `Left for you` / `Fixed, not verified` individually) after you actually run it.
 
 ## 2. Evidence discipline (from viewport-audit practice)
 

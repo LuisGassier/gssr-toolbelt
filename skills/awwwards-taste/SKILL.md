@@ -276,6 +276,9 @@ stated in the direction card with a ratio and a reason — not accidental collag
 - **`design.md`:** the filled, cold-read-passed build contract written before production code —
   world, tokens, chrome table, act/scroll map, 3D/dynamic-life map, copy, a11y, budgets, kill
   list — kept current when the direction evolves.
+- **Persistent system & computed tokens (v1.3):** `system.md` (decision ledger, page overrides,
+  exemptions) + `tokens.json` compiled via `scripts/tokens_preview.py` to `tokens.css`,
+  zero-JS `preview.html` and `tokens-report.json`; contrast is computed, never claimed.
 - **Beat sheet:** beats, content, layout, UX/motion/WebGL roles, signature moments, mobile and
   reduced-motion notes.
 - **Build:** code + tokens + content + assets; custom interaction specs; motion/3D

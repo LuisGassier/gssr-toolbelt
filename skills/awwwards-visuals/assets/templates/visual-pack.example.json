@@ -1,0 +1,202 @@
+{
+  "schema": "awwwards-visuals/pack@1",
+  "title": "Kestrel Bindery — section pack (schema example)",
+  "notes": "Reference schema only. Image files do not exist; statuses show the lifecycle. Validate with scripts/visual_pack.py.",
+  "minimalist": false,
+  "direction_lock": {
+    "world": "A bindery workbench at 9am: linen thread, bone folder, marbled endpapers and brass type on uncoated stock.",
+    "audience_job": "Designers and collectors booking seasonal editions and workshops; feel the weight of hand work and find the next drop at a glance.",
+    "palette": [
+      {"hex": "#EFE6D6", "role": "paper", "share": 54},
+      {"hex": "#1A1714", "role": "ink", "share": 24},
+      {"hex": "#8C2F24", "role": "oxblood", "share": 11},
+      {"hex": "#1F4E5F", "role": "thread", "share": 7},
+      {"hex": "#C49A4A", "role": "brass", "share": 4}
+    ],
+    "typography": "Condensed wood-type capitals for display; transitional serif for reading text; letterspaced small caps for labels; no mono.",
+    "material_light": "Uncoated paper with fibre grain, blind embossing, low raking brass light; flat print, no gloss.",
+    "composition_spine": "Asymmetric 62/38 split with a wide outer margin and one visible stitch rule crossing the grid.",
+    "motion_promise": "Pages settle under weight and thread pulls taut.",
+    "must_never": [
+      "glass panels",
+      "neon or glow effects",
+      "purple-blue gradients",
+      "glossy 3D blobs",
+      "pill buttons",
+      "stock hands",
+      "the word Elevate",
+      "fake edition counters",
+      "autoplaying carousels",
+      "device or browser frames"
+    ]
+  },
+  "style_anchor": {
+    "invariants": [
+      "palette roles and accent share",
+      "condensed wood-type display + transitional serif text + small caps labels",
+      "0px radius",
+      "ink/oxblood duotone on paper with visible fibre",
+      "ink-block label CTA with stitched edge"
+    ],
+    "allowed_variation": [
+      "composition anchor",
+      "background mode",
+      "CTA treatment within the family",
+      "scale and density",
+      "which objects or engravings appear",
+      "one second-read moment"
+    ],
+    "forbidden_drift": [
+      "new hues or gradients",
+      "extra typefaces",
+      "glassmorphism",
+      "rounded blobs",
+      "stock photography",
+      "HUD framing",
+      "borrowed logos"
+    ]
+  },
+  "lineage": {
+    "establishing_frame": "00-hero",
+    "reference_mode": "hero image attached as style reference on later frames",
+    "seed": 4173,
+    "tool": "example-image-model-v1"
+  },
+  "exceptions": [],
+  "sections": [
+    {
+      "id": "00-hero",
+      "label": "Hero",
+      "job": "hook",
+      "file": "frames/00-hero.png",
+      "status": "approved",
+      "source": "image",
+      "anchor": "oversized-inline-type",
+      "background_mode": "paper-solid",
+      "cta": "filled-plus-text-link",
+      "scale": "giant",
+      "grid_break": false,
+      "second_read": "stitch rule running through the headline",
+      "aspect": "21:9",
+      "size": "2560x1080",
+      "min_width": 1440,
+      "min_height": 800,
+      "placeholder": false,
+      "copy": {
+        "headline": "Bound by hand, signed by the maker",
+        "supporting": "Seasonal editions of twelve. Reserve the next drop.",
+        "cta": "Reserve edition 04"
+      }
+    },
+    {
+      "id": "01-editions",
+      "label": "Edition drop",
+      "job": "offer",
+      "file": "frames/01-editions.png",
+      "status": "approved",
+      "source": "image",
+      "anchor": "off-grid-collage",
+      "background_mode": "full-bleed-image",
+      "cta": "inline-underline-arrow",
+      "scale": "mid",
+      "grid_break": true,
+      "second_read": "oversized numeral 04 bleeding off the left edge",
+      "aspect": "16:10",
+      "size": "1600x1000",
+      "placeholder": false,
+      "copy": {
+        "headline": "Edition 04: Oxblood & Thread",
+        "supporting": "Coptic-bound, marbled endpapers, numbered and signed.",
+        "cta": "See the edition"
+      }
+    },
+    {
+      "id": "02-process",
+      "label": "Process",
+      "job": "story",
+      "file": "frames/02-process.png",
+      "status": "rendered",
+      "source": "image",
+      "anchor": "right-lead-editorial",
+      "background_mode": "paper-solid",
+      "cta": "inline-underline-arrow",
+      "scale": "mid",
+      "grid_break": false,
+      "second_read": "none",
+      "aspect": "16:10",
+      "size": "1600x1000",
+      "placeholder": false,
+      "copy": {
+        "headline": "Nine folds. One signature.",
+        "supporting": "Every copy passes through the same seven benches.",
+        "cta": "Read the process"
+      }
+    },
+    {
+      "id": "03-workshop",
+      "label": "Workshop booking",
+      "job": "action",
+      "file": "frames/03-workshop.png",
+      "status": "regenerate",
+      "source": "image",
+      "anchor": "centered-stage",
+      "background_mode": "dark-tonal-stage",
+      "cta": "banner-rail",
+      "scale": "giant",
+      "grid_break": false,
+      "second_read": "brass rule under the date",
+      "aspect": "16:10",
+      "size": "1600x1000",
+      "placeholder": false,
+      "copy": {
+        "headline": "Two days at the bench",
+        "supporting": "March session, six seats, all tools and paper included.",
+        "cta": "Book a seat"
+      }
+    },
+    {
+      "id": "04-proof",
+      "label": "Makers' notes",
+      "job": "proof",
+      "file": "frames/04-proof.png",
+      "status": "planned",
+      "source": "image",
+      "anchor": "left-lead-split",
+      "background_mode": "tinted-block",
+      "cta": "below-visual-caption",
+      "scale": "mini",
+      "grid_break": false,
+      "second_read": "narrow vertical side-rail note",
+      "aspect": "16:10",
+      "size": "1600x1000",
+      "placeholder": true,
+      "copy": {
+        "headline": "SAMPLE: note from the bench",
+        "supporting": "SAMPLE: replace with a real customer note and licence.",
+        "cta": "SAMPLE: read all notes"
+      }
+    },
+    {
+      "id": "05-footer",
+      "label": "Footer",
+      "job": "closing action",
+      "file": "frames/05-footer.png",
+      "status": "planned",
+      "source": "image",
+      "anchor": "oversized-inline-type",
+      "background_mode": "dark-tonal-stage",
+      "cta": "filled-plus-text-link",
+      "scale": "mid",
+      "grid_break": false,
+      "second_read": "colophon block in brass on ink",
+      "aspect": "16:10",
+      "size": "1600x1000",
+      "placeholder": false,
+      "copy": {
+        "headline": "Next drop: spring",
+        "supporting": "Waitlist opens first to workshop alumni.",
+        "cta": "Join the waitlist"
+      }
+    }
+  ]
+}

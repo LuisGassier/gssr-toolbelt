@@ -264,7 +264,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         try:
             with Image.open(p) as src:
-                src.seek(0) if getattr(src, "is_animated", False) else None
+                if getattr(src, "is_animated", False):
+                    src.seek(0)
                 rgb = flatten_rgb(src, bg)
         except (UnidentifiedImageError, OSError, ValueError) as exc:
             skipped.append((p.name, str(exc)))

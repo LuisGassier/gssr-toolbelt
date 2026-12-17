@@ -174,6 +174,8 @@ Reference files:
 - `references/04-report-templates.md` — report shapes per mode and scoring math examples.
 - `references/05-static-scanner.md` — scanner usage, detectors, severities, false-positive
   caveats, exit codes.
+- `scripts/README-QA-SCRIPTS.md` — usage, dependencies, outputs, exit codes and security notes
+  for `playwright_audit.js`, `contact_sheet.py`, `render_film_frames.js`, `encode_film_frames.py`.
 - `references/06-frontier-calibration.md` — why audits over-score, live-reference benchmark
   protocol, pattern-collage cap, dimension frontier tests, AI-slop tell checklist, rescored
   calibration case, Frontier gap reporting rule.
