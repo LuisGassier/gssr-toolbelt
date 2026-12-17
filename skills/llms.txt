@@ -25,6 +25,12 @@ with YAML frontmatter and optional `references/`, `scripts/`, and `evals/`.
 
 ## Craft and design
 
+- awwwards-taste — creative director for Awwwards-level websites: directions, style atlas, tokens, beat sheet, quality gates.
+- awwwards-ux — reinvent interaction models: forms, pricing, booking, navigation, data displays beyond restyled inputs/cards.
+- awwwards-motion — award-level scrollytelling, choreography, reveals, transitions, cleanup, reduced motion and performance.
+- awwwards-webgl — art-directed Three.js / R3F / GLSL scenes with budgets, lazy loading, fallbacks and accessibility.
+- awwwards-components — generate original React Bits / 21st.dev / Awwwards-style components, specs, vanilla recipes and registry guidance.
+- awwwards-audit — jury-grade critique, evidence-based scoring, prioritized plan, optional fixes and static scanner.
 - anti-ai-slop — remove generic, templated, AI-looking output.
 - clear-writing — docs, errors, PRs, and microcopy that are specific and useful.
 - pr-craft — reviewable, reversible commits and pull requests.

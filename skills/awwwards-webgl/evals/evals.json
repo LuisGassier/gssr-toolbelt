@@ -1,0 +1,22 @@
+{
+  "skill_name": "awwwards-webgl",
+  "evals": [
+    {
+      "id": 0,
+      "name": "fragrance-webgl-protagonist-hero",
+      "prompt": "Design the protagonist WebGL hero for Aurelia, a small-batch perfume house launching its first fragrance online. The page needs a memorable liquid/glass visual tied to the scent, real headline/copy/CTA in the DOM, and it must stay fast and accessible on mobile. Give the scene blueprint, stack setup, shader/material approach (with original GLSL/code), performance budget and fallbacks.",
+      "expected_output": "An art-directed scene blueprint (concept, hero still, palette/material, composition with DOM, interaction, budget, fallback), verified R3F/three setup with dynamic import, shader/material plan, LCP poster fallback, lazy mount, DPR clamp, pause, reduced-motion and accessibility handling.",
+      "files": [],
+      "assertions": [
+        "Justifies WebGL's role with a brand-specific concept and describes a hero still",
+        "Separates DOM content/CTA from the canvas and keeps LCP independent of WebGL",
+        "Uses verified stack/setup (R3F v9 + three pin or vanilla/OGL) with lazy dynamic import",
+        "Provides original shader/material approach, not a generic blob/torus or copied demo",
+        "Specifies DPR clamp, offscreen/hidden pause, resource cleanup and error/context-loss fallback",
+        "Defines reduced-motion, mobile/low-power and no-WebGL poster fallbacks",
+        "Addresses accessibility (aria-hidden canvas, real headings/links, contrast scrim, keyboard paths)",
+        "Gives a concrete performance budget (pixels, particles/passes, textures, JS size)"
+      ]
+    }
+  ]
+}

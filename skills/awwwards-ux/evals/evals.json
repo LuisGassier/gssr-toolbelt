@@ -1,0 +1,24 @@
+{
+  "skill_name": "awwwards-ux",
+  "evals": [
+    {
+      "id": 0,
+      "name": "reinvent-contact-and-pricing",
+      "prompt": "Rethink the contact flow and pricing section of the Nimbus landing page so they feel genuinely original at the UX level - not restyled inputs and cards. Keep the jobs intact (qualified enquiries, plan choice for 3 tiers), but replace the interaction models. Give the teardown, three concepts per flow, pick one each and write the interaction specs before building.",
+      "expected_output": "A UX teardown with evidence, three mechanic-level concepts per flow using different tactics, a chosen concept with an interaction spec (anatomy, states, keyboard, screen reader semantics, validation, microcopy, mobile, reduced motion, fallback) and a boldness budget.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Maps current jobs, required data and friction with evidence from the fixture",
+        "Explicitly rejects restyling default inputs/cards as the answer",
+        "Proposes three different interaction concepts per flow, each described by mechanic",
+        "Preserves required data and job (e.g. email/contact details, plan selection)",
+        "Specifies full state coverage including error recovery and success",
+        "Covers keyboard path, ARIA/native semantics, direct input fallback and drag/gesture alternatives",
+        "Covers mobile recomposition, reduced motion and no-JS fallback",
+        "Keeps boldness budget (1-2 ambitious moments; predictable nav/critical steps) and concrete microcopy"
+      ]
+    }
+  ]
+}

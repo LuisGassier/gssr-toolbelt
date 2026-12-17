@@ -1,0 +1,24 @@
+{
+  "skill_name": "awwwards-motion",
+  "evals": [
+    {
+      "id": 0,
+      "name": "signature-scroll-and-motion-score",
+      "prompt": "Give the Nimbus landing page a signature, award-level motion and scroll narrative without making it heavy or inaccessible. Write the motion score first (purpose, trigger/range, tokens, reduced-motion substitute), then implement or describe in detail the key patterns with React/Next + GSAP/Motion/Lenis and their cleanup.",
+      "expected_output": "A motion score for the page with 1-2 signature scroll beats, consistent duration/easing/stagger tokens, tool selection with versions/APIs, canonical Lenis+GSAP integration and cleanup, explicit reduced-motion and mobile/no-JS substitutions, performance rules and a QA checklist.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Starts from a motion score with purpose, trigger/range, values and reduced-motion substitute",
+        "Keeps at most 1-2 signature scroll moments and one focal motion per view",
+        "Chooses tools deliberately and avoids stacking Lenis with ScrollSmoother or duplicate rAF loops",
+        "Shows cleanup (useGSAP/gsap.context, Lenis destroy, observers/listeners/rAF) and SSR safe patterns",
+        "Specifies reduced-motion substitutions that keep content visible and usable",
+        "Animates transform/opacity/clip/mask (no layout properties) and pauses work offscreen/hidden",
+        "Addresses mobile degradation of pins/scrub and native scroll conventions",
+        "Includes verification steps (fast scroll, reverse, resize, keyboard, reduced motion, no-JS)"
+      ]
+    }
+  ]
+}

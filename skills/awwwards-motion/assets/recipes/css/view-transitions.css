@@ -1,0 +1,105 @@
+/* ==========================================================================
+   View Transitions — shared element morph & route direction (React 19.3 / Next 16.5)
+   Pair with shared-element-view-transition.tsx.
+   React 19.3 adds the View Transition Class name (e.g. "morph") to the transition's
+   pseudo-elements; target them with ::view-transition-*(.morph). No manual
+   document.startViewTransition calls.
+   ========================================================================== */
+
+/* Shared element morph: 400ms, subtle blur hides pixel interpolation at the midpoint. */
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: vt-morph-blur;
+}
+
+@keyframes vt-morph-blur {
+  0%, 100% { filter: blur(0); }
+  30% { filter: blur(3px); }
+}
+
+/* Optional: directional route slide using <Link transitionTypes={["nav-forward"]}> and
+   <ViewTransition enter={{ "nav-forward": "nav-forward", default: "none" }} ...>.
+   Exit is fast (150-180ms); enter arrives slightly later (delay 120ms) so old content
+   clears before new content is read. Offsets are small (40-60px): direction, not travel. */
+
+::view-transition-old(.nav-forward) {
+  --vt-x: -56px;
+  animation:
+    160ms ease-in both vt-fade reverse,
+    380ms cubic-bezier(0.65, 0, 0.35, 1) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --vt-x: 56px;
+  animation:
+    220ms ease-out 120ms both vt-fade,
+    420ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --vt-x: 56px;
+  animation:
+    160ms ease-in both vt-fade reverse,
+    380ms cubic-bezier(0.65, 0, 0.35, 1) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --vt-x: -56px;
+  animation:
+    220ms ease-out 120ms both vt-fade,
+    420ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+}
+
+@keyframes vt-fade {
+  from { opacity: 0; filter: blur(2px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes vt-slide {
+  from { translate: var(--vt-x) 0; }
+  to { translate: 0 0; }
+}
+
+/* Keep the site header anchored during route slides: give it view-transition-name: site-header;
+   then suppress its own animation and keep it above sliding content. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* Let pointer events pass through the transition overlay to the live page. Named
+   participants are still skipped by hit-testing while the transition runs, so avoid
+   naming rapidly clicked controls. */
+::view-transition { pointer-events: none; }
+
+/* Reduced motion: never automatic for View Transitions — disable movement and durations.
+   A zero-duration crossfade becomes an instant swap, matching the browser's no-VT default. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Cross-document (MPA) baseline — only for apps NOT using React's <ViewTransition>.
+   Both documents opt in; names match across pages.
+   @view-transition { navigation: auto; }
+   .hero-image { view-transition-name: hero; }
+   Supported: Chrome/Edge 126+, Safari 18.2+, Firefox 162+ (Dec 2026).
+   Caveats: same-origin only; needs render-blocking for key content (<link rel="expect">)
+   or the transition waits for your slowest resource; back/forward-cache restores skip it.
+   Same-document document.startViewTransition() is supported in Chrome/Edge 111+,
+   Safari 18+, Firefox 144+; types/view-transition-class need Chrome 125+/Safari 18.2+/
+   Firefox 147+ (secondary-source matrix — verify for your audience).
+*/
+
+/* Optional view-transition-name helper for elements that are NOT inside React
+   <ViewTransition> (e.g. a persistent header in a non-React app). */
+.vt-header { view-transition-name: site-header; }

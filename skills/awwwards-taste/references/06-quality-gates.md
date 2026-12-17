@@ -1,0 +1,131 @@
+# Quality Gates
+
+Run these gates before declaring a page, section, or redesign finished. A failed gate is a
+finding with a fix, not a note for later. Gates are ordered by what kills award-level work
+fastest.
+
+## Gate 1 — Concept and specificity ("would this fit ten other brands?")
+
+- [ ] Direction card exists and every section traces to it.
+- [ ] One-sentence thesis is specific enough that swapping the logo would break it.
+- [ ] At least one **signature moment** a visitor could describe to a friend.
+- [ ] At most 1–2 ambitious UX/motion/WebGL moments; the rest is disciplined support.
+- [ ] No template skeleton: centered hero + gradient + feature cards + logo cloud is gone or
+      transformed beyond recognition.
+- [ ] No generic claims, fake proof, lorem ipsum, or "placeholder" presented as final.
+- [ ] The content (headlines, labels, imagery) could only belong to this project.
+
+**Fix if failed:** return to `references/01-style-atlas.md` and the direction card. Change
+the concept/layout/type system, not the gradient colors.
+
+## Gate 2 — Visual craft
+
+- [ ] Typography follows `references/02-typography.md`: ≤ 3 families, one signature type move,
+      intentional line breaks on hero at 390px and 1440px, body measure ≤ 75ch.
+- [ ] Palette follows `references/03-color-and-surface.md`: ≤ 1 accent family + states, tokens
+      in use, contrast AA verified on real backgrounds.
+- [ ] One material story (paper, glass, metal, night, clay, raw, editorial) across sections.
+- [ ] Composition follows `references/04-composition-and-layout.md`: consistent margins/grid,
+      varied section archetypes, clear focal point per fold, no card-box soup.
+- [ ] No default blue/purple gradient, no rainbow gradient headings, no six identical cards,
+      no generic icon grid, no clip-art/emoji UI.
+- [ ] Imagery shares grade, crops, and art direction; no obvious stock cliché; formats sized
+      and optimized.
+- [ ] Micro-details present: hover/focus states, rules/labels/indexes, designed footer,
+      designed empty/loading/error states where relevant.
+- [ ] First viewport works at 1440×900 and 390×844 without horizontal scroll or clipped type.
+
+## Gate 3 — UX and interaction
+
+- [ ] Hero answers what / for whom / why within 3 seconds; primary CTA visible or clearly cued.
+- [ ] Every flow has a visible affordance and progress/feedback; nothing important is hover-only.
+- [ ] Bold interaction models include hint copy, numeric/DOM fallback, keyboard path, and
+      mobile behavior (see `awwwards-ux` if available, else apply these minimums).
+- [ ] Forms: visible labels, specific errors with recovery, success confirmation, no reliance
+      on color alone; inputs ≥ 16px on mobile.
+- [ ] Focus-visible styles on every interactive element; logical tab order; skip link; focus
+      trapped and restored in modals/menus; escape closes overlays.
+- [ ] Touch targets ≥ 24×24 CSS px minimum (44×44 recommended) with spacing.
+- [ ] Empty/loading/error states written and designed.
+- [ ] Navigation: current state clear, mobile menu usable by keyboard/SR, sticky nav does not
+      block focus rings.
+
+## Gate 4 — Motion and scroll
+
+- [ ] Motion has a purpose per beat; one focal motion per view; no animation on everything.
+- [ ] Choreography uses shared tokens (durations/easings/stagger) and transitions are
+      interruptible/reversible.
+- [ ] Animates transform/opacity (clip-path/mask for reveals) — no layout-property animation.
+- [ ] `prefers-reduced-motion: reduce` removes scrubbing/parallax/autoplay loops and keeps all
+      content visible; page fully readable with JS disabled or motion script failed.
+- [ ] Scroll effects don't hijack scrolling; pinned sections release correctly; anchor links
+      and browser back/forward work; no horizontal overflow.
+- [ ] Page load is not blocked by a long preloader (aim ≤ ~1.5s of intentional transition, with
+      skip); LCP content appears early.
+- [ ] Mobile scroll is native-feeling; heavy pins disabled or simplified where they cause jank.
+
+## Gate 5 — WebGL / 3D / heavy media (if used)
+
+- [ ] Canvas is `aria-hidden`; real headings, text, links, and CTAs exist in semantic DOM.
+- [ ] Static poster / fallback shown before load, on WebGL failure, and for reduced motion.
+- [ ] Render loop pauses when offscreen/hidden; DPR clamped (≤ 1.5–2); assets lazy-loaded and
+      sized; budget respected (see `awwwards-webgl` if available).
+- [ ] LCP does not depend on the canvas; no long main-thread block before first content.
+- [ ] Error boundary + context-loss handling; no console errors; cleanup on route change.
+- [ ] Mobile/low-power fallback is explicit and looks intentional, not broken.
+
+## Gate 6 — Performance and resilience
+
+- [ ] Budgets declared (e.g. LCP < 2.5s on mid-tier mobile/4G, INP < 200ms, CLS < 0.1; JS
+      bundle kept lean; heavy motion/3D code-split).
+- [ ] Hero image/video: modern format (AVIF/WebP), responsive `sizes`, explicit dimensions,
+      `fetchpriority="high"` on the LCP image only; below-fold media lazy-loaded with
+      placeholders.
+- [ ] Fonts: subset, 2–4 files, `font-display`, preload display face only, fallback metrics to
+      prevent layout shift.
+- [ ] No layout thrash or `setState` per frame; scroll listeners passive; GSAP/observers/
+      listeners cleaned up on unmount.
+- [ ] Third-party scripts justified; no unused heavy dependencies; bundle check done when
+      tooling is available.
+- [ ] Works on slow network with images blocked: content and hierarchy still legible.
+- [ ] Error boundaries and meaningful fallback UI; no blank screens if a chunk fails.
+
+## Gate 7 — Accessibility (WCAG 2.2 AA baseline)
+
+- [ ] Semantic landmarks (`header`, `nav`, `main`, `footer`), one H1, logical heading order.
+- [ ] Keyboard-only run-through passes for every interactive element and flow.
+- [ ] Screen-reader names for icon buttons, custom controls, form fields, canvas fallbacks,
+      and dynamic status messages (`aria-live` where needed).
+- [ ] Contrast 4.5:1 text / 3:1 large & UI; focus appearance visible and not obscured.
+- [ ] Pause/stop/hide for any auto-playing motion > 5s; `prefers-reduced-motion` honored.
+- [ ] Pointer gestures have single-pointer/keyboard alternatives; drag has fallback; target
+      size ≥ 24px; consistent help; accessible authentication if login exists.
+- [ ] `prefers-contrast` / forced-colors not broken (optional but check with emulation when
+      possible).
+
+## Gate 8 — Responsive and mobile
+
+- [ ] Tested at 360, 390, 430, 768, 1024, 1280, 1440, 1920; zero horizontal scroll.
+- [ ] Mobile is recomposed: hierarchy preserved, display type doesn't crush layout, hover-only
+      content has tap/visible equivalents, sticky/pinned sections degrade gracefully.
+- [ ] Navigation and CTAs reachable one-handed; menus don't trap scroll; `dvh/svh` used for
+      full-height sections with `vh` fallback.
+- [ ] Landscape phone and tablet checked for menu, modal, and canvas sizing.
+
+## Gate 9 — Handoff and integrity
+
+- [ ] Code runs: install/dev/build pass (when environment allows), no console errors/warnings
+      introduced, no dead imports/files.
+- [ ] Components and tokens are coherent; no orphan one-off styles duplicating existing tokens.
+- [ ] Real content or clearly labeled placeholders in a content file; no TODOs in shipped
+      surfaces; alt text, title/meta/OG present.
+- [ ] Licenses respected: fonts, images, 3D models, libraries, registry components.
+- [ ] Summary states: what was built, how to run it, known limits, and what remains (e.g.
+      real assets to swap).
+
+## Scoring the gates
+
+If you must report status, use: **PASS** (all boxes verified), **PASS WITH NOTES** (minor
+caveats stated), **FAIL** (blocker named with fix). Never claim a gate passed without having
+looked at the actual rendered page or code. When a full browser is unavailable, state what
+was inferred vs verified.

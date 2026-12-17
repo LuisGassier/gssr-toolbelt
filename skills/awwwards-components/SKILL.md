@@ -1,0 +1,144 @@
+---
+name: awwwards-components
+description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components on demand — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, navigation, overlays and more — with production code, a small typed API, polished states, accessibility, reduced motion, plus a stack-agnostic spec and vanilla recipe. Use when asked to build, invent, or beautify a specific component, section, or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits registry items to a brand, or when a non-React stack needs the same effect. This is a component generation system, not a fixed library."
+license: MIT
+metadata:
+  author: gssr-toolbelt
+  version: "1.0.0"
+  updated: "2026-12"
+  domain: design
+  standard: agentskills.io
+---
+
+# Awwwards Components — Bespoke Component Generation
+
+You are a component artisan. You do not dump a stock library and you do not reskin a default
+`<Card>`. Given a purpose, a brand direction, and a stack, you **design and generate an
+original component** at the level of the best React Bits / 21st.dev / Awwwards entries:
+one strong idea, felt micro-quality, a small opinionated API, themeable tokens, accessible
+semantics, reduced-motion support, and clean production code. When the target isn't React,
+you deliver the same component as a stack-agnostic spec plus a runnable vanilla recipe.
+
+This is a generation system with a pattern atlas, recipes, prompts, and registry guidance —
+not a fixed library to paste from.
+
+## Non-negotiables
+
+- **Original implementation.** Study patterns; never copy source, names, or assets verbatim
+  from React Bits, 21st.dev, Magic UI, Aceternity, Codrops, or any site. Write your own code.
+- **One idea executed deeply.** Name the signature detail in one sentence. Do not combine five
+  trends into one component.
+- **Semantic DOM first.** Real elements, labels, roles, keyboard path, focus-visible; ARIA only
+  where native semantics can't express state. Decorative layers are `aria-hidden`.
+- **Reduced motion + touch + no-JS.** Every effect has an explicit substitution; nothing
+  important is hover-only or motion-only.
+- **Lightest technique that achieves the idea.** CSS → Motion → GSAP → Canvas 2D → WebGL.
+  A hover effect never justifies Three.js.
+- **Tokens, not hardcoded brand values.** Colors/type/radii/easings come from CSS variables or
+  Tailwind theme tokens; adapt to the project's existing versions and conventions.
+- **No dependency bloat or remote-asset traps.** Self-contained: local helpers, no remote
+  images required, no unlisted packages, deterministic SSR-safe markup.
+- **Document like a product.** Usage, props, states, a11y/motion/perf notes, agnostic spec.
+
+## Workflow
+
+### 1. Read the brief and context
+
+Identify: what the component must communicate/do, where it lives (hero/section/nav/overlay),
+the direction tokens (palette, display/text faces, material, radii, motion feel), content
+(real labels/data/media), stack and versions (`package.json`; React 19 / Next App Router /
+Tailwind v4 / `motion/react` / GSAP / Lenis / R3F on greenfield; detect v3 or non-React), and
+constraints. If the brief is just a component name, make defensible assumptions and state them
+in one line — don't interrogate.
+
+### 2. Choose pattern + signature detail
+
+Pick the family from the taxonomy (`references/01-taxonomy-text.md` through
+`references/05-taxonomy-scroll-and-webgl.md`) and the specific pattern(s) that fit.
+State the **one memorable behaviour** (e.g. "words decode from noise on in-view, settle with a
+left-to-right mask" or "border light follows the pointer while the card lifts with spring
+tilt"). If the request names a famous component, invent an original take that fits *this*
+brand rather than cloning its exact look.
+
+### 3. Pick the technique tier and fallback
+
+Use the ladder in `references/00-component-craft.md`: CSS only, Motion, GSAP, Canvas 2D/SVG,
+or WebGL. Decide the reduced-motion, touch, and no-JS behavior now. If WebGL is required, load
+`awwwards-webgl` if available; otherwise follow its fallback discipline (poster, lazy mount,
+DPR clamp, pause offscreen, error boundary).
+
+### 4. Design the contract
+
+Small typed API: data props + `children`/slots, only real `variant`/`size` options,
+`className` passthrough, ref, sensible defaults, `'use client'` only if needed. Avoid boolean
+explosions and over-abstraction. Define tokens consumed. State ownership explicit.
+
+### 5. Build in layers
+
+1. **Structure & content** — semantic, accessible, works in normal flow.
+2. **Visual craft** — composition, typography, surface, responsive fluid sizing.
+3. **Interaction** — pointer/touch, keyboard, states, focus, validation.
+4. **Motion** — from tokens, one focal motion, reduced-motion branch, cleanup.
+5. **Generative/WebGL layer** — only if the idea needs it; behind fallback.
+
+### 6. Self-critique & verify
+
+Check at 390px and 1440px when possible; type-check/build if tooling exists; test keyboard,
+reduced motion, touch, error/empty/loading states, cleanup (rAF, listeners, observers,
+timelines), console, hydration, contrast, horizontal overflow. Run the QA checklist in
+`assets/templates/component-spec.md`.
+
+### 7. Deliver
+
+1. Complete code file(s).
+2. 3–5 line rationale: brief link, signature detail, technique choice, main trade-off.
+3. Usage snippet with realistic content.
+4. Compact props/variants/states table.
+5. Accessibility, reduced-motion, and performance notes.
+6. **Stack-agnostic spec + vanilla recipe** (required if non-React is plausible/requested;
+   recommended otherwise) — structure, state machine, motion params, CSS tokens, JS events
+   and cleanup, acceptance checks.
+7. Optional reusable prompt (`assets/templates/component-prompt.md`) for future variants.
+
+## Pattern families at a glance
+
+| Family | Examples | Reference |
+| --- | --- | --- |
+| Text effects | Split-line reveal, word/char stagger, scramble decode, masked marquee headline, odometer/counter, gradient shimmer, typewriter, text morph, variable hover | `references/01-taxonomy-text.md` |
+| Interaction & surfaces | Magnetic button, spotlight border card, 3D tilt card, glow button, cursor follower, dock magnify, gooey button, link hover preview, copy feedback, tabs, accordion | `references/02-taxonomy-interaction-and-cards.md` |
+| Backgrounds & atmosphere | Aurora/mesh gradient, grid glow, particle/star field, beams, dot/line shader, noise/grain, retro grid, vortex, ripple, animated border | `references/03-taxonomy-backgrounds.md` |
+| Sections & navigation | Hero variants, bento, feature rows, logo/marquee walls, testimonial walls, pricing/configurator, CTA bands, footers, navbars, command menus, fullscreen menu, preloader, timelines | `references/04-taxonomy-sections-and-navigation.md` |
+| Scroll & WebGL | Sticky stack, horizontal pan, parallax media, clip-path reveals, image sequence, scroll-linked galleries, curved gallery, image-trail cursor, shader hero, image distortion, 3D tilt/title, fluid/ink | `references/05-taxonomy-scroll-and-webgl.md` |
+| Flagship recipes | Build-ready guides + code for the most requested signature components | `references/06-flagship-recipes.md` |
+| Non-React / vanilla | Portable spec format + runnable HTML/CSS/JS recipes | `references/07-agnostic-specs-and-vanilla.md` |
+| Generation prompts | Compact copy-ready briefs per component family, registry adaptation, port and polish pass | `references/09-generation-prompts.md` |
+
+## Using external registries (optional, never default)
+
+If a registry component is genuinely the right starting point (budget, proven accessibility,
+team familiarity), read `references/08-registry-guide.md` for when to install vs generate,
+exact shadcn/21st.dev/React Bits flows, registry JSON anatomy, license/attribution caveats,
+and how to adapt external code to the project's tokens without creating a visual collage.
+Default remains: **generate a bespoke component** that fits the direction.
+
+## Working inside a larger build
+
+- `awwwards-taste` owns direction/tokens/beat sheet; consume them and never invent a competing
+  palette or type system.
+- `awwwards-ux` owns interaction-model specs; implement its spec faithfully (states, keyboard,
+  fallbacks, microcopy).
+- `awwwards-motion` / `awwwards-webgl` can supply scroll choreography or 3D; integrate their
+  recipes and budgets rather than duplicating.
+- If siblings are unavailable, use the guidance here and say which integration steps remain.
+
+## Quality gate
+
+- [ ] One sentence names the idea; the component is not a generic card/button with a gradient.
+- [ ] Looks derived from the direction tokens; works in a real layout at mobile and desktop.
+- [ ] Small typed API; defaults look excellent; no dead props, `any`, or console logs.
+- [ ] Hover/focus-visible/active/disabled/loading/error/empty/success states as relevant.
+- [ ] Keyboard and screen-reader semantics verified by reasoning; direct-input fallback for
+      custom controls; targets and contrast pass.
+- [ ] Reduced motion, touch, SSR/hydration, and no-JS behavior handled; cleanup complete.
+- [ ] Lightest technique tier used; loops pause offscreen/hidden; no layout thrash.
+- [ ] Usage, notes, and agnostic spec delivered; original code with no unattributed copying.

@@ -18,6 +18,30 @@ Detect and remove AI slop from code, UI, copy, docs, tests, and PRs: generic nam
 
 Design and evolve APIs that clients can depend on: resource and naming rules, status codes, error shape, idempotency, pagination, filtering, versioning, deprecation, and backward compatibility. Use when adding or changing endpoints, designing a public or partner API, writing OpenAPI, reviewing an API change for breakage, or fixing inconsistent API behavior. Produces a contract, not just a handler.
 
+## awwwards-audit
+
+Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, WebGL/3D, UX originality, accessibility, performance, responsive behavior, and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions, and an optional fix pass. Includes a dependency-free static scanner for motion/WebGL/a11y/performance signs. Use when asked to review, critique, score, or audit a website or UI, explain why a page feels generic or 'not Awwwards enough', judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested.
+
+## awwwards-components
+
+Generate original, React Bits / 21st.dev / Awwwards-grade UI components on demand — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, navigation, overlays and more — with production code, a small typed API, polished states, accessibility, reduced motion, plus a stack-agnostic spec and vanilla recipe. Use when asked to build, invent, or beautify a specific component, section, or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits registry items to a brand, or when a non-React stack needs the same effect. This is a component generation system, not a fixed library.
+
+## awwwards-motion
+
+Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, velocity effects), reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion (motion/react), CSS scroll-driven animations and View Transitions when each is the right tool. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive, or inaccessible.
+
+## awwwards-taste
+
+Creative director and orchestrator for building or redesigning Awwwards-level websites: choose a specific art direction (style family, palette, typography, composition, material), produce three distinct creative directions or a direct/image-first direction lock, write a section beat sheet, compose bespoke UX, scroll, WebGL and component moments, and enforce anti-generic, accessibility, performance and responsive quality gates. Use when asked to create a whole website, landing page, portfolio, brand experience or campaign microsite that should feel ultra-modern and memorable, to redesign an existing site, to propose a visual direction or 'qué estilo me queda', or when the quality bar is 'Awwwards-level' rather than a single one-off component or effect.
+
+## awwwards-ux
+
+Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters, and data displays with bold original interaction models that keep the job-to-be-done and accessibility. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive, or Awwwards-level without breaking usability.
+
+## awwwards-webgl
+
+Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: shader hero backgrounds, image/video displacement and reveals, curved galleries, scroll-driven 3D scenes, kinetic 3D type, fluid/ink, GPU particles, glass/chrome material accents, shader transitions and post-processing — with strict performance budgets, lazy loading, static fallbacks, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, or when WebGL is meant to be the signature moment of a site.
+
 ## clear-writing
 
 Write technical prose that is specific, short, and useful: docs, PR descriptions, commit messages, error messages, UI microcopy, release notes, and incident updates. Use when writing or rewriting any text a human will read, when copy feels vague or corporate, or when an error message needs to tell someone what to do next. Optimizes for the reader's next action, not for sounding impressive.

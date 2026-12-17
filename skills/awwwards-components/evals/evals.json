@@ -1,0 +1,22 @@
+{
+  "skill_name": "awwwards-components",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bespoke-hero-reveal-and-spotlight-card",
+      "prompt": "For a design-forward portfolio site, generate two original components in the React Bits / 21st.dev / Awwwards spirit (do not copy existing library code): (1) a masked headline reveal that tokens-splits lines and staggers them in on view, and (2) a spotlight-border project card with pointer-tracked light and keyboard focus states. Target React 19 + Next App Router + Tailwind v4 + motion/react, and include agnostic specs plus vanilla recipes for a non-React port.",
+      "expected_output": "Two original, typed, accessible TSX components with small APIs, polished states, reduced-motion behavior, cleanup, usage snippets, notes, and portable specs + vanilla recipes.",
+      "files": [],
+      "assertions": [
+        "Writes original implementations rather than pasting recognizable library code",
+        "Keeps semantic DOM/real text and provides accessible names/fallbacks for split text",
+        "Designs a small typed API with defaults, variants/composition and className passthrough",
+        "Handles focus-visible, keyboard, touch/pointer-fine restrictions and reduced motion",
+        "Uses tokens/CSS variables and transform/opacity/clip properties only, with cleanup",
+        "Includes usage snippets, props summary and accessibility/reduced-motion/performance notes",
+        "Delivers a stack-agnostic spec and a vanilla HTML/CSS/JS recipe for portability",
+        "Avoids heavy dependencies for simple hover/reveal effects and console/hydration issues"
+      ]
+    }
+  ]
+}

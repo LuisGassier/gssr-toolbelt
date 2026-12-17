@@ -106,3 +106,31 @@ python3 evals/setup_runs.py
 python3 scripts/validate-skills.py
 # then run each evals/evals.json prompt with an agent that loads the skill
 ```
+
+---
+
+# Addendum — December 2026: `awwwards-*` suite
+
+Six new skills were added with their own evals and a shared fixture:
+`awwwards-taste`, `awwwards-ux`, `awwwards-motion`, `awwwards-webgl`, `awwwards-components`,
+`awwwards-audit`. Static validation: `python3 scripts/validate-skills.py` → **0 errors**
+(30 skills). `evals/build-evals.py` regenerates all evals (existing 21 skills unchanged in
+content); `evals/setup_runs.py` now copies `evals/fixtures/generic-landing` for `awwwards-*`
+skills.
+
+Fixture `evals/fixtures/generic-landing` is a deliberately generic, self-contained SaaS
+landing (HTML/CSS/JS) with template tells and real defects (`README.md` lists them). The
+bundled scanner `skills/awwwards-audit/scripts/awwwards_scan.py` reports **28 findings
+(5 high / 6 medium / 17 low)** on it; a clean fixture from scanner tests returns 0.
+
+## Smoke test result
+
+| Skill | Eval | Assertions | Result | Evidence highlight |
+| --- | --- | ---: | --- | --- |
+| awwwards-audit | audit-generic-landing-read-only | 8/8 | PASS | Read-only; scanner run; 28 findings triaged (22 confirmed, 4 README false positives, 3 runtime checks); verified contrast ratios; score **3.7/10** (weighted math shown); 15 ranked findings; keep list; signature gap with 3 distinct redesign directions |
+
+Other `awwwards-*` evals (taste ×2, ux, motion, webgl, components) and the 12 new trigger
+queries (`evals/trigger-queries.json` / `evals/trigger-catalog.md`) are defined but not yet
+behaviorally run in this addendum. The static scanner's own unit tests (7/7 on risky/clean/
+edge fixtures) were executed during research; see the scanner section in
+`skills/awwwards-audit/references/05-static-scanner.md`.

@@ -423,24 +423,211 @@ EVALS = {
             "States inferred responsive/states behavior and any remaining deviations",
         ],
     },
+    "awwwards-taste": [
+        {
+            "name": "redesign-generic-saas-landing",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "Redesign the Nimbus landing page in this repo into an Awwwards-level site for a "
+                "design-forward B2B workspace brand. Propose three genuinely different creative "
+                "directions, recommend one, lock the direction card and beat sheet, then build the "
+                "new landing page. Keep the product's job and real content constraints; replace the "
+                "template hero, feature cards, stats, testimonials, pricing and contact form with "
+                "an authored experience."
+            ),
+            "expected_output": (
+                "Three distinct directions with a recommendation, a concrete direction card "
+                "(thesis, tokens, type, material, motion, UX, refusals), a 6-10 beat sheet with "
+                "1-2 signature moments, rewritten specific copy, and a rebuilt page with motion/"
+                "scroll/UX/3D decisions, reduced-motion/mobile/a11y/performance handling."
+            ),
+            "assertions": [
+                "Offers three directions that differ in concept/layout/type/motion, not palette swaps",
+                "Locks a direction card with specific tokens, typography, material, motion and refusals",
+                "Writes a beat sheet with distinct jobs, focal points and at most 1-2 signature moments",
+                "Replaces the generic hero, 3-card feature row, stats, testimonials and 3-card pricing",
+                "Writes specific copy and removes lorem ipsum, fake proof and generic CTAs",
+                "Defines concrete motion, scroll and optionally WebGL roles with reduced-motion/no-JS fallbacks",
+                "Specifies accessibility (keyboard, labels, contrast, focus) and responsive recomposition",
+                "Declares performance budgets and LCP/image/font/heavy-lib strategy",
+            ],
+        },
+        {
+            "name": "ceramics-studio-direction-only",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "I run a small-batch ceramics studio called Quiet Kiln. We throw functional "
+                "stoneware in muted earth tones and sell through seasonal drops and a studio "
+                "waitlist. I want a website that feels like an Awwwards site, not a template. "
+                "Give me creative direction options first - don't write code yet."
+            ),
+            "expected_output": (
+                "Intake/assumptions plus three distinct directions (concept, palette, type, "
+                "material, composition, motion/scroll idea, signature interaction, risk), a "
+                "recommendation tied to audience/goal, and no code."
+            ),
+            "assertions": [
+                "Does not write code or start building before a direction is chosen",
+                "States assumptions or asks only a few decision-changing questions",
+                "Presents three distinct, brand-specific directions with concrete visual/motion cues",
+                "Each direction names a signature moment and an interaction idea beyond a restyled form",
+                "Recommends one direction with audience/goal reasoning",
+                "Avoids generic earth-tone wellness clichés and keeps the drop/waitlist job clear",
+            ],
+        },
+    ],
+    "awwwards-ux": {
+        "name": "reinvent-contact-and-pricing",
+        "fixture": "evals/fixtures/generic-landing",
+        "prompt": (
+            "Rethink the contact flow and pricing section of the Nimbus landing page so they "
+            "feel genuinely original at the UX level - not restyled inputs and cards. Keep the "
+            "jobs intact (qualified enquiries, plan choice for 3 tiers), but replace the "
+            "interaction models. Give the teardown, three concepts per flow, pick one each and "
+            "write the interaction specs before building."
+        ),
+        "expected_output": (
+            "A UX teardown with evidence, three mechanic-level concepts per flow using different "
+            "tactics, a chosen concept with an interaction spec (anatomy, states, keyboard, "
+            "screen reader semantics, validation, microcopy, mobile, reduced motion, fallback) "
+            "and a boldness budget."
+        ),
+        "assertions": [
+            "Maps current jobs, required data and friction with evidence from the fixture",
+            "Explicitly rejects restyling default inputs/cards as the answer",
+            "Proposes three different interaction concepts per flow, each described by mechanic",
+            "Preserves required data and job (e.g. email/contact details, plan selection)",
+            "Specifies full state coverage including error recovery and success",
+            "Covers keyboard path, ARIA/native semantics, direct input fallback and drag/gesture alternatives",
+            "Covers mobile recomposition, reduced motion and no-JS fallback",
+            "Keeps boldness budget (1-2 ambitious moments; predictable nav/critical steps) and concrete microcopy",
+        ],
+    },
+    "awwwards-motion": {
+        "name": "signature-scroll-and-motion-score",
+        "fixture": "evals/fixtures/generic-landing",
+        "prompt": (
+            "Give the Nimbus landing page a signature, award-level motion and scroll narrative "
+            "without making it heavy or inaccessible. Write the motion score first (purpose, "
+            "trigger/range, tokens, reduced-motion substitute), then implement or describe in "
+            "detail the key patterns with React/Next + GSAP/Motion/Lenis and their cleanup."
+        ),
+        "expected_output": (
+            "A motion score for the page with 1-2 signature scroll beats, consistent duration/"
+            "easing/stagger tokens, tool selection with versions/APIs, canonical Lenis+GSAP "
+            "integration and cleanup, explicit reduced-motion and mobile/no-JS substitutions, "
+            "performance rules and a QA checklist."
+        ),
+        "assertions": [
+            "Starts from a motion score with purpose, trigger/range, values and reduced-motion substitute",
+            "Keeps at most 1-2 signature scroll moments and one focal motion per view",
+            "Chooses tools deliberately and avoids stacking Lenis with ScrollSmoother or duplicate rAF loops",
+            "Shows cleanup (useGSAP/gsap.context, Lenis destroy, observers/listeners/rAF) and SSR safe patterns",
+            "Specifies reduced-motion substitutions that keep content visible and usable",
+            "Animates transform/opacity/clip/mask (no layout properties) and pauses work offscreen/hidden",
+            "Addresses mobile degradation of pins/scrub and native scroll conventions",
+            "Includes verification steps (fast scroll, reverse, resize, keyboard, reduced motion, no-JS)",
+        ],
+    },
+    "awwwards-webgl": {
+        "name": "fragrance-webgl-protagonist-hero",
+        "fixture": None,
+        "prompt": (
+            "Design the protagonist WebGL hero for Aurelia, a small-batch perfume house "
+            "launching its first fragrance online. The page needs a memorable liquid/glass "
+            "visual tied to the scent, real headline/copy/CTA in the DOM, and it must stay fast "
+            "and accessible on mobile. Give the scene blueprint, stack setup, shader/material "
+            "approach (with original GLSL/code), performance budget and fallbacks."
+        ),
+        "expected_output": (
+            "An art-directed scene blueprint (concept, hero still, palette/material, composition "
+            "with DOM, interaction, budget, fallback), verified R3F/three setup with dynamic "
+            "import, shader/material plan, LCP poster fallback, lazy mount, DPR clamp, pause, "
+            "reduced-motion and accessibility handling."
+        ),
+        "assertions": [
+            "Justifies WebGL's role with a brand-specific concept and describes a hero still",
+            "Separates DOM content/CTA from the canvas and keeps LCP independent of WebGL",
+            "Uses verified stack/setup (R3F v9 + three pin or vanilla/OGL) with lazy dynamic import",
+            "Provides original shader/material approach, not a generic blob/torus or copied demo",
+            "Specifies DPR clamp, offscreen/hidden pause, resource cleanup and error/context-loss fallback",
+            "Defines reduced-motion, mobile/low-power and no-WebGL poster fallbacks",
+            "Addresses accessibility (aria-hidden canvas, real headings/links, contrast scrim, keyboard paths)",
+            "Gives a concrete performance budget (pixels, particles/passes, textures, JS size)",
+        ],
+    },
+    "awwwards-components": {
+        "name": "bespoke-hero-reveal-and-spotlight-card",
+        "fixture": None,
+        "prompt": (
+            "For a design-forward portfolio site, generate two original components in the "
+            "React Bits / 21st.dev / Awwwards spirit (do not copy existing library code): "
+            "(1) a masked headline reveal that tokens-splits lines and staggers them in on view, "
+            "and (2) a spotlight-border project card with pointer-tracked light and keyboard "
+            "focus states. Target React 19 + Next App Router + Tailwind v4 + motion/react, and "
+            "include agnostic specs plus vanilla recipes for a non-React port."
+        ),
+        "expected_output": (
+            "Two original, typed, accessible TSX components with small APIs, polished states, "
+            "reduced-motion behavior, cleanup, usage snippets, notes, and portable specs + "
+            "vanilla recipes."
+        ),
+        "assertions": [
+            "Writes original implementations rather than pasting recognizable library code",
+            "Keeps semantic DOM/real text and provides accessible names/fallbacks for split text",
+            "Designs a small typed API with defaults, variants/composition and className passthrough",
+            "Handles focus-visible, keyboard, touch/pointer-fine restrictions and reduced motion",
+            "Uses tokens/CSS variables and transform/opacity/clip properties only, with cleanup",
+            "Includes usage snippets, props summary and accessibility/reduced-motion/performance notes",
+            "Delivers a stack-agnostic spec and a vanilla HTML/CSS/JS recipe for portability",
+            "Avoids heavy dependencies for simple hover/reveal effects and console/hydration issues",
+        ],
+    },
+    "awwwards-audit": {
+        "name": "audit-generic-landing-read-only",
+        "fixture": "evals/fixtures/generic-landing",
+        "prompt": (
+            "Audit the landing page in this repo as a Showcase/Agency site. Run the static "
+            "scanner, inspect the source, score it with evidence, identify what makes it "
+            "generic and produce a prioritized improvement plan. Do not modify any files."
+        ),
+        "expected_output": (
+            "A read-only audit report with profile/evidence/limits, weighted scorecard using "
+            "the rubric anchors, generic delators with file:line evidence, strengths/keep list, "
+            "signature gap, prioritized findings with fix/effort/verification, scanned findings "
+            "triaged, and Now/Next/Later plan."
+        ),
+        "assertions": [
+            "States profile, evidence (source and/or scanner) and limits before scoring",
+            "Runs the scanner and distinguishes confirmed findings from unverified/inferred ones",
+            "Produces a low score consistent with the generic-template verdict and shows scoring math",
+            "Cites concrete evidence from index.html/styles.css/script.js for generic tells",
+            "Includes a keep list/strengths instead of only criticism",
+            "Ranks findings with severity, impact x effort and concrete fix direction",
+            "Identifies the signature gap and proposes a bigger move than more polish",
+            "Does not modify any project files",
+        ],
+    },
 }
 
 
 def main() -> None:
     for skill, spec in EVALS.items():
+        specs = spec if isinstance(spec, list) else [spec]
         evals_dir = ROOT / "skills" / skill / "evals"
         evals_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "skill_name": skill,
             "evals": [
                 {
-                    "id": 0,
-                    "name": spec["name"],
-                    "prompt": spec["prompt"],
-                    "expected_output": spec["expected_output"],
-                    "files": [spec.get("fixture", FIXTURE)],
-                    "assertions": spec["assertions"],
+                    "id": index,
+                    "name": item["name"],
+                    "prompt": item["prompt"],
+                    "expected_output": item["expected_output"],
+                    "files": [item["fixture"]] if item.get("fixture") else ([] if "fixture" in item else [FIXTURE]),
+                    "assertions": item["assertions"],
                 }
+                for index, item in enumerate(specs)
             ],
         }
         path = evals_dir / "evals.json"

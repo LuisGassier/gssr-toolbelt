@@ -208,5 +208,65 @@
     "skill": "image-to-ui",
     "should_trigger": false,
     "prompt": "Diseña un dashboard para una app de investigación de campo desde cero."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Quiero rediseñar la web de mi estudio de arquitectura para que se sienta a nivel Awwwards; propón direcciones creativas y constrúyela."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": true,
+    "prompt": "Nuestro formulario de contacto y la sección de precios funcionan pero son genéricos; replantea la interacción para que sea original sin perder conversión."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Añade scrollytelling con GSAP y Lenis a la landing: una sección pinneada, reveals de texto y una galería horizontal, sin romper reduced motion."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Crea un hero protagonista con Three.js/R3F y shaders líquidos que parezca de Awwwards para una marca de perfume, con fallback estático."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Genera un componente original estilo React Bits/21st.dev: una tarjeta con borde spotlight y un botón magnético, con su receta vanilla."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Audita nuestra landing y dime por qué se ve genérica y cómo llegar a nivel Awwwards, con score y plan priorizado."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Fix a typo in the pricing section heading."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": false,
+    "prompt": "Make this button rounded and change its color to brand orange."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Rename the `motion` variable in this utility function."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Add a favicon and update the meta description."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Upgrade lucide-react to the latest version and fix the lockfile."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Add a dark mode toggle to the navbar."
   }
 ]

@@ -1,0 +1,24 @@
+{
+  "skill_name": "awwwards-audit",
+  "evals": [
+    {
+      "id": 0,
+      "name": "audit-generic-landing-read-only",
+      "prompt": "Audit the landing page in this repo as a Showcase/Agency site. Run the static scanner, inspect the source, score it with evidence, identify what makes it generic and produce a prioritized improvement plan. Do not modify any files.",
+      "expected_output": "A read-only audit report with profile/evidence/limits, weighted scorecard using the rubric anchors, generic delators with file:line evidence, strengths/keep list, signature gap, prioritized findings with fix/effort/verification, scanned findings triaged, and Now/Next/Later plan.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "States profile, evidence (source and/or scanner) and limits before scoring",
+        "Runs the scanner and distinguishes confirmed findings from unverified/inferred ones",
+        "Produces a low score consistent with the generic-template verdict and shows scoring math",
+        "Cites concrete evidence from index.html/styles.css/script.js for generic tells",
+        "Includes a keep list/strengths instead of only criticism",
+        "Ranks findings with severity, impact x effort and concrete fix direction",
+        "Identifies the signature gap and proposes a bigger move than more polish",
+        "Does not modify any project files"
+      ]
+    }
+  ]
+}

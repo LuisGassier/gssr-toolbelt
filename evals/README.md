@@ -6,6 +6,9 @@ Cada skill incluye `evals/evals.json` con uno o más casos. Hay dos fixtures:
   rendimiento, accesibilidad, migraciones, API, copy y testing.
 - `fixtures/ui-reference`: un screenshot de 1440×900 para el skill `image-to-ui`. La fuente
   está en `fixtures/ui-reference-src/` y no se copia a la ejecución.
+- `fixtures/generic-landing`: landing SaaS genérica y autocontenida (HTML/CSS/JS) con
+  defectos y clichés deliberados, usada por la suite `awwwards-*` para evaluar dirección de
+  arte, UX, motion, auditoría y generación de componentes.
 
 El resultado consolidado está en `RESULTS.md`.
 

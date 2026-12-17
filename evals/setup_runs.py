@@ -85,7 +85,12 @@ def main() -> None:
         if run_dir.exists():
             shutil.rmtree(run_dir)
         repo = run_dir / "repo"
-        fixture = ROOT / "evals" / "fixtures" / "ui-reference" if skill == "image-to-ui" else FIXTURE
+        if skill == "image-to-ui":
+            fixture = ROOT / "evals" / "fixtures" / "ui-reference"
+        elif skill.startswith("awwwards-"):
+            fixture = ROOT / "evals" / "fixtures" / "generic-landing"
+        else:
+            fixture = FIXTURE
         shutil.copytree(fixture, repo)
         (run_dir / "outputs").mkdir(parents=True, exist_ok=True)
         if skill == "pr-craft":

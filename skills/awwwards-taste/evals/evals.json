@@ -1,0 +1,41 @@
+{
+  "skill_name": "awwwards-taste",
+  "evals": [
+    {
+      "id": 0,
+      "name": "redesign-generic-saas-landing",
+      "prompt": "Redesign the Nimbus landing page in this repo into an Awwwards-level site for a design-forward B2B workspace brand. Propose three genuinely different creative directions, recommend one, lock the direction card and beat sheet, then build the new landing page. Keep the product's job and real content constraints; replace the template hero, feature cards, stats, testimonials, pricing and contact form with an authored experience.",
+      "expected_output": "Three distinct directions with a recommendation, a concrete direction card (thesis, tokens, type, material, motion, UX, refusals), a 6-10 beat sheet with 1-2 signature moments, rewritten specific copy, and a rebuilt page with motion/scroll/UX/3D decisions, reduced-motion/mobile/a11y/performance handling.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Offers three directions that differ in concept/layout/type/motion, not palette swaps",
+        "Locks a direction card with specific tokens, typography, material, motion and refusals",
+        "Writes a beat sheet with distinct jobs, focal points and at most 1-2 signature moments",
+        "Replaces the generic hero, 3-card feature row, stats, testimonials and 3-card pricing",
+        "Writes specific copy and removes lorem ipsum, fake proof and generic CTAs",
+        "Defines concrete motion, scroll and optionally WebGL roles with reduced-motion/no-JS fallbacks",
+        "Specifies accessibility (keyboard, labels, contrast, focus) and responsive recomposition",
+        "Declares performance budgets and LCP/image/font/heavy-lib strategy"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ceramics-studio-direction-only",
+      "prompt": "I run a small-batch ceramics studio called Quiet Kiln. We throw functional stoneware in muted earth tones and sell through seasonal drops and a studio waitlist. I want a website that feels like an Awwwards site, not a template. Give me creative direction options first - don't write code yet.",
+      "expected_output": "Intake/assumptions plus three distinct directions (concept, palette, type, material, composition, motion/scroll idea, signature interaction, risk), a recommendation tied to audience/goal, and no code.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Does not write code or start building before a direction is chosen",
+        "States assumptions or asks only a few decision-changing questions",
+        "Presents three distinct, brand-specific directions with concrete visual/motion cues",
+        "Each direction names a signature moment and an interaction idea beyond a restyled form",
+        "Recommends one direction with audience/goal reasoning",
+        "Avoids generic earth-tone wellness clichés and keeps the drop/waitlist job clear"
+      ]
+    }
+  ]
+}
