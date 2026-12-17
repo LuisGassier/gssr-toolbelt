@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kweichow Moutai — El centro de la mesa</title>
+<meta name="description" content="El servicio de porcelana de Kweichow Moutai: una mesa que gira, 53 copas y un baijiu de aroma salsa hecho solo en Maotai, Guizhou. Experiencia de demostración no oficial.">
+<meta name="theme-color" content="#071a35">
+<meta property="og:title" content="Kweichow Moutai — El centro de la mesa">
+<meta property="og:description" content="Una botella de 53 grados, siete copas y una mesa que gira con el scroll. Dirección de arte y WebGL en código.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/src/style.css">
+<script>
+  // Progressive enhancement: no-JS and reduced-motion get the same story as composed stills.
+  (function () {
+    var d = document.documentElement;
+    d.classList.remove("no-js"); d.classList.add("js");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("reduced");
+    else d.classList.add("booting", "stage-mode");
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="scene-veil" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#mesa-puesta" aria-label="Kweichow Moutai, volver al inicio">
+    <span class="seal" aria-hidden="true">茅</span>
+    <span class="brand-copy"><b>贵州茅台酒</b><small>KWEICHOW MOUTAI · MAOTAI, GUIZHOU</small></span>
+  </a>
+  <p class="chapter-now" aria-hidden="true"><span id="chapter-now-label">La mesa</span><i></i><span id="chapter-now-count">1 / 7</span></p>
+  <nav class="topnav" aria-label="Principal">
+    <a href="#botella">La botella</a>
+    <a href="#copas">Las copas</a>
+    <a href="#brindis">El brindis</a>
+    <a class="btn-reserve" href="#mesa"><i aria-hidden="true"></i>Reservar mesa</a>
+  </nav>
+</header>
+
+
+<div class="mobile-hud" aria-hidden="true"><span id="mobile-label">La mesa</span><i></i><span id="mobile-count">1 / 7</span></div>
+<div class="mobile-progress" aria-hidden="true"><span id="mobile-fill"></span></div>
+
+<main id="contenido" class="journey">
+
+  <!-- 0 · La mesa puesta (hero, flat-lay) -->
+  <section class="chapter hero is-active" id="mesa-puesta" data-state="0" style="--len: 168" aria-labelledby="h-hero">
+    <div class="sticky">
+      <img class="poster poster-hero" src="/posters/state-0-desktop.webp" srcset="/posters/state-0-mobile.webp 480w, /posters/state-0-desktop.webp 1200w" sizes="100vw" width="1440" height="900" alt="Plato de porcelana azul y blanca con una botella de Moutai y siete copas" fetchpriority="high">
+      <div class="hero-copy">
+        <h1 id="h-hero"><span class="soft">El centro</span><span>de la <span class="gold">mesa.</span></span></h1>
+        <p class="zh-line"><span class="zh-brush">干杯</span><span class="zh-note">Gān bēi · al fondo de la copa</span></p>
+        <p class="lead">Una botella de <strong>53 grados</strong>, copas pequeñas y nada que demostrar. En una mesa china el brindis no se apura: <strong>se comparte.</strong></p>
+        <div class="actions">
+          <button class="btn-turn" id="spin-table" type="button">
+            <span class="disc" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M16 10a6 6 0 1 1-2-4.5M14.5 2v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Girar la mesa
+          </button>
+          <a class="link-quiet" href="#copas">Ver las siete copas</a>
+          <span class="sr-only" id="spin-status" role="status"></span>
+        </div>
+      </div>
+      <nav class="pieces" aria-label="Piezas de la mesa">
+        <a class="on" href="#botella"><b>La botella</b><span>53% vol · 500 ml</span></a>
+        <a href="#copas"><b>Las copas</b><span>Siete de 15 ml</span></a>
+        <a href="#rio"><b>El agua</b><span>De Chishui</span></a>
+        <a href="#brindis"><b>El brindis</b><span>干杯</span></a>
+      </nav>
+      <div class="hero-foot" aria-hidden="true">
+        <span>53% vol <i></i> 500 ml <i></i> Maotai · Guizhou</span>
+        <span class="hero-scroll">Desliza para girar la mesa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · La botella -->
+  <section class="chapter" id="botella" data-state="1" style="--len: 196" aria-labelledby="h-botella">
+    <div class="sticky">
+      <img class="poster" src="/posters/state-1-desktop.webp" srcset="/posters/state-1-mobile.webp 480w, /posters/state-1-desktop.webp 1200w" sizes="100vw" width="1440" height="900" loading="lazy" alt="La botella de porcelana de Moutai en el centro de la mesa, rodeada de copas">
+      <div class="copy">
+        <span class="glyph" aria-hidden="true">茅台</span>
+        <h2 id="h-botella">Una botella.<br><em>Cincuenta y tres grados.</em></h2>
+        <p class="lead">Porcelana blanca, etiqueta azul y cobalto, un listón rojo anudado al cuello. Dentro, un <strong>baijiu de aroma salsa</strong> destilado solo en Maotai, Guizhou, a orillas del Chishui.</p>
+        <dl class="specs">
+          <div><dt>Graduación</dt><dd>53<span>% vol</span></dd></div>
+          <div><dt>Contenido</dt><dd>500<span>ml</span></dd></div>
+          <div><dt>Perfil</dt><dd class="word">酱香<small>aroma salsa</small></dd></div>
+          <div><dt>Materias primas</dt><dd class="word small">Sorgo rojo, trigo y agua</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Las siete copas -->
+  <section class="chapter" id="copas" data-state="2" style="--len: 196" aria-labelledby="h-copas">
+    <div class="sticky">
+      <img class="poster" src="/posters/state-2-desktop.webp" srcset="/posters/state-2-mobile.webp 480w, /posters/state-2-desktop.webp 1200w" sizes="100vw" width="1440" height="900" loading="lazy" alt="Siete copas de porcelana en primer plano y un abanico de copas alrededor de la botella">
+      <div class="copy">
+        <span class="glyph" aria-hidden="true">七杯</span>
+        <h2 id="h-copas">Siete copas.<br><em>Ni una más.</em></h2>
+        <p class="lead">En esta mesa se sirven a la mitad: el aroma necesita aire. Siete copas de 15 ml invitan a mirar, oler y mojar los labios antes de beber.</p>
+        <div class="aromas" role="group" aria-labelledby="aromas-title">
+          <p class="aromas-title" id="aromas-title">¿Qué encuentras en la copa?</p>
+          <div class="aroma-btns">
+            <button type="button" class="aroma" data-aroma="0" aria-pressed="false">Salsa</button>
+            <button type="button" class="aroma" data-aroma="1" aria-pressed="true">Vainilla</button>
+            <button type="button" class="aroma" data-aroma="2" aria-pressed="false">Fruta seca</button>
+          </div>
+          <p class="aroma-note" id="aroma-note" aria-live="polite">Vainilla, cacao y madera dulce; el rastro que deja la crianza en barro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · El agua -->
+  <section class="chapter" id="rio" data-state="3" style="--len: 204" aria-labelledby="h-rio">
+    <div class="sticky">
+      <img class="poster" src="/posters/state-3-desktop.webp" srcset="/posters/state-3-mobile.webp 480w, /posters/state-3-desktop.webp 1200w" sizes="100vw" width="1440" height="900" loading="lazy" alt="Un río de agua azul cruza el plato de porcelana y las copas lo siguen como piedras">
+      <div class="copy">
+        <span class="glyph" aria-hidden="true">赤水河</span>
+        <h2 id="h-rio">El agua que<br><em>falta.</em></h2>
+        <p class="lead">El Chishui atraviesa Maotai. De su agua, del sorgo rojo y del trigo sale todo lo que entra en la botella. <strong>Nada más se añade.</strong></p>
+        <dl class="ingredients">
+          <div><dt>Agua</dt><dd>Del río Chishui, en la cuenca de Maotai.</dd></div>
+          <div><dt>Sorgo rojo</dt><dd>La variedad local hongyingzi, de grano pequeño y cáscara gruesa.</dd></div>
+          <div><dt>Trigo</dt><dd>Se prensa en ladrillos de Qu para iniciar la fermentación.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · El brindis -->
+  <section class="chapter" id="brindis" data-state="4" style="--len: 204" aria-labelledby="h-brindis">
+    <div class="sticky">
+      <img class="poster" src="/posters/state-4-desktop.webp" srcset="/posters/state-4-mobile.webp 480w, /posters/state-4-desktop.webp 1200w" sizes="100vw" width="1440" height="900" loading="lazy" alt="Cincuenta y tres copas se inclinan hacia la botella mientras gotas de ámbar ascienden">
+      <div class="copy">
+        <span class="glyph" aria-hidden="true">干杯</span>
+        <h2 id="h-brindis"><span class="zh-big">干杯</span>Hasta el fondo.</h2>
+        <p class="lead"><strong>Ganbei</strong> se traduce como «seca la copa». Se brinda mirando a los ojos y se bebe con calma: el vaso puede quedar vacío, la conversación no.</p>
+        <p class="aside">Cincuenta y tres copas se inclinan a la vez. Una sola se queda en tu mano.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · El vaso vacío -->
+  <section class="chapter" id="vaso" data-state="5" style="--len: 182" aria-labelledby="h-vaso">
+    <div class="sticky">
+      <img class="poster" src="/posters/state-5-desktop.webp" srcset="/posters/state-5-mobile.webp 480w, /posters/state-5-desktop.webp 1200w" sizes="100vw" width="1440" height="900" loading="lazy" alt="Un espiral de 53 copas vacías sobre el plato de porcelana">
+      <div class="copy">
+        <span class="glyph" aria-hidden="true">空杯留香</span>
+        <h2 id="h-vaso">El vaso vacío<br><em>sigue oliendo a Moutai.</em></h2>
+        <p class="lead">Vacía la copa y espera. El aroma no se va con el último trago: se queda en la porcelana. En Maotai lo llaman <strong>空杯留香</strong>, la fragancia que permanece en la copa vacía.</p>
+        <p class="aside">Sin prisa. Sin hielo. Sin mezcla. Solo el aroma que queda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · La mesa está puesta (reserva) -->
+  <section class="chapter mesa" id="mesa" data-state="6" style="--len: 232" aria-labelledby="h-mesa">
+    <div class="sticky mesa-sticky">
+      <img class="poster" src="/posters/state-6-desktop.webp" srcset="/posters/state-6-mobile.webp 480w, /posters/state-6-desktop.webp 1200w" sizes="100vw" width="1440" height="900" loading="lazy" alt="La mesa de porcelana servida para una cata privada">
+      <div class="copy mesa-copy">
+        <h2 id="h-mesa">La mesa<br> <em>está puesta.</em></h2>
+        <p class="lead">Reserva una cata privada guiada para tu mesa. Siete copas, una botella y la historia de por qué el tiempo sabe distinto.</p>
+
+        <form class="reserve-form" id="reserve-form" novalidate>
+          <div class="field-row two">
+            <div class="field">
+              <label for="f-name">Nombre</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" placeholder="Cómo te llamas" aria-describedby="err-name">
+              <p class="error" id="err-name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com" aria-describedby="err-email">
+              <p class="error" id="err-email" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="field-row three">
+            <div class="field">
+              <label for="f-city">Ciudad</label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" required minlength="2" maxlength="50" placeholder="Ciudad" aria-describedby="err-city">
+              <p class="error" id="err-city" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-date">Fecha</label>
+              <input id="f-date" name="date" type="date" required aria-describedby="err-date">
+              <p class="error" id="err-date" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-guests">Comensales</label>
+              <select id="f-guests" name="guests" required aria-describedby="err-guests">
+                <option value="2">2</option><option value="3">3</option><option value="4" selected>4</option>
+                <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              </select>
+              <p class="error" id="err-guests" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="form-note">Demostración: el pase se genera en tu navegador; no se envía ni reserva nada.</p>
+          <button class="btn-pass" type="submit">
+            <span class="disc" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Generar mi pase de cata
+          </button>
+        </form>
+
+        <div class="pass" id="pass" hidden tabindex="-1" role="region" aria-label="Pase de cata generado">
+          <div class="pass-head">
+            <span class="pass-seal" aria-hidden="true">茅</span>
+            <div><small>Pase de cata · demostración</small><b>Kweichow Moutai</b></div>
+            <span class="pass-folio" id="pass-folio">MT-00000</span>
+          </div>
+          <p class="pass-to">La mesa está reservada para</p>
+          <p class="pass-name" id="pass-name">—</p>
+          <dl class="pass-grid">
+            <div><dt>Fecha</dt><dd id="pass-date">—</dd></div>
+            <div><dt>Hora</dt><dd>19:00 · 90 min</dd></div>
+            <div><dt>Ciudad</dt><dd id="pass-city">—</dd></div>
+            <div><dt>Comensales</dt><dd id="pass-guests">—</dd></div>
+            <div class="wide"><dt>Aroma elegido</dt><dd id="pass-aroma">—</dd></div>
+          </dl>
+          <p class="pass-note">Siete copas · una botella · 53% vol. Este pase es un recuerdo de demostración: no tiene validez comercial ni reserva real.</p>
+          <div class="pass-actions">
+            <button class="btn-ics" id="ics-pass" type="button">Añadir al calendario</button>
+            <button class="link-quiet as-btn" id="edit-pass" type="button">Editar datos</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p class="footer-brand"><b>贵州茅台酒</b> <span>Kweichow Moutai · Maotai, Guizhou</span></p>
+        <p class="footer-legal">Ejercicio de dirección de arte y desarrollo. Sitio de demostración no oficial; Kweichow Moutai es marca de sus titulares. No vende ni distribuye producto.</p>
+        <a href="#mesa-puesta">Volver a la mesa</a>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<div class="cup-cursor" id="cup-cursor" aria-hidden="true"><span></span></div>
+<noscript>
+  <p class="noscript-note">Estás viendo la versión sin animaciones: todo el relato y los pósters de la escena están aquí. Para girar la mesa y generar tu pase de cata, activa JavaScript.</p>
+</noscript>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

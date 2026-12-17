@@ -1,0 +1,352 @@
+{
+  "schema": 2,
+  "mode": "oneshot",
+  "boldness": "extreme",
+  "static": false,
+  "assets": [
+    {
+      "name": "Bodoni Moda (OFL)",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fonts.google.com/specimen/Bodoni+Moda"
+    },
+    {
+      "name": "Archivo (OFL)",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fonts.google.com/specimen/Archivo"
+    },
+    {
+      "name": "Noto Serif SC subset (OFL)",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fonts.google.com/noto/specimen/Noto+Serif+SC"
+    },
+    {
+      "name": "Ma Shan Zheng subset (OFL)",
+      "kind": "type",
+      "file": null,
+      "license": "OFL-1.1",
+      "source": "https://fonts.google.com/specimen/Ma+Shan+Zheng"
+    },
+    {
+      "name": "studio_small_03 HDRI 1k",
+      "kind": "hdri",
+      "file": "public/assets/studio_small_03/studio_small_03_1k.hdr",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/studio_small_03"
+    },
+    {
+      "name": "Moutai bottle geometry",
+      "kind": "geometry",
+      "file": null,
+      "license": "original code",
+      "source": "src/art.js"
+    },
+    {
+      "name": "Terracotta jar geometry",
+      "kind": "geometry",
+      "file": null,
+      "license": "original code",
+      "source": "src/art.js"
+    },
+    {
+      "name": "Label, clay, lacquer and earth textures",
+      "kind": "type",
+      "file": null,
+      "license": "original code (canvas)",
+      "source": "src/art.js"
+    },
+    {
+      "name": "Glow, fog and cast formations",
+      "kind": "shader",
+      "file": null,
+      "license": "original code",
+      "source": "src/world.js"
+    },
+    {
+      "name": "Scene posters desktop (7 states, original renders)",
+      "kind": "render",
+      "file": "public/posters/state-0-desktop.webp",
+      "license": "original render (code)",
+      "source": "comps/poster.html"
+    },
+    {
+      "name": "Scene posters mobile (7 states, original renders)",
+      "kind": "render",
+      "file": "public/posters/state-0-mobile.webp",
+      "license": "original render (code)",
+      "source": "comps/poster.html"
+    }
+  ],
+  "comps": [
+    {
+      "id": "a",
+      "file": ".awwwards/comps/a.png",
+      "world": "Bodega del río Chishui",
+      "form": "descenso por una sola tirolesa de vasijas que se reforman con el scroll",
+      "focal": "botella de porcelana emergiendo de un río de vasijas de barro",
+      "sha256": "fc3ffcfaabbf04aa7f749cde97797fb50b5eda96a2f0fbb3c31fbf6c6f7b49cc"
+    },
+    {
+      "id": "b",
+      "file": ".awwwards/comps/b.png",
+      "world": "Almanaque agrícola Chongyang",
+      "form": "calendario de doce meses como línea de scroll horizontal",
+      "focal": "sol de sorgo impreso con tipografía y sellos de calendario",
+      "sha256": "40c0490e5bf730c5e633a7ef64e606f515703243f5b714f9478d432b7d5a27ab"
+    },
+    {
+      "id": "c",
+      "file": ".awwwards/comps/c.png",
+      "world": "Servicio de porcelana azul y blanca",
+      "form": "mesa giratoria cenital donde cada pieza de vajilla abre un capítulo",
+      "focal": "bodegón cenital de plato, botella y siete copas de porcelana",
+      "sha256": "590d180e0e2de99291c48c8d1836a8ba7990cfd80f182e9acda1385261110961"
+    }
+  ],
+  "jury": [
+    {
+      "round": "comps",
+      "number": 1,
+      "pack": ".awwwards/jury/round-1",
+      "key": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "ranking": [
+        "A",
+        "C",
+        "B"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The bottle sits on the plate with a bright white halo edge and a soft drop shadow that doesn't match the plate's top-down lighting, so it reads as a pasted cut-out rather than a photographed object on ceramic",
+          "Twelve miniature cups in a near-perfect ring, each with the same two-tone gold fill and identical shadow blob — stamped repetition, not a physical table setting",
+          "The two thin red ribbon strokes around the bottle neck are flat, uniform-weight lines that ignore the bottle's shading and stop abruptly",
+          "The blue/cream chopsticks at right have a blurry gradient finish, cross the plate rim, and cast no coherent shadow — look like a separate prop dropped on top",
+          "Two tilted red Moutai seal stamps float on the navy background at arbitrary spots (one over the upper-right rim, one outside the lower-left) purely as decoration",
+          "The plate's blue leaf motif varies unpredictably in size and shape and the inner dot/wave rings wobble — generated-ornament irregularity",
+          "'GIRAR LA MESA' promise doesn't match the layout: bottle at 12 o'clock, cups not symmetric on a turntable, and chopsticks that couldn't rotate with the plate"
+        ],
+        "B": [
+          "Standard luxury split hero: serif headline left, product right over a giant ghosted background word 'MOUTAI' and a CTA row — the dark-umber palette changes the costume, not the layout",
+          "The red ribbon around the neck is a flat coral vector loop with no contact shadow or fabric weight, floating rigidly away from the bottle",
+          "Background rows of clay jars are repeated blurry identical silhouettes dissolving into orange haze, with no floor intersection; the bottle's base shadow is a generic gradient blob",
+          "Bottle label type looks generated: the Chinese characters and the small 'KWEICHOW MOUTAI' line are slightly warped/unevenly kerned, and the gold band lines don't follow the cylinder evenly",
+          "A red square '空杯留香' stamp floats mid-floor at a meaningless spot, overlapping nothing",
+          "Vertical 'EL DESCENSO · 1 DE 7' is squeezed into ~10px microtype against the left margin as decorative scroll chrome",
+          "Bottom-left '53% VOL · 500 ML · MAOTAI · GUIZHOU' and bottom-right 'DESLIZA PARA BAJAR' are generic template footer microtext"
+        ],
+        "C": [
+          "The focal graphic is a flat red radial-gradient disc with a few uniform thin concentric arc strokes overlaid; the brush calligraphy '重阳下沙' pasted on top has no ink texture, emboss or contact shadow — a generated sticker on a circle",
+          "The editorial almanac frame — cream paper, thin vertical rule, black corner squares, newspaper colophon 'Almanaque de Maotai · edición 2026' — is the editorial-print costume wrapped around a standard split hero (big serif headline left, graphic right)",
+          "Month strip pairs month abbreviations with sequential day numbers (JUN 06 … DIC 12, ENE 01 … MAY 05), which reads as an arbitrary numbering conceit rather than a real calendar; the 'year cycle' slider logic is decorative",
+          "Tiny caps captions like 'EL CICLO DEL QUÉ EMPIEZA EN JUNIO; EL SORGO ROJO ENTRA EN OCTUBRE' are squeezed at ~7px into the narrow gap next to the body paragraph",
+          "The timeline's only interaction affordance is a tiny red dot on a hairline — no visible handle, track depth or state, so it looks like a drawn slider rather than a usable control",
+          "The disc's arc strokes are same-weight hairlines that fade unevenly (lighter streaks top-right, gaps mid-left), reading as generated ring texture rather than an intentional diagram"
+        ]
+      }
+    },
+    {
+      "round": "hero",
+      "number": 2,
+      "pack": ".awwwards/jury/round-2",
+      "key": {
+        "A": "ref3",
+        "B": "ref1",
+        "C": "build",
+        "D": "ref2"
+      },
+      "build": ".awwwards/captures/hero.png",
+      "build_sha256": "6e8f6dcc4478048e4310b9c76a8b7fb60b8efddc7f15ad11dd1501fa6633868b",
+      "code_sha": "9549240358a061bdb69edfc3da807f83b73c3db9aad33e6d3d9b80d8c3d4e78a",
+      "reopen": "",
+      "ranking": [
+        "C",
+        "B",
+        "D",
+        "A"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "Headline collides with itself and the artwork: “Designed already” overprints a white photo card and “Now make it (over m)” is cut mid-word with an orange blurred “m”, so the core message cannot be read",
+          "Every floating tile carries the same rainbow prismatic-blur edge (Signal poster left, red Modern Essentials right, blue tiles top) — one finish repeated regardless of content, an instantly recognizable AI landing-page kit",
+          "~15 cards scattered at arbitrary angles with no grid, hierarchy or relation to the copy; several sliced by the viewport edges",
+          "Body copy split into three separate floating fragments (“Promotio turns finished design…”, “Drop in your work…”, “No account required”) overlapping card corners",
+          "Frosted pill nav at top cuts through tiles behind it (red/blue cards visible above the bar) — style wrapper over a standard SaaS header",
+          "Generic black rounded “Open promotio →” CTA pill and square logo glyph",
+          "Name inconsistent (“Promotio” in copy vs “promotio” in nav)"
+        ],
+        "B": [
+          "Giant “0809 1893” digits collide with the doorway lock and arch, so the date reads ambiguously and the “8” tangles with the door seam",
+          "Heavy uniform black vignette around all four edges as the only lighting idea",
+          "Vertical “Déposer un fichier” upload tab bolted to the right edge — a generic file-drop widget with no clear relation to a Monet tribute",
+          "“100 years without Monet” is tiny and lost beside the numerals; the footer disclaimer is nearly invisible at the bottom",
+          "No visible navigation or entry point surfaced besides the odd upload tab"
+        ],
+        "C": [
+          "Left vertical dotted stepper with yellow glowing dot is decorative chrome disconnected from the actual “LA MESA · 1/7” state at top center",
+          "Top nav microtype (LA MESA, LA BOTELLA, LAS COPAS, EL BRINDIS, RESERVAR MESA) is very small and letter-spaced at working size",
+          "The porcelain plate is sliced by the right viewport edge without a clean intentional bleed",
+          "All eight cups are identical amber discs with the same highlight and the bottle label microtext is soft/mushy — a rendered/AI comp sheen with simplified red ribbon",
+          "Slash-cut corner motif repeated on logo, CTA and button reads as a branding tic",
+          "Navy gradient backdrop is generic luxury backdrop texture"
+        ],
+        "D": [
+          "Focal image in the cyan band is a blurry low-resolution cloud/smoke frame that reads as compressed stock, not crafted television",
+          "“MONUMENTAL” loses legibility mid-word: white “MENTAL” over pale cyan cloud, white “MONU” on red-orange",
+          "Left rail menu icon is a crude two-bar “=”, with rotated microtext “SCROLL FOR MORE” squeezed at the bottom",
+          "Right-edge vertical “Crafting TV that moves you” is clipped at the bottom edge",
+          "“1:41 PM MT” microtext top-right is fake live-data chrome",
+          "Layout is a broadcast/editorial poster costume with a hand-drawn double-chevron arrow — no product behaviour or interaction implied beyond the poster"
+        ]
+      },
+      "position": 1
+    },
+    {
+      "round": "hero",
+      "number": 3,
+      "pack": ".awwwards/jury/round-3",
+      "key": {
+        "A": "build",
+        "B": "ref1",
+        "C": "ref2",
+        "D": "ref3"
+      },
+      "build": ".awwwards/captures/hero.png",
+      "build_sha256": "9595622e9e2ce24e52afb5bac18dbda4b80347698040b714602c876fb16748aa",
+      "code_sha": "caf0d7e29d98ef2b5db350c629557f3dd8d7d4b156a0727adb9a2c055d9a9cd9",
+      "reopen": "",
+      "ranking": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "Bottom bottle/cup cluster: the bottle base overlaps the two lowest cups without a clear contact shadow, and the red neck ribbon merges into the cap/neck with no clear knot — the still life reads as a single composited render.",
+          "The seven cups repeat the same amber disc and rim highlight at identical size and angle; the plate's blue leaf motifs vary abruptly in scale and type, flattening the pattern instead of following the porcelain's curved surface.",
+          "Bottle label microtext is soft and smudged at small size ('KWEICHOW MOUTAI' and the Chinese line blur), while the top-left subline and top-right/left nav labels are tiny tracked caps that barely resolve.",
+          "Bottom-left info strip: four 10–11px columns and the footer '53% VOL · 500 ML · MAOTAI · GUIZHOU' are squeezed low-contrast against the viewport edge; 'VER LAS SIETE COPAS' sits tight to its underline with cramped padding beside the boxed button, making the two CTAs feel uneven."
+        ],
+        "B": [
+          "'089' is unexplained and consumes most of the composition, while the actual message '100 years without Monet' is a tiny two-line block floating to the right of the door with no structural relationship to the numeral.",
+          "The facade is a flat, muddy sepia elevation: a heavy vignette crushes roof, sky and ground to near-black, and the shutter slats, stone joints and door panels lack real light or depth, reading like a dimmed render backdrop.",
+          "Giant cream numerals are pasted over the facade and cross the arch and door with no shadow, perspective or masking — a flat poster overlay rather than an element living in the architecture.",
+          "'Donate please' is a tiny vertical black tab glued to the far-right edge with default-looking sans text and placeholder phrasing; it is the only action on the page.",
+          "The bottom disclaimer is ~9–10px low-contrast gray on black and nearly illegible; there is no nav, no artwork preview and no Monet-specific content beyond a generic sepia house facade.",
+          "A lone white dot at the center of the door is an unexplained pip/scroll cue; the whole composition is a heavy-symmetry giant-serif-number-over-heritage-building costume that could be swapped to any centenary."
+        ],
+        "C": [
+          "Top-right '1:41 PM MT' is decorative fake data chrome: a static-looking timestamp with no clock role, timezone context or link to the content.",
+          "The right orange panel is filled edge-to-edge with evenly repeated contour lines unrelated to the image or copy — pure template texture.",
+          "The center diagonal photo is heavily blurred and compressed, and the headline covers much of it; the subject (smoke? skydiver? car?) is unreadable, so the panel works mainly as a teal color swatch rather than a focal image.",
+          "The split colors cut 'READY' and 'MONUMENTAL' across diagonal seams, slicing letters mid-stroke, while the large black arrow is a crude flat glyph inconsistent with the type family.",
+          "The left rail '=' is an unexplained icon, the bottom-left vertical 'SCROLL FOR MORE' sits in a narrow red strip, and the right-edge vertical 'Crafting TV that moves you' is crowded against the frame — editorial-brutalist prop language that does not change the standard marketing-hero layout.",
+          "The bottom-left body copy is set small over a large empty maroon field, so the hero depends on the giant headline and decorative texture while giving little concrete evidence of the television work."
+        ],
+        "D": [
+          "The main headline's second line reads 'it (ove m)' with an orange stray 'm' inside the parenthesis — the central sentence is visibly broken at first glance.",
+          "Three bottom-center body blocks collide with the tumbling cards: 'finished design into' and 'No account required' sit across card edges and chromatic fringes, breaking readability at working size.",
+          "The same red/black 'Signal' card appears twice (left and right of the headline), and every card gets the same rainbow chromatic fringe/blur, revealing repeated filler assets rather than a specific motion reel.",
+          "Cards are scattered with no shared perspective or gravity, sliding arbitrarily behind the blur-pill nav and off viewport edges; no before/after motion demo or product interface is shown, only static-looking tilted thumbnails.",
+          "The nav is a generic frosted pill with a black rounded-square dot/parenthesis logo, and the remaining copy is three disconnected 12–14px lowercase fragments squeezed into gaps between cards.",
+          "The 'designed already, now make it move' proposition exists only as text above a pile of Dribbble-style poster thumbnails; nothing in the card arrangement shows how the tool converts or behaves on the work."
+        ]
+      },
+      "position": 1
+    },
+    {
+      "round": "journey",
+      "number": 4,
+      "pack": ".awwwards/jury/round-4",
+      "key": {
+        "A": "ref3",
+        "B": "build",
+        "C": "ref1",
+        "D": "ref2"
+      },
+      "build": ".awwwards/captures/journey-strip.png",
+      "build_sha256": "b2956058b195920e0faf0f406967a5b826c20d529bf73beda257fb7fe466867b",
+      "code_sha": "caf0d7e29d98ef2b5db350c629557f3dd8d7d4b156a0727adb9a2c055d9a9cd9",
+      "reopen": "",
+      "ranking": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The \"Not buying today? Stay close.\" popup is stamped identically in the lower left of roughly 16 consecutive frames, covering body copy, the code pane and the pricing card",
+          "The \"$100 OFF THIS WEEK\" ribbon and \"10X.\" badge repeat unchanged top-center across the strip and get scrolled over by section headings",
+          "The \"~00 / ~20 / ~40\" price counter is a generic animated-number gimmick, followed by an invoice with tiny unreadable \"SAVINGS\" / \"YOU KEEP\" line items",
+          "The dark code-editor block holds one static, illegible syntax-highlighted screenshot for about five frames that differ only by scroll offset",
+          "The dotted sphere built from repeated \"THE CONTENT ARCHITECTURE / CURVE THE CONTENT / A SENTENCE WELL TURNED\" text overflows its frame and reads as a generated noise texture",
+          "The same black-to-white dithered dust band recurs four times as the section divider, doing all the transition work",
+          "The testimonial card clips the sentence mid-thought: \"We shipped the Good Fella site on an early\"",
+          "Portfolio frames (\"HOUND / HONEY\", \"Aspen\", \"Good Fella\") are tiny low-contrast thumbnails with illegible fake-site labels",
+          "The pricing block reuses the same small-caps monospace feature list style as the \"WHAT YOU GET / SYSTEM INCLUDED\" section, with a struck-through \"€549 → €299\""
+        ],
+        "B": [
+          "Every one of the dozens of porcelain cups shares the identical orange-gold rim, highlight and inner ring, so the crowd reads as one instanced 3D asset rather than made objects",
+          "The Moutai bottle's front label is blurred and unreadable in every frame, a generic decal on a bottle mesh",
+          "In the \"El agua que falta\" frames the water is a flat blue graphic ribbon laid over the white plate rather than convincing liquid",
+          "Frames 15–16 show \"empty\" cups using the same mesh and shading as the full cups, with no credible difference between empty and filled",
+          "The glossy blue gradient backdrop with soft vignette is the default premium-render stage, and frames 10, 15 and 16 are the same centred bottle-and-plate shot with only the cup layout swapped",
+          "Display serif headlines collide with the porcelain rim in early frames (\"El centro de la mesa.\", \"Una botella.\") while the left-column body text and \"AGUA DE 53°\" corner copy are tiny",
+          "\"Reservar una cata\" / \"Probar la experiencia\" pill buttons and legal microcopy are repeated in the same corners on nearly every frame"
+        ],
+        "C": [
+          "Standard SaaS skeleton from top to bottom: white hero, text feature list, app screenshot, \"On every device\" phone mockup, three-column $0/$0/$15 pricing, unchanged from any template",
+          "The same handful of poster images (red \"R\", blue shoe, red car, \"New season\" chair, \"Less noise more craft\") is recycled in the hero, the list states, the editor canvas and the footer phone, a recognizable stock/AI collage kit used as the whole identity",
+          "Frames 5–8 repeat the identical \"Carousels Rings Grids Rolls Fields Reveals Trails\" list four times with only the arrow moving",
+          "The arrow glyph literally overprints the words in \"→ Shortcut. Kill the (template) loop\" (frame 9)",
+          "Microtext in the app screenshots (layer lists, inspector panels, timeline, the \"Copy & Create\" chat card) is illegible at frame size, decorative UI rather than operable controls",
+          "\"Distort anything\" uses arbitrary pill labels Diff / Fluff / Prism / Blend / Amount / Jazz over the same poster frame as fake effect chrome",
+          "The pricing column shows two \"$0\" tiers (Creator, Studio) beside a \"$15\" tier with tiny placeholder toggle copy",
+          "Laptop and phone mockups are stock device frames floating on white; the \"On every device\" frame is a black rounded rectangle with the same poster inside"
+        ],
+        "D": [
+          "Frames 3 and 4 are a black error state reading \"We couldn't verify the security of your connection.\", meaning the hero video/embed is broken for two full viewports",
+          "\"MAJOR STORIES WELL-TOLD.\" is held for four near-identical frames (5–8) with only the client-logo row rotating; \"max\" and \"HBO\" recur in different combinations (\"HBO max\" then \"HBO\" + \"HEART\") like a swapped logo reel",
+          "The giant condensed red/orange uppercase type plus vertical \"MENU\" rail is a recognizable agency/editorial template costume, and the layout underneath is still hero, logo wall, about, team, news, contact",
+          "Headings collide with content: team names sit inside the letters of \"GREAT STORIES REQUIRE GREAT TEAMS\" beside a barely visible sliver of portrait, and \"BIG BUZZ\" is sliced by the top of the next white section",
+          "\"IMAGINED IN UTAH\" is clipped at the top and left edges of frames 11–13, and the hero \"MONUMENTAL TV\" headline is cut mid-word later in the strip",
+          "The Utah canyon imagery is the same Monument Valley shot reused across four frames with slight pan, and frames 9–12 are mostly the same page moving up",
+          "News cards repeat \"BIG STORIES. BIG BUZZ.\" across three frames with generic stock thumbnails (hands holding colorful boxes, person in a room) and tiny overlaid headlines/dates",
+          "The team section carries a fake numbered list (1–6) and a token portrait strip behind the display type, staff-roster chrome rather than real content"
+        ]
+      },
+      "position": 1
+    }
+  ],
+  "evidence": {
+    "nojs": {
+      "file": ".awwwards/captures/nojs.png",
+      "sha256": "9743114baa184d67353998d8b8e2906370501b64f3f26e6a5a379869b2ec8573",
+      "code_sha": "caf0d7e29d98ef2b5db350c629557f3dd8d7d4b156a0727adb9a2c055d9a9cd9"
+    },
+    "reduced": {
+      "file": ".awwwards/captures/reduced.png",
+      "sha256": "46522deb0b1d8a27fdde8af680591b57a25da5fc78d948c2e9aa40e637c68191",
+      "code_sha": "caf0d7e29d98ef2b5db350c629557f3dd8d7d4b156a0727adb9a2c055d9a9cd9"
+    }
+  },
+  "approval": {
+    "comp": "c",
+    "sha256": "590d180e0e2de99291c48c8d1836a8ba7990cfd80f182e9acda1385261110961",
+    "by": "jury",
+    "quote": ""
+  }
+}

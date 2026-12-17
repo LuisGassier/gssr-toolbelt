@@ -1,0 +1,32 @@
+{
+  "ranking": ["A", "C", "B"],
+  "tells": {
+    "A": [
+      "The bottle sits on the plate with a bright white halo edge and a soft drop shadow that doesn't match the plate's top-down lighting, so it reads as a pasted cut-out rather than a photographed object on ceramic",
+      "Twelve miniature cups in a near-perfect ring, each with the same two-tone gold fill and identical shadow blob — stamped repetition, not a physical table setting",
+      "The two thin red ribbon strokes around the bottle neck are flat, uniform-weight lines that ignore the bottle's shading and stop abruptly",
+      "The blue/cream chopsticks at right have a blurry gradient finish, cross the plate rim, and cast no coherent shadow — look like a separate prop dropped on top",
+      "Two tilted red Moutai seal stamps float on the navy background at arbitrary spots (one over the upper-right rim, one outside the lower-left) purely as decoration",
+      "The plate's blue leaf motif varies unpredictably in size and shape and the inner dot/wave rings wobble — generated-ornament irregularity",
+      "'GIRAR LA MESA' promise doesn't match the layout: bottle at 12 o'clock, cups not symmetric on a turntable, and chopsticks that couldn't rotate with the plate"
+    ],
+    "B": [
+      "Standard luxury split hero: serif headline left, product right over a giant ghosted background word 'MOUTAI' and a CTA row — the dark-umber palette changes the costume, not the layout",
+      "The red ribbon around the neck is a flat coral vector loop with no contact shadow or fabric weight, floating rigidly away from the bottle",
+      "Background rows of clay jars are repeated blurry identical silhouettes dissolving into orange haze, with no floor intersection; the bottle's base shadow is a generic gradient blob",
+      "Bottle label type looks generated: the Chinese characters and the small 'KWEICHOW MOUTAI' line are slightly warped/unevenly kerned, and the gold band lines don't follow the cylinder evenly",
+      "A red square '空杯留香' stamp floats mid-floor at a meaningless spot, overlapping nothing",
+      "Vertical 'EL DESCENSO · 1 DE 7' is squeezed into ~10px microtype against the left margin as decorative scroll chrome",
+      "Bottom-left '53% VOL · 500 ML · MAOTAI · GUIZHOU' and bottom-right 'DESLIZA PARA BAJAR' are generic template footer microtext"
+    ],
+    "C": [
+      "The focal graphic is a flat red radial-gradient disc with a few uniform thin concentric arc strokes overlaid; the brush calligraphy '重阳下沙' pasted on top has no ink texture, emboss or contact shadow — a generated sticker on a circle",
+      "The editorial almanac frame — cream paper, thin vertical rule, black corner squares, newspaper colophon 'Almanaque de Maotai · edición 2026' — is the editorial-print costume wrapped around a standard split hero (big serif headline left, graphic right)",
+      "Month strip pairs month abbreviations with sequential day numbers (JUN 06 … DIC 12, ENE 01 … MAY 05), which reads as an arbitrary numbering conceit rather than a real calendar; the 'year cycle' slider logic is decorative",
+      "Tiny caps captions like 'EL CICLO DEL QUÉ EMPIEZA EN JUNIO; EL SORGO ROJO ENTRA EN OCTUBRE' are squeezed at ~7px into the narrow gap next to the body paragraph",
+      "The timeline's only interaction affordance is a tiny red dot on a hairline — no visible handle, track depth or state, so it looks like a drawn slider rather than a usable control",
+      "The disc's arc strokes are same-weight hairlines that fade unevenly (lighter streaks top-right, gaps mid-left), reading as generated ring texture rather than an intentional diagram"
+    ]
+  },
+  "context_seen": "none"
+}

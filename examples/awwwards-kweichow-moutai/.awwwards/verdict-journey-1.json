@@ -1,0 +1,46 @@
+{
+  "ranking": ["B", "A", "C", "D"],
+  "tells": {
+    "A": [
+      "The \"Not buying today? Stay close.\" popup is stamped identically in the lower left of roughly 16 consecutive frames, covering body copy, the code pane and the pricing card",
+      "The \"$100 OFF THIS WEEK\" ribbon and \"10X.\" badge repeat unchanged top-center across the strip and get scrolled over by section headings",
+      "The \"~00 / ~20 / ~40\" price counter is a generic animated-number gimmick, followed by an invoice with tiny unreadable \"SAVINGS\" / \"YOU KEEP\" line items",
+      "The dark code-editor block holds one static, illegible syntax-highlighted screenshot for about five frames that differ only by scroll offset",
+      "The dotted sphere built from repeated \"THE CONTENT ARCHITECTURE / CURVE THE CONTENT / A SENTENCE WELL TURNED\" text overflows its frame and reads as a generated noise texture",
+      "The same black-to-white dithered dust band recurs four times as the section divider, doing all the transition work",
+      "The testimonial card clips the sentence mid-thought: \"We shipped the Good Fella site on an early\"",
+      "Portfolio frames (\"HOUND / HONEY\", \"Aspen\", \"Good Fella\") are tiny low-contrast thumbnails with illegible fake-site labels",
+      "The pricing block reuses the same small-caps monospace feature list style as the \"WHAT YOU GET / SYSTEM INCLUDED\" section, with a struck-through \"€549 → €299\""
+    ],
+    "B": [
+      "Every one of the dozens of porcelain cups shares the identical orange-gold rim, highlight and inner ring, so the crowd reads as one instanced 3D asset rather than made objects",
+      "The Moutai bottle's front label is blurred and unreadable in every frame, a generic decal on a bottle mesh",
+      "In the \"El agua que falta\" frames the water is a flat blue graphic ribbon laid over the white plate rather than convincing liquid",
+      "Frames 15–16 show \"empty\" cups using the same mesh and shading as the full cups, with no credible difference between empty and filled",
+      "The glossy blue gradient backdrop with soft vignette is the default premium-render stage, and frames 10, 15 and 16 are the same centred bottle-and-plate shot with only the cup layout swapped",
+      "Display serif headlines collide with the porcelain rim in early frames (\"El centro de la mesa.\", \"Una botella.\") while the left-column body text and \"AGUA DE 53°\" corner copy are tiny",
+      "\"Reservar una cata\" / \"Probar la experiencia\" pill buttons and legal microcopy are repeated in the same corners on nearly every frame"
+    ],
+    "C": [
+      "Standard SaaS skeleton from top to bottom: white hero, text feature list, app screenshot, \"On every device\" phone mockup, three-column $0/$0/$15 pricing, unchanged from any template",
+      "The same handful of poster images (red \"R\", blue shoe, red car, \"New season\" chair, \"Less noise more craft\") is recycled in the hero, the list states, the editor canvas and the footer phone, a recognizable stock/AI collage kit used as the whole identity",
+      "Frames 5–8 repeat the identical \"Carousels Rings Grids Rolls Fields Reveals Trails\" list four times with only the arrow moving",
+      "The arrow glyph literally overprints the words in \"→ Shortcut. Kill the (template) loop\" (frame 9)",
+      "Microtext in the app screenshots (layer lists, inspector panels, timeline, the \"Copy & Create\" chat card) is illegible at frame size, decorative UI rather than operable controls",
+      "\"Distort anything\" uses arbitrary pill labels Diff / Fluff / Prism / Blend / Amount / Jazz over the same poster frame as fake effect chrome",
+      "The pricing column shows two \"$0\" tiers (Creator, Studio) beside a \"$15\" tier with tiny placeholder toggle copy",
+      "Laptop and phone mockups are stock device frames floating on white; the \"On every device\" frame is a black rounded rectangle with the same poster inside"
+    ],
+    "D": [
+      "Frames 3 and 4 are a black error state reading \"We couldn't verify the security of your connection.\", meaning the hero video/embed is broken for two full viewports",
+      "\"MAJOR STORIES WELL-TOLD.\" is held for four near-identical frames (5–8) with only the client-logo row rotating; \"max\" and \"HBO\" recur in different combinations (\"HBO max\" then \"HBO\" + \"HEART\") like a swapped logo reel",
+      "The giant condensed red/orange uppercase type plus vertical \"MENU\" rail is a recognizable agency/editorial template costume, and the layout underneath is still hero, logo wall, about, team, news, contact",
+      "Headings collide with content: team names sit inside the letters of \"GREAT STORIES REQUIRE GREAT TEAMS\" beside a barely visible sliver of portrait, and \"BIG BUZZ\" is sliced by the top of the next white section",
+      "\"IMAGINED IN UTAH\" is clipped at the top and left edges of frames 11–13, and the hero \"MONUMENTAL TV\" headline is cut mid-word later in the strip",
+      "The Utah canyon imagery is the same Monument Valley shot reused across four frames with slight pan, and frames 9–12 are mostly the same page moving up",
+      "News cards repeat \"BIG STORIES. BIG BUZZ.\" across three frames with generic stock thumbnails (hands holding colorful boxes, person in a room) and tiny overlaid headlines/dates",
+      "The team section carries a fake numbered list (1–6) and a token portrait strip behind the display type, staff-roster chrome rather than real content"
+    ]
+  },
+  "context_seen": "none"
+}

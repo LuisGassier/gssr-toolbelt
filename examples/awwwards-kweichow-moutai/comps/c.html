@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comp C — La mesa de porcelana · Kweichow Moutai</title>
+<link rel="stylesheet" href="../public/fonts/fonts.css">
+<style>
+  :root {
+    --cobalt: #0d2549; --cobalt-hi: #1d4279; --cobalt-deep: #07182f; --porcelain: #f2ede2; --porcelain-dim: #d9e1ea;
+    --red: #b5231a; --amber: #e7b25d; --ink: #131c2b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--cobalt-deep); color: var(--porcelain); font-family: "Archivo", sans-serif; }
+  .glaze {
+    position: relative; width: 100vw; height: 100vh; min-height: 760px; overflow: hidden;
+    background:
+      radial-gradient(circle at 73% 47%, rgba(52, 108, 180, .55) 0%, rgba(24, 61, 113, .45) 26%, transparent 58%),
+      radial-gradient(ellipse 60% 70% at 8% 14%, rgba(67, 118, 184, .28), transparent 68%),
+      radial-gradient(ellipse 80% 60% at 18% 100%, rgba(5, 16, 36, .8), transparent 72%),
+      linear-gradient(140deg, #153567 0%, #0d2549 46%, #081b38 100%);
+  }
+  .glaze::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .18' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .8 0 0 0 0 1 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 520px 520px;
+  }
+  .glaze::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(4,13,29,.72) 0%, rgba(4,13,29,.34) 34%, transparent 56%), linear-gradient(180deg, rgba(4,12,27,.5) 0%, transparent 14%, transparent 86%, rgba(4,12,27,.6) 100%);
+  }
+
+  /* masthead */
+  .top { position: absolute; z-index: 6; left: 46px; right: 46px; top: 28px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--porcelain); }
+  .brand .seal { width: 42px; height: 42px; display: grid; place-items: center; background: var(--red); color: var(--porcelain); font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 22px; clip-path: polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); }
+  .brand b { display: block; font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 18px; letter-spacing: .22em; line-height: 1.1; }
+  .brand small { display: block; margin-top: 6px; font-size: 9px; font-weight: 600; letter-spacing: .32em; color: rgba(242,237,226,.62); }
+  .nav { display: flex; align-items: center; gap: 30px; }
+  .nav a { color: rgba(242,237,226,.78); text-decoration: none; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .nav a:first-child { color: var(--porcelain); }
+  .nav .book { display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px 12px; background: var(--porcelain); color: var(--cobalt); font-weight: 600; font-size: 10.5px; letter-spacing: .16em; clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+  .nav .book i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); display: block; }
+
+  /* copy */
+  .copy { position: absolute; z-index: 5; left: 6.4vw; top: 50%; transform: translateY(-47%); width: min(600px, 43vw); }
+  .copy h1 { margin: 0; font-family: "Bodoni Moda", serif; font-weight: 600; font-size: clamp(86px, 8.8vw, 142px); line-height: .82; letter-spacing: -.055em; color: var(--porcelain); }
+  .copy h1 span { display: block; }
+  .copy h1 .soft { font-weight: 400; color: #b7d0ee; }
+  .copy h1 .gold { color: var(--amber); }
+  .copy .zh { display: flex; align-items: center; gap: 14px; margin-top: 28px; font-family: "Ma Shan Zheng", "Noto Serif SC", serif; font-size: 34px; color: var(--porcelain); letter-spacing: .08em; }
+  .copy .zh em { font-family: "Archivo", sans-serif; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(242,237,226,.64); margin-left: 8px; }
+  .copy p { margin: 20px 0 0; max-width: 43ch; font-size: 15.5px; line-height: 1.62; color: rgba(242,237,226,.82); }
+  .copy p strong { color: var(--porcelain); font-weight: 600; }
+  .actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+  .turn { display: inline-flex; align-items: center; gap: 15px; background: var(--porcelain); color: var(--cobalt); text-decoration: none; padding: 13px 22px 13px 14px; font-weight: 600; font-size: 11.5px; letter-spacing: .15em; text-transform: uppercase; clip-path: polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
+  .turn .disc { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--cobalt); display: grid; place-items: center; }
+  .turn svg { width: 17px; height: 17px; }
+  .quiet { color: var(--porcelain); text-decoration: none; font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1px solid rgba(231,178,93,.75); }
+
+  .pieces { position: absolute; z-index: 6; left: 6.4vw; bottom: 84px; width: min(600px, 43vw); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(242,237,226,.3); }
+  .pieces a { padding: 14px 8px 0 0; color: rgba(242,237,226,.62); text-decoration: none; font-size: 10.5px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; display: flex; flex-direction: column; gap: 5px; }
+  .pieces a b { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 19px; letter-spacing: -.01em; text-transform: none; color: rgba(242,237,226,.86); }
+  .pieces a.on { color: var(--amber); }
+  .pieces a.on b { color: var(--porcelain); }
+
+  .foot { position: absolute; z-index: 6; left: 46px; right: 46px; bottom: 30px; display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(242,237,226,.55); }
+  .foot i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--amber); margin: 0 12px 2px; }
+
+  /* plate scene */
+  .table { position: absolute; z-index: 2; right: -96px; top: 50%; width: 980px; height: 980px; transform: translateY(-50%); }
+  .table svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .seal-stamp { position: absolute; z-index: 7; right: 78px; top: 132px; width: 58px; height: 58px; display: grid; place-items: center; border: 2px solid rgba(181,35,26,.95); color: #e15442; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 24px; transform: rotate(6deg); background: rgba(13,37,73,.35); }
+  .seal-stamp::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(181,35,26,.72); }
+  .side-note { position: absolute; z-index: 6; right: 38px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font-size: 9.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: rgba(242,237,226,.55); }
+  .side-note b { color: var(--amber); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .float { animation: float 9s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+</style>
+</head>
+<body>
+<div class="glaze">
+
+  <header class="top">
+    <a class="brand" href="#mesa" aria-label="Kweichow Moutai">
+      <span class="seal" aria-hidden="true">茅</span>
+      <span><b>贵州茅台酒</b><small>KWEICHOW MOUTAI · MAOTAI, GUIZHOU</small></span>
+    </a>
+    <nav class="nav" aria-label="Capítulos">
+      <a href="#botella">La botella</a><a href="#copas">Las copas</a><a href="#brindis">El brindis</a>
+      <a class="book" href="#reservar"><i></i>Reservar mesa</a>
+    </nav>
+  </header>
+
+  <section class="copy">
+    <h1><span class="soft">El centro</span><span>de la <span class="gold">mesa.</span></span></h1>
+    <div class="zh">干杯 <em>Gān bēi · al fondo de la copa</em></div>
+    <p>Una botella de <strong>53 grados</strong>, copas pequeñas y nada que demostrar. En una mesa china el brindis no se apura: <strong>se comparte.</strong></p>
+    <div class="actions">
+      <a class="turn" href="#girar">
+        <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5M14.5 2v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Girar la mesa
+      </a>
+      <a class="quiet" href="#piezas">Ver las siete copas</a>
+    </div>
+  </section>
+
+  <nav class="pieces" id="piezas" aria-label="Piezas de la mesa">
+    <a class="on" href="#botella"><b>La botella</b>53% vol · 500 ml</a>
+    <a href="#copas"><b>Las copas</b>Siete de 15 ml</a>
+    <a href="#agua"><b>El agua</b>De Chishui</a>
+    <a href="#brindis"><b>El brindis</b>干杯</a>
+  </nav>
+
+  <div class="seal-stamp" aria-hidden="true">茅</div>
+  <div class="side-note"><b>01</b> &nbsp;·&nbsp; La mesa puesta &nbsp;·&nbsp; 7 piezas</div>
+
+  <div class="table" aria-hidden="true">
+    <svg viewBox="0 0 980 980" role="presentation">
+      <defs>
+        <radialGradient id="plateG" cx="40%" cy="34%" r="78%">
+          <stop offset="0" stop-color="#fffdf8"/><stop offset="55%" stop-color="#f2ede2"/><stop offset="100%" stop-color="#cfc8bb"/>
+        </radialGradient>
+        <radialGradient id="wellG" cx="44%" cy="38%" r="72%">
+          <stop offset="0" stop-color="#fffefb"/><stop offset="70%" stop-color="#ece7dc"/><stop offset="100%" stop-color="#c9c3b8"/>
+        </radialGradient>
+        <linearGradient id="porcG" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#c9c4b9"/><stop offset="18%" stop-color="#f8f5ed"/><stop offset="55%" stop-color="#fffdf8"/><stop offset="86%" stop-color="#e1dcd1"/><stop offset="100%" stop-color="#bdb7ac"/>
+        </linearGradient>
+        <linearGradient id="capG" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#7f120d"/><stop offset="30%" stop-color="#c92a1e"/><stop offset="62%" stop-color="#a41a12"/><stop offset="100%" stop-color="#6f0f0b"/>
+        </linearGradient>
+        <linearGradient id="amberG" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#ffd991"/><stop offset="100%" stop-color="#c47c24"/>
+        </linearGradient>
+        <radialGradient id="cupShadow"><stop offset="0" stop-color="rgba(6,20,42,.42)"/><stop offset="100%" stop-color="rgba(6,20,42,0)"/></radialGradient>
+        <filter id="drop" x="-30%" y="-30%" width="160%" height="180%">
+          <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#041128" flood-opacity=".55"/>
+        </filter>
+        <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#06162f" flood-opacity=".34"/>
+        </filter>
+        <g id="petal">
+          <path d="M0 -372 C 22 -344, 22 -322, 0 -296 C -22 -322, -22 -344, 0 -372 Z" fill="none" stroke="#1e4480" stroke-width="5"/>
+          <path d="M0 -360 C 9 -344, 9 -328, 0 -312" fill="none" stroke="#3d66a6" stroke-width="2.5"/>
+          <circle cx="0" cy="-282" r="4.5" fill="#1e4480"/>
+        </g>
+        <g id="leaf">
+          <path d="M0 -250 C 26 -224, 30 -196, 0 -170 C -30 -196, -26 -224, 0 -250 Z" fill="#1e4480" opacity=".9"/>
+          <path d="M0 -236 L0 -184 M0 -218 L12 -208 M0 -206 L-11 -197 M0 -218 L-12 -209" fill="none" stroke="#eef1f0" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g id="cup">
+          <ellipse cx="0" cy="17" rx="33" ry="11" fill="rgba(6,20,42,.25)"/>
+          <ellipse cx="0" cy="0" rx="29" ry="29" fill="#f6f2e9" stroke="#c9c2b6" stroke-width="1"/>
+          <circle cx="0" cy="0" r="23" fill="none" stroke="#214a86" stroke-width="1.4" opacity=".65"/>
+          <path d="M-17 -4 Q0 -27 17 -4 L13 13 Q0 21 -13 13 Z" fill="#fffdf8" stroke="#b9b3a8" stroke-width="1.2"/>
+          <ellipse cx="0" cy="-4" rx="16" ry="5.6" fill="#c98a35"/>
+          <ellipse cx="0" cy="-4.8" rx="13.5" ry="4.2" fill="url(#amberG)"/>
+          <ellipse cx="-5" cy="-5.8" rx="4.5" ry="1.4" fill="rgba(255,255,255,.55)"/>
+          <path d="M-14 6 Q0 12 14 6" fill="none" stroke="#214a86" stroke-width="1.2" opacity=".5"/>
+        </g>
+        <g id="steam">
+          <path d="M0 0 C -14 -28, 16 -42, 2 -74 C -10 -98, 10 -110, 2 -136" fill="none" stroke="rgba(255,255,255,.36)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </defs>
+
+      <!-- plate shadow + body -->
+      <ellipse cx="500" cy="520" rx="404" ry="396" fill="rgba(3,11,27,.45)" filter="url(#drop)"/>
+      <circle cx="490" cy="490" r="396" fill="url(#plateG)" filter="url(#drop)"/>
+      <circle cx="490" cy="490" r="378" fill="none" stroke="#1c4079" stroke-width="7" opacity=".85"/>
+      <circle cx="490" cy="490" r="358" fill="none" stroke="#335c99" stroke-width="2" opacity=".7"/>
+      <circle cx="490" cy="490" r="300" fill="none" stroke="#1c4079" stroke-width="3" opacity=".55"/>
+
+      <!-- hand-painted ring: petals -->
+      <g transform="translate(490 490)">
+        <g opacity=".88">
+          <use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(20)"/><use href="#petal" transform="rotate(40)"/>
+          <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(80)"/><use href="#petal" transform="rotate(100)"/>
+          <use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(140)"/><use href="#petal" transform="rotate(160)"/>
+          <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(200)"/><use href="#petal" transform="rotate(220)"/>
+          <use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(260)"/><use href="#petal" transform="rotate(280)"/>
+          <use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(320)"/><use href="#petal" transform="rotate(340)"/>
+        </g>
+        <g opacity=".9">
+          <use href="#leaf" transform="rotate(10)"/><use href="#leaf" transform="rotate(50)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(130)"/>
+          <use href="#leaf" transform="rotate(170)"/><use href="#leaf" transform="rotate(210)"/><use href="#leaf" transform="rotate(250)"/><use href="#leaf" transform="rotate(290)"/>
+          <use href="#leaf" transform="rotate(330)"/>
+        </g>
+        <!-- dotted border -->
+        <g fill="#214a86" opacity=".8">
+          <circle cx="0" cy="-278" r="0"/>
+        </g>
+      </g>
+
+      <!-- inner well -->
+      <circle cx="490" cy="490" r="268" fill="url(#wellG)" stroke="#1c4079" stroke-width="3" opacity=".98"/>
+      <circle cx="490" cy="490" r="252" fill="none" stroke="#2b5594" stroke-width="1.5" opacity=".55"/>
+      <circle cx="490" cy="490" r="244" fill="none" stroke="#2b5594" stroke-width="6" stroke-dasharray="1 15" stroke-linecap="round" opacity=".65"/>
+      <!-- rice-grain border in cobalt -->
+      <g transform="translate(490 490)" fill="none" stroke="#1f4682" stroke-width="3" stroke-linecap="round" opacity=".78">
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(0)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(18)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(36)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(54)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(72)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(90)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(108)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(126)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(144)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(162)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(180)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(198)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(216)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(234)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(252)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(270)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(288)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(306)"/>
+        <path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(324)"/><path d="M0 -232 q 8 8 0 16 q -8 -8 0 -16" transform="rotate(342)"/>
+      </g>
+
+      <!-- chopsticks resting on a porcelain rest -->
+      <g transform="translate(806 560) rotate(18)" filter="url(#soft)">
+        <rect x="-22" y="-150" width="16" height="310" rx="7" fill="#1b2f52"/>
+        <rect x="4" y="-144" width="16" height="304" rx="7" fill="#f4efe5"/>
+        <rect x="4" y="-144" width="16" height="304" rx="7" fill="none" stroke="#c7c0b4"/>
+        <rect x="9" y="-142" width="5" height="18" fill="#b5231a"/>
+        <rect x="-18" y="-146" width="40" height="16" rx="8" fill="#f2ede2" stroke="#1c4079" stroke-width="2"/>
+      </g>
+
+      <!-- seven cups in an arc around the bottle -->
+      <g filter="url(#soft)">
+        <use href="#cup" transform="translate(360 622)"/>
+        <use href="#cup" transform="translate(436 682)"/>
+        <use href="#cup" transform="translate(530 700)"/>
+        <use href="#cup" transform="translate(622 664)"/>
+        <use href="#cup" transform="translate(690 590)"/>
+        <use href="#cup" transform="translate(716 488)"/>
+        <use href="#cup" transform="translate(650 380)"/>
+      </g>
+
+      <!-- steam -->
+      <g opacity=".8">
+        <use href="#steam" transform="translate(430 322) scale(.9)"/>
+        <use href="#steam" transform="translate(556 304) scale(1.1) rotate(8)"/>
+        <use href="#steam" transform="translate(486 290) scale(.7) rotate(-8)"/>
+      </g>
+
+      <!-- the bottle, porcelain edition -->
+      <g transform="translate(490 500)"><g class="float" filter="url(#soft)">
+        <!-- ribbon tails behind the body edge -->
+        <path d="M -42 -168 C -88 -140, -104 -52, -112 12 C -116 36, -122 66, -142 98 C -128 68, -120 34, -112 2 C -100 -66, -86 -132, -38 -174 Z" fill="#a61c14"/>
+        <path d="M 42 -168 C 88 -136, 100 -64, 104 -20 C 106 6, 112 34, 128 58 C 114 32, 106 8, 102 -22 C 94 -72, 84 -132, 38 -174 Z" fill="#8f150f"/>
+        <!-- body -->
+        <path d="M -54 168 Q -62 162 -62 144 L -64 -52 C -64 -98, -58 -122, -36 -146 L -21 -166 L -21 -196 L 21 -196 L 21 -166 L 36 -146 C 58 -122, 64 -98, 64 -52 L 62 144 Q 62 162 54 168 Z" fill="url(#porcG)" stroke="#bdb6a9" stroke-width="1.5"/>
+        <!-- porcelain shading -->
+        <path d="M -50 160 Q -56 150 -56 138 L -58 -52 C -58 -94, -52 -116, -32 -140" fill="none" stroke="#ffffff" stroke-width="7" opacity=".8" stroke-linecap="round"/>
+        <path d="M 46 150 L 48 -50 C 48 -86, 44 -108, 30 -130" fill="none" stroke="#b7b1a6" stroke-width="5" opacity=".38" stroke-linecap="round"/>
+        <!-- foot -->
+        <path d="M -58 160 Q 0 176 58 160 L 54 172 Q 0 188 -54 172 Z" fill="#d9d3c8"/>
+        <!-- label: cobalt on porcelain -->
+        <rect x="-52" y="-52" width="104" height="156" rx="3" fill="#f7f1e3" stroke="#1c4079" stroke-width="2.5"/>
+        <rect x="-45" y="-45" width="90" height="142" fill="none" stroke="#1c4079" stroke-width="1"/>
+        <path d="M -52 -52 L -14 -52 L -52 -14 Z" fill="#b5231a"/>
+        <circle cx="-41" cy="-41" r="6" fill="none" stroke="#f0c06d" stroke-width="1.6"/>
+        <text x="0" y="0" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="900" font-size="25" fill="#152a4f" letter-spacing="1">贵州茅台酒</text>
+        <line x1="-32" y1="12" x2="32" y2="12" stroke="#b5231a" stroke-width="1.5"/>
+        <text x="0" y="30" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="700" font-size="10.5" fill="#152a4f" letter-spacing="1.3">KWEICHOW MOUTAI</text>
+        <text x="0" y="48" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="700" font-size="11" fill="#8e1a12" letter-spacing="3">酱香型白酒</text>
+        <text x="0" y="68" text-anchor="middle" font-family="'Archivo', sans-serif" font-weight="600" font-size="9" fill="#26364f" letter-spacing="1">53% vol · 500 ml</text>
+        <text x="0" y="84" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="700" font-size="7.5" fill="#44536b" letter-spacing="1.5">贵州 · 仁怀 · 茅台镇</text>
+        <!-- cap -->
+        <rect x="-23" y="-204" width="46" height="12" fill="#c99b4e"/>
+        <path d="M -22 -204 L -22 -238 Q -22 -250 0 -250 Q 22 -250 22 -238 L 22 -204 Z" fill="url(#capG)"/>
+        <rect x="-23" y="-222" width="46" height="3.5" fill="#d4a656"/>
+        <ellipse cx="0" cy="-249" rx="21" ry="5" fill="#7f120d"/>
+        <!-- ribbon around neck + knot -->
+        <rect x="-22" y="-184" width="44" height="12" rx="3" fill="#b01e15"/>
+        <path d="M -6 -176 C -28 -170, -34 -156, -40 -146 C -30 -150, -12 -160, 0 -172 C 10 -160, 28 -150, 40 -146 C 34 -158, 26 -170, 6 -176 Z" fill="#c3271c"/>
+        <circle cx="0" cy="-175" r="7" fill="#8f150f"/>
+        <!-- gloss -->
+        <path d="M -44 -120 C -46 -74, -46 -22, -45 18" fill="none" stroke="#ffffff" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+      </g></g>
+
+      <!-- little red seal on the rim -->
+      <g transform="translate(148 720) rotate(-8)">
+        <rect width="40" height="40" rx="2" fill="#b5231a"/>
+        <rect x="4" y="4" width="32" height="32" fill="none" stroke="#f5e9d6" stroke-width="1.2"/>
+        <text x="20" y="28" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="900" font-size="22" fill="#f5e9d6">茅</text>
+      </g>
+    </svg>
+  </div>
+
+  <footer class="foot">
+    <span>53% vol<i></i>500 ml<i></i>Maotai · Guizhou</span>
+    <span>Gira la mesa con el scroll</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -63,7 +63,7 @@ terms, unless the request already answers it. "Awwwards", "muy creativo", "atrev
 parezca un sitio normal" mean `extreme`. In one-shot do not ask: read it from the request, and
 for a showcase site with no hint use `extreme`; state the level in the handoff. A shop checkout,
 dashboard or service portal stays `sober` in those flows whatever the landing page does.
-Record it: `gate.py init --boldness …`.
+Record it with its source: `gate.py brief --field boldness --value … --from user`.
 
 At every level usability, accessibility and performance do not move, and there is one focal
 motion **at a time**: the dial changes how much of the visit is authored, not how many things
@@ -82,12 +82,46 @@ compete at once.
 - A small ask (one section, one fix) skips comps and jury: state a short direction, apply the
   craft floor, look at the render.
 
-### 1. Intake
+### 1. Intake: ask before assuming
 
-Read the brief, repo and current site first. Ask at most 5 questions, only if the answer
-changes the direction; ask for product screenshots and photos here. Detect the stack (ref 07)
-and reuse it. Choose the mode (`guided` unless the user asked for one shot) and the boldness
-level.
+Read the request, the repo and the current site first. Then check what you actually have:
+
+| Field | Needed to know | If it is missing (guided) |
+| --- | --- | --- |
+| `business` | what it sells, to whom, where | ask; never invent a business |
+| `action` | the one thing a visitor should do | ask |
+| `facts` | real offer, prices, proof, contact | ask; do not fill with plausible copy |
+| `material` | photos, product screenshots, logo, brand colours, or none | ask |
+| `boldness` | how far to go (dial above) | ask with the three options |
+| `audience` | who visits and why | may be inferred; say so |
+
+A placeholder such as `[negocio]` or `[datos reales]` is a missing answer. Ask everything that
+is missing **in one message**, in the user's language, with choices where possible and the
+structured question tool if there is one, then **end your turn**. Do not ask what you can read.
+"Decide tú" is an answer: record it as `delegated` with their words.
+
+Choose the mode (`guided` unless the user asked for one shot), `gate.py init --mode …`, and
+record every field with where it came from: `gate.py brief --field … --value … --from
+user|repo|assumed|delegated`. In one-shot do not ask: assume, label samples and list the
+assumptions in the handoff. The exception is having no business at all; then ask.
+
+Detect the stack (ref 07) and reuse it.
+
+### 1b. Study what wins, before having ideas (expressive and extreme)
+
+Search the web for current Awwwards Sites of the Day and Month (this year or last), open them
+and **record the scroll** of three with different styles, at least one from outside the client's
+trade:
+
+```bash
+node <awwwards-3d>/scripts/shoot.mjs --url https://… --clean --frames 16 --wheel auto --out /tmp/study-a --sheet .awwwards/study/a.png
+python3 scripts/gate.py study --strip .awwwards/study/a.png --mechanism "…"
+```
+
+Open each filmstrip and write its **mechanism**: what the site does as you use it ("one deck of
+posters re-forms from a cylinder into a wall"), never its look ("red and serif"). Take
+mechanisms, not skins, assets or layouts. These three cannot serve as jury references later.
+Without web access, say so and stop; only the user can waive the study (`study --skip … --quote …`).
 
 ### 2. Worlds and producibility
 
@@ -99,6 +133,23 @@ Any style — skeuomorphism, glass, dark HUD, editorial — is valid when the me
 navigation, controls, data and states; if stripping the style leaves nothing, it is costume
 (ref 09, idea-survival test). Image generation, if available, can produce plates and comps
 (`awwwards-visuals`); record it as a source.
+
+### 2b. Directions → the user chooses (guided)
+
+Before spending anything on comps, offer **three directions in words**, each a different world:
+
+- name and mechanism sentence;
+- which studied site the idea grows from, with its link (by domain), and what changes;
+- what fills the first screen, and what happens as they scroll;
+- material, and how the imagery gets produced;
+- what is risky or expensive about it, and what you would need from them.
+
+Recommend one and why. Ask them to pick the two they want to see as comps (one is fine: add
+your best alternative), or to say what none of them gets right. **End your turn.** Record it:
+`gate.py direction --option … --option … --option … --pick … --quote "…"` (each option names its
+studied domain). If they reject all
+three, make new ones; do not average them. Skip this only when they already named the
+direction, and record their words as the pick. One-shot skips it.
 
 ### 3. Comps → approval
 

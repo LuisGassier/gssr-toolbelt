@@ -1,0 +1,36 @@
+{
+  "ranking": ["A", "C", "D", "B"],
+  "tells": {
+    "A": [
+      "Bottom bottle/cup cluster: the bottle base overlaps the two lowest cups without a clear contact shadow, and the red neck ribbon merges into the cap/neck with no clear knot — the still life reads as a single composited render.",
+      "The seven cups repeat the same amber disc and rim highlight at identical size and angle; the plate's blue leaf motifs vary abruptly in scale and type, flattening the pattern instead of following the porcelain's curved surface.",
+      "Bottle label microtext is soft and smudged at small size ('KWEICHOW MOUTAI' and the Chinese line blur), while the top-left subline and top-right/left nav labels are tiny tracked caps that barely resolve.",
+      "Bottom-left info strip: four 10–11px columns and the footer '53% VOL · 500 ML · MAOTAI · GUIZHOU' are squeezed low-contrast against the viewport edge; 'VER LAS SIETE COPAS' sits tight to its underline with cramped padding beside the boxed button, making the two CTAs feel uneven."
+    ],
+    "B": [
+      "'089' is unexplained and consumes most of the composition, while the actual message '100 years without Monet' is a tiny two-line block floating to the right of the door with no structural relationship to the numeral.",
+      "The facade is a flat, muddy sepia elevation: a heavy vignette crushes roof, sky and ground to near-black, and the shutter slats, stone joints and door panels lack real light or depth, reading like a dimmed render backdrop.",
+      "Giant cream numerals are pasted over the facade and cross the arch and door with no shadow, perspective or masking — a flat poster overlay rather than an element living in the architecture.",
+      "'Donate please' is a tiny vertical black tab glued to the far-right edge with default-looking sans text and placeholder phrasing; it is the only action on the page.",
+      "The bottom disclaimer is ~9–10px low-contrast gray on black and nearly illegible; there is no nav, no artwork preview and no Monet-specific content beyond a generic sepia house facade.",
+      "A lone white dot at the center of the door is an unexplained pip/scroll cue; the whole composition is a heavy-symmetry giant-serif-number-over-heritage-building costume that could be swapped to any centenary."
+    ],
+    "C": [
+      "Top-right '1:41 PM MT' is decorative fake data chrome: a static-looking timestamp with no clock role, timezone context or link to the content.",
+      "The right orange panel is filled edge-to-edge with evenly repeated contour lines unrelated to the image or copy — pure template texture.",
+      "The center diagonal photo is heavily blurred and compressed, and the headline covers much of it; the subject (smoke? skydiver? car?) is unreadable, so the panel works mainly as a teal color swatch rather than a focal image.",
+      "The split colors cut 'READY' and 'MONUMENTAL' across diagonal seams, slicing letters mid-stroke, while the large black arrow is a crude flat glyph inconsistent with the type family.",
+      "The left rail '=' is an unexplained icon, the bottom-left vertical 'SCROLL FOR MORE' sits in a narrow red strip, and the right-edge vertical 'Crafting TV that moves you' is crowded against the frame — editorial-brutalist prop language that does not change the standard marketing-hero layout.",
+      "The bottom-left body copy is set small over a large empty maroon field, so the hero depends on the giant headline and decorative texture while giving little concrete evidence of the television work."
+    ],
+    "D": [
+      "The main headline's second line reads 'it (ove m)' with an orange stray 'm' inside the parenthesis — the central sentence is visibly broken at first glance.",
+      "Three bottom-center body blocks collide with the tumbling cards: 'finished design into' and 'No account required' sit across card edges and chromatic fringes, breaking readability at working size.",
+      "The same red/black 'Signal' card appears twice (left and right of the headline), and every card gets the same rainbow chromatic fringe/blur, revealing repeated filler assets rather than a specific motion reel.",
+      "Cards are scattered with no shared perspective or gravity, sliding arbitrarily behind the blur-pill nav and off viewport edges; no before/after motion demo or product interface is shown, only static-looking tilted thumbnails.",
+      "The nav is a generic frosted pill with a black rounded-square dot/parenthesis logo, and the remaining copy is three disconnected 12–14px lowercase fragments squeezed into gaps between cards.",
+      "The 'designed already, now make it move' proposition exists only as text above a pile of Dribbble-style poster thumbnails; nothing in the card arrangement shows how the tool converts or behaves on the work."
+    ]
+  },
+  "context_seen": "none"
+}

@@ -2,7 +2,10 @@
 """Quality gates for an Awwwards build. State lives in .awwwards/ so a phase cannot be skipped
 by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 = usage.
 
-    gate.py init --mode guided|oneshot --boldness sober|expressive|extreme
+    gate.py init --mode guided|oneshot
+    gate.py brief --field business --value "tostador de café en Coatepec" --from user
+    gate.py study --strip .awwwards/study/a.png --mechanism "the cards re-form from a cylinder into a wall as you scroll"
+    gate.py direction --option "Patio: …" --option "Costal: …" --option "Carta: …" --pick Patio --quote "…"
     gate.py asset --name oak --kind texture --file assets/oak/color.jpg --license CC0 --source URL
     gate.py comp  --id a --file shots/a.png --world "Talavera sign wall" \
                   --form "full-bleed tile wall as menu" --focal "painted phrase made of tiles"
@@ -32,6 +35,7 @@ import random
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 try:
     from PIL import Image
@@ -46,6 +50,12 @@ MIN_COMPS = 2
 MIN_REFERENCES = 3
 MAX_ROUNDS = 3  # per hero / journey; more needs the user's words (--reopen)
 BOLDNESS = ["sober", "expressive", "extreme"]
+BRIEF = ["business", "audience", "action", "facts", "material", "boldness"]
+MAY_ASSUME = {"audience"}  # in guided mode everything else comes from the user, the repo, or an explicit "you decide"
+SOURCES = ["user", "repo", "assumed", "delegated"]
+MIN_DIRECTIONS = 3
+MIN_STUDIES = 3
+MIN_STUDY_FRAMES = 6  # a journey, not one screenshot
 CODE_SUFFIXES = {".html", ".htm", ".css", ".scss", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".astro",
                  ".glsl", ".vert", ".frag", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2",
                  ".hdr", ".glb", ".gltf", ".bin", ".mp4", ".webm"}
@@ -96,7 +106,7 @@ def code_files() -> list[Path]:
     found = []
     for root, dirs, files in os.walk("."):
         dirs[:] = sorted(d for d in dirs if d not in NOT_CODE)
-        found += [Path(root) / f for f in sorted(files) if Path(f).suffix.lower() in CODE_SUFFIXES and f != "package-lock.json"]
+        found += [Path(root) / f for f in sorted(files) if Path(f).suffix.lower() in CODE_SUFFIXES and f != "package-lock.json" and not f.endswith(".png.json")]
     return found
 
 
@@ -121,6 +131,74 @@ def need_file(path: str) -> str:
 
 
 # ---------------------------------------------------------------- gates
+
+def brief_problems(state: dict) -> list[str]:
+    if state.get("schema", 1) < 3:
+        return []
+    brief, problems = state.get("brief", {}), []
+    missing = [f for f in BRIEF if f not in brief]
+    if missing:
+        problems.append(f"brief incomplete ({', '.join(missing)}): ask the user, then `gate.py brief --field … --value … --from …`")
+    if state["mode"] == "guided":
+        guessed = [f for f, item in brief.items() if item["from"] == "assumed" and f not in MAY_ASSUME]
+        if guessed:
+            problems.append(f"guided mode: {', '.join(guessed)} cannot be assumed; ask the user")
+    return problems
+
+
+def direction_problems(state: dict) -> list[str]:
+    if state.get("schema", 1) < 3 or state["mode"] != "guided" or state.get("direction"):
+        return []
+    return [f"the user has not chosen a direction: offer {MIN_DIRECTIONS} in words, end your turn, then `gate.py direction`"]
+
+
+def provenance(image: str) -> dict:
+    """Origin of a capture, as written next to it by shoot.mjs for live pages."""
+    sidecar = Path(f"{image}.json")
+    if not sidecar.is_file():
+        raise SystemExit(f"{image} has no origin file: capture the live page with shoot.mjs --url (with --sheet for a journey)")
+    data = json.loads(sidecar.read_text())
+    url = urlparse(data.get("url", ""))
+    host = (url.hostname or "").removeprefix("www.")
+    if url.scheme not in ("http", "https") or "." not in host or host.startswith(("127.", "192.168.", "10.")) or host.endswith(".local"):
+        raise SystemExit(f"{image}: '{data.get('url')}' is not a live public site")
+    if data.get("sha256") != digest(image):
+        raise SystemExit(f"{image} changed after it was captured: capture it again")
+    return {**data, "host": host}
+
+
+def studies_required(state: dict) -> bool:
+    return (state.get("schema", 1) >= 4 and not state.get("static") and not state.get("study_skip")
+            and state.get("boldness") != "sober")
+
+
+def study_problems(state: dict) -> list[str]:
+    if not studies_required(state):
+        return []
+    studies = state.get("studies", [])
+    if len(studies) < MIN_STUDIES:
+        return [f"{len(studies)} awarded site(s) studied; {MIN_STUDIES} needed before proposing or building "
+                "(record each scroll with shoot.mjs --sheet, then `gate.py study`)"]
+    return [f"study of {s['host']}: its filmstrip is missing or changed" for s in studies
+            if not Path(s["strip"]).is_file() or digest(s["strip"]) != s["sha256"]]
+
+
+def record_study(state: dict, strip: str, mechanism: str) -> None:
+    origin = provenance(need_file(strip))
+    if origin["host"] == "awwwards.com":
+        raise SystemExit("study the awarded site itself, not its listing on awwwards.com")
+    if origin.get("frames", 1) < MIN_STUDY_FRAMES:
+        raise SystemExit(f"{strip} has {origin.get('frames', 1)} frame(s): record the scroll (--frames 16 --wheel auto --sheet)")
+    if len(mechanism.split()) < 8:
+        raise SystemExit("--mechanism: a full sentence on what the site does as you use it, not a style word")
+    studies = [s for s in state.get("studies", []) if s["host"] != origin["host"]]
+    if any(_too_close(mechanism, s["mechanism"]) for s in studies):
+        raise SystemExit("that mechanism repeats another study: choose a site that works differently")
+    studies.append({"host": origin["host"], "url": origin["url"], "captured": origin["captured"], "strip": strip,
+                    "sha256": digest(strip), "mechanism": mechanism})
+    state["studies"] = studies
+    print(f"studied {origin['host']} ({len(studies)}/{MIN_STUDIES})")
+
 
 def assets_problems(state: dict) -> list[str]:
     problems = []
@@ -220,9 +298,9 @@ def round_problems(state: dict, name: str, code: str) -> list[str]:
 
 
 GATES = {
-    "comps": [assets_problems],
-    "build": [assets_problems, comps_problems, approval_problems],
-    "ship": [assets_problems, comps_problems, approval_problems, ship_problems],
+    "comps": [brief_problems, study_problems, direction_problems, assets_problems],
+    "build": [brief_problems, study_problems, direction_problems, assets_problems, comps_problems, approval_problems],
+    "ship": [brief_problems, study_problems, direction_problems, assets_problems, comps_problems, approval_problems, ship_problems],
 }
 
 
@@ -253,6 +331,11 @@ def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str], 
         need_file(build)
         if younger := stale(build):
             raise SystemExit(f"the capture is older than {younger}: capture the build again")
+        if state.get("schema", 1) >= 4:  # references are live sites, and not the ones the build learned from
+            studied = {s["host"] for s in state.get("studies", [])}
+            for r in refs:
+                if (host := provenance(need_file(r))["host"]) in studied:
+                    raise SystemExit(f"{host} was studied for this build: judge against a site it did not learn from")
         entries = [("build", build)] + [(f"ref{i}", need_file(r)) for i, r in enumerate(refs, 1)]
     number = len(state["jury"]) + 1
     pack = HOME / "jury" / f"round-{number}"
@@ -312,8 +395,22 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     i = sub.add_parser("init")
     i.add_argument("--mode", choices=["guided", "oneshot"], default="guided")
-    i.add_argument("--boldness", choices=BOLDNESS, required=True, help="ask the user how far to go (SKILL.md, boldness dial)")
+    i.add_argument("--boldness", choices=BOLDNESS, help="normally set with `brief --field boldness`, which records who chose it")
     i.add_argument("--static", action="store_true", help="a page that is not meant to be scrolled through: no journey round")
+    b = sub.add_parser("brief")
+    b.add_argument("--field", required=True, choices=BRIEF)
+    b.add_argument("--value", required=True)
+    b.add_argument("--from", dest="source", required=True, choices=SOURCES)
+    b.add_argument("--quote", default="", help="required with --from delegated: the user's words")
+    s = sub.add_parser("study")
+    s.add_argument("--strip", help="filmstrip made by shoot.mjs --sheet from the live site")
+    s.add_argument("--mechanism", default="", help="what the site does as you use it")
+    s.add_argument("--skip", help="why there is no study (no internet, ...)")
+    s.add_argument("--quote", default="", help="with --skip: the user's words accepting it")
+    d = sub.add_parser("direction")
+    d.add_argument("--option", action="append", default=[], help="one per direction offered, as shown to the user")
+    d.add_argument("--pick", required=True)
+    d.add_argument("--quote", required=True, help="the user's words, verbatim")
     a = sub.add_parser("asset")
     a.add_argument("--name", required=True)
     a.add_argument("--kind", required=True, choices=FILE_KINDS + CODE_KINDS)
@@ -349,21 +446,56 @@ def main() -> int:
     if args.command == "init":
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists")
-        save({"schema": 2, "mode": args.mode, "boldness": args.boldness, "static": args.static, "assets": [], "comps": [],
+        save({"schema": 4, "brief": {}, "studies": [], "study_skip": None, "direction": None, "mode": args.mode, "boldness": args.boldness, "static": args.static, "assets": [], "comps": [],
               "jury": [], "evidence": {}, "approval": None})
-        (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\n**/*ref-*\n")
-        print(f"initialised ({args.mode}, {args.boldness})")
+        (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\n**/*ref-*\n")
+        print(f"initialised ({args.mode}). Next: record the brief")
         return 0
 
     state = load()
-    if args.command == "asset":
+    if args.command == "brief":
+        value = args.value.strip()
+        if not value or (value.startswith("[") and value.endswith("]")):
+            raise SystemExit(f"'{value}' is a placeholder, not an answer: ask the user for the {args.field}")
+        if args.source == "delegated" and not args.quote.strip():
+            raise SystemExit("--from delegated needs --quote: the words in which the user left it to you")
+        if args.field == "boldness":
+            if value not in BOLDNESS:
+                raise SystemExit(f"boldness is one of: {', '.join(BOLDNESS)}")
+            state["boldness"] = value
+        state.setdefault("brief", {})[args.field] = {"value": value, "from": args.source, "quote": args.quote}
+        save(state)
+    elif args.command == "direction":
+        if len(args.option) < MIN_DIRECTIONS:
+            raise SystemExit(f"offer at least {MIN_DIRECTIONS} directions (--option each)")
+        if not args.quote.strip():
+            raise SystemExit("--quote must carry the user's words")
+        if problems := study_problems(state):
+            print("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+            return 1
+        if studies_required(state):
+            hosts = [s["host"] for s in state["studies"]]
+            blind = [o for o in args.option if not any(h in o.lower() for h in hosts)]
+            if blind:
+                raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}); missing in: {blind[0]}")
+        state["direction"] = {"offered": args.option, "pick": args.pick, "quote": args.quote}
+        save(state)
+    elif args.command == "study":
+        if args.skip:
+            if not args.quote.strip():
+                raise SystemExit("--skip needs --quote: only the user can waive the study")
+            state["study_skip"] = {"reason": args.skip, "quote": args.quote}
+        else:
+            record_study(state, args.strip or "", args.mechanism.strip())
+        save(state)
+    elif args.command == "asset":
         if args.kind in FILE_KINDS:
             need_file(args.file or "")
         state["assets"] = [x for x in state["assets"] if x["name"] != args.name]
         state["assets"].append({k: getattr(args, k) for k in ("name", "kind", "file", "license", "source")})
         save(state)
     elif args.command == "comp":
-        if problems := assets_problems(state):
+        if problems := brief_problems(state) + study_problems(state) + direction_problems(state) + assets_problems(state):
             print("BLOCKED: comps\n  - " + "\n  - ".join(problems))
             return 1
         state["comps"] = [x for x in state["comps"] if x["id"] != args.id]

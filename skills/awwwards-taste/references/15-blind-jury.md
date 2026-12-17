@@ -9,6 +9,8 @@ reviewer that has only the pictures.
    Honorable Mention, same ambition, current or previous year) at the same viewport as your
    build, first viewport, after their loader finishes. Record URL and date in `design.md`.
    Captures are for comparison only: never copy their layout or assets.
+   Take them with `shoot.mjs --url` (add `--sheet` for journeys): it writes each capture's origin
+   next to it, and the gate refuses a reference without one or one you studied for this build.
 2. `gate.py jury-pack --round hero --build hero.png --ref r1.png --ref r2.png --ref r3.png`
 
    Capture references with `shoot.mjs --clean`, which removes cookie walls and award badges from

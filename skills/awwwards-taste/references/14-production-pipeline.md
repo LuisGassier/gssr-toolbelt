@@ -7,11 +7,13 @@ refuses to open a phase whose evidence is missing. Run it from the project root.
 
 | Mode | Who picks the comp | Use when |
 | --- | --- | --- |
-| `guided` | The user | Default. One stop, the cheapest place to change direction. |
+| `guided` | The user | Default. Stops for missing information, for the direction and for the comp. |
 | `oneshot` | A blind jury | The user asked for no stops ("hazlo de una", "one shot", unattended run). |
 
-Set the boldness dial (SKILL.md) together with the mode:
-`gate.py init --mode guided|oneshot --boldness sober|expressive|extreme`.
+Start with `gate.py init --mode guided|oneshot`, then the brief: every field with its source
+(SKILL.md step 1), including the boldness level. In `guided`, `check comps` stays blocked while
+anything but the audience is assumed, and until the user has picked a direction (step 2b).
+Above `sober` it also needs three recorded studies of awarded sites (step 1b), in both modes.
 
 Both end with the hero (and, above `sober`, the journey) in front of the jury. In `oneshot`, tell the user in the final message
 which comp won, what the others were, and that they never saw them.

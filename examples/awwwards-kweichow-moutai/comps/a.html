@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comp A — El descenso · Kweichow Moutai</title>
+<link rel="stylesheet" href="../public/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #0d0705; --bone: #f4e7d0; --amber: #e3a24a; --cinnabar: #b62016; --clay: #9a5630;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--bone); font-family: "Archivo", sans-serif; overflow: hidden; }
+  .backdrop {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 62% 58% at 64% 42%, rgba(214, 109, 40, .34) 0%, rgba(120, 43, 16, .16) 38%, transparent 72%),
+      radial-gradient(ellipse 85% 55% at 50% 108%, rgba(154, 34, 18, .42) 0%, transparent 72%),
+      radial-gradient(ellipse 55% 48% at 14% 20%, rgba(72, 24, 12, .55) 0%, transparent 76%),
+      linear-gradient(180deg, #0b0605 0%, #160b07 48%, #0a0504 100%);
+  }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
+  .vignette {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(8,4,3,.82) 0%, rgba(8,4,3,.48) 28%, rgba(8,4,3,.08) 52%, transparent 66%),
+      linear-gradient(180deg, rgba(8,4,3,.62) 0%, transparent 16%, transparent 80%, rgba(8,4,3,.62) 100%);
+  }
+  .chrome { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+  .chrome a, .chrome button { pointer-events: auto; }
+
+  /* masthead */
+  .mast { position: absolute; top: 30px; left: 40px; right: 40px; display: flex; align-items: flex-start; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--bone); }
+  .brand .seal {
+    width: 46px; height: 46px; display: grid; place-items: center; background: var(--cinnabar);
+    font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 24px; line-height: 1;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  }
+  .brand b { display: block; font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 19px; letter-spacing: .22em; line-height: 1.1; }
+  .brand small { display: block; margin-top: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .34em; color: rgba(244,231,208,.62); }
+  .mast-right { display: flex; align-items: center; gap: 30px; }
+  .mast-right nav { display: flex; gap: 26px; }
+  .mast-right nav a { color: rgba(244,231,208,.72); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+  .mast-right nav a:first-child { color: var(--bone); }
+  .seal-btn {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--cinnabar); color: var(--bone); text-decoration: none;
+    padding: 14px 20px 13px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  }
+  .seal-btn i { width: 7px; height: 7px; background: var(--amber); border-radius: 50%; display: block; }
+
+  /* left gauge */
+  .gauge { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 14px; }
+  .gauge-line { position: relative; width: 1px; height: 236px; background: rgba(244,231,208,.22); }
+  .gauge-fill { position: absolute; left: -1px; top: 0; width: 3px; height: 15%; background: var(--amber); }
+  .gauge-ticks { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .gauge-ticks span { display: block; width: 9px; height: 1px; margin-left: -4px; background: rgba(244,231,208,.42); }
+  .gauge-ticks span:first-child { width: 17px; height: 2px; margin-left: -7px; background: var(--amber); }
+  .gauge-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: rgba(244,231,208,.72); }
+  .gauge-label b { color: var(--amber); font-weight: 600; }
+
+  /* hero copy */
+  .hero-copy { position: absolute; left: 7.2vw; top: 50%; transform: translateY(-46%); width: min(610px, 44vw); }
+  .hero-copy h1 {
+    margin: 0; font-family: "Bodoni Moda", Georgia, serif; font-weight: 600; font-size: clamp(52px, 5.35vw, 96px);
+    line-height: .92; letter-spacing: -.045em; color: var(--bone); text-wrap: balance;
+  }
+  .hero-copy h1 span { display: block; }
+  .hero-copy h1 .amber { color: var(--amber); }
+  .hero-copy .zh { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 14px; letter-spacing: .36em; color: rgba(244,231,208,.72); }
+  .hero-copy .zh::before { content: ""; width: 38px; height: 1px; background: rgba(227,162,74,.8); }
+  .hero-copy p { margin: 22px 0 0; max-width: 43ch; font-size: 15.5px; line-height: 1.62; color: rgba(244,231,208,.8); }
+  .hero-copy p strong { color: var(--bone); font-weight: 600; }
+  .actions { display: flex; align-items: center; gap: 26px; margin-top: 34px; }
+  .cta-main {
+    display: inline-flex; align-items: center; gap: 13px; padding: 19px 26px 18px; background: var(--cinnabar); color: var(--bone);
+    text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+  }
+  .cta-main svg { width: 13px; height: 15px; }
+  .cta-quiet { color: var(--bone); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1px solid rgba(227,162,74,.65); }
+
+  .facts { position: absolute; left: 40px; bottom: 30px; display: flex; align-items: center; gap: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(244,231,208,.58); }
+  .facts i { width: 4px; height: 4px; background: var(--amber); border-radius: 50%; display: block; }
+  .scroll-cue { position: absolute; right: 40px; bottom: 28px; display: flex; align-items: center; gap: 14px; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(244,231,208,.65); }
+  .scroll-cue .wire { width: 1px; height: 46px; background: linear-gradient(180deg, transparent, rgba(227,162,74,.9)); position: relative; }
+  .scroll-cue .wire::after { content: ""; position: absolute; left: -2px; bottom: 0; width: 5px; height: 5px; background: var(--amber); border-radius: 50%; box-shadow: 0 0 14px 2px rgba(227,162,74,.65); }
+  .stamp { position: absolute; left: 46.8%; top: 65%; width: 64px; height: 64px; border: 2px solid rgba(182,32,22,.82); color: rgba(230,70,48,.9); font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 15px; line-height: 1.08; display: grid; place-items: center; text-align: center; transform: rotate(8deg); letter-spacing: .04em; padding: 6px; opacity: .85; }
+  .stamp::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(182,32,22,.6); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div class="backdrop"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<div class="chrome">
+  <header class="mast">
+    <a class="brand" href="#descenso" aria-label="Kweichow Moutai">
+      <span class="seal" aria-hidden="true">茅</span>
+      <span><b>贵州茅台酒</b><small>KWEICHOW MOUTAI · MAOTAI, GUIZHOU</small></span>
+    </a>
+    <div class="mast-right">
+      <nav aria-label="Capítulos">
+        <a href="#origen">Origen</a><a href="#fuego">Fuego</a><a href="#tiempo">Tiempo</a><a href="#cata">Cata</a>
+      </nav>
+      <a class="seal-btn" href="#mesa"><i aria-hidden="true"></i>Reservar cata</a>
+    </div>
+  </header>
+
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge-label"><b>El descenso</b> &nbsp;·&nbsp; 1 de 7</div>
+    <div class="gauge-line">
+      <span class="gauge-fill"></span>
+      <div class="gauge-ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <section class="hero-copy">
+    <h1><span>Un año para hacerlo.</span><span class="amber">Cinco para esperarlo.</span></h1>
+    <div class="zh">酱香 · 53% VOL</div>
+    <p>Baijiu de aroma salsa hecho solo en Maotai, Guizhou, a orillas del Chishui. <strong>Sorgo rojo, trigo y agua.</strong> Nada más.</p>
+    <div class="actions">
+      <a class="cta-main" href="#origen">Bajar a la bodega
+        <svg viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 1v15M1 10l6 6 6-6" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <a class="cta-quiet" href="#mesa">Reservar una cata</a>
+    </div>
+  </section>
+
+  <div class="stamp" aria-hidden="true">空杯<br>留香</div>
+  <div class="facts"><span>53% vol</span><i></i><span>500 ml</span><i></i><span>Maotai · Guizhou</span></div>
+  <div class="scroll-cue"><span>Desliza para bajar</span><span class="wire"></span></div>
+</div>
+
+<script type="module">
+  import { MoutaiWorld } from "./a-src/world.js";
+  const canvas = document.getElementById("stage");
+  try {
+    await Promise.all([
+      document.fonts.load('600 80px "Bodoni Moda"'),
+      document.fonts.load('700 80px "Noto Serif SC"'),
+      document.fonts.load('900 80px "Noto Serif SC"'),
+      document.fonts.load('400 80px "Ma Shan Zheng"'),
+      document.fonts.load('500 16px "Archivo"'),
+    ]);
+    await document.fonts.ready;
+    const world = new MoutaiWorld({
+      canvas, hdriUrl: "../public/assets/studio_small_03/studio_small_03_1k.hdr", quality: "high",
+    });
+    await world.init();
+    world.setDebugState(0, 0.04);
+    world.start();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await new Promise((r) => setTimeout(r, 450));
+    window.__world = world;
+    window.__ready = true;
+  } catch (err) {
+    console.error(err);
+    document.body.insertAdjacentHTML("beforeend", `<pre style="position:fixed;z-index:99;left:20px;top:120px;max-width:900px;white-space:pre-wrap;font:14px/1.4 monospace;color:#f88">${String(err.stack || err)}</pre>`);
+    window.__ready = true;
+  }
+</script>
+</body>
+</html>

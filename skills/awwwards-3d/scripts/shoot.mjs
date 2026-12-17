@@ -15,6 +15,7 @@
 // A page that renders asynchronously sets window.__ready = true when the frame is final;
 // pass --wait-ready to wait for it. CHROME_PATH overrides browser discovery.
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile, writeFile, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -59,10 +60,19 @@ if (args.dir) {
   url = `http://127.0.0.1:${server.address().port}/${args.page ?? "index.html"}`;
 }
 
+/* A capture of a live page carries its origin: the gates use it for studied sites and jury references. */
+const origin = async (file, frames) => {
+  if (!args.url) return;
+  const sha256 = createHash("sha256").update(await readFile(file)).digest("hex");
+  await writeFile(`${file}.json`, JSON.stringify({ url: args.url, captured: new Date().toISOString().slice(0, 10), frames, width, height, sha256 }, null, 2) + "\n");
+};
+
 const profile = await mkdtemp(join(tmpdir(), "shoot-"));
 const flags = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--hide-scrollbars", "--mute-audio", "--enable-gpu", "--ignore-gpu-blocklist", "--no-first-run", "about:blank"];
 if (process.platform === "darwin") flags.unshift("--use-angle=metal");
 const proc = spawn(chrome, flags, { stdio: ["ignore", "ignore", "pipe"] });
+// Interrupted runs must not leave a browser behind.
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(signal, () => { proc.kill(); process.exit(130); });
 
 let code = 0;
 try {
@@ -221,6 +231,7 @@ try {
       await evaluate(`document.body.style.cssText = "margin:0;background:#e0245e;display:grid;gap:6px;grid-template-columns:repeat(${across},${cell}px)";
         Promise.all(${JSON.stringify(pictures)}.map((d) => { const i = new Image(); i.width = ${cell}; i.src = "data:image/png;base64," + d; document.body.append(i); return i.decode(); })).then(() => true)`);
       await save(args.sheet, (await call("Page.captureScreenshot", { format: "png" })).data);
+      await origin(args.sheet, pictures.length);
       console.log(`saved filmstrip ${args.sheet}`);
     }
   } else {
@@ -231,6 +242,7 @@ try {
       extra = { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(16000, cssContentSize.height), scale: 1 } };
     }
     await save(args.out, await shot(extra));
+    await origin(args.out, 1);
     console.log(`saved ${args.out} (${width}x${extra.clip?.height ?? height})`);
   }
   if (removed.size) console.log(`removed from the page: ${[...removed].join(", ")}`);

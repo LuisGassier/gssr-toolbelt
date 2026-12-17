@@ -1,0 +1,11 @@
+{
+  "studio_small_03": {
+    "kind": "hdri",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/studio_small_03",
+    "files": [
+      "studio_small_03/studio_small_03_1k.hdr"
+    ]
+  }
+}

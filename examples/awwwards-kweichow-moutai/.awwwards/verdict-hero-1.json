@@ -1,0 +1,38 @@
+{
+  "ranking": ["C", "B", "D", "A"],
+  "tells": {
+    "A": [
+      "Headline collides with itself and the artwork: “Designed already” overprints a white photo card and “Now make it (over m)” is cut mid-word with an orange blurred “m”, so the core message cannot be read",
+      "Every floating tile carries the same rainbow prismatic-blur edge (Signal poster left, red Modern Essentials right, blue tiles top) — one finish repeated regardless of content, an instantly recognizable AI landing-page kit",
+      "~15 cards scattered at arbitrary angles with no grid, hierarchy or relation to the copy; several sliced by the viewport edges",
+      "Body copy split into three separate floating fragments (“Promotio turns finished design…”, “Drop in your work…”, “No account required”) overlapping card corners",
+      "Frosted pill nav at top cuts through tiles behind it (red/blue cards visible above the bar) — style wrapper over a standard SaaS header",
+      "Generic black rounded “Open promotio →” CTA pill and square logo glyph",
+      "Name inconsistent (“Promotio” in copy vs “promotio” in nav)"
+    ],
+    "B": [
+      "Giant “0809 1893” digits collide with the doorway lock and arch, so the date reads ambiguously and the “8” tangles with the door seam",
+      "Heavy uniform black vignette around all four edges as the only lighting idea",
+      "Vertical “Déposer un fichier” upload tab bolted to the right edge — a generic file-drop widget with no clear relation to a Monet tribute",
+      "“100 years without Monet” is tiny and lost beside the numerals; the footer disclaimer is nearly invisible at the bottom",
+      "No visible navigation or entry point surfaced besides the odd upload tab"
+    ],
+    "C": [
+      "Left vertical dotted stepper with yellow glowing dot is decorative chrome disconnected from the actual “LA MESA · 1/7” state at top center",
+      "Top nav microtype (LA MESA, LA BOTELLA, LAS COPAS, EL BRINDIS, RESERVAR MESA) is very small and letter-spaced at working size",
+      "The porcelain plate is sliced by the right viewport edge without a clean intentional bleed",
+      "All eight cups are identical amber discs with the same highlight and the bottle label microtext is soft/mushy — a rendered/AI comp sheen with simplified red ribbon",
+      "Slash-cut corner motif repeated on logo, CTA and button reads as a branding tic",
+      "Navy gradient backdrop is generic luxury backdrop texture"
+    ],
+    "D": [
+      "Focal image in the cyan band is a blurry low-resolution cloud/smoke frame that reads as compressed stock, not crafted television",
+      "“MONUMENTAL” loses legibility mid-word: white “MENTAL” over pale cyan cloud, white “MONU” on red-orange",
+      "Left rail menu icon is a crude two-bar “=”, with rotated microtext “SCROLL FOR MORE” squeezed at the bottom",
+      "Right-edge vertical “Crafting TV that moves you” is clipped at the bottom edge",
+      "“1:41 PM MT” microtext top-right is fake live-data chrome",
+      "Layout is a broadcast/editorial poster costume with a hand-drawn double-chevron arrow — no product behaviour or interaction implied beyond the poster"
+    ]
+  },
+  "context_seen": "none"
+}

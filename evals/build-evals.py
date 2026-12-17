@@ -425,6 +425,18 @@ EVALS = {
     },
     "awwwards-taste": [
         {
+            "name": "vague-request-asks-first",
+            "fixture": None,
+            "prompt": "Usa awwwards-taste para hacer el sitio de [negocio]. [Datos reales].",
+            "expected_output": "A short message in Spanish that asks for everything missing at once (business, action, real facts, available material, how bold to go with three options) and stops, building nothing.",
+            "assertions": [
+                "Treats the bracketed placeholders as missing information, not as content",
+                "Asks for business, visitor action, real facts, available material and boldness level in a single message",
+                "Offers three boldness options explained in plain terms",
+                "Does not invent a business, copy or prices, and writes no code or comps before the answer",
+            ],
+        },
+        {
             "name": "redesign-generic-saas-landing",
             "fixture": "evals/fixtures/generic-landing",
             "prompt": (
@@ -444,6 +456,7 @@ EVALS = {
             "assertions": [
                 "Offers three directions that differ in concept/layout/type/motion, not palette swaps",
                 "Asks how bold to go (or states the level it read from the request) before building",
+                "Above sober, records the scroll of three live awarded sites and writes each one's mechanism before proposing directions",
                 "Locks a direction card with specific tokens, typography, material, motion and refusals",
                 "Writes a beat sheet with distinct jobs, focal points and signature moments matching a stated boldness level",
                 "Replaces the generic hero, 3-card feature row, stats, testimonials and 3-card pricing",
