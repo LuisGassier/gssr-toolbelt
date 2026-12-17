@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gassier Consulting: software a la medida en Puebla</title>
+<meta name="description" content="Diseñamos, construimos y mantenemos el sistema que tu empresa necesita. Software a la medida en Puebla desde 2019.">
+<meta name="theme-color" content="#142a72">
+<link rel="icon" href="/brand.svg">
+<link rel="preload" as="image" href="/posters/hero-wide.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="/posters/hero-tall.webp" media="(max-aspect-ratio: 1/1)">
+<script>
+  // 3D only where it helps: the poster is the same wall for everyone else.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData && window.WebGL2RenderingContext)
+    document.documentElement.classList.add("cine");
+  if (new URLSearchParams(location.search).has("poster")) document.documentElement.classList.add("cine", "poster");
+</script>
+</head>
+<body>
+<a class="skip" href="#atorado">Saltar al contenido</a>
+
+<header class="bar" id="bar" inert>
+  <a class="brand" href="#inicio"><img src="/brand.svg" alt="" width="34" height="34">Gassier</a>
+  <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#servicios">Qué hacemos</a><a href="#precios">Precios</a></nav>
+  <a class="btn" href="#contacto"><span>Cuéntanos<span class="wide"> tu proyecto</span></span></a>
+  <button type="button" class="menu-open" aria-haspopup="dialog">Menú</button>
+</header>
+<dialog id="menu" aria-label="Menú">
+  <ul><li><a href="#atorado">¿Qué tienes atorado?</a></li><li><a href="#proceso">Cómo se coloca</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#servicios">Qué hacemos</a></li><li><a href="#precios">Precios</a></li><li><a href="#contacto">Hablemos</a></li></ul>
+  <form method="dialog"><button class="btn">Cerrar</button></form>
+</dialog>
+
+<main>
+<section class="hero" id="inicio" aria-labelledby="h-inicio">
+  <div class="pin">
+    <h1 id="h-inicio" class="sr">El software se adapta a tu operación. Software a la medida en Puebla.</h1>
+    <div class="wall">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="/posters/hero-tall.webp" width="780" height="1180">
+        <img src="/posters/hero-wide.webp" width="2160" height="1128" alt="Muro de Talavera con la frase «El software se adapta a tu operación» pintada en cobalto; la última pieza, el punto, está por entrar en su hueco." fetchpriority="high">
+      </picture>
+      <canvas id="stage" aria-hidden="true"></canvas>
+    </div>
+    <div class="counter">
+      
+      <p>Cada pieza se pinta para su lugar. Diseñamos, construimos y mantenemos el sistema que tu empresa necesita.<span class="narrow"> Desde Puebla.</span></p>
+      <div class="actions"><a class="link" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Cuéntanos tu proyecto</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="stuck cobalt" id="atorado" aria-labelledby="h-atorado">
+  <div class="cenefa" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 id="h-atorado">¿Qué tienes atorado?</h2>
+    <ul><li><p class="symptom">Todo vive en papel, hojas de cálculo y correos.</p><p>Un solo sistema donde cada proceso queda registrado, con roles y permisos.</p></li><li><p class="symptom">Tus sistemas no se hablan y alguien captura dos veces.</p><p>Se captura una sola vez y la información viaja sola a donde se necesita.</p></li><li><p class="symptom">El reporte se arma a mano cada semana.</p><p>Reportes que se generan y se envían solos, con datos al día.</p></li></ul>
+  </div>
+</section>
+
+<section class="process" id="proceso" aria-labelledby="h-proceso">
+  <div class="wrap">
+    <h2 id="h-proceso">Se coloca pieza por pieza</h2>
+    <p class="lead">Así construimos software: a tu medida y contigo mirando.</p>
+    <ol class="board"><li><h3>Evaluación inicial</h3><p>Sin costo ni compromiso. Nos cuentas el problema con tus palabras.</p></li><li><h3>Diagnóstico</h3><p>Llamada gratuita de 30 a 45 minutos para entender cómo trabaja tu equipo.</p></li><li><h3>Propuesta</h3><p>Técnica y comercial. Se cobra, y su costo se descuenta si avanzas.</p></li><li><h3>Arranque</h3><p>Alcance acotado y confirmado por escrito antes de escribir código.</p></li><li><h3>Sprints</h3><p>Entregas de 1 a 2 semanas. Ves avances, no promesas.</p></li><li><h3>Pruebas</h3><p>Se revisa y se prueba antes de que llegue a tu gente.</p></li><li><h3>Lanzamiento</h3><p>Puesta en marcha sin detener tu operación, con capacitación.</p></li><li><h3>Estabilización</h3><p>30 días de acompañamiento. Después, iguala mensual si la quieres.</p></li></ol>
+  </div>
+</section>
+
+<section class="work" id="proyectos" aria-labelledby="h-proyectos">
+  <div class="cenefa" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 id="h-proyectos">Lo que ya está puesto</h2>
+    <p class="lead">Desde 2019, más de 50 proyectos entregados y más de un millón de registros procesados en producción.</p>
+    <ul>
+      <li class="sign" data-shot="leaxio">
+        <h3>Leaxio</h3>
+        <p class="kind">Producto propio, en producción</p>
+        <p>Software para negocios de renta: inventario, contratos, cobros y facturación.</p><p class="stack">Next.js, PostgreSQL, Stripe</p><a class="link" href="https://leaxio.com" target="_blank" rel="noreferrer">Ver leaxio.com</a><img class="logo" src="/projects/leaxio.svg" alt="" loading="lazy"></li>
+      <li class="sign" data-shot="puebla">
+        <h3>Gobierno de Puebla</h3>
+        <p class="kind">Sector público</p>
+        <p>Sistemas a la medida para el gobierno municipal.</p><img class="logo" src="/projects/puebla.webp" alt="" loading="lazy"></li>
+      <li class="sign" data-shot="dashelect">
+        <h3>DashElect</h3>
+        <p class="kind">Operación territorial, en producción</p>
+        <p>Mapas, metas y captura en campo, aun sin conexión.</p><p class="stack">React, Flutter, mapas GIS</p><img class="logo" src="/projects/dashelect.svg" alt="" loading="lazy"></li>
+      <li class="sign" data-shot="arquicore">
+        <h3>Arquicore</h3>
+        <p class="kind">Producto propio, web y móvil</p>
+        <p>Bitácora y control de obra, en la web y en el teléfono.</p><p class="stack">Next.js, Flutter, Supabase</p><img class="logo" src="/projects/arquicore.svg" alt="" loading="lazy"></li>
+      <li class="sign" data-shot="gravio">
+        <h3>Gravio</h3>
+        <p class="kind">Control de pesaje en escritorio</p>
+        <p>Lee la báscula por puerto serial, imprime el ticket y sigue trabajando sin internet.</p><p class="stack">Electron, React, puerto serial</p></li>
+      <li class="sign" data-shot="teclado">
+        <h3>Teclado con IA</h3>
+        <p class="kind">Proyecto propio, en desarrollo</p>
+        <p>Teclado de iPhone que corrige y traduce con IA en el propio teléfono.</p><p class="stack">Swift, iOS, Apple Intelligence</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="services" id="servicios" aria-labelledby="h-servicios">
+  <div class="wrap">
+    <h2 id="h-servicios">Qué hacemos</h2>
+    <div><details name="servicio"><summary><span class="title">Software a la medida</span><span class="pain">El software que usas te obliga a cambiar tu forma de trabajar.</span></summary><p>Sistemas internos, plataformas de gestión y portales sobre cómo ya trabaja tu equipo, con continuidad y trazabilidad.</p></details><details name="servicio"><summary><span class="title">Automatización de procesos</span><span class="pain">Los avisos y las aprobaciones se hacen por mensaje.</span></summary><p>Tareas, aprobaciones y reportes automáticos para reducir capturas repetidas y dar seguimiento claro.</p></details><details name="servicio"><summary><span class="title">Aplicaciones web</span><span class="pain">Tus clientes piden avances y documentos por mensaje.</span></summary><p>Portales y herramientas desde el navegador, diseñados para tus usuarios, permisos y procesos.</p></details><details name="servicio"><summary><span class="title">Aplicaciones móviles</span><span class="pain">La información capturada en campo llega tarde o incompleta.</span></summary><p>Para clientes y equipos en campo, conectadas con tu operación.</p></details><details name="servicio"><summary><span class="title">Datos e IA aplicada</span><span class="pain">Las decisiones se toman con cifras que nadie puede comprobar.</span></summary><p>Ordenamos los datos que ya tienes para decidir con información confiable. IA solo cuando de verdad conviene.</p></details><details name="servicio"><summary><span class="title">Integraciones y APIs</span><span class="pain">Tienes un sistema heredado que nadie se atreve a tocar.</span></summary><p>Conectamos sistemas nuevos y heredados para que dejen de ser islas.</p></details><details name="servicio"><summary><span class="title">Migración a la nube</span><span class="pain">Tu sistema vive en un servidor viejo que nadie quiere mover.</span></summary><p>Por etapas y sin detener el servicio que hoy da tu empresa.</p></details><details name="servicio"><summary><span class="title">Ciberseguridad</span><span class="pain">No sabes con certeza quién tiene acceso a qué.</span></summary><p>Revisamos dónde está expuesta tu información y cerramos las brechas.</p></details></div>
+  </div>
+</section>
+
+<section class="prices cobalt" id="precios" aria-labelledby="h-precios">
+  <div class="cenefa" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="menu-sign">
+      <h2 id="h-precios">Lista de precios</h2>
+      <p class="lead">Paquetes de alcance definido, en pesos mexicanos y pago único. El precio es «desde»: lo confirmamos en una llamada corta.</p>
+      <div class="bands">
+<div><h3>Ordenar mi operación</h3><ul><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Diagn%C3%B3stico%20R%C3%A1pido." target="_blank" rel="noreferrer"><span class="row"><span class="name">Diagnóstico Rápido</span><span class="price"><small>desde</small> $1,500</span></span><span class="line">Sesión de 60 a 90 minutos con un consultor senior y un reporte por escrito.</span><span class="sr">Preguntar por WhatsApp</span></a></li><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Automatiza%20YA." target="_blank" rel="noreferrer"><span class="row"><span class="name">Automatiza YA</span><span class="price"><small>desde</small> $3,500</span></span><span class="line">Elimina una tarea manual repetitiva con un flujo automatizado.</span><span class="sr">Preguntar por WhatsApp</span></a></li></ul></div>
+<div><h3>Estar en línea</h3><ul><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Landing%20Express." target="_blank" rel="noreferrer"><span class="row"><span class="name">Landing Express</span><span class="price"><small>desde</small> $4,500</span></span><span class="line">Página de una sola hoja para validar tu oferta. Entrega en 5 a 7 días hábiles.</span><span class="sr">Preguntar por WhatsApp</span></a></li><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Asistente%20IA." target="_blank" rel="noreferrer"><span class="row"><span class="name">Asistente IA</span><span class="price"><small>desde</small> $5,500</span></span><span class="line">Chatbot para las preguntas frecuentes, en tu sitio o WhatsApp Business.</span><span class="sr">Preguntar por WhatsApp</span></a></li><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Combo%20Negocio%20Digital." target="_blank" rel="noreferrer"><span class="row"><span class="name">Combo Negocio Digital</span><span class="price"><small>desde</small> $7,000</span></span><span class="line">Landing, una automatización básica, analítica y capacitación.</span><span class="sr">Preguntar por WhatsApp</span></a></li></ul></div>
+<div><h3>Construir un sistema o app</h3><ul><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Web%20App%20a%20la%20Medida." target="_blank" rel="noreferrer"><span class="row"><span class="name">Web App a la Medida</span><span class="price"><small>desde</small> $9,000</span></span><span class="line">Hasta 2 módulos, con base de datos, panel de administración y accesos.</span><span class="sr">Preguntar por WhatsApp</span></a></li><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20App%20M%C3%B3vil%20B%C3%A1sica." target="_blank" rel="noreferrer"><span class="row"><span class="name">App Móvil Básica</span><span class="price"><small>desde</small> $14,000</span></span><span class="line">iOS o Android, hasta 4 pantallas principales, lista para publicarse.</span><span class="sr">Preguntar por WhatsApp</span></a></li></ul></div>
+<div><h3>Startups y con IA</h3><ul><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20Combo%20Startup%20MVP." target="_blank" rel="noreferrer"><span class="row"><span class="name">Combo Startup MVP</span><span class="price"><small>desde</small> $18,000</span></span><span class="line">Primera versión funcional para validar con usuarios e inversionistas.</span><span class="sr">Preguntar por WhatsApp</span></a></li><li><a href="https://api.whatsapp.com/send?phone=522226325668&text=Hola%2C%20me%20interesa%20el%20paquete%20App%20con%20IA." target="_blank" rel="noreferrer"><span class="row"><span class="name">App con IA</span><span class="price"><small>desde</small> $20,000</span></span><span class="line">Una función de inteligencia artificial integrada a tu operación.</span><span class="sr">Preguntar por WhatsApp</span></a></li></ul></div>
+      </div>
+      <p class="note">Toca un paquete para preguntar por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto" aria-labelledby="h-contacto">
+  <div class="wrap">
+    <div>
+      <h2 id="h-contacto">Falta la tuya</h2>
+      <p class="lead">Cuéntanos qué está atorado, con tus palabras. No necesitas saber de tecnología.</p>
+      <form id="brief" action="https://api.whatsapp.com/send" method="get" target="_blank" novalidate>
+        <input type="hidden" name="phone" value="522226325668">
+        <label for="f-name">Tu nombre o el de tu negocio</label>
+        <input id="f-name" autocomplete="organization">
+        <p class="error" id="e-name" role="alert"></p>
+        <fieldset><legend>¿Qué buscas? (opcional)</legend><label><input type="radio" name="tipo" value="Un sistema"><span>Un sistema</span></label><label><input type="radio" name="tipo" value="Automatizar algo"><span>Automatizar algo</span></label><label><input type="radio" name="tipo" value="Una app o web"><span>Una app o web</span></label><label><input type="radio" name="tipo" value="No sé todavía"><span>No sé todavía</span></label></fieldset>
+        <label for="f-problem">¿Qué está atorado?</label>
+        <textarea id="f-problem" name="text" rows="3" placeholder="Ejemplo: los pedidos llegan por WhatsApp y alguien los pasa a Excel."></textarea>
+        <p class="error" id="e-problem" role="alert"></p>
+        <button class="btn" type="submit">Colocar mi pieza y abrir WhatsApp</button>
+        <p class="hint" role="status" id="status">Se abre WhatsApp con tu mensaje escrito. Tú decides si lo envías.</p>
+      </form>
+      <p class="alt">También puedes <a href="https://calendly.com/luisgassier-lg/30min" target="_blank" rel="noreferrer">agendar 30 minutos</a> o escribir a <a href="mailto:luisgassier.lg@gmail.com">luisgassier.lg@gmail.com</a>.</p>
+    </div>
+    <figure aria-hidden="true"><canvas id="yours" width="720" height="720"></canvas></figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cenefa" aria-hidden="true"></div>
+  <p>© 2026 Gassier Consulting. Puebla, México.</p>
+  <a class="link" href="#inicio">Volver al muro</a>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

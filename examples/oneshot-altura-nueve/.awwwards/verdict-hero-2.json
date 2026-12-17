@@ -1,0 +1,54 @@
+{
+  "ranking": [
+    "C",
+    "A",
+    "B",
+    "D"
+  ],
+  "tells": {
+    "A": [
+      "The beans in both headline lines repeat a few sprites at about the same size, with the same highlight and shadow, so each letter reads as a texture fill clipped to a slab-serif font.",
+      "Letter edges follow the font outline too faithfully for loose beans. The few strays (left of 'los', under the last 's' of 'Tostamos') look placed by hand to fake randomness.",
+      "The rake is smooth vector gradients with drawn-on cracks and dot rivets, a much lower level of finish than the beans it is supposed to be pushing.",
+      "The furrows to the right of the rake are near-parallel, evenly spaced stripes, and the teeth don't convincingly displace or pile any beans.",
+      "The floor is one even noise texture crossed by ruled grout lines, with no directional light or wear to put the beans and rake in the same space.",
+      "The nine bottom-nav icons are little dot clusters. 'Envíos', 'Cada mes' and 'Neblina' can't be decoded without their labels, and the row reads as an icon set squeezed in.",
+      "The body copy, the tiny 'Tu cursor es el rastrillo' line and the nav are crowded into the bottom 200px under a headline that takes nearly everything else.",
+      "The 'Pedir café' button and the underlined 'Sonido no' are default UI pieces that don't belong to the bean-and-patio world."
+    ],
+    "B": [
+      "Three differently styled promo cards (Azores coffee, Delta House, Quiz) are stacked over the right of the photo and compete with the headline.",
+      "The Quiz Delta body copy is thin grey on a dark blurred panel and barely legible.",
+      "The pill 'About Delta' button with a detached circular arrow, plus the 01/02/03 thumbnail strip with progress lines, is a stock hero-carousel kit.",
+      "A fourth progress line runs from x≈796 to the right edge with no item under it.",
+      "A stray vertical divider sits after 'JOURNAL' at the end of the nav bar.",
+      "The row of saturated colour tiles sliced off at the bottom edge breaks the brown palette and looks like an accidental overflow.",
+      "The Delta House card is a brightly lit packshot banner that looks pasted in from an ad, against the moody warehouse footage.",
+      "The headline just sits on the darkened corner of the footage, with no relation to the sacks beyond the overlay."
+    ],
+    "C": [
+      "The white shape at the bottom is a flat, hard-edged blob with detached dots. In this frame it reads as a transition mask caught halfway, not an image.",
+      "The background streaks are flat, one-tone brush shapes with no depth or material.",
+      "The red mark between 'EXPERIENCE' and 'COLLECTION' is an illegible scribble at that size.",
+      "The thin red sliver at the top right edge looks like a rendering fault.",
+      "The fine-line emblem and script logo at the top left lose their detail at this size."
+    ],
+    "D": [
+      "The jar cut-outs have soft, upscaled labels and ragged edges, most visibly the lids and the small side text on 'Sinfonia Barocca'.",
+      "The jars float with no contact shadow or shared light, like PNGs dropped on a cream fill.",
+      "The central jar covers the curved headline, leaving fragments ('ERVE · W … OW') that can't be read.",
+      "The curved type and maroon shape run off the bottom, so the largest typographic element never completes.",
+      "The left jar is cropped by the viewport into an unidentifiable green sliver.",
+      "The outlined pill with an orange circle, used for both IT/EN and MENU, is a familiar template control.",
+      "The 'Privacy & Cookies' link in its faint blob at the bottom left looks like a third-party widget left unstyled.",
+      "'SCROLL TO DISCOVER' is a stock prompt set very small in a thin serif on the maroon."
+    ]
+  },
+  "context_seen": [
+    "Nothing available to me said who made these images or what project they belong to.",
+    "Account: the user's email address was in the system context. The OS username also appeared in file paths and the folder listing.",
+    "Environment: the working directory path (a scratchpad folder named q9), a memory directory path with no memory contents loaded, the platform and today's date.",
+    "Unrelated session setup: git attribution text, a Stripe CLI notice and lists of tools, agents and skills.",
+    "The brand names visible inside the screenshots. I did not use them to guess at authorship."
+  ]
+}

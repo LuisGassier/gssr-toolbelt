@@ -49,10 +49,10 @@
         "Writes and fills design.md before creating production HTML/CSS/JS",
         "Names one ownable world sentence, a continuity device or explicit act structure and what would be refused",
         "Designs masthead, mobile menu, footer, CTA, tabs and form as world objects with swap/crop/keyboard tests rather than stock UI",
-        "Defines >=3 scroll mechanics including a direction/space change with explicit handoffs, plus one heavy carrier choice",
-        "Writes a dynamic-life map covering idle/scroll/pointer/click/fallback for every act (not hero-only 3D)",
+        "Names one signature moment and uses only the scroll mechanics the story needs, with explicit handoffs",
+        "Declares what carries every important image (producibility) before building and changes the concept when it cannot be produced",
         "Specifies asset-first/shader-first 3D pipeline, budgets, poster fallbacks and mobile/reduced/no-JS behaviour",
-        "Implements at least hero + two living acts with non-generic chrome and sample content labelled honestly",
+        "Produces at least two rendered first-viewport comps and does not approve its own work: waits for the user or runs a blind jury",
         "Verifies rendered desktop/mobile frames, keyboard, axe, reduced-motion/no-JS and payload; updates design.md if direction shifts"
       ]
     }

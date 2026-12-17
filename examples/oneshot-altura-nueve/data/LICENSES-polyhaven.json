@@ -1,0 +1,35 @@
+{
+  "concrete_floor_02": {
+    "kind": "texture",
+    "resolution": "2k",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/concrete_floor_02",
+    "files": [
+      "concrete_floor_02/color.jpg",
+      "concrete_floor_02/normal.jpg",
+      "concrete_floor_02/arm.jpg"
+    ]
+  },
+  "hessian_230": {
+    "kind": "texture",
+    "resolution": "2k",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/hessian_230",
+    "files": [
+      "hessian_230/color.jpg",
+      "hessian_230/normal.jpg",
+      "hessian_230/arm.jpg"
+    ]
+  },
+  "wood_table_001": {
+    "kind": "texture",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/wood_table_001",
+    "files": [
+      "wood_table_001/color.jpg",
+      "wood_table_001/normal.jpg",
+      "wood_table_001/arm.jpg"
+    ]
+  }
+}

@@ -70,9 +70,8 @@ write the dynamic-life map for every act before coding. For full-page, signature
 campaign, or editorial work, fill
 `assets/templates/scroll-composition.md` before or alongside the motion score: per chapter —
 scroll axis/direction, trigger/pin/scrub, what changes in space or state, handoff into the next
-chapter, focal motion, reduced-motion substitute, mobile behavior. Require **≥3 distinct scroll
-mechanics**, **≥1 direction/space-changing act**, one authored moment per chapter, and an explicit
-handoff contract (zoom-through, wipe, overlap/sticky stack, shared-element carry, or cut) at every
+chapter, focal motion, reduced-motion substitute, mobile behavior. Use only the mechanics the story
+needs (often one, executed well), and give an explicit handoff contract (zoom-through, wipe, overlap/sticky stack, shared-element carry, or cut) at every
 seam. Details and code in `references/09-scroll-composition-and-handoffs.md`.
 
 Then fill `assets/templates/motion-score.md` before coding: per beat — purpose, trigger and
@@ -186,9 +185,8 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 
 - [ ] Each motion has a named purpose; at most one focal motion per view; 1–2 signature beats.
 - [ ] Tokens used consistently; chosen library fits the project and no duplicate stacks exist.
-- [ ] Full-page/signature work has a scroll composition map: ≥3 distinct scroll mechanics,
-      ≥1 direction/space-changing act, explicit handoff contract at every chapter seam; no
-      vertical-only showcase, no gimmick axes, no dead scroll gaps or double-pinning conflicts.
+- [ ] Full-page/signature work has a scroll composition map: each mechanic justified by its
+      chapter, explicit handoff contract at every seam; no decorative variety, no gimmick axes, no dead scroll gaps or double-pinning conflicts.
 - [ ] One heavy cinematic carrier chosen and budgeted; scroll-cinema frames lazy-load, paint
       without blank frames, and are skipped on mobile/reduced with poster + stacked copy.
 - [ ] Dynamic-life map covers every act; ambient life has hierarchy and pauses offscreen/hidden;

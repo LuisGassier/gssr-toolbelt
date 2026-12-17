@@ -82,6 +82,7 @@ scoring from source/HTML only or ask for screenshots.
   states, loading/entrance behavior, console errors, network heaviness, fonts, detected libs,
   interactive states, reduced-motion emulation.
 - **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/08-executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and mark each `Fixed / Left for you / Fixed, not verified`.
+- **Companion probes (v1.3.x):** `scripts/cross_browser_qa.js` (Chromium/Firefox/WebKit matrix + axe + screenshots), `scripts/cwv_lab_probe.js` (lab LCP/CLS/TBT medians — **never call lab numbers field p75**), `scripts/ax_tree_probe.js` (automated AX tree + Tab focus walk — not a manual screen-reader pass), `scripts/psi_field_probe.js` (field CrUX via PSI for a deployed public URL; `FIELD UNAVAILABLE` otherwise). Usage/exit codes: `scripts/README-QA-SCRIPTS.md`.
 - **Source**: inspect key files (layout, hero, CSS tokens, animation/WebGL setup, forms/nav)
   and/or run the static scanner:
   `python3 scripts/awwwards_scan.py <project-path> --format markdown` (see

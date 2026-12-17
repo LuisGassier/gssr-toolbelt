@@ -7,11 +7,31 @@
     "world": "A bindery workbench at 9am: linen thread, bone folder, marbled endpapers and brass type on uncoated stock.",
     "audience_job": "Designers and collectors booking seasonal editions and workshops; feel the weight of hand work and find the next drop at a glance.",
     "palette": [
-      {"hex": "#EFE6D6", "role": "paper", "share": 54},
-      {"hex": "#1A1714", "role": "ink", "share": 24},
-      {"hex": "#8C2F24", "role": "oxblood", "share": 11},
-      {"hex": "#1F4E5F", "role": "thread", "share": 7},
-      {"hex": "#C49A4A", "role": "brass", "share": 4}
+      {
+        "hex": "#EFE6D6",
+        "role": "paper",
+        "share": 54
+      },
+      {
+        "hex": "#1A1714",
+        "role": "ink",
+        "share": 24
+      },
+      {
+        "hex": "#8C2F24",
+        "role": "oxblood",
+        "share": 11
+      },
+      {
+        "hex": "#1F4E5F",
+        "role": "thread",
+        "share": 7
+      },
+      {
+        "hex": "#C49A4A",
+        "role": "brass",
+        "share": 4
+      }
     ],
     "typography": "Condensed wood-type capitals for display; transitional serif for reading text; letterspaced small caps for labels; no mono.",
     "material_light": "Uncoated paper with fibre grain, blind embossing, low raking brass light; flat print, no gloss.",
@@ -69,7 +89,7 @@
       "label": "Hero",
       "job": "hook",
       "file": "frames/00-hero.png",
-      "status": "approved",
+      "status": "planned",
       "source": "image",
       "anchor": "oversized-inline-type",
       "background_mode": "paper-solid",
@@ -93,7 +113,7 @@
       "label": "Edition drop",
       "job": "offer",
       "file": "frames/01-editions.png",
-      "status": "approved",
+      "status": "planned",
       "source": "image",
       "anchor": "off-grid-collage",
       "background_mode": "full-bleed-image",
@@ -115,7 +135,7 @@
       "label": "Process",
       "job": "story",
       "file": "frames/02-process.png",
-      "status": "rendered",
+      "status": "planned",
       "source": "image",
       "anchor": "right-lead-editorial",
       "background_mode": "paper-solid",
@@ -137,7 +157,7 @@
       "label": "Workshop booking",
       "job": "action",
       "file": "frames/03-workshop.png",
-      "status": "regenerate",
+      "status": "planned",
       "source": "image",
       "anchor": "centered-stage",
       "background_mode": "dark-tonal-stage",

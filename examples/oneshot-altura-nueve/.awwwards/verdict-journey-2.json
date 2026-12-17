@@ -1,0 +1,60 @@
+{
+  "ranking": [
+    "C",
+    "A",
+    "B",
+    "D"
+  ],
+  "tells": {
+    "C": [
+      "Frame 24 (last): the blue cocktail glass sits on top of the stacked slogan, so 'the night starts after dinner' and the lines around it collide and can barely be read",
+      "Frames 2, 3, 6, 15, 19, 20: narration is set in tiny all-caps inside plain white boxes, far weaker than the drawing and the title lettering",
+      "Frames 4, 6 and 14: caption boxes are sliced by the top or bottom of the viewport",
+      "Frames 5, 8 and 9 are mostly blank off-white with a strip of panel, and frame 10 is almost all black, so part of the scroll is just panels travelling up",
+      "Frames 7, 16 and 19: the 'Hold' prompts are the same plain white disc pasted over the art",
+      "The hard white nav rectangle cuts into the top right of every panel, and the thin script logo at top left nearly vanishes on the red and black frames",
+      "Frames 11 to 15: the three bottles are flat blue, green and yellow fills with little of the engraved modelling around them"
+    ],
+    "A": [
+      "Frames 9, 10, 12, 13, 14, 15: the flavour pictures are clip-art icons filled with granules (cacao pod, orange slice, honey drop, almond, strawberry, wine glass)",
+      "The same pellet, size and shading builds fruit, glass, map and lettering, so the wine glass and strawberry seeds read as coloured gravel",
+      "Frames 9 to 15: all three coffees use one product template (name, one line, three underlined flavour words, big price, small brown button), with only the side and background swapped",
+      "Frame 7: the giant bean is a smooth glossy clay object, a different material from the beans around it",
+      "Frames 5 and 6: the roaster drum is a flat grey ring with evenly spaced dots and three identical spokes, like a vector diagram",
+      "Backgrounds are stock-looking swatches (mottled paper, wood planks, green weave, burlap), and thin straight seams cross many of them",
+      "The nine-item bottom nav has tiny icons and unreadable labels and sits directly on the artwork in every frame",
+      "Frame 23: 'Los sábados se visita' runs up into the logo and top buttons",
+      "Frames 5, 14, 19, 21 and 23: headings and body copy are caught half faded and hard to read",
+      "Frame 24: the order card is a default form with minus and plus steppers, a $0 total and a placeholder phone number"
+    ],
+    "B": [
+      "In most frames the white 'Discover the product' pill lands on a jar label and covers part of the brand or product name",
+      "The curved headline is always cut off by the bottom edge and hidden behind jars, so no frame shows the whole sentence",
+      "All 24 frames are one composition (cream field, burgundy shape, arc of jars); only which jar is where changes",
+      "The jars float with no contact shadow or surface, like cut-outs on a flat background",
+      "Every jar has the same silver lid and near-identical highlight, which reads as one mockup with the label swapped",
+      "The outer jars are blurred and sliced by the left and right edges",
+      "The burgundy shape is a flat polygon with rounded corners and no texture or depth"
+    ],
+    "D": [
+      "Frame 1: headline, promo cards, quiz badge, three thumbnail tabs and a strip of coloured packs all compete over a darkened photo",
+      "Frames 3, 4, 8, 13, 14, 19, 21 and 23: section after section is a centred heading, small paragraph and the same pill button with a detached arrow circle",
+      "Frames 4 to 6: archive photos and objects are scattered evenly on faint orbit lines with no focal point",
+      "Frames 11 and 12: two hairline-divided columns with small thumbnails and large empty areas look like a stock layout module",
+      "Frames 14 to 17: the same pack cut-outs are dotted around an empty middle like stickers",
+      "Frames 17 to 19: the journal is a standard three-card blog row",
+      "Frames 7 and 8: thin outline icons and body text sit over the busy hat-and-leaves photo and get lost",
+      "The fixed nav pill cuts through headings and copy as they pass (frames 4, 12, 18)",
+      "Frame 24: the translucent footer is laid over the video headline, leaving muddy ghost lettering behind the links",
+      "Most of the strip is stacked sections moving up, with no transition that turns one into the next"
+    ]
+  },
+  "context_seen": [
+    "A system reminder gave the account holder's email address (not repeated here)",
+    "An account username appeared in the memory directory path and in the file ownership shown when I listed the folder",
+    "The working directory path of this session",
+    "The list of installed skills, agents and plugins (including ads, SEO, payments, database, design and video tools), and a startup note about the Stripe CLI",
+    "Image A's last frame carries a notice that it is a demonstration site with an invented brand, prices and data",
+    "No memory file contents or project instruction file were loaded, and nothing above told me who made any of the four sites; I did not use it in the ranking"
+  ]
+}

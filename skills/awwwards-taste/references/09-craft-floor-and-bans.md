@@ -132,11 +132,10 @@ one look shows before looking again.
   every section. Motion must come from the world (print press, mechanism, film cut, map
   travel…) not from default `fade-up` recipes.
 - **Scroll must change meaning or space.** A fixed background object behind a normal vertical
-  page is not scrollytelling. A signature showcase page combines **≥3 distinct scroll
-  mechanics**, including at least one direction/space change (pinned horizontal act,
-  zoom-through/mask handoff into the next chapter, scroll-scrubbed camera journey across
-  space, sticky stacked sheets with overprint, curved/diagonal travel, typographic state
-  morph), with explicit handoffs between chapters. See `awwwards-motion` reference 09.
+  page is not scrollytelling. Use a mechanic
+  only where a chapter needs it (pinned horizontal act, zoom-through handoff, scrubbed camera
+  journey, sticky stacked sheets, typographic state morph), with explicit handoffs. One
+  excellent mechanic beats three adequate ones. See `awwwards-motion` reference 09.
 - One focal motion per view; reveal hierarchy; interruptible; native scroll conventions work
   (anchors, back/forward, keyboard, fast scroll). Pins release; no scroll-jacking.
 - Reduced motion is a designed mode that preserves all content/story; no-JS/slow-load/error

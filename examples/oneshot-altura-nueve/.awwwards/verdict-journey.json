@@ -1,0 +1,56 @@
+{
+  "ranking": [
+    "D",
+    "B",
+    "C",
+    "A"
+  ],
+  "tells": {
+    "D": [
+      "Last frame: the blue cocktail glass sits on top of the 'Chill your spirit… what happens next is up to you' text block, so several words are unreadable.",
+      "The narration boxes (the wanderer, the portal, the hall of columns) use very small, tight all-caps text that nearly disappears next to the artwork.",
+      "The 'Hold & Move', 'Hold & Pour' and 'Hold' prompts are the same plain white circle stuck over the drawings.",
+      "Several transition frames are mostly blank paper or solid black with a sliver of art (the split columns, the lone semicircle, the black treeline), which reads as dead scroll in the strip."
+    ],
+    "B": [
+      "Opening frame: headline, 'About Delta' button, three numbered thumbnails, a Products tile, a Delta House ad, a Quiz card and a row of coloured tiles all compete on one screen.",
+      "The same pale pill button with a detached round arrow closes nearly every section (About Delta, History of Delta, The Coffee Cycle, D de Delta, Explore, Start Quiz, Sustainability).",
+      "Quiz section: one pouch render is repeated around a loose ring with only the colour and country changed, then fades into washed-out ghosts.",
+      "'The Culture of Coffee' is a stock split-column layout with two small thumbnails and large areas of empty cream.",
+      "'The Coffee Journal' is a standard three-card news grid with date and category pills.",
+      "'Journey of Coffee': the thin circle icons and body copy run across the conical hat and foliage, and the copy gets lost.",
+      "The fixed nav slices through headlines as they pass ('Coffee that awakens stories', 'The Coffee Journal').",
+      "Last frame: the translucent footer panel is laid over the Azores video while 'The First…' headline still shows through behind it.",
+      "Most of the strip is stacked sections moving up, with changes of background colour standing in for transitions."
+    ],
+    "C": [
+      "One bean sprite at much the same size and lighting fills the headline, fruit shapes, '$240' and the '9', so the material starts to look like a texture fill.",
+      "The flavour pictures are icon silhouettes masked with beans (strawberry, wine glass, droplet, almond, chocolate squares) and read as clip art.",
+      "Those silhouettes have hard coloured rims (orange on the citrus slice, red on the strawberry, pale on the almond) that look like cut-out edges.",
+      "Drying section: three near-identical wavy rectangles of dots differ mainly in tint.",
+      "Roaster drum: a flat ring with three straight bars and evenly spaced rivets reads as a vector diagram.",
+      "The same mottled stone or paper noise, crossed by faint grid lines, is recoloured for section after section.",
+      "Neblina, Ladera and Última Cosecha share one template: name, one-line note, three underlined flavour words, price, small button.",
+      "The bottom bar of nine tiny icons with barely legible labels sits on every frame and looks like a placeholder icon set.",
+      "Mid-transition frames leave faded text over loose beans (Ladera, Última Cosecha, 'Los sábados se visita').",
+      "Last frame: a bare order list with default plus/minus steppers beside a giant '9', plus fine print that appears to call it a sample number and demo site."
+    ],
+    "A": [
+      "All 24 frames are the same screen (logo, three jars, maroon arch); only the jar order and the rotation of the arch lettering change.",
+      "The 'Discover the product' pill stays in one fixed spot, covering the centre jar's label in many frames and hanging off its edge in others.",
+      "The jars are cut-outs with no contact shadow or surface, so they float over the arch like stickers.",
+      "The curved arch lettering is cropped by the bottom edge and hidden behind jars, leaving fragments such as 'ERVE · W' and 'ROW'.",
+      "The outer jars are blurred and sliced by the frame edges, like a default carousel depth effect.",
+      "'Scroll to discover', 'Privacy & Cookies' and the menu labels are tiny, and no other level of text supports the logo."
+    ]
+  },
+  "context_seen": [
+    "The account holder's email address, supplied in a system reminder (not repeated here).",
+    "A local username visible in the memory directory path; no saved memory contents were shown.",
+    "The working directory path (a temporary scratchpad folder named 't4').",
+    "A commit and pull request attribution reminder naming Claude.",
+    "A session hook notice about the Stripe CLI, and lists of installed skills, agents and tools, including design, video and advertising ones.",
+    "The environment details and today's date.",
+    "None of this said who made the four sites, and I did not use it in the ranking."
+  ]
+}

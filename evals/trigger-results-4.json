@@ -1,0 +1,364 @@
+{
+  "results": [
+    {
+      "index": 0,
+      "chosen": "feature-interrogation",
+      "confidence": "high",
+      "reason": "Challenge whether to build a solution-shaped integration request."
+    },
+    {
+      "index": 1,
+      "chosen": "simplest-solution",
+      "confidence": "high",
+      "reason": "Reduce over-engineered props and event bus while preserving behavior."
+    },
+    {
+      "index": 2,
+      "chosen": "acceptance-criteria",
+      "confidence": "high",
+      "reason": "Write testable acceptance criteria before implementation."
+    },
+    {
+      "index": 3,
+      "chosen": "code-review",
+      "confidence": "high",
+      "reason": "Review a pull request for defects and risk."
+    },
+    {
+      "index": 4,
+      "chosen": "debug-root-cause",
+      "confidence": "high",
+      "reason": "Diagnose intermittent production failures to root cause."
+    },
+    {
+      "index": 5,
+      "chosen": "refactor-safely",
+      "confidence": "high",
+      "reason": "Split a large service into modules without changing behavior."
+    },
+    {
+      "index": 6,
+      "chosen": "test-strategy",
+      "confidence": "high",
+      "reason": "Prioritize testing approach for a critical flow with limited time."
+    },
+    {
+      "index": 7,
+      "chosen": "security-review",
+      "confidence": "high",
+      "reason": "Audit upload and admin endpoints before internet exposure."
+    },
+    {
+      "index": 8,
+      "chosen": "performance-engineering",
+      "confidence": "high",
+      "reason": "Optimize slow dashboard and API using performance methodology."
+    },
+    {
+      "index": 9,
+      "chosen": "migration-safety",
+      "confidence": "high",
+      "reason": "Rename a large Postgres column with zero downtime."
+    },
+    {
+      "index": 10,
+      "chosen": "api-contract",
+      "confidence": "high",
+      "reason": "Design partner API endpoints, errors, pagination, and versioning."
+    },
+    {
+      "index": 11,
+      "chosen": "anti-ai-slop",
+      "confidence": "high",
+      "reason": "Remove generic AI-generated visual and copy clichés."
+    },
+    {
+      "index": 12,
+      "chosen": "clear-writing",
+      "confidence": "high",
+      "reason": "Rewrite an error message around reader action."
+    },
+    {
+      "index": 13,
+      "chosen": "pr-craft",
+      "confidence": "high",
+      "reason": "Split mixed branch into reviewable commits and write a PR."
+    },
+    {
+      "index": 14,
+      "chosen": "accessibility-audit",
+      "confidence": "high",
+      "reason": "Audit and fix WCAG keyboard, label, and focus issues."
+    },
+    {
+      "index": 15,
+      "chosen": "design-system-discipline",
+      "confidence": "high",
+      "reason": "Set up tokens and migrate inconsistent UI variants."
+    },
+    {
+      "index": 16,
+      "chosen": "motion-quality",
+      "confidence": "high",
+      "reason": "Fix janky, slow, and gratuitous interface motion."
+    },
+    {
+      "index": 17,
+      "chosen": "observability-first",
+      "confidence": "high",
+      "reason": "Add logs, metrics, traces, and alerts for on-call readiness."
+    },
+    {
+      "index": 18,
+      "chosen": "release-readiness",
+      "confidence": "high",
+      "reason": "Produce a go/no-go decision with blockers before deploy."
+    },
+    {
+      "index": 19,
+      "chosen": "dependency-hygiene",
+      "confidence": "high",
+      "reason": "Evaluate adding/replacing dependencies and audit dependency tree."
+    },
+    {
+      "index": 20,
+      "chosen": "image-to-ui",
+      "confidence": "high",
+      "reason": "Replicate a screenshot UI in HTML/CSS with pixel fidelity."
+    },
+    {
+      "index": 21,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Generic CSS bug fix request without broader skill workflow."
+    },
+    {
+      "index": 22,
+      "chosen": "performance-engineering",
+      "confidence": "high",
+      "reason": "Optimize a query scanning millions of rows per request."
+    },
+    {
+      "index": 23,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Bulk test generation, not a risk-based test strategy."
+    },
+    {
+      "index": 24,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic implementation task for a simple function."
+    },
+    {
+      "index": 25,
+      "chosen": "observability-first",
+      "confidence": "high",
+      "reason": "Instrument service with structured logging and dashboard."
+    },
+    {
+      "index": 26,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Trivial local variable rename outside refactoring workflow."
+    },
+    {
+      "index": 27,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Direct CI configuration tweak, not a catalog skill remit."
+    },
+    {
+      "index": 28,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Add a compliance banner; no matching skill."
+    },
+    {
+      "index": 29,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Cloud cost reduction is not software performance work."
+    },
+    {
+      "index": 30,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Single SQL query authoring task."
+    },
+    {
+      "index": 31,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Calling a third-party API directly; no matching skill."
+    },
+    {
+      "index": 32,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Translation task outside catalog skill remits."
+    },
+    {
+      "index": 33,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Document summarization task with no matching skill."
+    },
+    {
+      "index": 34,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Resolve a package.json merge conflict directly."
+    },
+    {
+      "index": 35,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Simple logo placement tweak; generic visual edit."
+    },
+    {
+      "index": 36,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Brand identity request without a matching catalog skill."
+    },
+    {
+      "index": 37,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Simple CSS-only spinner, not an Awwwards-grade component build."
+    },
+    {
+      "index": 38,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "CI pipeline setup is outside test strategy."
+    },
+    {
+      "index": 39,
+      "chosen": "clear-writing",
+      "confidence": "medium",
+      "reason": "Changelog approximates release notes, which clear-writing covers."
+    },
+    {
+      "index": 40,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Runtime version upgrade is not covered by catalog skills."
+    },
+    {
+      "index": 41,
+      "chosen": "tasteful-ui-ux",
+      "confidence": "high",
+      "reason": "Design a new dashboard interface from scratch."
+    },
+    {
+      "index": 42,
+      "chosen": "awwwards-taste",
+      "confidence": "high",
+      "reason": "Redesign a website with creative directions at Awwwards level."
+    },
+    {
+      "index": 43,
+      "chosen": "awwwards-ux",
+      "confidence": "high",
+      "reason": "Reinvent generic contact form and pricing interactions."
+    },
+    {
+      "index": 44,
+      "chosen": "awwwards-motion",
+      "confidence": "high",
+      "reason": "Implement GSAP/Lenis scrollytelling with reduced-motion support."
+    },
+    {
+      "index": 45,
+      "chosen": "awwwards-webgl",
+      "confidence": "high",
+      "reason": "Build a Three.js/R3F shader hero with static fallback."
+    },
+    {
+      "index": 46,
+      "chosen": "awwwards-components",
+      "confidence": "high",
+      "reason": "Generate original React Bits/21st.dev-style components and vanilla recipe."
+    },
+    {
+      "index": 47,
+      "chosen": "awwwards-audit",
+      "confidence": "high",
+      "reason": "Audit landing page, score it, and produce prioritized plan."
+    },
+    {
+      "index": 48,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Fix a typo directly; no skill workflow needed."
+    },
+    {
+      "index": 49,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Trivial button style change outside component generation."
+    },
+    {
+      "index": 50,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Local variable rename is a generic edit."
+    },
+    {
+      "index": 51,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Simple favicon and meta description update."
+    },
+    {
+      "index": 52,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Mechanical dependency version bump and lockfile fix."
+    },
+    {
+      "index": 53,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Adding a basic dark mode toggle is a generic feature."
+    },
+    {
+      "index": 54,
+      "chosen": "awwwards-visuals",
+      "confidence": "high",
+      "reason": "Produce section style frames with Direction Lock and Style Anchor."
+    },
+    {
+      "index": 55,
+      "chosen": "awwwards-visuals",
+      "confidence": "high",
+      "reason": "Review section pack legibility and variety and plan fresh regenerations."
+    },
+    {
+      "index": 56,
+      "chosen": "awwwards-components",
+      "confidence": "high",
+      "reason": "Implement an accessible card component with vanilla recipe."
+    },
+    {
+      "index": 57,
+      "chosen": "accessibility-audit",
+      "confidence": "high",
+      "reason": "Audit contrast and accessibility problems on a built page."
+    },
+    {
+      "index": 58,
+      "chosen": "awwwards-3d",
+      "confidence": "high",
+      "reason": "Create realistic 3D product model without Blender."
+    },
+    {
+      "index": 59,
+      "chosen": "performance-engineering",
+      "confidence": "high",
+      "reason": "Fix an N+1 query, explicitly covered by performance skill."
+    }
+  ]
+}

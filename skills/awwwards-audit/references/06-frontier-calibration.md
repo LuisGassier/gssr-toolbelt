@@ -62,7 +62,7 @@ Fire this cap when the site is a **collage of recognizable 2021–2026 award/AI 
 
 ### Scroll & storytelling — mechanics and meaning
 
-- **Showcase threshold: at least 3 distinct scroll mechanics**, including at least one **direction or space change** (horizontal, z-depth, pinned panel transitioning into a new composition, scrubbed sequence that transforms the scene) — not one sticky block plus vertical reveals.
+- **Scroll is judged by depth, not count:** one mechanic that reveals meaning, executed flawlessly, can score 4. Several timid or decorative mechanics cannot. A single sticky block with fade reveals is not a mechanic worth credit.
 - **Scroll must change meaning or space:** each scroll unit should reveal, transform or reframe content. A fixed canvas behind a normally scrolling page is a background, not a scroll mechanic; a pinned card that just sits there while text fades in is one beat.
 - 3 = paced narrative with working native conventions; 4 = memorable narrative mechanic that reveals meaning, adapts on mobile, has a real reduced-motion path.
 - Count the mechanics explicitly in the report ("mechanics: 1 pinned vertical section; no spatial/direction change") so the threshold is auditable.

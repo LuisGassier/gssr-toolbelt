@@ -18,6 +18,10 @@ Detect and remove AI slop from code, UI, copy, docs, tests, and PRs: generic nam
 
 Design and evolve APIs that clients can depend on: resource and naming rules, status codes, error shape, idempotency, pagination, filtering, versioning, deprecation, and backward compatibility. Use when adding or changing endpoints, designing a public or partner API, writing OpenAPI, reviewing an API change for breakage, or fixing inconsistent API behavior. Produces a contract, not just a handler.
 
+## awwwards-3d
+
+Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web.
+
 ## awwwards-audit
 
 Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, WebGL/3D, UX originality, accessibility, performance, responsive behavior, and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions, and an optional fix pass. Includes a dependency-free static scanner for motion/WebGL/a11y/performance signs. Use when asked to review, critique, score, or audit a website or UI, explain why a page feels generic or 'not Awwwards enough', judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested.
@@ -32,7 +36,7 @@ Direct award-level motion and scrollytelling for modern websites: scroll choreog
 
 ## awwwards-taste
 
-Creative director and orchestrator for building or redesigning Awwwards-level websites: choose a specific art direction (style family, palette, typography, composition, material), produce three distinct creative directions or a direct/image-first direction lock, write a section beat sheet, compose bespoke UX, scroll, WebGL and component moments, and enforce anti-generic, accessibility, performance and responsive quality gates. Use when asked to create a whole website, landing page, portfolio, brand experience or campaign microsite that should feel ultra-modern and memorable, to redesign an existing site, to propose a visual direction or 'qué estilo me queda', or when the quality bar is 'Awwwards-level' rather than a single one-off component or effect.
+Creative director and orchestrator for building or redesigning Awwwards-level websites: check that the imagery can actually be produced, make real first-viewport comps, get one approved (by the user, or by a blind jury in one-shot mode), write design.md, build the hero to the comp, pass a blind comparison against awarded sites, then build the rest with accessibility and performance gates enforced by a script. Use when asked to create a whole website, landing page, portfolio, brand experience or campaign microsite that should feel memorable, to redesign an existing site, to propose a visual direction or 'qué estilo me queda', to do it in one shot, or when the quality bar is 'Awwwards-level' rather than a single component or effect.
 
 ## awwwards-ux
 

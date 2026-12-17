@@ -16,7 +16,7 @@ independently and stacked.
 
 For a **signature or showcase page** (portfolio, launch, campaign, editorial feature):
 
-- Combine **at least 3 distinct scroll mechanics** across the page: pinned horizontal pan/track,
+- Vary mechanics only when a chapter needs it (one excellent mechanic is enough). Options: pinned horizontal pan/track,
   sticky stacked sheets or cards, sticky narrative steps with a media stage, scroll-scrubbed
   camera/3D journey, zoom-through or mask chapter reveal, sideways/diagonal/curved rail,
   scroll-driven typographic morph or scale, velocity-reactive moment.
@@ -180,7 +180,7 @@ Section stills cannot catch weak scrollytelling; verify the sequence as motion.
 6. **Reduced motion + JS off:** page reads as a designed static composition; no `clip-path` hides
    content. **Gimmick pass:** re-read each axis change's one-sentence meaning; simplify weak ones.
 
-- [ ] Map filled: ≥3 distinct scroll mechanics, ≥1 direction/space-changing act.
+- [ ] Map filled: every mechanic justified; extra variety without meaning removed.
 - [ ] Every seam has a contract, persistent element, and overlapping exit/enter; no dead gaps or
       double pins.
 - [ ] Direction budget respected: 2–3 kinesthetic acts separated by quieter chapters.

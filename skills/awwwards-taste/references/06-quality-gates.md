@@ -35,10 +35,8 @@ build a new world/comp; changing accent colors or adding effects will not pass G
 - [ ] At least one **signature moment** a visitor could describe to a friend.
 - [ ] One authored motion moment per act; at most 1–2 ambitious UX/motion/WebGL moments; the
       rest is disciplined support.
-- [ ] **Scroll composition:** ≥3 distinct scroll mechanics including at least one
-      direction/space change (pinned horizontal, zoom-through/mask handoff, scroll-scrubbed
-      camera/space change, sticky stack, curved/diagonal travel…), with explicit handoffs
-      between chapters; a fixed 3D background behind a vertical page fails.
+- [ ] **Journey (ref 16):** recorded frames show distinct states that turn into one another; no
+      run of frames that is the same page moving up.
 - [ ] No template skeleton: centered hero + gradient + feature cards + logo cloud is gone or
       transformed beyond recognition; sections vary in composition/rhythm.
 - [ ] No generic claims, fake proof, lorem ipsum, or "placeholder" presented as final.
@@ -83,8 +81,7 @@ the comp. Change the world/concept/layout/type/scroll system, not the gradient c
 
 - [ ] Motion has a purpose per beat; **one authored moment per act**; not one identical
       fade-up entrance on every section; no animation on everything.
-- [ ] **Scroll composition:** ≥3 distinct scroll mechanics incl. one direction/space change;
-      chapter handoffs are designed (mask/zoom/overlay/continuity), no dead scroll gaps.
+- [ ] **Scroll:** each mechanic earns its place; one signature moment, the rest supports it.
 - [ ] Choreography uses shared tokens (durations/easings/stagger) and transitions are
       interruptible/reversible.
 - [ ] Animates transform/opacity (clip-path/mask for reveals) — no layout-property animation.

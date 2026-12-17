@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Altura Nueve · Café de Coatepec tostado los martes</title>
+  <meta name="description" content="Café de especialidad tostado cada martes en Coatepec, Veracruz. Neblina, Ladera y Última Cosecha en bolsas de 250 g. Envíos a todo México.">
+  <meta name="theme-color" content="#d0c0a4">
+  <meta property="og:title" content="Altura Nueve · Tostamos los martes">
+  <meta property="og:description" content="Café de especialidad de Coatepec, Veracruz. Envíos a todo México. Sitio de demostración.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='11' ry='15' transform='rotate(35 16 16)' fill='%235a2e16'/%3E%3Cpath d='M9 24C18 20 14 12 23 8' stroke='%23d6a86c' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body data-tone="light">
+  <a class="skip" href="#pedido">Saltar al pedido</a>
+  <canvas id="patio" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="Altura Nueve, inicio">Altura 9</a>
+    <div class="top-actions">
+      <button type="button" id="sound" aria-pressed="false" hidden><span class="s-label">Sonido</span> <span class="s-state">no</span></button>
+      <a class="daub" href="#pedido">Pedir café<span id="count" hidden></span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ch" id="inicio" data-ch="hero" style="--len:170" aria-label="Tostamos los martes">
+      <div class="stick">
+        <h1><span>Tostamos</span> <span>los</span> <span>martes</span></h1>
+        <p class="lede copy">Café de especialidad de Coatepec, Veracruz. Lo enviamos a todo México.</p>
+        <p class="rake-hint copy" hidden>Tu cursor es el rastrillo.</p>
+      </div>
+    </section>
+
+    <section class="ch" id="secado" data-ch="secado" style="--len:210" aria-labelledby="h-secado">
+      <div class="stick">
+        <div class="copy head">
+          <h2 id="h-secado">Tres formas de secar un café</h2>
+          <p>Cómo se seca cada lote decide buena parte de lo que vas a probar en la taza.</p>
+        </div>
+        <ul class="fields">
+          <li class="copy"><h3>Lavado</h3><p>Sin pulpa ni miel: se seca en pergamino. Es el de Neblina.</p></li>
+          <li class="copy"><h3>Honey</h3><p>Se despulpa y se seca con la miel pegada. Es el de Ladera.</p></li>
+          <li class="copy"><h3>Natural</h3><p>La cereza se seca entera. Es el de Última Cosecha.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ch" id="tueste" data-ch="tueste" style="--len:320" aria-labelledby="h-tueste">
+      <div class="stick">
+        <div class="copy side">
+          <h2 id="h-tueste">Cada martes, al tostador</h2>
+          <p>El grano entra verde. Sigue bajando y míralo cambiar hasta que truene: ese es el primer crack.</p>
+          <ol class="roast" aria-label="Color del grano durante el tueste">
+            <li>Verde</li><li>Amarillo</li><li>Canela</li><li>Tostado</li>
+          </ol>
+        </div>
+        <p class="crackword" aria-hidden="true">¡Crac!</p>
+      </div>
+    </section>
+
+    <section class="ch coffee" id="neblina" data-ch="neblina" style="--len:260" aria-labelledby="h-neblina">
+      <div class="stick">
+        <div class="copy side">
+          <h2 id="h-neblina">Neblina</h2>
+          <p class="process">Lavado. Sabe a cacao, panela y naranja.</p>
+          <div class="notes" role="group" aria-label="Dibujar una nota de Neblina">
+            <button type="button" data-note="0" aria-pressed="true">Cacao</button>
+            <button type="button" data-note="1" aria-pressed="false">Panela</button>
+            <button type="button" data-note="2" aria-pressed="false">Naranja</button>
+          </div>
+          <p class="price"><strong>$260</strong> <span>bolsa de 250 g</span></p>
+          <button type="button" class="daub add" data-add="neblina">Agregar Neblina</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch coffee" id="ladera" data-ch="ladera" style="--len:260" aria-labelledby="h-ladera">
+      <div class="stick">
+        <div class="copy side">
+          <h2 id="h-ladera">Ladera</h2>
+          <p class="process">Honey. Sabe a ciruela, miel y almendra.</p>
+          <div class="notes" role="group" aria-label="Dibujar una nota de Ladera">
+            <button type="button" data-note="0" aria-pressed="true">Ciruela</button>
+            <button type="button" data-note="1" aria-pressed="false">Miel</button>
+            <button type="button" data-note="2" aria-pressed="false">Almendra</button>
+          </div>
+          <p class="price"><strong>$290</strong> <span>bolsa de 250 g</span></p>
+          <button type="button" class="daub add" data-add="ladera">Agregar Ladera</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch coffee" id="cosecha" data-ch="cosecha" style="--len:260" aria-labelledby="h-cosecha">
+      <div class="stick">
+        <div class="copy side">
+          <h2 id="h-cosecha">Última Cosecha</h2>
+          <p class="process">Natural. Sabe a fresa, vino tinto y chocolate.</p>
+          <div class="notes" role="group" aria-label="Dibujar una nota de Última Cosecha">
+            <button type="button" data-note="0" aria-pressed="true">Fresa</button>
+            <button type="button" data-note="1" aria-pressed="false">Vino tinto</button>
+            <button type="button" data-note="2" aria-pressed="false">Chocolate</button>
+          </div>
+          <p class="price"><strong>$340</strong> <span>bolsa de 250 g</span></p>
+          <button type="button" class="daub add" data-add="cosecha">Agregar Última Cosecha</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="envios" data-ch="envios" style="--len:200" aria-labelledby="h-envios">
+      <div class="stick">
+        <div class="copy side">
+          <h2 id="h-envios">A todo México</h2>
+          <p>Tostamos en Coatepec, el punto rojo, y te lo mandamos a donde estés en el país.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="suscripcion" data-ch="suscripcion" style="--len:190" aria-labelledby="h-sus">
+      <div class="stick">
+        <div class="copy head split">
+          <div>
+            <h2 id="h-sus">Café cada mes</h2>
+            <p>Suscripción mensual desde $240. Escríbenos y te decimos qué incluye cada una.</p>
+          </div>
+          <button type="button" class="daub add" data-add="suscripcion">Agregar suscripción</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="sabados" data-ch="sabados" style="--len:270" aria-labelledby="h-sab">
+      <div class="stick">
+        <div class="copy head card">
+          <h2 id="h-sab">Los sábados se visita</h2>
+          <p>La tostaduría en Coatepec recibe gente los sábados. Pide la dirección y el horario por WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch last" id="pedido" data-ch="pedido" style="--len:100" aria-labelledby="h-pedido">
+      <div class="stick">
+        <div class="copy order">
+          <h2 id="h-pedido">Tu pedido</h2>
+          <ul>
+            <li data-item="neblina" data-price="260" data-name="Neblina 250 g">
+              <span class="n">Neblina <small>250 g · $260</small></span>
+              <span class="step"><button type="button" data-d="-1" aria-label="Quitar una bolsa de Neblina">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Agregar una bolsa de Neblina">+</button></span>
+            </li>
+            <li data-item="ladera" data-price="290" data-name="Ladera 250 g">
+              <span class="n">Ladera <small>250 g · $290</small></span>
+              <span class="step"><button type="button" data-d="-1" aria-label="Quitar una bolsa de Ladera">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Agregar una bolsa de Ladera">+</button></span>
+            </li>
+            <li data-item="cosecha" data-price="340" data-name="Última Cosecha 250 g">
+              <span class="n">Última Cosecha <small>250 g · $340</small></span>
+              <span class="step"><button type="button" data-d="-1" aria-label="Quitar una bolsa de Última Cosecha">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Agregar una bolsa de Última Cosecha">+</button></span>
+            </li>
+            <li data-item="suscripcion" data-price="240" data-name="Suscripción mensual (desde)">
+              <span class="n">Suscripción <small>al mes · desde $240</small></span>
+              <span class="step"><button type="button" data-d="-1" aria-label="Quitar la suscripción">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Agregar la suscripción">+</button></span>
+            </li>
+          </ul>
+          <p class="total">Total <strong id="total">$0</strong></p>
+          <a class="daub send" id="send" href="https://wa.me/520000000000?text=Hola%20Altura%20Nueve%2C%20quiero%20hacer%20un%20pedido." rel="noopener" target="_blank">Pedir por WhatsApp</a>
+          <p class="fine">Número de muestra: +52 000 000 0000, no recibe mensajes. El total no incluye el envío; confírmalo por WhatsApp.</p>
+        </div>
+        <footer class="copy">Altura Nueve · Coatepec, Veracruz. Sitio de demostración: la marca, los precios y los datos son inventados.</footer>
+      </div>
+    </section>
+  </main>
+
+  <nav class="heaps" aria-label="Capítulos">
+    <ol>
+      <li><a href="#secado"><i class="pile" aria-hidden="true"></i><span>Secado</span></a></li>
+      <li><a href="#tueste"><i class="pile" aria-hidden="true"></i><span>Tueste</span></a></li>
+      <li><a href="#neblina"><i class="pile" aria-hidden="true"></i><span>Neblina</span></a></li>
+      <li><a href="#ladera"><i class="pile" aria-hidden="true"></i><span>Ladera</span></a></li>
+      <li><a href="#cosecha"><i class="pile" aria-hidden="true"></i><span>Última<span class="wide"> Cosecha</span></span></a></li>
+      <li><a href="#envios"><i class="pile" aria-hidden="true"></i><span>Envíos</span></a></li>
+      <li><a href="#suscripcion"><i class="pile" aria-hidden="true"></i><span>Cada mes</span></a></li>
+      <li><a href="#sabados"><i class="pile" aria-hidden="true"></i><span>Sábados</span></a></li>
+      <li><a href="#pedido"><i class="pile" aria-hidden="true"></i><span>Pedido</span></a></li>
+    </ol>
+  </nav>
+  <p class="sr" id="live" role="status"></p>
+</body>
+</html>

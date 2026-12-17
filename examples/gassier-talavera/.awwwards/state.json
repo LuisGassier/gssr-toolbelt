@@ -1,0 +1,220 @@
+{
+  "mode": "guided",
+  "assets": [
+    {
+      "name": "luz-de-estudio",
+      "kind": "hdri",
+      "file": "public/studio/studio_small_08_1k.hdr",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/studio_small_08"
+    },
+    {
+      "name": "azulejos",
+      "kind": "geometry",
+      "file": null,
+      "license": null,
+      "source": null
+    },
+    {
+      "name": "rotulacion",
+      "kind": "type",
+      "file": null,
+      "license": null,
+      "source": null
+    }
+  ],
+  "comps": [
+    {
+      "id": "a",
+      "file": ".awwwards/comps/a-talavera.png",
+      "world": "Talavera: frase pintada en azulejo",
+      "sha256": "a37e66c4a08c1eb4cfd6fd9788d44f9badfd4ee16621d514c6c72037190c9b6d"
+    },
+    {
+      "id": "b",
+      "file": ".awwwards/comps/b-imprenta.png",
+      "world": "Imprenta de tipos móviles",
+      "sha256": "ad1f194dd491929d91818e73f6b969258164868d5e1d6d7e5cad4adbabcd048e"
+    }
+  ],
+  "jury": [
+    {
+      "round": "hero",
+      "number": 1,
+      "pack": ".awwwards/jury/round-1",
+      "key": {
+        "A": "build",
+        "B": "ref1",
+        "C": "ref2",
+        "D": "ref3"
+      },
+      "build": "shots/hero-1440.png",
+      "build_sha256": "9cb762a3c8bb99a0a667ede23a23920aea4d4de9e0708b509be1feb57d02682a",
+      "ranking": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The grey blob at bottom right (about x 1300-1440, y 590-750) is a hard-edged flat patch over the tiles that matches no object; it reads as a shadow or render bug",
+          "The empty socket after 'operación' is a flat brown rectangle: no mortar texture, no visible tile thickness, almost no inner shadow",
+          "The loose tile is a plain pale slab with one navy dot and two stripes, lighter and smoother than its neighbours, with a thin orange side edge; it looks like a domino or a placeholder cube, and its oversized dot does not read as the period or border it should complete",
+          "Every tile carries the same cream glaze and the same two flower motifs repeat identically around the panel, with no hand-painted variation, chips or glaze pooling",
+          "The same thin orange rim runs along the grout gaps on the right half of the wall",
+          "The lettering is a flat font overlay: identical navy fill with no brush or glaze behaviour, and grout lines slice through the words",
+          "The orange line 'Software a la medida. Puebla, desde 2019.' is crossed by grout lines and loses contrast on cream; a stray fragment sits after it near x 970",
+          "The bottom quarter is a generic flat cream bar (logo, paragraph, underlined link, rectangular button) with no relation to the tile world; it looks like a template strip pasted under the render",
+          "The brand mark is demoted to that bar, so the image above and the company below read as two separate pieces"
+        ],
+        "B": [
+          "The jars are soft, slightly blurred cutouts with no contact shadow and no shared light direction; they look pasted onto the background",
+          "The centre jar's pink label is washed out: 'AGRUMEA Farm' on it is barely legible and the small side text turns to mush",
+          "The large curved lettering is chopped by the centre jar and the bottom edge, leaving unreadable fragments ('ERVE · W ... OW')",
+          "The burgundy polygon behind the jars is a flat shape with no material, and its top corner hides behind the centre jar",
+          "'SCROLL TO DISCOVER' is tiny hairline serif that nearly disappears on the burgundy",
+          "The left jar is sliced by the viewport edge, showing only a label fragment",
+          "The upper third between logo and jars has no headline or statement; the page does not say what is being offered beyond the jar labels"
+        ],
+        "C": [
+          "Two wide empty bands of bare grid (about y 190-305 and y 455-635) leave the centre of the screen with nothing to look at",
+          "The work thumbnails are so small and skewed that their text cannot be read; no single focal image",
+          "The header is boxed into many cells, several of them empty (under both taglines and above them), which looks like a wireframe left unfilled",
+          "The flame mascot at top left is clip-art in style and unrelated to the rest of the system",
+          "The ticker pill at the bottom cuts its text mid-word ('TS FOR THE NEW YEAR') and floats over the grid like a widget",
+          "The coordinate numbers '-24.841481' and '-58.441761' are faint decorative filler",
+          "'Branding + Web + Motion' and 'Crafting Brands That Hit Hard' are small condensed serif lines that are generic and weak against the wordmark"
+        ],
+        "D": [
+          "The three black pill labels sit on top of the headline and cover letters, especially 'Independent studio' over the O's of 'LOOKING'",
+          "The orange loop on the right is cut off by a hard vertical edge near x 1385, leaving detached slivers",
+          "The black 'Site of the Day' tab on the right edge, with a clipped logo above it, interrupts the composition",
+          "The flat line-art people and cats are close to a stock vector illustration kit, with uniform outline and no depth or texture",
+          "Feet and paws are crowded against or cut by the bottom edge"
+        ]
+      },
+      "position": 4
+    },
+    {
+      "round": "hero",
+      "number": 2,
+      "pack": ".awwwards/jury/round-2",
+      "key": {
+        "A": "ref3",
+        "B": "build",
+        "C": "ref2",
+        "D": "ref1"
+      },
+      "build": "shots/hero-1440.png",
+      "build_sha256": "0ad24c61d815c7b8a9f634d54819d8eb1d10c7ad5b351f6f7a0121125c396e57",
+      "ranking": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The three black pills sit on top of the headline letters: 'Independent studio' hides the upper middle of 'LOOKING', 'Branding & design' covers the tops of the first letters of 'SUSPICIOUSLY', 'No funny business' cuts the bottom of 'GOOD'",
+          "Both characters' arms cross the signs they carry, so the man's arm splits the W in 'TWO' and the woman's arm covers part of '26': the studio name is broken in the focal image",
+          "The thick orange loops at the left and right edges are decorative squiggles cropped by the viewport, with no link to the walking figures",
+          "The people are thin-outline, flat-fill characters of a kind common in stock illustration packs",
+          "The shoes of both walkers and the cats' paws run into the bottom edge of the viewport with no ground line or margin"
+        ],
+        "B": [
+          "The empty slot left by the lifted 'n.' tile is filled with straight, evenly spaced grey bars that read as a vent grille rather than trowelled tile adhesive",
+          "The dark blue band across the bottom is a flat web block (paragraph left, text link and cream button right) with none of the glaze, light or depth of the wall above it",
+          "The background alternates the same two motifs with exactly repeated drawing on every tile, with no hand-painted variation between them",
+          "The headline and logo letters have clean font outlines, so they read as type mapped onto the tiles more than as brush painting",
+          "The two orange wavy lines to the right of 'Gassier' are filler that occupies leftover space in the panel",
+          "The break 'operació / n.' makes the last word of the headline read as incomplete at first glance"
+        ],
+        "C": [
+          "Two wide horizontal bands of the curved grid (around y=200-300 and y=460-630) are empty cells, so the middle of the screen is mostly bare lines",
+          "The project thumbnails are too small and skewed to read, and several are stock-style device mockups (laptop on desk, floating phones, tablet reading 'INSIGHTS')",
+          "The numbers '-24.841481' and '-58.441761' at the two sides are barely visible decorative data",
+          "The header is cut into boxed cells, several of them empty, around 'Branding + Web + Motion' and 'Crafting Brands That Hit Hard'",
+          "The flame mascot in the top-left cell is a clip-art-like cartoon with no relation to the rest of the visual system",
+          "The bottom ticker pill sits over the grid and shows a sentence cut mid-word ('TS FOR THE NEW YEAR')",
+          "There is no headline or focal image: the centre of the viewport is an empty grid column"
+        ],
+        "D": [
+          "The jars have soft, fuzzy edges and labels, like upscaled cut-outs",
+          "No jar casts a shadow or reflects anything around it: they are pasted onto the flat cream and burgundy",
+          "All jars share the same silver cylinder lid and body shape with only the label swapped",
+          "The large curved lettering on the burgundy shape is hidden behind the jars and cropped by the viewport, leaving unreadable fragments ('ERVE · W', 'OW')",
+          "The left jar is sliced by the viewport edge, leaving a partial label",
+          "The band between the small logo and the jars is empty, and there is no readable headline saying what the page offers",
+          "'SCROLL TO DISCOVER' is tiny thin serif on burgundy, and the 'Privacy & Cookies' link floats loose in the bottom-left corner"
+        ]
+      },
+      "position": 2
+    },
+    {
+      "round": "hero",
+      "number": 3,
+      "pack": ".awwwards/jury/round-3",
+      "key": {
+        "A": "ref2",
+        "B": "ref1",
+        "C": "ref3",
+        "D": "build"
+      },
+      "build": "shots/hero-1440.png",
+      "build_sha256": "4e501833d61d82e013b775109cf8d15377218161ae5bc706a0f984fdfae499b1",
+      "ranking": [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "Top left, under HOME: the flame mascot looks like stock clip art and matches neither the serif nor the dark grid",
+          "Header: the boxes above and below 'Branding + Web + Motion' and 'Crafting Brands That Hit Hard' are empty, so the frame reads as an unfilled wireframe",
+          "Bottom centre ticker: the text starts mid-word at 'TS FOR THE NEW YEAR', clipped by its box",
+          "Middle of the canvas, about y=460 to 630: a wide band of empty grid cells leaves no focal point",
+          "Top edge of the grid, y=150 to 190: thumbnails are squashed into unreadable slivers",
+          "Left and right at y=198: the tiny dim coordinates '-24.841481' and '-58.441761' are decoration that can barely be read",
+          "Top right: 'Start A Project' is a flat red block that outweighs the taglines and competes with the wordmark"
+        ],
+        "B": [
+          "All jars, most visibly the centre and right ones: soft, jagged cut-out edges and blurred label text, like upscaled or low-resolution renders",
+          "Centre jar, upper label: 'AGRUMEA Farm' in pale grey on pink almost disappears",
+          "Jars against the cream background: no shadows or shared light, so they look pasted on",
+          "Burgundy shape: the circular lettering shows only fragments ('ERVE · W', 'OW') hidden behind the jars and cut by the fold, so the message cannot be read",
+          "Far left: the green jar is sliced by the viewport edge and reads as an accident",
+          "Bottom centre: 'SCROLL TO DISCOVER' is tiny, thin and lost on the burgundy",
+          "Bottom left: the 'Privacy & Cookies' link sits in its own pale patch, an unstyled add-on"
+        ],
+        "C": [
+          "Headline: the three black pills cover letters in 'LOOKING', 'SUSPICIOUSLY' and 'GOOD', looking like stickers dropped on afterwards",
+          "Centre figures: generic flat line-art characters of the kind found in stock illustration libraries",
+          "Signboards: the arms cross the 'W' in 'TWO' and the '2' in '26', hurting the name the boards exist to show",
+          "Left and right edges: the thick orange loops are filler with no link to the walking scene",
+          "Top right: the opening hours float alone, and the 'Let's Talk' pill with a circled arrow is a stock template button"
+        ],
+        "D": [
+          "Bottom blue band, y=735 to 900: reads as a separate template footer, with flat cloudy-noise tiles at a different scale and lighting from the wall above",
+          "Seam at y=728 to 735: a plain grey-brown strip joins wall and band like a layout divider, not a built ledge",
+          "'Puebla, México' and 'Gassier' line: grout runs through the small letters, splitting them into 'Pu ebla' and 'M éxico'",
+          "Inside the large headline letters: regular diagonal streaks look like a procedural texture, not brush-painted glaze",
+          "Socket behind the loose 'n.' tile: the concentric ridges look like a fingerprint or generated normal map rather than trowelled mortar",
+          "Surrounding wall: the same two motifs repeat identically with no variation in paint, glaze or wear, which shows the tiling",
+          "Bottom right: the underlined 'Ver proyectos' and flat cream rectangle button are default web components unrelated to the ceramic idea"
+        ]
+      },
+      "position": 1
+    }
+  ],
+  "approval": {
+    "comp": "a",
+    "sha256": "a37e66c4a08c1eb4cfd6fd9788d44f9badfd4ee16621d514c6c72037190c9b6d",
+    "by": "user",
+    "quote": "Sigue con el de Talavera y lanza el jurado ciego cuando termines"
+  }
+}

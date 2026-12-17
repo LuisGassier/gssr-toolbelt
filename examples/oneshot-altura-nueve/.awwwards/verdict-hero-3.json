@@ -1,0 +1,57 @@
+{
+  "ranking": [
+    "D",
+    "C",
+    "A",
+    "B"
+  ],
+  "tells": {
+    "A": [
+      "The rake at bottom right is filled with smooth brown gradients and has thin drawn-on cracks, a flat black bracket and dot rivets. It reads as vector clip art next to the more dimensional beans.",
+      "The beans in both headline lines repeat what looks like one or a few sprites, with the same orange highlight, dark crease and soft drop shadow, so the letters have no depth of pile.",
+      "The headline looks like a slab-serif mask filled with scattered beans: density is even from 'T' to 's', and there is no heaping, spill or gravity apart from a few edge strays.",
+      "Single loose beans at about (68,392), (498,476) and (1348,318) look sprinkled in by rule to fake randomness.",
+      "The furrows right of the rake are near-parallel, evenly spaced stripes that look drawn rather than raked.",
+      "The patio floor is a uniform mottled noise texture with ruled grooves at x≈460, x≈1150 and y≈355 that run behind the letters like an overlaid grid.",
+      "The nine bottom icons made of tiny dots ('Neblina', 'Sábados', 'Pedido') are illegible as symbols and read as placeholders spaced evenly across the width.",
+      "The rake sits on top of the bottom navigation and hides most of the 'Cada mes' icon.",
+      "The intro paragraph, the tiny 'Tu cursor es el rastrillo' line and the icon row are stacked tightly in the lower left, crowding the fold.",
+      "'Pedir café' is a plain flat rectangle and 'Sonido no' a plain underline, both unrelated to the tactile treatment of the rest."
+    ],
+    "B": [
+      "All the jars are hard cut-outs on flat cream with no contact shadow, reflection or shared light, so they look pasted on.",
+      "The edges of the orange marmalade jar and the pesto jar are soft and jagged around the lids and glass, as if from low-resolution PNGs upscaled and rotated.",
+      "The label on the central 'Sinfonia Barocca' jar is washed out at the top: the 'AGRUMEA Farm' wordmark nearly vanishes into the pink, and the side text is unreadable.",
+      "The jar at the far left is sliced by the frame and reads as a carousel caught mid-slide.",
+      "The curved orange lettering on the maroon shape is covered by the central jar and cut by the bottom edge, leaving fragments like 'ERVE · W' and 'OW' that cannot be read.",
+      "'SCROLL TO DISCOVER' is tiny, thin type placed over the giant curved lettering.",
+      "The outlined pill plus orange dot circle is used identically for 'IT / EN' and 'MENU', like a stock UI component.",
+      "The 'Privacy & Cookies' link sits in its own pale tab over the bottom-left corner of the composition."
+    ],
+    "C": [
+      "The stack of rounded translucent cards at right ('Products', 'The Azores coffee', 'Delta House', 'Quiz Delta') has mismatched styles and sizes and reads as a widget dashboard dropped over the photo.",
+      "The 'Quiz Delta' body copy is grey on dark blur and barely legible.",
+      "The 'Delta House' card is a light beige ad tile with its own logo and product render, clashing with the dark photograph.",
+      "The '01 / 02 / 03' thumbnail row with progress lines is the standard hero-slider template, with thumbnails too small to read.",
+      "The 'About Delta' pill with a detached arrow circle is a stock button pattern.",
+      "The strip of saturated blue, purple, pink, green and orange cards is chopped off at the bottom edge and breaks the warm brown palette.",
+      "A stray short vertical divider sits after 'JOURNAL' at x≈1246.",
+      "The wave-glyph button at top left has no label or evident purpose."
+    ],
+    "D": [
+      "The centre item of the top-right toggle, between 'EXPERIENCE' and 'COLLECTION', is a tiny red scribble that is illegible and looks like a broken image.",
+      "The white toggle box is a heavy UI slab that competes with the hand-drawn world around it.",
+      "The red sliver at the right edge (x≈1433, y 0–110) looks like a rendering artefact or a stray scrollbar.",
+      "The white blob at the bottom is a flat, hard-edged shape with no drawing inside it and reads as a half-loaded mask or paint splat.",
+      "The thin-line saint emblem and script logo at top left are too fine to read at this size."
+    ]
+  },
+  "context_seen": [
+    "Nothing available identifies who made any of the images.",
+    "Account: the user's email address was in the session context.",
+    "Account: the local OS username appears in file and memory directory paths.",
+    "Project: the working directory is a scratchpad folder named 'n2', not a git repository; platform is macOS; the date given is 2026-12-17.",
+    "Session setup: lists of installed skills, agent types and tools (including web design, ad, SEO, Stripe and Supabase ones), a Stripe CLI hook note and a commit attribution instruction. None of it refers to these images.",
+    "No saved memory contents were loaded."
+  ]
+}

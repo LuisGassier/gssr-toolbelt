@@ -1,0 +1,56 @@
+{
+  "mode": "guided",
+  "assets": [
+    {
+      "name": "hdri",
+      "kind": "hdri",
+      "file": "assets/studio_small_08/studio_small_08_1k.hdr",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/studio_small_08"
+    },
+    {
+      "name": "clay_plaster",
+      "kind": "texture",
+      "file": "assets/clay_plaster/color.jpg",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/clay_plaster"
+    },
+    {
+      "name": "walnut_veneer_02",
+      "kind": "texture",
+      "file": "assets/walnut_veneer_02/color.jpg",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/walnut_veneer_02"
+    },
+    {
+      "name": "white_maple_veneer",
+      "kind": "texture",
+      "file": "assets/white_maple_veneer/color.jpg",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/white_maple_veneer"
+    },
+    {
+      "name": "azulejos-y-tipos",
+      "kind": "geometry",
+      "file": null,
+      "license": null,
+      "source": null
+    }
+  ],
+  "comps": [
+    {
+      "id": "a",
+      "file": "shots/a-talavera.png",
+      "world": "Talavera: frase pintada en azulejo",
+      "sha256": "a37e66c4a08c1eb4cfd6fd9788d44f9badfd4ee16621d514c6c72037190c9b6d"
+    },
+    {
+      "id": "b",
+      "file": "shots/b-imprenta.png",
+      "world": "Imprenta de tipos móviles",
+      "sha256": "ad1f194dd491929d91818e73f6b969258164868d5e1d6d7e5cad4adbabcd048e"
+    }
+  ],
+  "jury": [],
+  "approval": null
+}

@@ -1,0 +1,42 @@
+{
+  "ranking": [
+    "A",
+    "C",
+    "B"
+  ],
+  "tells": {
+    "A": [
+      "A flat reddish-brown letter shape shows under the beans as hard straight-edged slabs, most clearly at the feet of the 'm' in 'Tostamos', the serifs of the 'm' in 'martes' and the top-left of the 'T'. It reads as a font fill with bean sprites scattered on top.",
+      "The same few bean sprites, with the same crease highlight and drop shadow, repeat at near-identical size across every letter. The piles have no height, and no larger light and shade runs across a word.",
+      "The rake is built from smooth primitives: a rounded box for the head, identical capsule teeth, a cylinder handle and two thin tan sticks as braces. Its wood looks like plastic next to the textured ground.",
+      "The furrows behind the rake are evenly spaced parallel strips of beans, like a repeated brush stroke, and the rake head does not convincingly push or displace any beans.",
+      "The rake covers the lower part of 'rt' in 'martes', so the focal object competes with the headline.",
+      "The green beans along the top edge and the red cherries down the right edge are thin cropped strips that look like decorative borders or a rendering overflow.",
+      "The bottom nav is a tiled wood-grain bar with nine evenly spread labels and a cream pill on 'Patio'. It looks like a game menu bolted onto the composition.",
+      "The 'Pedir por WhatsApp' button is a plain dark rectangle floating over the ground texture, with none of the material treatment used elsewhere."
+    ],
+    "C": [
+      "The burlap is a perfectly regular square grid repeating edge to edge, with no folds, slubs, seams or sag. It reads as a tiled texture, not a sack.",
+      "The stitching along the top is one identical diagonal stitch copied at a fixed interval across the full width.",
+      "The wear on 'ALTURA 9' and 'COATEPEC, VER.' is a blotchy noise mask laid over a stencil font. The ink does not break along the weave the way printed ink would.",
+      "The hang tag is a flat cream rectangle with a soft CSS-like shadow and a two-circle 'hole'. It has no string and nothing holds it, and it is cut off by the top edge.",
+      "The green beans are one sprite repeated with the same shadow. The loose ones to the left are spaced like a particle scatter, and the heap has no contact shadow or volume at its base.",
+      "The nav is small cream text laid straight over the burlap and loose beans, and 'Envíos' collides with beans and loses legibility.",
+      "The subcopy, nav and headline block use three slightly different left margins (about 62, 56 and 58 px), so the left edge looks unresolved.",
+      "The brand name is set huge while the actual message, 'Tostamos los martes', is shrunk into the tag, leaving the hierarchy inverted."
+    ],
+    "B": [
+      "A thick cream outline surrounds the headline letters to separate them from the contour lines, giving a sticker or word-art effect, most visible around 'martes' and the 'd'.",
+      "The headline stacks an orange offset shadow, a green offset, a near-black fill, white speckle and the cream halo. The misprint effect reads as layered CSS text shadows.",
+      "Contour lines show faintly inside the black letterforms of 'Tostado', which muddies the fills.",
+      "The contour map is a generic noise-generated field with wobbly, evenly stepped rings and no place names, elevations or landmarks to tie it to Coatepec.",
+      "The orange elevation tints have blocky, pixel-stepped edges that do not follow the contour lines, visible around the lower pale-pink area.",
+      "The body copy and button sit in a default bordered box at bottom left that simply masks the map.",
+      "The nav sits in an opaque cream rectangle that chops off the contour lines at top right and is not aligned with the 'Altura 9' wordmark.",
+      "The headline is crammed up under the wordmark, with the top of the 'T' almost touching 'Altura 9'."
+    ]
+  },
+  "context_seen": [
+    "account email, macOS username, installed skills (reported by reviewer; nothing about authorship)"
+  ]
+}

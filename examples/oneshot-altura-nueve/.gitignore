@@ -1,0 +1,10 @@
+node_modules/
+dist/
+frames/
+# third-party site captures: kept locally for the jury, not for publishing
+.awwwards/jury/
+.awwwards/captures/ref-*
+.awwwards/captures/strip-ref-*
+# large CC0 sources used only by the comps (see data/LICENSES-polyhaven.json)
+comps/assets/
+comps/assets-src/

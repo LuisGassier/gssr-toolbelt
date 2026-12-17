@@ -1,0 +1,53 @@
+{
+  "ranking": [
+    "A",
+    "C",
+    "D",
+    "B"
+  ],
+  "tells": {
+    "A": [
+      "Row 6, frame 4: the blue cocktail glass sits on top of the stacked serif paragraph, so whole words are unreadable. The centred type runs edge to edge in its card with no breathing room.",
+      "The narration boxes (row 1, frames 2–4; row 2, frame 2; row 6 excepted) use very small sans text that reads like a placeholder caption next to the richly inked art and the display lettering.",
+      "The same white 'Experience / Collection' box and top-left logo sit on every frame and cut into the artwork and caption boxes (row 1, frame 4; row 2, frame 1).",
+      "The 'Hold & move', 'Hold & pour' and 'Hold' prompts are plain white circles that look like default UI dropped onto the drawing (row 2, frame 3; row 4, frame 4; row 5, frame 3).",
+      "Several captured states are mostly blank paper or flat black with a sliver of art (row 2, frame 4; row 3, frames 1 and 2), so the pacing between panels sags.",
+      "The three bottles are flat blue, green and yellow tubes with little engraving, weaker than the figure and architecture around them (row 4, frames 2 and 3)."
+    ],
+    "C": [
+      "Nearly every focal image is the same scattered-grain sprite with the same top light and drop shadow, recoloured: orange slice, plum, strawberry, wine glass, map, '$240' and '9'.",
+      "The flavour pictures are literal clip-art icons filled with grains: the honey drop with its white highlight, the strawberry with evenly spaced seeds, the outlined wine glass (rows 3 and 4).",
+      "Row 2, frame 3: the giant roasted bean is a smooth, plastic-looking 3D render, a different material from the grains around it.",
+      "The backgrounds look like stock textures swapped per section: crumpled paper, slate, wood, pink plaster, green linen, burlap. Faint tile seams cross the paper in rows 1 and 2.",
+      "A strip of nine tiny icons with barely legible labels sits along the bottom of every frame, directly over the grains in row 6.",
+      "Neblina, Ladera and Última Cosecha reuse one block of headline, description, three underlined tabs, price and small button, only mirrored or recoloured.",
+      "Headlines are caught washed out and hard to read (row 2, frame 1; row 4, frame 2; row 6, frames 1 and 3).",
+      "Row 6, frame 4: the order card with its zero steppers and '$0' total looks like a default form widget. A sample WhatsApp number and a demo disclaimer box are printed on the page."
+    ],
+    "D": [
+      "One cream pill button with a separate round arrow closes almost every section: About Delta, History of Delta, The Coffee Cycle, D de Delta, Explore, Start Quiz, Sustainability.",
+      "Row 1, frames 1 and 2: the hero stacks product, Delta House and quiz promo cards, numbered thumbnails and a headline, all competing, with tiny unreadable card text.",
+      "Rows 1 to 2: the archive photos, tin, fryer, TV and cup are scattered at random on thin dotted arcs, with large dead gaps and no reading order.",
+      "Row 4: the quiz is framed by the same few coffee-bag cutouts repeated in a ring, identically lit and merely tilted.",
+      "Rows 3 and 5: 'Culture of Coffee' and 'Coffee Journal' are standard CMS column and three-card blog grids with small thumbnails.",
+      "Most of the strip is stacked sections scrolling past, with flat colour blocks changing from brown to cream to green.",
+      "The floating nav bar slices through headlines and body text (row 1, frame 4; row 3, frame 4; row 5, frame 2)."
+    ],
+    "B": [
+      "All 24 frames are the same layout: logo, maroon rounded shape, three large jars and side jars rotating. Nothing develops from the first frame to the last.",
+      "The orange circular headline is never readable as a sentence. It is always cropped by the bottom edge and hidden behind the jars.",
+      "The 'Discover the product' pill stays at one fixed spot, landing on top of jar labels (row 1, frames 2 and 3) or floating beside a jar (row 2, frame 1).",
+      "The jars are cut-out packshots with no contact shadow or reflection, floating on flat cream.",
+      "Side jars are blurred and chopped by the frame edges, which reads like a stock carousel component.",
+      "'Scroll to discover', 'Privacy & Cookies', the menu pill and the language dots are tiny and nearly disappear.",
+      "The maroon shape is a flat polygon with softened corners that has no relation to the labels' organic illustration."
+    ]
+  },
+  "context_seen": [
+    "The session context included the account holder's email address (not reproduced here). The same name appears in the local file paths and file ownership.",
+    "The working folder is a scratchpad directory named 'v5', which could suggest an iteration number. The images are dated Dec 17 in the folder listing.",
+    "Image C itself shows a notice that it is a demonstration site with an invented brand, prices and data, plus a sample WhatsApp number.",
+    "Other session material (git attribution lines, a Stripe CLI notice, lists of tools and skills, several of them about design) said nothing about who made these images.",
+    "None of this was used in the ranking, and I have not guessed at any author."
+  ]
+}

@@ -81,7 +81,7 @@ works with keys and at 390px; (d) contrast/state test — hover, focus-visible, 
 | 04 | | | | |
 | 05 | | | | |
 
-- **Mechanic count:** [≥3 distinct mechanics; which one changes direction/space]
+- **Signature moment:** [the one expensive act; why this mechanic reveals meaning]
 - **Direction budget:** [which 2–3 acts are kinesthetic; where the quiet acts are]
 - **Persistent element / progress:** [rail, index, counter, scene carry-over]
 - **Native-scroll contract:** [how Lenis/ScrollTrigger stay secondary; anchors, reverse, resize, keyboard]
@@ -147,7 +147,7 @@ works with keys and at 390px; (d) contrast/state test — hover, focus-visible, 
 - [ ] First 5 seconds reads as this world, not a template or Three.js demo.
 - [ ] Chrome passes swap / crop / keyboard tests; no generic navbar or footer columns.
 - [ ] ≥15 visible 3D/crafted elements where 3D is protagonist; every act has designed life.
-- [ ] Scroll contact sheet shows ≥3 mechanics, clean handoffs, reverse scroll, no dead gaps.
+- [ ] Scroll contact sheet shows the planned mechanics, clean handoffs, reverse scroll, no dead gaps.
 - [ ] Axe 0 violations, keyboard paths work, reduced/no-JS/WebGL-failure preserved, no overflow.
 - [ ] Budgets respected; sample content honestly labelled; limits written in handoff.
 - [ ] If multi-session/rebuild: `system.md`/ledger, `tokens.json` → `tokens.css`/`preview.html`

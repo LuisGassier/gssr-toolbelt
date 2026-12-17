@@ -1,0 +1,58 @@
+{
+  "ranking": [
+    "B",
+    "D",
+    "A",
+    "C"
+  ],
+  "tells": {
+    "A": [
+      "The right-hand cluster (Products pill, Azores card, Delta House card, Quiz card) stacks four boxes with different fills, type and arrow styles, like a CMS widget area dropped over the photo",
+      "The Quiz Delta paragraph is thin grey text on a blurred dark panel and is barely legible",
+      "The fourth progress rule, bottom right, runs to the edge with no thumbnail or label under it",
+      "A stray vertical divider sits just right of JOURNAL, where the nav bar fades out before the EN pill",
+      "The 'About Delta' pill plus a separate arrow circle is a stock button pattern",
+      "The row of saturated blue, purple, red, green and orange tiles cut off at the bottom clashes with the brown hero and reads as a different page",
+      "The top centre of the photo is a large dim area of sacks and machinery with no focal point, so the image works as a backdrop rather than a composed shot"
+    ],
+    "B": [
+      "The white blob at the bottom centre is a flat, hard-edged shape with detached droplets that reads as clip art or a half-finished transition mask",
+      "The red sliver on the top right edge looks like a rendering glitch",
+      "The red mark between EXPERIENCE and COLLECTION is an illegible scribble at that size",
+      "The white rectangular nav box, with its heavy sans, does not belong to the engraved lettering and the logo",
+      "The interlocked O's in the headline read as a double O, 'NOOTTURNO'",
+      "The background brush streaks are so faint and uniform that they read as a stock vector texture, leaving the screen with no real focal image besides the title"
+    ],
+    "C": [
+      "The jars are cut-outs with soft, ragged edges, most visibly on the lids and glass sides of the orange and Pesto Rosso jars",
+      "No jar casts a shadow or shares a light with the scene, so all four float like pasted PNGs",
+      "The labels are soft and low-resolution; on the centre jar the top 'AGRUMEA Farm' is washed out into the pink",
+      "The large curved lettering on the maroon shape is hidden behind the centre jar and cropped by the bottom edge, leaving fragments such as 'ERVE · W' and 'OW'",
+      "The green jar is sliced by the left edge and reads as a carousel caught mid-slide",
+      "'SCROLL TO DISCOVER' in tiny thin caps is a template cue",
+      "The 'Privacy & Cookies' link sits in its own pale bubble over the bottom left corner like a plugin overlay",
+      "The outlined pill plus orange dot controls (IT/EN, MENU) are a familiar theme-kit device"
+    ],
+    "D": [
+      "The same few bean sprites, with the same highlight and shadow, repeat across every letter, so the headline looks like a particle fill inside a font mask",
+      "The rake is smooth vector-like wood with drawn-on crack lines and identical rivets, a different rendering style from the beans",
+      "The raked furrows are evenly spaced straight stripes of beans that look like a brush stroke, not beans pushed by teeth",
+      "The rake covers the 'r' and 't' of 'martes', the most important line on the page",
+      "The same three-bean icon is repeated above all nine bottom nav items",
+      "The 'Pedir café' button has an artificial torn-edge polygon shape",
+      "Loose beans are sprinkled in small, evenly scattered clumps that look procedurally placed",
+      "The ground is a generic mottled plaster or paper noise texture with no directional light",
+      "The body copy and 'Tu cursor es el rastrillo' are small and left floating bottom left, with a big jump in scale from the headline"
+    ]
+  },
+  "context_seen": [
+    "The account email address, in a system reminder (not used in judging)",
+    "The local username, visible in file ownership and the memory directory path; no memory contents were shown",
+    "The working directory path, a scratchpad folder named 'm3', and file dates of Dec 17",
+    "Git commit and pull request attribution instructions",
+    "Environment details: OS, shell, model name and today's date",
+    "Lists of available tools, agents and skills, including design, SEO, advertising and Stripe ones",
+    "A session-start hook message about the Stripe CLI",
+    "None of the above says who made these images or what project they belong to"
+  ]
+}

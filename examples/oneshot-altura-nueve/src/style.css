@@ -1,0 +1,210 @@
+@font-face { font-family: "Alfa Slab One"; src: url("@fontsource/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen"; src: url("@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --concreto: #d0c0a4;
+  --tinta: #2a140b;
+  --cal: #f9efdc;
+  --oxido: #7a2a17;
+  --ink: var(--tinta);
+  --pad: clamp(20px, 3.4vw, 52px);
+}
+body[data-tone="dark"] { --ink: var(--cal); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* the photograph is dark on its own: lime it, so the painted floor reads before (and without) the canvas */
+html { background-color: var(--concreto); background-image: linear-gradient(rgba(214, 199, 171, .84), rgba(214, 199, 171, .84)), url("/tex/concrete.jpg"); background-size: auto, 1250px; scrollbar-color: #6b3a20 var(--concreto); -webkit-text-size-adjust: 100%; }
+body { font: 500 18px/1.45 "Familjen", ui-sans-serif, sans-serif; color: var(--ink); overflow-x: clip; }
+::selection { background: var(--oxido); color: var(--cal); }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+#patio { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: 0; display: none; touch-action: pan-y; }
+body.gl #patio { display: block; }
+
+.skip { position: fixed; left: 12px; top: -80px; z-index: 30; background: var(--tinta); color: var(--cal); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- header: the name painted on the floor, and a daub of paint to order */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start; padding: 22px var(--pad) 0; pointer-events: none; }
+.top a, .top button { pointer-events: auto; }
+.brand { font: 400 clamp(26px, 2.8vw, 40px)/1 "Alfa Slab One", serif; text-decoration: none; }
+.top-actions { display: flex; align-items: center; gap: 18px; }
+#sound { background: none; border: 0; border-bottom: 2px solid currentColor; font-size: 15px; font-weight: 600; min-height: 32px; }
+
+/* paint slapped on concrete: ragged edge, thin spots */
+.daub {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 26px 12px;
+  border: 0; font-weight: 700; font-size: 17px; line-height: 1.15; text-decoration: none; color: var(--cal);
+  background: var(--oxido) url("/tex/concrete.jpg") 40% 60% / 300px; background-blend-mode: multiply; position: relative; isolation: isolate;
+  border-radius: 3px 5px 4px 6px / 5px 3px 6px 4px;
+  transition: transform .18s cubic-bezier(.2, .7, .3, 1);
+}
+.daub::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--oxido); opacity: .72; }
+.daub:hover { transform: rotate(-1.2deg) scale(1.03); }
+.daub:active { transform: scale(.97); }
+body[data-tone="dark"] .daub { color: var(--tinta); background-color: var(--cal); }
+body[data-tone="dark"] .daub::before { background: var(--cal); opacity: .88; }
+#count::before { content: " · "; }
+
+/* ---------- chapters */
+.ch { min-height: calc(var(--len) * 1svh); position: relative; }
+.stick { position: sticky; top: 0; height: 100svh; z-index: 2; pointer-events: none; }
+.stick .copy { pointer-events: auto; }
+h1, h2, h3 { font-family: "Alfa Slab One", serif; font-weight: 400; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(40px, 5.4vw, 86px); letter-spacing: -.01em; }
+h3 { font-size: clamp(24px, 2.2vw, 34px); }
+p { text-wrap: pretty; }
+
+h1 { position: absolute; left: 0; right: 0; top: 10.5svh; color: var(--oxido); line-height: 1; text-align: center; font-size: min(17.4vw, 28svh); }
+h1 span { display: inline-block; white-space: nowrap; line-height: 1; }
+h1 span:nth-child(1) { display: block; width: max-content; margin-inline: auto; }
+h1 span:nth-child(n+2) { font-size: .862em; margin-top: -.02em; }
+body.gl h1 { color: transparent; }
+body.gl h1 ::selection { color: transparent; }
+.lede { position: absolute; left: var(--pad); bottom: 122px; max-width: 19em; font-size: clamp(19px, 2.05vw, 31px); font-weight: 600; line-height: 1.25; }
+.rake-hint { position: absolute; left: var(--pad); bottom: 92px; font-size: 15px; font-weight: 700; }
+
+.head { position: absolute; left: var(--pad); top: 100px; max-width: min(900px, 74vw); }
+.head p { margin-top: 14px; max-width: 34em; font-size: 20px; }
+.side { position: absolute; left: var(--pad); top: 50%; transform: translateY(-58%); width: min(480px, 38vw); }
+.side h2 { font-size: clamp(44px, 6.4vw, 104px); }
+.side p { margin-top: 18px; font-size: 21px; max-width: 24em; }
+#h-tueste, #h-envios { font-size: clamp(42px, 5.2vw, 80px); }
+
+.fields { list-style: none; }
+.fields li { position: absolute; top: 36svh; width: 27vw; }
+.fields li:nth-child(1) { left: 4.5vw; }
+.fields li:nth-child(2) { left: 36.5vw; }
+.fields li:nth-child(3) { left: 68.5vw; }
+.fields p { margin-top: 8px; max-width: 19em; }
+
+.crackword { position: absolute; right: var(--pad); bottom: 104px; font: 400 clamp(64px, 11vw, 170px)/0.9 "Alfa Slab One", serif; color: var(--cal); opacity: 0; transform: rotate(-4deg); pointer-events: none; }
+body:not(.gl) .crackword { display: none; }
+
+/* the three coffees do not share a layout */
+@media (min-width: 900px) {
+  #ladera .side { left: auto; right: var(--pad); width: min(440px, 34vw); }
+  #cosecha .side { top: auto; bottom: 112px; transform: none; }
+  #cosecha h2 { font-size: clamp(56px, 8.4vw, 136px); }
+}
+
+.roast { list-style: none; display: flex; margin-top: 30px; }
+.roast li { flex: 1; padding-top: 30px; font-size: 14px; font-weight: 700; border-top: 0; position: relative; opacity: .62; }
+.roast li::before { content: ""; position: absolute; left: 0; right: 3px; top: 0; height: 16px; background: var(--c); transform-origin: top; }
+.roast li:nth-child(1) { --c: #98a063; } .roast li:nth-child(2) { --c: #c9ad5c; } .roast li:nth-child(3) { --c: #a5642c; } .roast li:nth-child(4) { --c: #5a2f16; }
+.roast li[aria-current="step"] { opacity: 1; }
+.roast li[aria-current="step"]::before { height: 24px; box-shadow: 0 0 0 2px var(--cal); }
+
+.notes { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 26px; }
+.notes button { background: none; border: 0; min-height: 44px; font: 400 clamp(22px, 2.2vw, 32px)/1 "Alfa Slab One", serif; opacity: .58; border-bottom: 5px solid transparent; transition: opacity .15s; }
+.notes button:hover, .notes button:focus-visible { opacity: 1; }
+.notes button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; }
+.side .price { display: flex; align-items: baseline; gap: 12px; margin-top: 28px; }
+.price strong { font: 400 clamp(46px, 4.6vw, 70px)/1 "Alfa Slab One", serif; font-variant-numeric: tabular-nums; }
+.price span { font-size: 17px; font-weight: 600; }
+.add { margin-top: 18px; }
+
+.split { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.split .add { margin: 0; }
+.card { max-width: 620px; }
+
+/* ---------- order: a tally chalked on the floor */
+/* the order is a paper note left on the roaster's counter */
+.order { position: absolute; left: var(--pad); top: 50%; transform: translateY(-55%) rotate(-.6deg); width: min(540px, 46vw); padding: 24px 28px 20px; color: var(--tinta); background: #f6ebd3 url("/tex/concrete.jpg") 0 0 / 700px; background-blend-mode: soft-light; box-shadow: 0 1px 2px rgba(40,18,4,.5), 14px 22px 34px rgba(40,18,4,.42); }
+.order h2 { font-size: clamp(34px, 3.8vw, 58px); }
+.order ul { list-style: none; margin-top: 18px; border-top: 3px solid currentColor; }
+.order li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 9px 0; border-bottom: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); }
+.order .n { font-weight: 700; font-size: 20px; line-height: 1.2; }
+.order small { display: block; font-size: 15px; font-weight: 500; }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button { width: 44px; height: 44px; border: 2px solid currentColor; background: color-mix(in srgb, var(--cal) 55%, transparent); border-radius: 50%; font-size: 22px; font-weight: 700; line-height: 1; }
+.step button:hover { background: var(--tinta); color: var(--cal); }
+.step output { width: 34px; text-align: center; font: 400 24px/1 "Alfa Slab One", serif; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0; font-weight: 700; }
+.total strong { font: 400 40px/1 "Alfa Slab One", serif; }
+.send { width: 100%; font-size: 20px; min-height: 58px; }
+.fine { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+footer { position: absolute; right: var(--pad); bottom: 104px; max-width: 30em; text-align: right; font-size: 14px; font-weight: 600; }
+#pedido footer { color: var(--tinta); background: #f6ebd3; padding: 8px 12px; }
+
+/* ---------- navigation: nine little heaps along the edge of the patio */
+.heaps { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; padding: 0 var(--pad) max(10px, env(safe-area-inset-bottom)); }
+.heaps ol { list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); align-items: end; }
+.heaps a { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; font-weight: 700; font-size: 16.5px; line-height: 1.2; min-height: 64px; justify-content: flex-end; white-space: nowrap; }
+.pile { display: block; width: 56px; height: 40px; background: radial-gradient(closest-side, #4a2714 0 45%, transparent 48%); }
+body.gl .pile { background: none; }
+.heaps a span:not(.wide) { padding: 1px 8px; }
+.heaps a[aria-current="true"] > span, .heaps a:hover > span { background: var(--tinta); color: var(--cal); }
+body[data-tone="dark"] .heaps a[aria-current="true"] > span, body[data-tone="dark"] .heaps a:hover > span { background: var(--cal); color: var(--tinta); }
+
+/* without the canvas the chapters are a painted floor with everything readable */
+body:not(.gl) .stick { position: static; height: auto; min-height: 100svh; padding: 110px 0 130px; display: flex; flex-direction: column; gap: 28px; }
+body:not(.gl) .ch { min-height: 0; }
+body:not(.gl) .stick > * { position: static; transform: none; margin-inline: var(--pad); width: auto; max-width: 44em; top: auto; }
+body:not(.gl) h1 { position: static; margin-inline: 0; max-width: none; }
+body:not(.gl) .fields li { position: static; width: auto; margin-bottom: 20px; }
+body:not(.gl) footer { text-align: left; }
+body:not(.gl) .heaps { background: var(--concreto); border-top: 3px solid var(--tinta); color: var(--tinta); padding-bottom: 6px; }
+body:not(.gl) .heaps a { min-height: 44px; }
+body:not(.gl) .pile { display: none; }
+@media (max-width: 899px) { body:not(.gl) .heaps { display: none; } }
+body:not(.gl) #tueste, body:not(.gl) #envios { background: #4a3227; color: var(--cal); }
+body:not(.gl) #cosecha { background: #66212c; color: var(--cal); }
+
+@media (max-width: 899px) {
+  body { font-size: 17px; }
+  .top { padding-top: 14px; }
+  .top .daub { min-height: 44px; padding: 8px 16px 10px; font-size: 15px; }
+  #sound { font-size: 13px; }
+  h1 { top: 15svh; font-size: 17.6vw; }
+  body.tally .heaps { visibility: hidden; }
+  h1 span:nth-child(2), h1 span:nth-child(3) { display: block; width: max-content; margin-inline: auto; }
+  h1 span:nth-child(n+2) { font-size: 1.14em; }
+  .lede { bottom: 96px; right: var(--pad); }
+  .rake-hint { display: none; }
+  .head { top: 76px; right: var(--pad); max-width: none; }
+  h2, .side h2, #h-tueste, #h-envios { font-size: clamp(34px, 10.5vw, 56px); }
+  .head p { font-size: 17px; margin-top: 8px; }
+  .side { top: auto; bottom: 88px; transform: none; right: var(--pad); width: auto; }
+  .side p { font-size: 17px; margin-top: 8px; }
+  .notes { gap: 0 16px; margin-top: 8px; }
+  .notes button { font-size: 20px; }
+  .side .price { margin-top: 8px; }
+  .price strong { font-size: 40px; }
+  .add { margin-top: 10px; min-height: 44px; }
+  .roast { margin-top: 16px; }
+  .fields li { left: var(--pad) !important; width: 46vw; }
+  .fields li:nth-child(1) { top: 30svh; }
+  .fields li:nth-child(2) { top: 49svh; }
+  .fields li:nth-child(3) { top: 68svh; }
+  .fields p { font-size: 15px; }
+    .split p { font-size: 17px; }
+  .last .stick { position: relative; height: auto; min-height: 100svh; padding: 34svh 0 104px; }
+  .order, footer { position: static; transform: none; width: auto; margin-inline: var(--pad); }
+  .order { padding: 18px 16px; margin-inline: 14px; }
+  footer { text-align: left; margin-top: 22px; }
+  .heaps { padding-inline: 4px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .heaps a { font-size: 0; min-height: 50px; gap: 0; justify-content: flex-start; }
+  .heaps a > span { font-size: 0; padding: 0; }
+  .heaps a > span { height: 16px; }
+  .heaps a[aria-current="true"] > span { font-size: 11px; line-height: 16px; padding: 0 5px; }
+  .heaps a[aria-current="true"] .wide { display: none; }
+  .pile { width: 100%; height: 30px; }
+}
+
+@media (max-height: 700px) and (min-width: 900px) {
+  .side h2 { font-size: 56px; }
+  .side p, .head p { font-size: 17px; margin-top: 8px; }
+  .notes { margin-top: 10px; }
+  .side .price { margin-top: 10px; }
+  .order { transform: translateY(-52%); }
+  .order li { padding: 3px 0; }
+  .order h2 { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

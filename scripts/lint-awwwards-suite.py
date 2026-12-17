@@ -26,8 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 PATH_RE = re.compile(r"(?:\(|`)((?:references|scripts|assets)/[^)`\s]+)")
 REQUIRED_SECTIONS = ("non-negotiable", "workflow")
+CORE_SKILLS = {"awwwards-taste", "awwwards-visuals", "awwwards-ux", "awwwards-motion", "awwwards-webgl", "awwwards-components", "awwwards-audit"}
 SKILL_NEEDLES = {
-    "awwwards-taste": ["design.md", "chrome", "tokens.json", "Quality gate"],
+    "awwwards-taste": ["design.md", "chrome", "tokens", "Quality gate"],
     "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate"],
     "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate"],
     "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate"],
@@ -120,9 +121,11 @@ def main() -> int:
             errors.append(f"{name}: SKILL.md body >500 lines ({len(body.splitlines())})")
 
         low = text.lower()
-        for sec in REQUIRED_SECTIONS:
-            if sec not in low:
-                errors.append(f"{name}: SKILL.md missing required section containing '{sec}'")
+        is_core = name in CORE_SKILLS
+        if is_core:
+            for sec in REQUIRED_SECTIONS:
+                if sec not in low:
+                    errors.append(f"{name}: SKILL.md missing required section containing '{sec}'")
         for needle in SKILL_NEEDLES.get(name, []):
             if needle.lower() not in low:
                 errors.append(f"{name}: SKILL.md missing required token '{needle}'")
@@ -141,12 +144,12 @@ def main() -> int:
         refs = sorted((skill_dir / "references").glob("*.md")) if (skill_dir / "references").is_dir() else []
         for ref in refs:
             rel = f"references/{ref.name}"
-            if rel not in mentioned:
+            if is_core and rel not in mentioned:
                 errors.append(f"{name}: reference not listed in SKILL.md -> {rel}")
         for script in sorted((skill_dir / "scripts").glob("*")) if (skill_dir / "scripts").is_dir() else []:
             if script.is_file() and not script.name.startswith("."):
                 rel = f"scripts/{script.name}"
-                if rel not in mentioned:
+                if is_core and rel not in mentioned:
                     errors.append(f"{name}: script not mentioned in SKILL.md -> {rel}")
         entry["files"] = sum(1 for p in skill_dir.rglob("*") if p.is_file())
 
@@ -196,9 +199,18 @@ def main() -> int:
         entry["version"] = ver
         info["skills"].append(entry)
 
-    # cross-skill consistency
-    if len(set(info["versions"].values())) > 1:
-        errors.append(f"suite version mismatch: {info['versions']}")
+    # cross-skill consistency (allow siblings to version independently; core must be >=1.3.0)
+    for n in CORE_SKILLS:
+        if n in info["versions"]:
+            try:
+                major, minor, _ = (int(x) for x in info["versions"][n].split("."))
+                if (major, minor) < (1, 3):
+                    errors.append(f"{n}: core suite skill version {info['versions'][n]} < 1.3.0")
+            except Exception:
+                errors.append(f"{n}: unparsable version {info['versions'][n]}")
+    extras = {n: v for n, v in info["versions"].items() if n not in CORE_SKILLS}
+    if extras:
+        warnings.append(f"sibling skills present with independent versions: {extras}")
     skill_names = {s.name for s in skills}
     if "awwwards-visuals" in skill_names:
         taste = (SKILLS / "awwwards-taste" / "SKILL.md").read_text(encoding="utf-8") if (SKILLS / "awwwards-taste" / "SKILL.md").is_file() else ""

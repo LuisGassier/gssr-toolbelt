@@ -1,0 +1,41 @@
+{
+  "ranking": ["D", "B", "C", "A"],
+  "tells": {
+    "A": [
+      "The grey blob at bottom right (about x 1300-1440, y 590-750) is a hard-edged flat patch over the tiles that matches no object; it reads as a shadow or render bug",
+      "The empty socket after 'operación' is a flat brown rectangle: no mortar texture, no visible tile thickness, almost no inner shadow",
+      "The loose tile is a plain pale slab with one navy dot and two stripes, lighter and smoother than its neighbours, with a thin orange side edge; it looks like a domino or a placeholder cube, and its oversized dot does not read as the period or border it should complete",
+      "Every tile carries the same cream glaze and the same two flower motifs repeat identically around the panel, with no hand-painted variation, chips or glaze pooling",
+      "The same thin orange rim runs along the grout gaps on the right half of the wall",
+      "The lettering is a flat font overlay: identical navy fill with no brush or glaze behaviour, and grout lines slice through the words",
+      "The orange line 'Software a la medida. Puebla, desde 2019.' is crossed by grout lines and loses contrast on cream; a stray fragment sits after it near x 970",
+      "The bottom quarter is a generic flat cream bar (logo, paragraph, underlined link, rectangular button) with no relation to the tile world; it looks like a template strip pasted under the render",
+      "The brand mark is demoted to that bar, so the image above and the company below read as two separate pieces"
+    ],
+    "B": [
+      "The jars are soft, slightly blurred cutouts with no contact shadow and no shared light direction; they look pasted onto the background",
+      "The centre jar's pink label is washed out: 'AGRUMEA Farm' on it is barely legible and the small side text turns to mush",
+      "The large curved lettering is chopped by the centre jar and the bottom edge, leaving unreadable fragments ('ERVE · W ... OW')",
+      "The burgundy polygon behind the jars is a flat shape with no material, and its top corner hides behind the centre jar",
+      "'SCROLL TO DISCOVER' is tiny hairline serif that nearly disappears on the burgundy",
+      "The left jar is sliced by the viewport edge, showing only a label fragment",
+      "The upper third between logo and jars has no headline or statement; the page does not say what is being offered beyond the jar labels"
+    ],
+    "C": [
+      "Two wide empty bands of bare grid (about y 190-305 and y 455-635) leave the centre of the screen with nothing to look at",
+      "The work thumbnails are so small and skewed that their text cannot be read; no single focal image",
+      "The header is boxed into many cells, several of them empty (under both taglines and above them), which looks like a wireframe left unfilled",
+      "The flame mascot at top left is clip-art in style and unrelated to the rest of the system",
+      "The ticker pill at the bottom cuts its text mid-word ('TS FOR THE NEW YEAR') and floats over the grid like a widget",
+      "The coordinate numbers '-24.841481' and '-58.441761' are faint decorative filler",
+      "'Branding + Web + Motion' and 'Crafting Brands That Hit Hard' are small condensed serif lines that are generic and weak against the wordmark"
+    ],
+    "D": [
+      "The three black pill labels sit on top of the headline and cover letters, especially 'Independent studio' over the O's of 'LOOKING'",
+      "The orange loop on the right is cut off by a hard vertical edge near x 1385, leaving detached slivers",
+      "The black 'Site of the Day' tab on the right edge, with a clipped logo above it, interrupts the composition",
+      "The flat line-art people and cats are close to a stock vector illustration kit, with uniform outline and no depth or texture",
+      "Feet and paws are crowded against or cut by the bottom edge"
+    ]
+  }
+}

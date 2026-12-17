@@ -1,0 +1,364 @@
+{
+  "results": [
+    {
+      "index": 0,
+      "chosen": "feature-interrogation",
+      "confidence": "high",
+      "reason": "Challenge whether to build the requested Slack integration before coding."
+    },
+    {
+      "index": 1,
+      "chosen": "simplest-solution",
+      "confidence": "medium",
+      "reason": "Reduce an over-engineered component while preserving behavior."
+    },
+    {
+      "index": 2,
+      "chosen": "acceptance-criteria",
+      "confidence": "high",
+      "reason": "Write testable acceptance criteria before implementation."
+    },
+    {
+      "index": 3,
+      "chosen": "code-review",
+      "confidence": "high",
+      "reason": "Review a pull request changing tenant scoping and adding a migration."
+    },
+    {
+      "index": 4,
+      "chosen": "debug-root-cause",
+      "confidence": "high",
+      "reason": "Find the actual root cause of intermittent production 502s."
+    },
+    {
+      "index": 5,
+      "chosen": "refactor-safely",
+      "confidence": "high",
+      "reason": "Split a large service into modules without changing behavior."
+    },
+    {
+      "index": 6,
+      "chosen": "test-strategy",
+      "confidence": "high",
+      "reason": "Prioritize a test plan for checkout with limited time."
+    },
+    {
+      "index": 7,
+      "chosen": "security-review",
+      "confidence": "high",
+      "reason": "Audit file upload and admin endpoints before internet exposure."
+    },
+    {
+      "index": 8,
+      "chosen": "performance-engineering",
+      "confidence": "high",
+      "reason": "Profile and speed up a slow dashboard and API."
+    },
+    {
+      "index": 9,
+      "chosen": "migration-safety",
+      "confidence": "high",
+      "reason": "Plan a zero-downtime column rename on a large live table."
+    },
+    {
+      "index": 10,
+      "chosen": "api-contract",
+      "confidence": "high",
+      "reason": "Design partner API endpoints, errors, pagination, and versioning."
+    },
+    {
+      "index": 11,
+      "chosen": "anti-ai-slop",
+      "confidence": "high",
+      "reason": "Remove generic AI-generated landing-page patterns and filler."
+    },
+    {
+      "index": 12,
+      "chosen": "clear-writing",
+      "confidence": "high",
+      "reason": "Rewrite an error message around user action."
+    },
+    {
+      "index": 13,
+      "chosen": "pr-craft",
+      "confidence": "high",
+      "reason": "Split mixed changes into reviewable commits and write the PR."
+    },
+    {
+      "index": 14,
+      "chosen": "accessibility-audit",
+      "confidence": "high",
+      "reason": "Audit and fix WCAG keyboard, label, and focus issues."
+    },
+    {
+      "index": 15,
+      "chosen": "design-system-discipline",
+      "confidence": "high",
+      "reason": "Create tokens and migrate inconsistent button variants and hex values."
+    },
+    {
+      "index": 16,
+      "chosen": "motion-quality",
+      "confidence": "high",
+      "reason": "Fix sluggish modal motion and gratuitous hover-scale animation."
+    },
+    {
+      "index": 17,
+      "chosen": "observability-first",
+      "confidence": "high",
+      "reason": "Plan logs, metrics, traces, and alerts before on-call."
+    },
+    {
+      "index": 18,
+      "chosen": "release-readiness",
+      "confidence": "high",
+      "reason": "Give a go/no-go release decision with blockers."
+    },
+    {
+      "index": 19,
+      "chosen": "dependency-hygiene",
+      "confidence": "high",
+      "reason": "Evaluate replacing moment with date-fns and audit dependencies."
+    },
+    {
+      "index": 20,
+      "chosen": "image-to-ui",
+      "confidence": "high",
+      "reason": "Replicate a dashboard screenshot in HTML/CSS with pixel fidelity."
+    },
+    {
+      "index": 21,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic one-line CSS fix without a clear owning skill."
+    },
+    {
+      "index": 22,
+      "chosen": "performance-engineering",
+      "confidence": "high",
+      "reason": "Optimize a costly SQL query scanning millions of rows."
+    },
+    {
+      "index": 23,
+      "chosen": "test-strategy",
+      "confidence": "medium",
+      "reason": "Add tests to a utility function under a test-focused skill."
+    },
+    {
+      "index": 24,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic implementation task for a validation function with no owning skill."
+    },
+    {
+      "index": 25,
+      "chosen": "observability-first",
+      "confidence": "high",
+      "reason": "Add structured logging and a dashboard to a service."
+    },
+    {
+      "index": 26,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic local variable rename."
+    },
+    {
+      "index": 27,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic CI configuration tweak; no skill owns timeout increases."
+    },
+    {
+      "index": 28,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "GDPR consent feature not clearly owned by any skill."
+    },
+    {
+      "index": 29,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Cloud cost reduction is not clearly owned by a catalog skill."
+    },
+    {
+      "index": 30,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic SQL query authoring."
+    },
+    {
+      "index": 31,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Stripe test API call is not owned by a catalog skill."
+    },
+    {
+      "index": 32,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "README translation is not owned by a catalog skill."
+    },
+    {
+      "index": 33,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Summarizing a PDF is not owned by a catalog skill."
+    },
+    {
+      "index": 34,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic package.json merge conflict resolution."
+    },
+    {
+      "index": 35,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic logo sizing and positioning edit."
+    },
+    {
+      "index": 36,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Startup brand palette and logo direction not clearly owned by interface skills."
+    },
+    {
+      "index": 37,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Simple CSS-only loading spinner does not clearly fit the showcase component skill."
+    },
+    {
+      "index": 38,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "CI pipeline setup is not owned by the test-strategy skill."
+    },
+    {
+      "index": 39,
+      "chosen": "clear-writing",
+      "confidence": "medium",
+      "reason": "Changelog is release-note technical prose."
+    },
+    {
+      "index": 40,
+      "chosen": "none",
+      "confidence": "medium",
+      "reason": "Runtime version upgrade is not clearly a dependency-hygiene task."
+    },
+    {
+      "index": 41,
+      "chosen": "tasteful-ui-ux",
+      "confidence": "high",
+      "reason": "Design a dashboard interface from scratch with strong UX."
+    },
+    {
+      "index": 42,
+      "chosen": "awwwards-taste",
+      "confidence": "high",
+      "reason": "Redesign an architecture studio website at Awwwards level with creative directions and build."
+    },
+    {
+      "index": 43,
+      "chosen": "awwwards-ux",
+      "confidence": "high",
+      "reason": "Reinvent contact form and pricing interaction without hurting conversion."
+    },
+    {
+      "index": 44,
+      "chosen": "awwwards-motion",
+      "confidence": "high",
+      "reason": "Add GSAP/Lenis scrollytelling, pinned section, reveals, and horizontal gallery."
+    },
+    {
+      "index": 45,
+      "chosen": "awwwards-webgl",
+      "confidence": "high",
+      "reason": "Create a Three.js/R3F shader hero with fallback."
+    },
+    {
+      "index": 46,
+      "chosen": "awwwards-components",
+      "confidence": "high",
+      "reason": "Build an original spotlight-border card and magnetic button with vanilla recipe."
+    },
+    {
+      "index": 47,
+      "chosen": "awwwards-audit",
+      "confidence": "high",
+      "reason": "Audit a generic landing page and provide Awwwards score and prioritized plan."
+    },
+    {
+      "index": 48,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic typo fix."
+    },
+    {
+      "index": 49,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic button styling edit."
+    },
+    {
+      "index": 50,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic variable rename."
+    },
+    {
+      "index": 51,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Small generic metadata and favicon edit."
+    },
+    {
+      "index": 52,
+      "chosen": "dependency-hygiene",
+      "confidence": "medium",
+      "reason": "Upgrade a package dependency and repair the lockfile."
+    },
+    {
+      "index": 53,
+      "chosen": "none",
+      "confidence": "high",
+      "reason": "Generic small dark-mode toggle feature without a clear owning skill."
+    },
+    {
+      "index": 54,
+      "chosen": "awwwards-visuals",
+      "confidence": "high",
+      "reason": "Generate section-by-section style frames with Direction Lock, Style Anchor, and composition variety."
+    },
+    {
+      "index": 55,
+      "chosen": "awwwards-visuals",
+      "confidence": "high",
+      "reason": "Review inconsistent mockup section pack at 50% legibility and decide fresh regenerations."
+    },
+    {
+      "index": 56,
+      "chosen": "awwwards-components",
+      "confidence": "high",
+      "reason": "Implement a card component with focus state and vanilla recipe, no visuals."
+    },
+    {
+      "index": 57,
+      "chosen": "awwwards-audit",
+      "confidence": "medium",
+      "reason": "Audit a built page and provide evidence-based scoring."
+    },
+    {
+      "index": 58,
+      "chosen": "awwwards-3d",
+      "confidence": "high",
+      "reason": "Create a realistic 3D product-box model with materials without Blender."
+    },
+    {
+      "index": 59,
+      "chosen": "performance-engineering",
+      "confidence": "high",
+      "reason": "Fix an N+1 query in an API endpoint."
+    }
+  ]
+}

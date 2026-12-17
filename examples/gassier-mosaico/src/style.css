@@ -1,0 +1,113 @@
+:root { --cobalt: #0e2175; --cream: #f4ead6; --ochre: #f0b23c; --ink: #171526; --serif: "Young Serif", Georgia, serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font: 400 17px/1.5 "Red Hat Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--ochre); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -90px; z-index: 40; background: var(--ochre); padding: 12px 16px; }
+.skip:focus { top: 12px; }
+#stage, #trail { position: fixed; inset: 0; width: 100vw; height: 100svh; display: block; }
+#trail { pointer-events: none; z-index: 3; mix-blend-mode: normal; }
+html:not(.cine) #stage, html:not(.cine) #trail { display: none; }
+html.brush, html.brush * { cursor: crosshair; }
+
+/* ---- chrome: a mark, one tile that says "talk", and the chapters as a rail of tiles ---- */
+.brand, .talk { position: fixed; z-index: 20; display: flex; align-items: center; gap: 10px; background: var(--cream); color: var(--cobalt); text-decoration: none; font-weight: 700; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+.brand { left: 18px; top: 18px; padding: 10px 16px; font: 400 20px var(--serif); }
+.talk { right: 22px; bottom: 22px; width: 108px; height: 108px; justify-content: center; font: 400 20px var(--serif); rotate: -7deg; border: 5px double var(--cobalt); transition: rotate .3s ease, scale .3s ease; }
+.talk:hover { rotate: 5deg; scale: 1.08; }
+html[data-state="11"] .talk { display: none; }
+.rail { position: fixed; z-index: 20; right: 18px; top: 50%; translate: 0 -50%; display: grid; gap: 6px; }
+.rail a { position: relative; display: block; width: 22px; height: 22px; border: 2px solid var(--cream); background: rgb(14 33 117 / .45); box-shadow: 0 2px 8px rgb(0 0 0 / .35); transition: rotate .25s ease, background-color .25s ease; }
+.rail a.done { background: var(--cream); }
+.rail a[aria-current] { background: var(--ochre); rotate: 45deg; }
+.rail a span { position: absolute; right: 34px; top: 50%; translate: 8px -50%; white-space: nowrap; padding: 6px 10px; background: var(--cream); color: var(--cobalt); font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s ease; }
+.rail a:hover span, .rail a:focus-visible span { opacity: 1; translate: 0 -50%; }
+.rail a[aria-current] span { rotate: -45deg; }
+
+/* ---- chapters ---- */
+section { position: relative; }
+.cine section { height: calc(var(--len) * 1svh); }
+.cine main { position: relative; z-index: 4; pointer-events: none; }
+.cine .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; opacity: var(--shown, 0); visibility: hidden; }
+.cine section.on .pin { visibility: visible; }
+.cine section.on :is(a, button, input, textarea, label) { pointer-events: auto; }
+.plate { background: var(--cream); color: var(--ink); padding: 26px 30px; border: 5px double var(--cobalt); box-shadow: 0 24px 60px rgb(0 0 0 / .38); }
+.hint, .intro, .shout, .corner, .beats, .project, .board, .brief, .foot { position: absolute; }
+.hint { left: 50%; bottom: 26px; translate: -50% 0; padding: 10px 18px; background: var(--cobalt); color: var(--cream); font-weight: 700; white-space: nowrap; opacity: calc(1 - var(--p) * 4); }
+.intro { left: 22px; bottom: 22px; max-width: 34ch; font: 400 21px/1.35 var(--serif); color: var(--cobalt); opacity: calc(1 - var(--p) * 3); }
+
+.shout { left: 50%; top: 50%; translate: -50% -50%; width: 100%; text-align: center; color: var(--cream); font-size: clamp(64px, 13vw, 220px); line-height: .92; text-shadow: 0 10px 50px rgb(0 0 0 / .55); opacity: calc(1 - var(--p) * 7); scale: calc(1 + var(--p) * 2.4); }
+#atorado .beats li { position: absolute; left: 50%; top: 50%; translate: -50% -42%; width: min(1100px, 90vw); text-align: center; color: var(--cream); opacity: 0; transition: opacity .35s ease, translate .6s cubic-bezier(.16, 1, .3, 1); text-shadow: 0 6px 30px rgb(2 6 30 / .95); }
+#atorado .beats { inset: 0; opacity: calc((var(--p) - .12) * 9); }
+#atorado .beats li.now { opacity: 1; translate: -50% -50%; }
+.big { font: 400 clamp(36px, 6.4vw, 104px)/1.02 var(--serif); text-wrap: balance; }
+.fix { display: inline-block; margin-top: 30px; padding: 14px 22px; background: var(--ochre); color: var(--ink); font-weight: 700; font-size: clamp(17px, 1.6vw, 23px); text-shadow: none; rotate: -1.5deg; max-width: 44ch; }
+
+.corner { left: 22px; top: 92px; color: var(--cream); font-size: clamp(28px, 3vw, 46px); text-shadow: 0 4px 20px #000; }
+.steps { inset: auto 0 0 0; height: 46svh; counter-reset: paso; }
+.steps li { position: absolute; left: 22px; bottom: 30px; max-width: min(1200px, 92vw); counter-increment: paso; color: var(--cream); opacity: 0; translate: 0 60px; transition: opacity .3s ease, translate .6s cubic-bezier(.16, 1, .3, 1); }
+.steps li.now { opacity: 1; translate: 0 0; }
+.steps li::before { content: counter(paso) " de 8"; display: inline-block; margin-bottom: 10px; padding: 4px 12px; background: var(--ochre); color: var(--ink); font-weight: 700; }
+.huge { font: 400 clamp(52px, 10.5vw, 176px)/.94 var(--serif); text-shadow: 0 8px 40px rgb(0 0 0 / .85); }
+.steps .note { margin-top: 14px; max-width: 46ch; font-size: clamp(17px, 1.7vw, 24px); background: rgb(10 15 42 / .9); padding: 10px 16px; }
+
+.project { left: 22px; bottom: 22px; width: min(440px, calc(100vw - 44px)); translate: 0 calc((1 - var(--shown)) * 120px); rotate: -1.4deg; }
+.project h2 { font-size: 34px; color: var(--cobalt); line-height: 1.05; }
+.project .kind { font-weight: 700; color: #94560a; margin: 4px 0 8px; }
+.project .stack { margin-top: 8px; font-size: 14px; color: #5a5666; }
+.project a { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--cobalt); text-underline-offset: 5px; }
+
+.list { left: clamp(22px, 5vw, 80px); top: 0; height: 100%; width: min(680px, 46vw); }
+.list li { position: absolute; top: 50%; translate: 0 calc(-50% + 50px); opacity: 0; color: var(--cream); transition: opacity .3s ease, translate .5s cubic-bezier(.16, 1, .3, 1); }
+.list li.now { opacity: 1; translate: 0 -50%; }
+.list h3 { font-size: clamp(40px, 5.4vw, 88px); line-height: .96; text-shadow: 0 8px 30px rgb(0 0 0 / .6); }
+.list p { margin-top: 20px; max-width: 40ch; font-size: clamp(18px, 1.7vw, 23px); background: var(--cream); color: var(--ink); padding: 14px 18px; }
+
+.board { left: 50%; top: 50%; translate: -50% calc(-50% + (1 - var(--shown)) * 90px); width: min(1180px, calc(100vw - 100px)); max-height: 92svh; overflow: auto; background: var(--cream); border: 6px double var(--cobalt); padding: clamp(18px, 3vw, 40px); box-shadow: 0 30px 80px rgb(60 30 5 / .45); }
+.board h2 { font-size: clamp(34px, 5vw, 70px); color: var(--cobalt); line-height: 1; }
+.board ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--cobalt); border: 3px solid var(--cobalt); margin: 20px 0 14px; }
+.board a { display: flex; flex-direction: column; height: 100%; padding: 16px; background: var(--cream); text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+.board a:hover, .board a:focus-visible { background: var(--cobalt); color: var(--cream); }
+.name { font-weight: 700; }
+.cost { font: 400 clamp(28px, 3.2vw, 46px)/1.1 var(--serif); }
+.what { font-size: 14px; }
+
+.brief { right: clamp(22px, 7vw, 120px); top: 50%; translate: 0 -50%; width: min(440px, calc(100vw - 44px)); max-height: 94svh; overflow: auto; display: flex; flex-direction: column; gap: 9px; }
+.brief h2 { font-size: 40px; color: var(--cobalt); line-height: 1; }
+.brief label { font-weight: 700; font-size: 14px; color: var(--cobalt); }
+.brief input:not([type]), textarea { width: 100%; padding: 12px; border: 2px solid var(--cobalt); background: #fffaf0; font: 16px "Red Hat Text", sans-serif; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.row button { min-height: 48px; padding: 0 18px; border: 2px solid var(--cobalt); background: var(--cobalt); color: var(--cream); font: 700 15px "Red Hat Text", sans-serif; cursor: pointer; }
+.row #wipe { background: none; color: var(--cobalt); }
+.error { color: #9d2a12; font-weight: 700; font-size: 14px; }
+.error:empty { display: none; }
+.alt { font-size: 13px; overflow-wrap: anywhere; }
+.foot { left: 22px; bottom: 14px; color: var(--cream); font-size: 13px; }
+
+/* ---- without the wall (reduced motion, no WebGL, no JS): everything, stacked and painted flat ---- */
+html:not(.cine) section { padding: 90px clamp(20px, 6vw, 90px); background: var(--cobalt); color: var(--cream); }
+html:not(.cine) section:nth-of-type(even) { background: var(--cream); color: var(--ink); }
+html:not(.cine) .pin > * { position: static; translate: none; rotate: none; scale: none; opacity: 1; width: auto; max-width: 900px; height: auto; text-align: left; margin-bottom: 24px; color: inherit; text-shadow: none; }
+html:not(.cine) .plate, html:not(.cine) .board { color: var(--ink); }
+html:not(.cine) .beats li { position: static; opacity: 1; translate: none; color: inherit; margin-bottom: 30px; text-align: left; width: auto; }
+html:not(.cine) .hint, html:not(.cine) .rail { display: none; }
+html:not(.cine) .sr { position: static; width: auto; height: auto; clip-path: none; white-space: normal; font-size: clamp(36px, 6vw, 76px); }
+
+@media (max-width: 800px) {
+  .rail { right: 0; left: 0; top: auto; bottom: 8px; translate: none; grid-auto-flow: column; justify-content: center; gap: 12px; }
+  .rail a span { display: none; }
+  .talk { width: auto; height: auto; padding: 10px 14px; right: 12px; top: 14px; bottom: auto; rotate: 0deg; font-size: 16px; }
+  .brand { left: 12px; top: 14px; font-size: 16px; }
+  .intro { left: 12px; right: 12px; bottom: 96px; font-size: 18px; }
+  .hint { bottom: 46px; }
+  .project { left: 12px; bottom: 44px; width: calc(100vw - 24px); padding: 18px; }
+  .board { width: calc(100vw - 20px); max-height: 84svh; } .board ul { grid-template-columns: 1fr 1fr; } .what { display: none; }
+  .brief { right: 10px; left: 10px; width: auto; top: auto; bottom: 40px; translate: none; max-height: 56svh; padding: 16px; }
+  .foot { display: none; }
+  .list { width: calc(100vw - 44px); } .list li { top: auto; bottom: 50px; translate: 0 40px; } .list li.now { translate: 0 0; }
+  .steps li { bottom: 50px; }
+}

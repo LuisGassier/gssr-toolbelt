@@ -288,5 +288,15 @@
     "skill": "awwwards-visuals",
     "should_trigger": false,
     "prompt": "Audita el contraste y los problemas de accesibilidad de esta página ya construida y dame un score con evidencias."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Necesito un modelo 3D de una caja de producto para el hero de la web, con materiales realistas, pero no quiero instalar Blender."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Fix the N+1 query in the orders endpoint."
   }
 ]

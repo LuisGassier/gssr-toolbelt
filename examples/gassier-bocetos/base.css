@@ -1,0 +1,7 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1440px; height: 900px; overflow: hidden; }
+body { font-family: "Red Hat Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; position: relative; }
+canvas#stage { position: absolute; left: 0; top: 0; display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+.brand img { width: 34px; height: 34px; }

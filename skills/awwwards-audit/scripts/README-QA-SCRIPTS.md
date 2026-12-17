@@ -153,3 +153,58 @@ Reference: V3 film 28 frames at 1120×700 WebP q56 ≈ 1.8 MB total + ~104 KB po
   served from memory cache. Overflow culprit elements are candidates (an ancestor may clip them).
 - Lab evidence (Chrome headless, one machine/network) is not field Core Web Vitals, real-device
   testing, or a screen-reader certification; the Markdown report lists the manual checks left.
+
+## 5. `cross_browser_qa.js` — Chromium / Firefox / WebKit matrix
+
+Requires Playwright browsers (`npx playwright install firefox webkit`; Chromium uses `--channel chrome`).
+Runs each URL × desktop/mobile × chosen engines with fresh pages: console/pageerror/requestfailed,
+horizontal overflow at top + scroll states, title/lang/h1, font failures, primary CTA presence and
+guarded trial click, canvas state, optional axe injection at top, screenshots per state, JSON+MD.
+
+```bash
+NODE_PATH=<playwright-node_modules> node skills/awwwards-audit/scripts/cross_browser_qa.js \
+  --url http://127.0.0.1:4177/index.html --out qa/cc --slug camara-clara \
+  --browsers webkit,firefox,chromium --axe <path>/axe.min.js \
+  --scroll-fractions 0.5 --scroll-selectors "#archivo,#encargo" --fail-on-error
+```
+Use `--no-mobile`, `--widths`, `--axe-tags`, `--no-trial-click`, `--channel`, `--headed`, `--steps`.
+Outputs `cross-browser-report.json` + `.md` + `screenshots/<engine>-<viewport>-<nn>-<state>.png`;
+exit 2 fatal / 1 with `--fail-on-error` + failure / 0 normal. Tested on 3 live landings (18/18 cells)
+and a broken fixture (overflow + axe failures, exit 1). WebKit≈Safari engine, not Safari.app.
+
+## 6. `cwv_lab_probe.js` — Playwright/CDP lab Core Web Vitals
+
+Mobile/desktop lab-only probe (LCP, CLS, FCP, load, TBT proxy from long tasks, main-thread, bytes,
+medians over `--runs`): default mobile uses 390×844 DPR2, 4× CPU throttle, Slow 4G CDP; desktop
+1440×900 unthrottled. Emits `cwv-report.json` + `cwv-report.md` labelled **LAB, not field p75**.
+Flags: `--url --out --slug --runs --mobile|--desktop --cpu-throttle --network slow4g|none
+--settle --timeout --channel --fail-on-budget`. Exit 2 fatal, 1 when `--fail-on-budget` breached.
+
+```bash
+NODE_PATH=<node_modules> node skills/awwwards-audit/scripts/cwv_lab_probe.js \
+  --url http://127.0.0.1:4178/index.html --out qa/cwv --slug mariposa --runs 3
+```
+
+## 7. `ax_tree_probe.js` — automated accessibility-tree & focus walk
+
+Automated **AX tree / screen-reader semantics** probe (Chrome + Playwright): landmarks, heading
+outline (h1 count/skips), controls with unnamed count, form labels, image alt, live regions, duplicate
+ids, positive tabindex, aria-hidden focusables, skip-link first, Tab sample (`--tabs 15`) with visible
+focus indicator; optional axe and `--fail-on-issues`. Emits `ax-report.json` + `.md` explicitly
+labelled automated (not a manual VoiceOver/NVDA test).
+Flags: `--url --out --slug --viewport desktop|mobile|both --tabs --tab-wait --settle --axe
+--axe-tags --fail-on-issues`. Exit 2 fatal, 1 with `--fail-on-issues` + issue/failure.
+
+## 8. `psi_field_probe.js` — real field CrUX / PSI probe (needs public URL)
+
+Queries PageSpeed Insights v5 for a **deployed, public** URL (`--url`, optional `--key` or
+`PSI_API_KEY`/`GOOGLE_API_KEY`), extracts field LCP/CLS/INP + lab fallback, emits
+`psi-field-report.json` + `.md`. Local URLs are rejected as `non-public-url`; no field data →
+`FIELD UNAVAILABLE` (exit 1) — never fabricated. Parse logic tested with PSI-shaped fixtures and
+missing-field branch; live field 200 needs a public deployment and API quota. Flags: `--url --out
+--key --strategy --timeout --fixture --json --force`.
+
+## 9. Field CrUX reality
+
+Lab probes (Lighthouse/Playwright) are **not** field p75. Field LCP/INP/CLS come from real traffic
+via CrUX/PSI/RUM after deployment; run `psi_field_probe.js` on the public URL (or CrUX dashboard).

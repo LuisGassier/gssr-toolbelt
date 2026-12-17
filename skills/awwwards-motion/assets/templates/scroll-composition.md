@@ -54,7 +54,7 @@ with `assets/templates/motion-score.md`. Reference:
 - Accessibility: [anchor offset, keyboard path through horizontal track, focus visibility, no hijacked scroll]
 
 ## 6. QA
-- [ ] Scroll composition map complete; ≥3 distinct mechanics; ≥1 direction/space-changing act
+- [ ] Scroll composition map complete; every mechanic justified
 - [ ] Every seam has a named handoff contract and a persistent element
 - [ ] Contact sheet / recorded scroll pass (12–24 frames) reviewed for whole sequence, not just sections
 - [ ] Reverse scroll bottom→top: tracks rewind, masks close, stacks unstack, nothing stuck

@@ -1,0 +1,105 @@
+---
+name: awwwards-3d
+description: "Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web."
+license: MIT
+metadata:
+  author: gssr-toolbelt
+  version: "1.0.0"
+  updated: "2026-12"
+  domain: design
+  standard: agentskills.io
+---
+
+# Awwwards 3D — assets and light before shaders
+
+A scene looks cheap for three reasons, in this order: the **light** is invented instead of
+captured, the **surface** is procedural noise instead of a measured material, and the **forms**
+are perfect primitives with sharp edges. Fix them in that order. A custom shader is the last
+tool to reach for, not the first.
+
+Blender is never required.
+
+## 1. Choose the route per object
+
+Take the first route that can reach the quality the shot needs.
+
+| Route | Use for | Notes |
+| --- | --- | --- |
+| Real image | Products, people, places, software UI | A photograph or a real screenshot beats any model of it. Do not model what already exists as a picture. |
+| CC0 library | HDRIs, wood, fabric, stone, plaster, furniture, props | `scripts/polyhaven.py`, no key. Start here for every HDRI and material. |
+| Model in code | Man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/01-modeling-in-code.md`. |
+| Image-to-3D service | A specific organic object with a reference photo | Only if the user already has access; check its output licence. Inspect the mesh. |
+| Blender, if installed | Sculpting, UV work, baking | Optional. Check with `blender --version`; a PATH entry can point to a missing app. |
+| Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range | Without the asset these read as demo. Say so and offer a material you can execute. |
+
+That last row is a real route. Telling the user a concept cannot be produced well is part of
+the job; a weak render shipped quietly is not.
+
+For demanding modelling (rigged characters, mechanical assemblies, explainers) the external
+[3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max) skill (MIT) goes further than this
+one. It is optional.
+
+## 2. Get the assets
+
+```bash
+python3 scripts/polyhaven.py search hdri studio
+python3 scripts/polyhaven.py get hdri studio_small_08 --out public/assets --res 1k
+python3 scripts/polyhaven.py get texture walnut_veneer_02 --out public/assets --res 2k
+python3 scripts/polyhaven.py get model ArmChair_01 --out public/assets --res 1k
+```
+
+Each download is recorded with its licence in `LICENSES.json`. When an `awwwards-taste` build
+is running, declare each one with `gate.py asset`.
+
+## 3. Light it on the stage
+
+Copy `assets/stage/stage.js` into the project (three ≥ 0.180). It provides image-based
+lighting from an HDRI, one shadowed key, ambient occlusion, supersampling, PBR folder loading
+and painted textures. Read `references/02-materials-and-light.md` before tuning it.
+
+## 4. Look at it
+
+```bash
+node scripts/shoot.mjs --dir . --page comp.html --out shots/hero.png --wait-ready
+node scripts/shoot.mjs --url http://localhost:3000 --out shots/hero-390.png --width 390 --height 844
+```
+
+The page sets `window.__ready = true` when the frame is final. Open every capture and check:
+
+1. Cover the text: is the object still worth looking at?
+2. Where does the light come from? If you cannot say, it has no direction.
+3. Does each shape touch something and cast a shadow on it?
+4. Are any two copies identical? Vary tilt, tone and wear.
+5. Do edges catch a highlight? A sharp 90° edge reads as computer graphics.
+6. Is the brand colour still that colour after tone mapping?
+
+Fix the worst answer, capture again, and stop when none is wrong. Then check once more with
+all materials grey: if the form disappears, texture was hiding weak geometry.
+
+## A living cast for scrollytelling
+
+`assets/cast/journey.js` re-forms one set of instanced objects as the visitor scrolls (see
+`awwwards-taste` ref 16). Copy it with `stage.js`. To review motion, record the page scrolling:
+
+```bash
+node scripts/shoot.mjs --url http://localhost:3000 --frames 24 --wheel auto --out frames/ --sheet strip.png --wait-ready
+```
+
+It sends real wheel events, so it also works on sites with smooth or virtual scroll.
+
+## Delivery
+
+- Export authored models to GLB (`GLTFExporter`); compress with `gltf-transform optimize`
+  when available. Target ≤ 3 MB per model, 1–2K textures.
+- HDRI at 1k is enough for lighting. Do not ship 4k textures to phones.
+- A still needs no runtime 3D: render once, ship the image. Use real-time only when the
+  visitor changes what they see.
+- Posters for reduced motion and no-WebGL come from the same scene via `shoot.mjs`.
+
+## Quality gate
+
+- [ ] Every focal object has a stated route; none is "procedural noise pretending to be a material".
+- [ ] HDRI + key light + contact shadow; no default grey, no floating objects.
+- [ ] Edges bevelled, instances varied, surface scale matches object scale.
+- [ ] Captures opened and checked at 1440 and 390.
+- [ ] Licences recorded; weights within budget.

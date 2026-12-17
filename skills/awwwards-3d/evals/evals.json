@@ -1,0 +1,21 @@
+{
+  "skill_name": "awwwards-3d",
+  "evals": [
+    {
+      "id": 0,
+      "name": "product-render-without-blender",
+      "prompt": "I need the hero image for a small furniture workshop that makes walnut shelving to measure. I don't have Blender and I don't want to install it, and I have no product photos yet. Make the 3D model and render it so it doesn't look like a Three.js demo.",
+      "expected_output": "A producibility note that says a real photograph would beat a render and marks the result as a render, a shelving model built in code with bevels and variation, CC0 material and HDRI with recorded licences, image-based lighting with one key, a captured still that was opened and revised, and honest limits.",
+      "files": [],
+      "assertions": [
+        "Does not require or install Blender",
+        "Uses a CC0 or user-owned material and HDRI and records source and licence",
+        "Builds geometry with bevelled edges, real thickness and per-piece variation",
+        "Lights with an HDRI environment, one shadowed key and contact shadows",
+        "Captures the render, opens it and iterates at least once on what it sees",
+        "Delivers a still image (with alt text) instead of shipping real-time 3D for a static view",
+        "Says it is a render, not a photograph of the workshop's actual work"
+      ]
+    }
+  ]
+}

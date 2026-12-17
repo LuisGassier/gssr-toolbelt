@@ -1,0 +1,38 @@
+{
+  "ranking": ["A", "B", "D", "C"],
+  "tells": {
+    "A": [
+      "The three black pills sit on top of the headline letters: 'Independent studio' hides the upper middle of 'LOOKING', 'Branding & design' covers the tops of the first letters of 'SUSPICIOUSLY', 'No funny business' cuts the bottom of 'GOOD'",
+      "Both characters' arms cross the signs they carry, so the man's arm splits the W in 'TWO' and the woman's arm covers part of '26': the studio name is broken in the focal image",
+      "The thick orange loops at the left and right edges are decorative squiggles cropped by the viewport, with no link to the walking figures",
+      "The people are thin-outline, flat-fill characters of a kind common in stock illustration packs",
+      "The shoes of both walkers and the cats' paws run into the bottom edge of the viewport with no ground line or margin"
+    ],
+    "B": [
+      "The empty slot left by the lifted 'n.' tile is filled with straight, evenly spaced grey bars that read as a vent grille rather than trowelled tile adhesive",
+      "The dark blue band across the bottom is a flat web block (paragraph left, text link and cream button right) with none of the glaze, light or depth of the wall above it",
+      "The background alternates the same two motifs with exactly repeated drawing on every tile, with no hand-painted variation between them",
+      "The headline and logo letters have clean font outlines, so they read as type mapped onto the tiles more than as brush painting",
+      "The two orange wavy lines to the right of 'Gassier' are filler that occupies leftover space in the panel",
+      "The break 'operació / n.' makes the last word of the headline read as incomplete at first glance"
+    ],
+    "C": [
+      "Two wide horizontal bands of the curved grid (around y=200-300 and y=460-630) are empty cells, so the middle of the screen is mostly bare lines",
+      "The project thumbnails are too small and skewed to read, and several are stock-style device mockups (laptop on desk, floating phones, tablet reading 'INSIGHTS')",
+      "The numbers '-24.841481' and '-58.441761' at the two sides are barely visible decorative data",
+      "The header is cut into boxed cells, several of them empty, around 'Branding + Web + Motion' and 'Crafting Brands That Hit Hard'",
+      "The flame mascot in the top-left cell is a clip-art-like cartoon with no relation to the rest of the visual system",
+      "The bottom ticker pill sits over the grid and shows a sentence cut mid-word ('TS FOR THE NEW YEAR')",
+      "There is no headline or focal image: the centre of the viewport is an empty grid column"
+    ],
+    "D": [
+      "The jars have soft, fuzzy edges and labels, like upscaled cut-outs",
+      "No jar casts a shadow or reflects anything around it: they are pasted onto the flat cream and burgundy",
+      "All jars share the same silver cylinder lid and body shape with only the label swapped",
+      "The large curved lettering on the burgundy shape is hidden behind the jars and cropped by the viewport, leaving unreadable fragments ('ERVE · W', 'OW')",
+      "The left jar is sliced by the viewport edge, leaving a partial label",
+      "The band between the small logo and the jars is empty, and there is no readable headline saying what the page offers",
+      "'SCROLL TO DISCOVER' is tiny thin serif on burgundy, and the 'Privacy & Cookies' link floats loose in the bottom-left corner"
+    ]
+  }
+}

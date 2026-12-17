@@ -4,7 +4,7 @@ description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL ex
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.3.0"
+  version: "1.4.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -39,10 +39,14 @@ networks.
   before load, for WebGL failure, low-power/mobile fallback, and reduced motion. LCP must not
   depend on the canvas. Phones, save-data and reduced motion do not download Three.js or
   textures when the hero uses an art-directed poster/plate instead.
-- **Alive across acts, not hero-only.** 3D-heavy briefs need a stage map and dynamic-life map:
-  hero + at least one authored mid-page 3D/cinema act + a closing scene or captured film, with
-  one heavy carrier (real-time camera rail, rotary scene, pre-rendered frame-sequence film, or
-  hybrid) and explicit scene handoffs. See `references/10-dynamic-3d-systems-and-pipelines.md`.
+- **One act done completely before a second.** A multi-act world needs a stage map with
+  explicit handoffs (`references/10-dynamic-3d-systems-and-pipelines.md`), and is only worth
+  it when the first act already holds up as a still. Quiet sections are a valid answer.
+- **Continuity beats scene count.** For scrollytelling, re-form one cast of objects across
+  chapters (`awwwards-3d/assets/cast/journey.js`, `awwwards-taste` ref 16) before building
+  separate scenes per section.
+- **Assets and light before shaders.** For HDRIs, PBR materials, models and the studio stage
+  use `awwwards-3d`; custom shaders are for what measured materials cannot do.
 - **Cheap by default.** Clamp DPR (≤ 1.5–2), lazy-mount near viewport, pause offscreen and on
   hidden tabs, avoid per-frame allocations, cap particles/passes/texture sizes, size the
   canvas by its CSS box, clean up GPU resources and listeners on unmount.

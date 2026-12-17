@@ -211,3 +211,149 @@ Bespoke chrome: playbill tab rail + orbital seal + ticket-stub CTA; mobile **Pro
 | Self-audit (new calibration) | **7.2/10 (≈720/1000)**, range 6.9–7.35; no pattern-collage cap; Frontier gap: real proof/case content, continuous single-world camera rail / deeper GLB-relief 3D, field CWV/mid-device FPS, sound + live mobile 3D. Details/math in V3 `HANDOFF.md`. |
 
 Screenshots/contact sheets and raw QA JSON are in `software-ramirez-v3/shots/`.
+
+---
+
+# Addendum 3 — `awwwards-*` v1.3: visuals pipeline, computed tokens, executable QA and real behavioral evals
+
+Date: 2026-12-17. Consolidation sprint after the three v4 landing tests. Core suite bumped to **v1.3.0** (plus concurrent sibling additions observed in the same working tree: `awwwards-3d` v1.0.0, `awwwards-taste` v2.0.0 production-pipeline/blind-jury refs and `awwwards-webgl` v1.4.0; none overwritten).
+
+## 1. New skill `awwwards-visuals` (v1.3.0)
+
+Image-first visual direction pipeline: Direction Lock + Style Anchor, one horizontal style frame per section (section packs), falsifiable Composition Variety Check, prompt scaffolds, re-open + 50%-legibility review, fresh regeneration (never crop), 5-axis image→code extraction, static HTML/CSS style frames as first-class fallback, no borrowed skins.
+
+- Files: `SKILL.md`, `references/00–04`, `assets/templates/{direction-lock,section-pack-plan,section-prompt,visual-review}.md`, `visual-pack.example.json`, `scripts/visual_pack.py`, `evals/evals.json` (2 evals × 8 assertions).
+- `visual_pack.py` tests (temp harness): good pack exit 0, variety PASS, contact sheet + 800×800-equivalent legibility sheet; bad pack exit 1 with `missing_file` errors + 18 warnings including all 7 countable variety violations and dHash duplicate detection; Pillow-missing degrades gracefully with `[pillow_missing]`; shipped example manifest normalised to `planned` statuses passes `--strict` (exit 0, 0 warnings).
+- Wired into `evals/build-evals.py`, `evals/trigger-queries.json` (+4 queries), `evals/trigger-catalog.md`, `skills/llms.txt`, taste `mockup-prompt.md` / SKILL, `scripts/lint-awwwards-suite.py`.
+
+## 2. Persistent spec + computed tokens/preview
+
+- `skills/awwwards-taste/scripts/tokens_preview.py` (Python stdlib only): `tokens.json` → `tokens.css` + zero-JS `preview.html` (swatches, type specimens, component/ticket states, computed contrast table) + `tokens-report.json`; validates aliases/refs/cycles/hex/alpha, checks CSS `var(--token)` usage (`--css`), exit 0/1/2 semantics.
+- `skills/awwwards-taste/assets/templates/{tokens.example.json,system.md}` + `references/13-persistent-system-and-computed-tokens.md`; component-side `references/12-design-system-artifacts-and-token-consumption.md` + copy of `tokens.example.json`.
+- Test evidence: 99 assertions pass; example has 17 colours, 5 type roles, 10 contrast pairs all PASS with computed ratios (ink/paper 14.72:1 AAA, accent/paper 5.08:1 AA, focus/paper 5.57:1, etc.); failing muted pair 1.92:1 exits 1; undefined `--color-ghost` exits 1 with line number; `--css` unused warning works; `--no-fail` keeps report `ok:false`.
+- Design contract (`design-md.md`) now includes computed artifacts + required decision ledger; audits treat ratified decisions as exemptions unless they break a11y/perf/usability.
+
+## 3. Packaged executable QA + scroll-cinema scripts
+
+| Script | Tested evidence |
+| --- | --- |
+| `awwwards-audit/scripts/playwright_audit.js` | Live audit on Mariposa (4178): 16 screenshots, `audit-report.json/.md`, axe 0 violations across 8 states, 0/5 widths overflow, desktop 1,272 KB initial → 1,272 KB, mobile 467 KB, 1 intentional blocked-WebGL `ERR_FAILED` logged separately. Bad fixture: 3 rules/12 nodes, overflow 390/767/768 with culprit, exit 1 with `--fail-on-axe`; bad URL exit 2; `--breakpoints 768` auto-adds 768+767. |
+| `awwwards-audit/scripts/contact_sheet.py` | Labeled sheets from 5 and 11 mixed-aspect images; thumbs + `legibility-50.jpg` exact half width (576×452); missing-dir exit 2, no-match exit 1. |
+| `awwwards-webgl/scripts/render_film_frames.js` | Captured 2 frames from V3 `film.html` (`__renderFilmFrame`) at 640×400 + poster + manifest `complete:true`; selector mode and missing-hook exit 2 verified. |
+| `awwwards-webgl/scripts/encode_film_frames.py` | 3 real V3 frames → 1120×700 WebP q56: 209.2 KB total (69.7 avg), poster 103.7 KB, decode-estimate 9.4 MB; budget fail with `--max-total-kb 100` exits 1; AVIF via ffmpeg `libsvtav1` verified (90.8 KB avg). |
+| `awwwards-audit/scripts/README-QA-SCRIPTS.md` | Usage/deps/outputs/exit/security notes for all four. |
+
+## 4. P1 references + suite linter
+
+- `awwwards-audit/references/08-executable-evidence-and-deslop.md` — evidence tiers Measured/Derived/Inferred, fresh-load `bp` & `bp−1px` widths, certain-vs-lead, Fixed/Left for you/Fixed not verified, **What is NOT slop** exemption filter, diff-scoped deslop + repair-never-redesign, change-scoped/variant review.
+- `awwwards-ux/references/10-state-workbench-and-stress.md` — `?__state=` workbench, cue-gated adversarial stress harness, Scenario/Observed/Owner table, one-axis variants, IME/chips/live regions/hit-area edge cases.
+- `awwwards-motion/references/11-house-motion-defaults-and-slow-motion-qa.md` — timing defaults, frequency gate, 0.1× frame review, symptom→cause table, `transitionend`/will-change hygiene, JS reduced-motion gate.
+- `awwwards-webgl/references/11-runtime-hygiene-and-adaptive-quality.md` — one renderer, no loop allocations, setAnimationLoop/pause, disposal, InstancedMesh/raycaster/NDC, tone mapping, adaptive DPR/tiers, device/CWV honesty.
+- `scripts/lint-awwwards-suite.py` — frontmatter/version, required sections/needles, dead/unlisted refs & scripts, evals validity, build-evals catalog sync, trigger coverage, evidence tokens, cross-skill links. Final: `skills=8 versions=['1.0.0','1.3.0','1.4.0','2.0.0'] evals=11 errors=0 warnings=1` (warning: sibling `awwwards-3d` independent version). `scripts/validate-skills.py`: **32 skills, 0 errors, 9 warnings**.
+
+## 5. Behavioral evals (8 fresh subagent runs, isolated fixture copies)
+
+| Skill / eval | Result | Evidence highlights |
+| --- | --- | --- |
+| taste #0 · redesign-generic-saas-landing | **8/8 PASS** | Job Bag / Crit Wall / House Lights worlds → Job Bag built; direction card, design.md, beat sheet, comps, live teardowns, pinned routing slip, sticky proof, estimate radios, intake form + receipt; axe 0, overflow 0 360–1920, no lorem/fake proof. |
+| taste #1 · ceramics-studio-direction-only | **6/6 PASS** | Quiet Kiln: firing ledger / glaze board / night firing; no code; assumptions + 3 questions; 3 worlds with scroll mechanics & signature moments; avoids beige-boho and dark wabi-sabi clichés. |
+| taste #2 · design-md-chrome-and-dynamic-3d-before-build | **8/8 PASS** | “La Huerta · El riego”: design.md before first HTML (+ measured build log appended later, so final mtime is after); noria/water 3D hero, pinned horizontal 4 gates, pinned cauce sheets, ledger form/receipt, Partidor footer; axe 0 in 14 states, desktop 1,210 KB / mobile 244 KB (no Three), 0 overflow 360–1920. |
+| ux #0 · reinvent-contact-and-pricing | **8/8 PASS** | Teardown, 3 concepts per flow, anti-gimmick gate, C1 “Request as sentence” + P1 “sample workspace board”, interaction specs, built fixture, Playwright 128/128 incl. keyboard/touch/320px/reduced/no-JS/ARIA. |
+| motion #0 · signature-scroll-and-motion-score | **8/8 PASS** | “Editorial Current”: 22-beat score, 8 chapters / 6 mechanics / 3 space-changing acts, Flow Rail + proof stack + media stage, reduced/native mode; 64/64 fixture checks, axe 0 across 14 positions, Next 16+GSAP+Motion+Lenis reference builds and smokes. (Budget ~10.6 vp, slightly >8–10 target; flagged.) |
+| webgl #0 · fragrance-webgl-protagonist-hero | **8/8 PASS** | Aurelia “The Tincture”: original WebGL2 single-pass drop/glass shader on limewash; DOM copy/CTA, 1 draw call/0 textures, ≥2.1 MP cap, mobile 3.2 KB AVIF still/no WebGL, reduced/no-WebGL/context-loss/retry, contrast math, pause control, 60 fps lab. |
+| components #0 · bespoke-hero-reveal-and-spotlight-card | **8/8 PASS** | “Proof Room”: `GalleyHeadline` + `ProofPlate` TSX, small typed APIs, reduced-motion/SSR/focus/keyboard/touch-safe, tokens, vanilla port, Next 16 build + Chrome verification screenshots, agnostic specs. |
+| audit #0 · audit-generic-landing-read-only | **8/8 PASS** | Read-only fixture unchanged; scanner 28 findings triaged with README false positives dismissed; rendered 1440×900/390×844 evidence; 2.8/10 weighted math; chrome/dynamic/scroll-cinema gaps, Frontier gap with live SOTD refs, ranked plan, 3 redesign directions. |
+
+**Behavioral total: 62/62 assertions PASS** across 8 evals (taste 3, ux, motion, webgl, components, audit). Artifacts per eval live under `evals/runs/<skill>/eval-<id>/outputs/` (`repo/` for built outputs). Grading was done by the lead from deliverables/reports (not an external blind jury), and deep cases are large agent outputs — treat as strong smoke evidence, not independent certification. `awwwards-visuals` (2 evals × 8) and the concurrent `awwwards-3d` eval remain defined but not behaviorally executed in this pass.
+
+## 6. Trigger test v1.3 (blind, metadata-only)
+
+- Router input: generated `trigger-catalog-v13.md` from name + description only (32 skills incl. `awwwards-visuals`, `awwwards-3d`) + 60 queries with labels stripped.
+- Result: **60/60 (30/30 positives, 30/30 near-miss negatives)**; `awwwards-visuals` 2/2 positives + 2/2 negatives; `awwwards-3d` 1/1 + 1/1. Saved `evals/trigger-results-4.json`.
+- Caveat: single pass/no variance runs.
+
+## 7. Remaining limits
+
+- No field Core Web Vitals, real-device (iOS/Android), Safari/Firefox or screen-reader verification; all performance/FPS/a11y evidence is local headless Chrome + axe.
+- Visuals evals and awwwards-3d eval not yet behaviorally run; trigger test single-run; grader is the lead.
+- Concurrent edits from another workstream appeared mid-run (`awwwards-3d`, taste v2 production pipeline/blind jury, webgl v1.4); integrated without reverting, core suite versions remain ≥1.3.0.
+
+---
+
+# Addendum 4 — Closing the v1.3 pending list: all 11 evals, 3× trigger, cross-browser/iOS, lab CWV & AX-tree
+
+Date: 2026-12-17 (later pass). Every item previously listed as pending was executed; structural impossibilities without deployment/physical devices are separated honestly at the end.
+
+## 1. Behavioral evals completed — 11/11 eval runs, 85/85 assertions PASS
+
+Adds the three previously unrun evals (`evals/runs/awwwards-visuals/eval-{0,1}`, `evals/runs/awwwards-3d/eval-0`):
+
+| New eval | Result | Evidence |
+| --- | ---: | --- |
+| `awwwards-visuals` #0 · Kestrel Bindery section-pack direction | **8/8 PASS** | 8-field Direction Lock (bindery bench, 5-role palette=100%, 10 concrete bans), reusable Style Anchor + establishing-frame lineage/seed, 6-frame plan (1:1) with counted Composition Variety PASS no exceptions (max anchor run 1, max bg run 1, 5 anchors, 6 families, full-bleed + mini + grid break + 4 CTA treatments), 6 prompts with verbatim blocks + content blocks labelled `SAMPLE` (real headline strings weren’t supplied), 50% review + fresh-regeneration protocol, 5-axis extraction handoff, manifest validated (`exit 0, 0 errors, 0 warnings`). No website code. |
+| `awwwards-visuals` #1 · inconsistent Nimbus pack + static fallback | **8/8 PASS** | Rejects pack with counted violations (6× left anchor >2, 5× paper >3, 1 anchor <3, identical CTA, no mini/grid break, hero-reflex split); repairs plan with new Direction Lock (night-shift dispatch desk) and 6-frame tally PASS; refuses hero-crop footer; states image tool unavailable; builds two 1440×900 static HTML/CSS comps (hero + features) with SAMPLE copy, screenshots, `visual_pack.py --strict` exit 0, 50% legibility sheet, no changes to Nimbus repo. |
+| `awwwards-3d` #0 · walnut shelving without Blender | **7/7 PASS** | Built fitted walnut unit in Three.js code (bevelled boards with real mm thickness, scribe reveals, seeded per-piece variation, 1.782 m fit in 1.80 m alcove); Poly Haven CC0 walnut/plaster/floor/HDRI ledger; HDRI environment + one VSM shadow key + GTAO; captured & opened v1–v7, iterated lighting/material/drawer reveals/mobile framing; delivered 1440×900 hero PNG/WebP + 2× + mobile + grey QC + **0.96 MB opt GLB**; alt text & report state render ≠ real workshop photograph. |
+
+**Behavioral total across the suite: 11/11 defined evals executed, 85/85 assertions PASS** (taste 22, visuals 16, ux 8, motion 8, webgl 8, components 8, audit 8, 3d 7). Grading by lead from artifacts/reports; not an external blind jury; taste #2 design.md final mtime includes appended measured build log.
+
+## 2. Trigger test variance — 3 independent blind passes
+
+- Three fresh router subagents saw only metadata (32 skills) + 60 unlabeled prompts.
+- Results: **pass 1 60/60, pass 2 60/60, pass 3 60/60 → 180/180 (100%)**; 30/30 positives and 30/30 near-miss negatives each time.
+- Per-query pass count across runs: **all 60 queries 3/3 correct**. Choice varied only on 3 negative prompts (23 → none/test-strategy/test-strategy; 52 → none/dependency-hygiene/dependency-hygiene; 57 → accessibility-audit/accessibility-audit/awwwards-audit), never activating the labeled skill.
+- Saved: `evals/trigger-results-4.json`, `-5.json`, `-6.json`.
+
+## 3. Cross-browser + iOS Simulator QA — 18/18 matrix PASS
+
+- Engines: Chromium Chrome 158, **Firefox 162** (installed), **WebKit 27.2** (Playwright Safari engine, installed). System `Safari.app` via safaridriver not automatable: “Allow remote automation” is disabled and requires GUI/manual enable.
+- Sites × engines × viewports (1440×900 desktop + 390×844 mobile): 3 × 3 × 2 = **18/18 PASS** — 0 console/pageerrors/requestfailed/HTTP≥400, 0 px overflow at top and scroll states, title/lang/h1/fonts/CTA OK, **axe-core 0 violations in every cell** (desktop/mobile × 3 engines × 3 sites), 72 screenshots reviewed, pairwise pixel diffs explained (WebKit 10 px scrollbar, font metrics, animation phase). No engine-specific bugs found.
+- Mobile hides live canvases by design across engines (poster/CSS art).
+- **iOS Simulator:** booted iPhone 17e (iOS 27.0) headless; all 3 URLs opened in Mobile Safari and screenshot: `ios-sim-4176-cantera.png`, `ios-sim-4177-camara-clara.png`, `ios-sim-4178-efecto-mariposa.png` (under research `cross-browser-v13/ios-simulator/`). Simulator evidence is hero screenshots only, not physical device/interaction/console.
+- Script: `skills/awwwards-audit/scripts/cross_browser_qa.js` (tested on 3 sites exit 0 + broken fixture overflow/axe exit 1 + bad args exit 2); docs added to `README-QA-SCRIPTS.md` + SKILL.
+
+## 4. Lab CWV (Lighthouse 13.9.0 + Playwright/CDP probe) — LAB only, not field p75
+
+**Lighthouse median of 3 mobile / 2 desktop (GPU enabled so WebGL world loads):**
+
+| Site | Mobile: perf / LCP / CLS / TBT | Desktop: perf / LCP / CLS / TBT |
+| --- | --- | --- |
+| Cantera | 95 / 2498 ms / 0 / 0 ms | **64 / 1886 ms / 0 / 781 ms** |
+| Cámara Clara | 99 / 1802 ms / 0 / 0 ms | 98 / 350 ms / 0 / 97 ms |
+| Efecto Mariposa | 94 / **3002 ms** / 0 / 0 ms | 80 / 1709 ms / 0 / 373 ms |
+
+**`cwv_lab_probe.js` medians (mobile 390×844 DPR2, 4× CPU, Slow 4G; desktop unthrottled):**
+
+| Site | Mobile: LCP / CLS / TBT-proxy | Desktop: LCP / CLS / TBT-proxy |
+| --- | --- | --- |
+| Cantera | 1964 ms / 0 / 0 ms | 92 ms / 0 / 559 ms |
+| Cámara Clara | 1528 ms / 0 / 0 ms | 40 ms / 0 / 0 ms |
+| Efecto Mariposa | 2408 ms / **0.1786** / 0 ms | 204 ms / 0 / 75 ms |
+
+Findings to act on/verify manually:
+- **Efecto Mariposa:** Lighthouse mobile LCP **3.00 s > 2.5 s** threshold; probe CLS **0.1786** consistent across 3 runs — Bricolage Grotesque swap under Slow 4G shrinks `.hero__sheet` 577→535 px and shifts hero plate 42 px (~2.7 s); Lighthouse reported CLS 0 (methodology difference), so verify on real device/field. Potential fixes: `font-display: optional`/preload/size-adjust or fixed/min-height sheet reservation.
+- **Cantera:** Lighthouse desktop perf 64 / TBT 781 ms (WebGL 796 KB three + geometry/shader init); mobile LCP 2.498 s borderline at threshold. Treat as lab flag; real-device/field needed.
+- **Cámara Clara:** best across both methods.
+- **Field CrUX:** impossible for local URLs and no public deployment/traffic. `skills/awwwards-audit/scripts/psi_field_probe.js` packaged: rejects local (`non-public-url`), treats PSI quota 429 as `FIELD UNAVAILABLE — quota-or-rate-limit`, parses PSI-shaped fixtures (field LCP/CLS/INP + lab fallback) correctly; never fabricated. Remaining structural blocker: deploy + traffic + PSI key for real field p75.
+- Note: running Lighthouse with `--disable-gpu` falsely skips WebGL and inflates desktop scores; docs warn against it for WebGL landings.
+
+## 5. Accessibility tree / SR semantics — automated probe
+
+`skills/awwwards-audit/scripts/ax_tree_probe.js` on 3 v4 landings × desktop/mobile (15 Tab stops each, optional axe):
+
+| Site | Issues (desktop/mobile) | Controls (unnamed) | Fields (unlabeled) | Images (missing alt) | Headings (h1/total) | Focus indicators missing | Skip first | Axe top+footer |
+| --- | --- | --- | --- | --- | --- | --- | --- | ---: |
+| Cantera | 0 / 0 | 41/32 (0) | 6/6 (0) | 9/9 (0) | 1/21 · 1/25 | 0 | yes | 0 |
+| Cámara Clara | 0 / 0 | 55/48 (0) | 12/12 (0) | 6/6 (0) | 1/24 · 1/30 | 0 | yes | 0 |
+| Efecto Mariposa | 0 / 0 | 55/48 (0) | 6/6 (0) | 6/6 (0) | 1/18 · 1/18 | 0 | yes | 0 |
+
+- All: proper landmarks, one h1, no heading skips, no unnamed controls/images, no unlabeled fields, no duplicate IDs/positive tabindex/aria-hidden-focusable, skip link first, focus visible on sampled stops; live regions 9 / 6 / 3. Fixture bad page detected (17 rules/19 instances; exit 1 with `--fail-on-issues`).
+- **Not performed:** real VoiceOver/NVDA/Narrator/TalkBack reading; collapsed mobile disclosure contents (menu/drawer) were not opened in this probe; intermediate scroll transitions produced occasional axe contrast leads (e.g. Cantera `.planta__no` ≈4.32:1 mid-transition) needing manual confirmation; contrast over WebGL canvas needs manual/field check.
+- Script: `ax_tree_probe.js` + `psi_field_probe.js` added; all new scripts listed in `README-QA-SCRIPTS.md` / audit SKILL.
+
+## 6. Remaining structural limits (not code gaps)
+
+- **Field CWV p75 (LCP/INP/CLS)**: needs public deployment + real traffic (CrUX) / PSI API key; lab numbers above are not field. Probe ready.
+- **Physical iOS/Android devices / Low Power Mode / real network**: not available; iOS Simulator + WebKit/Firefox engine coverage achieved instead.
+- **System Safari.app** automation disabled; Playwright WebKit (Safari engine) tested.
+- **Manual screen-reader sessions** (VoiceOver/NVDA/TalkBack) and expanded mobile disclosure states; automated AX tree/axe passed.
+- Intermediate animation-state axe contrast leads and Efecto Mariposa mobile CLS/font-swap need manual/field confirmation.

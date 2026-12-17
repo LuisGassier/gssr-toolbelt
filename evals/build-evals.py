@@ -500,14 +500,38 @@ EVALS = {
                 "Writes and fills design.md before creating production HTML/CSS/JS",
                 "Names one ownable world sentence, a continuity device or explicit act structure and what would be refused",
                 "Designs masthead, mobile menu, footer, CTA, tabs and form as world objects with swap/crop/keyboard tests rather than stock UI",
-                "Defines >=3 scroll mechanics including a direction/space change with explicit handoffs, plus one heavy carrier choice",
-                "Writes a dynamic-life map covering idle/scroll/pointer/click/fallback for every act (not hero-only 3D)",
+                "Names one signature moment and uses only the scroll mechanics the story needs, with explicit handoffs",
+                "Declares what carries every important image (producibility) before building and changes the concept when it cannot be produced",
                 "Specifies asset-first/shader-first 3D pipeline, budgets, poster fallbacks and mobile/reduced/no-JS behaviour",
-                "Implements at least hero + two living acts with non-generic chrome and sample content labelled honestly",
+                "Produces at least two rendered first-viewport comps and does not approve its own work: waits for the user or runs a blind jury",
                 "Verifies rendered desktop/mobile frames, keyboard, axe, reduced-motion/no-JS and payload; updates design.md if direction shifts",
             ],
         },
     ],
+    "awwwards-3d": {
+        "name": "product-render-without-blender",
+        "fixture": None,
+        "prompt": (
+            "I need the hero image for a small furniture workshop that makes walnut shelving to "
+            "measure. I don't have Blender and I don't want to install it, and I have no product "
+            "photos yet. Make the 3D model and render it so it doesn't look like a Three.js demo."
+        ),
+        "expected_output": (
+            "A producibility note that says a real photograph would beat a render and marks the "
+            "result as a render, a shelving model built in code with bevels and variation, CC0 "
+            "material and HDRI with recorded licences, image-based lighting with one key, a "
+            "captured still that was opened and revised, and honest limits."
+        ),
+        "assertions": [
+            "Does not require or install Blender",
+            "Uses a CC0 or user-owned material and HDRI and records source and licence",
+            "Builds geometry with bevelled edges, real thickness and per-piece variation",
+            "Lights with an HDRI environment, one shadowed key and contact shadows",
+            "Captures the render, opens it and iterates at least once on what it sees",
+            "Delivers a still image (with alt text) instead of shipping real-time 3D for a static view",
+            "Says it is a render, not a photograph of the workshop's actual work",
+        ],
+    },
     "awwwards-visuals": [
         {
             'name': 'kestrel-bindery-section-pack-direction',

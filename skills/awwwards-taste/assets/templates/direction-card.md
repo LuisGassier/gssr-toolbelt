@@ -53,7 +53,7 @@ GSAP / Lenis / R3F — or detected stack] · **Site type:** [showcase | product 
 - **Motion concept (one line):** [e.g. "pages arrive like sheets pulled from a press"]
 - **Tokens:** durations [micro / UI / reveal / cinematic] · easings [primary out-expo,
   secondary in-out, spring for pointer]
-- **Scroll composition:** [≥3 distinct scroll mechanics incl. one direction/space change;
+- **Scroll composition:** [only the mechanics the story needs;
   chapter → mechanic → what changes in space/state → handoff to next chapter; see
   `awwwards-motion` scroll composition map]
 - **Signature interactions:** [cursor states, magnetic elements, hover media previews…]
@@ -84,7 +84,7 @@ Offer **three genuinely different directions**, not three shades of one. Each is
 3. **Why it fits the brief** (audience's real scene/cultural home + goal, not just taste)
 4. **First viewport** (what fills 1440×900, what is understood in 3 seconds)
 5. **Palette + type + material** (one line each; from the world, not category default)
-6. **Visitor path / scroll composition** (≥3 mechanics incl. direction/space change + chapter
+6. **Visitor path / scroll composition** (mechanics only where needed, with chapter
    handoffs) + **signature moment** (one authored motion moment per act)
 7. **3D/WebGL or craft move** (asset-first/shader-first; or type/print/canvas if 3D isn't
    needed; never primitives kit)

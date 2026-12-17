@@ -132,7 +132,7 @@ the direction uses. See `references/07-stack-and-scaffold.md` for the concrete s
 | 2b. Comps | 2–3 comps/style frames (1440×900) + analysis | World and scroll story legible at first viewport; not category template |
 | 3. Direction set (Explore) | 3 world directions + recommendation | Different worlds, not palette/style-family variations |
 | 4. Direction lock | `direction-card.md` (full) | World, weird constraint, tokens, type, grid, motion, scroll mechanics, UX, WebGL approach, refusals |
-| 5. Scroll composition | Scroll map (chapters, mechanics, handoffs) | ≥3 distinct mechanics incl. one direction/space change; mobile/reduced plan |
+| 5. Scroll composition | Scroll map (chapters, mechanics, handoffs) | Each mechanic justified by its chapter; mobile/reduced plan |
 | 6. Beat sheet | `section-beat-sheet.md` | 6–10 beats, 1–2 signature moments, scroll mechanic + handoff per beat |
 | 7. UX concepts | Interaction specs for any bold flow | Content-derived (anti-gimmick test passed); states, keyboard/SR, fallback, microcopy |
 | 8. Motion score | Motion table per beat | Trigger/range, property, easing/duration, reduced-motion, handoff behavior |

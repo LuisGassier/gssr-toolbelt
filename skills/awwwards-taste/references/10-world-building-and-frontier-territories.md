@@ -63,9 +63,8 @@ Each direction joins **one world** + **a first-viewport experience** + **a visit
 1. **Name + world** (2–4 words, concretely rooted).
 2. **Thesis** — what the site *is* and how that expresses the mechanism.
 3. **First viewport** — what fills 1440×900; what the visitor sees and understands in 3s.
-4. **Visitor path** — the sequence of acts and their **scroll mechanics** (at least three
-   distinct mechanics across the page; at least one direction/space change; see
-   `awwwards-motion` 09). A world without a scroll story is a poster.
+4. **Visitor path** — the sequence of acts and their **scroll mechanics** (as many as the story
+   needs, often one; see `awwwards-motion` 09).
 5. **Signature 3D / WebGL moment** — if any — chosen asset-first or shader-first; never a
    primitives kit. If the world doesn't need 3D, say so and put the craft into type, layout,
    imagery, motion or print behaviour.

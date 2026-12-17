@@ -1,0 +1,505 @@
+{
+  "mode": "oneshot",
+  "static": false,
+  "assets": [
+    {
+      "name": "grano-en-codigo",
+      "kind": "geometry",
+      "file": null,
+      "license": null,
+      "source": null
+    },
+    {
+      "name": "rastrillo-pintado",
+      "kind": "geometry",
+      "file": null,
+      "license": null,
+      "source": null
+    },
+    {
+      "name": "curvas-de-nivel",
+      "kind": "shader",
+      "file": null,
+      "license": null,
+      "source": null
+    },
+    {
+      "name": "fuentes-OFL-alfa-slab-familjen-stencil",
+      "kind": "type",
+      "file": null,
+      "license": null,
+      "source": null
+    },
+    {
+      "name": "contorno-mexico",
+      "kind": "illustration",
+      "file": "data/mexico-ne50m.geojson",
+      "license": "Public domain (Natural Earth)",
+      "source": "https://github.com/nvkelso/natural-earth-vector"
+    },
+    {
+      "name": "concreto-patio",
+      "kind": "texture",
+      "file": "public/tex/concrete.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_floor_02"
+    },
+    {
+      "name": "madera-rastrillo",
+      "kind": "texture",
+      "file": "public/tex/wood.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/wood_table_001"
+    },
+    {
+      "name": "yute",
+      "kind": "texture",
+      "file": "public/tex/burlap.jpg",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/hessian_230"
+    }
+  ],
+  "comps": [
+    {
+      "id": "a",
+      "file": ".awwwards/comps/a.png",
+      "world": "Patio de secado: el cafe mismo, rastrillado sobre concreto al sol",
+      "sha256": "0d981fa6ae5623f2e4aa5a95bf27961c04983707ca0432b2d7486f784249a338"
+    },
+    {
+      "id": "b",
+      "file": ".awwwards/comps/b.png",
+      "world": "Costal de yute estarcido en bodega",
+      "sha256": "41320abe5f36505d03a060a986ecbb72b8f43d662842f922912265244df98d54"
+    },
+    {
+      "id": "c",
+      "file": ".awwwards/comps/c.png",
+      "world": "Carta de altura impresa a dos tintas",
+      "sha256": "5de096e8f132d63a2dd4b60b04cf249bf2ff9dc9ab368919556751ea2556c58c"
+    }
+  ],
+  "jury": [
+    {
+      "round": "comps",
+      "number": 1,
+      "pack": ".awwwards/jury/round-1",
+      "key": {
+        "A": "a",
+        "B": "c",
+        "C": "b"
+      },
+      "ranking": [
+        "A",
+        "C",
+        "B"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "A flat reddish-brown letter shape shows under the beans as hard straight-edged slabs, most clearly at the feet of the 'm' in 'Tostamos', the serifs of the 'm' in 'martes' and the top-left of the 'T'. It reads as a font fill with bean sprites scattered on top.",
+          "The same few bean sprites, with the same crease highlight and drop shadow, repeat at near-identical size across every letter. The piles have no height, and no larger light and shade runs across a word.",
+          "The rake is built from smooth primitives: a rounded box for the head, identical capsule teeth, a cylinder handle and two thin tan sticks as braces. Its wood looks like plastic next to the textured ground.",
+          "The furrows behind the rake are evenly spaced parallel strips of beans, like a repeated brush stroke, and the rake head does not convincingly push or displace any beans.",
+          "The rake covers the lower part of 'rt' in 'martes', so the focal object competes with the headline.",
+          "The green beans along the top edge and the red cherries down the right edge are thin cropped strips that look like decorative borders or a rendering overflow.",
+          "The bottom nav is a tiled wood-grain bar with nine evenly spread labels and a cream pill on 'Patio'. It looks like a game menu bolted onto the composition.",
+          "The 'Pedir por WhatsApp' button is a plain dark rectangle floating over the ground texture, with none of the material treatment used elsewhere."
+        ],
+        "C": [
+          "The burlap is a perfectly regular square grid repeating edge to edge, with no folds, slubs, seams or sag. It reads as a tiled texture, not a sack.",
+          "The stitching along the top is one identical diagonal stitch copied at a fixed interval across the full width.",
+          "The wear on 'ALTURA 9' and 'COATEPEC, VER.' is a blotchy noise mask laid over a stencil font. The ink does not break along the weave the way printed ink would.",
+          "The hang tag is a flat cream rectangle with a soft CSS-like shadow and a two-circle 'hole'. It has no string and nothing holds it, and it is cut off by the top edge.",
+          "The green beans are one sprite repeated with the same shadow. The loose ones to the left are spaced like a particle scatter, and the heap has no contact shadow or volume at its base.",
+          "The nav is small cream text laid straight over the burlap and loose beans, and 'Envíos' collides with beans and loses legibility.",
+          "The subcopy, nav and headline block use three slightly different left margins (about 62, 56 and 58 px), so the left edge looks unresolved.",
+          "The brand name is set huge while the actual message, 'Tostamos los martes', is shrunk into the tag, leaving the hierarchy inverted."
+        ],
+        "B": [
+          "A thick cream outline surrounds the headline letters to separate them from the contour lines, giving a sticker or word-art effect, most visible around 'martes' and the 'd'.",
+          "The headline stacks an orange offset shadow, a green offset, a near-black fill, white speckle and the cream halo. The misprint effect reads as layered CSS text shadows.",
+          "Contour lines show faintly inside the black letterforms of 'Tostado', which muddies the fills.",
+          "The contour map is a generic noise-generated field with wobbly, evenly stepped rings and no place names, elevations or landmarks to tie it to Coatepec.",
+          "The orange elevation tints have blocky, pixel-stepped edges that do not follow the contour lines, visible around the lower pale-pink area.",
+          "The body copy and button sit in a default bordered box at bottom left that simply masks the map.",
+          "The nav sits in an opaque cream rectangle that chops off the contour lines at top right and is not aligned with the 'Altura 9' wordmark.",
+          "The headline is crammed up under the wordmark, with the top of the 'T' almost touching 'Altura 9'."
+        ]
+      }
+    },
+    {
+      "round": "hero",
+      "number": 2,
+      "pack": ".awwwards/jury/round-2",
+      "key": {
+        "A": "ref1",
+        "B": "ref3",
+        "C": "ref2",
+        "D": "build"
+      },
+      "build": ".awwwards/captures/hero.png",
+      "build_sha256": "0a4882c0f5603c6096e65f97dedd09c4c00d57e3c46080e4a859c1c91f895008",
+      "ranking": [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The right-hand cluster (Products pill, Azores card, Delta House card, Quiz card) stacks four boxes with different fills, type and arrow styles, like a CMS widget area dropped over the photo",
+          "The Quiz Delta paragraph is thin grey text on a blurred dark panel and is barely legible",
+          "The fourth progress rule, bottom right, runs to the edge with no thumbnail or label under it",
+          "A stray vertical divider sits just right of JOURNAL, where the nav bar fades out before the EN pill",
+          "The 'About Delta' pill plus a separate arrow circle is a stock button pattern",
+          "The row of saturated blue, purple, red, green and orange tiles cut off at the bottom clashes with the brown hero and reads as a different page",
+          "The top centre of the photo is a large dim area of sacks and machinery with no focal point, so the image works as a backdrop rather than a composed shot"
+        ],
+        "B": [
+          "The white blob at the bottom centre is a flat, hard-edged shape with detached droplets that reads as clip art or a half-finished transition mask",
+          "The red sliver on the top right edge looks like a rendering glitch",
+          "The red mark between EXPERIENCE and COLLECTION is an illegible scribble at that size",
+          "The white rectangular nav box, with its heavy sans, does not belong to the engraved lettering and the logo",
+          "The interlocked O's in the headline read as a double O, 'NOOTTURNO'",
+          "The background brush streaks are so faint and uniform that they read as a stock vector texture, leaving the screen with no real focal image besides the title"
+        ],
+        "C": [
+          "The jars are cut-outs with soft, ragged edges, most visibly on the lids and glass sides of the orange and Pesto Rosso jars",
+          "No jar casts a shadow or shares a light with the scene, so all four float like pasted PNGs",
+          "The labels are soft and low-resolution; on the centre jar the top 'AGRUMEA Farm' is washed out into the pink",
+          "The large curved lettering on the maroon shape is hidden behind the centre jar and cropped by the bottom edge, leaving fragments such as 'ERVE · W' and 'OW'",
+          "The green jar is sliced by the left edge and reads as a carousel caught mid-slide",
+          "'SCROLL TO DISCOVER' in tiny thin caps is a template cue",
+          "The 'Privacy & Cookies' link sits in its own pale bubble over the bottom left corner like a plugin overlay",
+          "The outlined pill plus orange dot controls (IT/EN, MENU) are a familiar theme-kit device"
+        ],
+        "D": [
+          "The same few bean sprites, with the same highlight and shadow, repeat across every letter, so the headline looks like a particle fill inside a font mask",
+          "The rake is smooth vector-like wood with drawn-on crack lines and identical rivets, a different rendering style from the beans",
+          "The raked furrows are evenly spaced straight stripes of beans that look like a brush stroke, not beans pushed by teeth",
+          "The rake covers the 'r' and 't' of 'martes', the most important line on the page",
+          "The same three-bean icon is repeated above all nine bottom nav items",
+          "The 'Pedir café' button has an artificial torn-edge polygon shape",
+          "Loose beans are sprinkled in small, evenly scattered clumps that look procedurally placed",
+          "The ground is a generic mottled plaster or paper noise texture with no directional light",
+          "The body copy and 'Tu cursor es el rastrillo' are small and left floating bottom left, with a big jump in scale from the headline"
+        ]
+      },
+      "position": 2
+    },
+    {
+      "round": "hero",
+      "number": 3,
+      "pack": ".awwwards/jury/round-3",
+      "key": {
+        "A": "build",
+        "B": "ref1",
+        "C": "ref3",
+        "D": "ref2"
+      },
+      "build": ".awwwards/captures/hero.png",
+      "build_sha256": "a5a7e8180fa3bb7faad5810f31d6ece3d9545e31deb759e6bcebaebddfc66872",
+      "ranking": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The beans in both headline lines repeat a few sprites at about the same size, with the same highlight and shadow, so each letter reads as a texture fill clipped to a slab-serif font.",
+          "Letter edges follow the font outline too faithfully for loose beans. The few strays (left of 'los', under the last 's' of 'Tostamos') look placed by hand to fake randomness.",
+          "The rake is smooth vector gradients with drawn-on cracks and dot rivets, a much lower level of finish than the beans it is supposed to be pushing.",
+          "The furrows to the right of the rake are near-parallel, evenly spaced stripes, and the teeth don't convincingly displace or pile any beans.",
+          "The floor is one even noise texture crossed by ruled grout lines, with no directional light or wear to put the beans and rake in the same space.",
+          "The nine bottom-nav icons are little dot clusters. 'Envíos', 'Cada mes' and 'Neblina' can't be decoded without their labels, and the row reads as an icon set squeezed in.",
+          "The body copy, the tiny 'Tu cursor es el rastrillo' line and the nav are crowded into the bottom 200px under a headline that takes nearly everything else.",
+          "The 'Pedir café' button and the underlined 'Sonido no' are default UI pieces that don't belong to the bean-and-patio world."
+        ],
+        "B": [
+          "Three differently styled promo cards (Azores coffee, Delta House, Quiz) are stacked over the right of the photo and compete with the headline.",
+          "The Quiz Delta body copy is thin grey on a dark blurred panel and barely legible.",
+          "The pill 'About Delta' button with a detached circular arrow, plus the 01/02/03 thumbnail strip with progress lines, is a stock hero-carousel kit.",
+          "A fourth progress line runs from x≈796 to the right edge with no item under it.",
+          "A stray vertical divider sits after 'JOURNAL' at the end of the nav bar.",
+          "The row of saturated colour tiles sliced off at the bottom edge breaks the brown palette and looks like an accidental overflow.",
+          "The Delta House card is a brightly lit packshot banner that looks pasted in from an ad, against the moody warehouse footage.",
+          "The headline just sits on the darkened corner of the footage, with no relation to the sacks beyond the overlay."
+        ],
+        "C": [
+          "The white shape at the bottom is a flat, hard-edged blob with detached dots. In this frame it reads as a transition mask caught halfway, not an image.",
+          "The background streaks are flat, one-tone brush shapes with no depth or material.",
+          "The red mark between 'EXPERIENCE' and 'COLLECTION' is an illegible scribble at that size.",
+          "The thin red sliver at the top right edge looks like a rendering fault.",
+          "The fine-line emblem and script logo at the top left lose their detail at this size."
+        ],
+        "D": [
+          "The jar cut-outs have soft, upscaled labels and ragged edges, most visibly the lids and the small side text on 'Sinfonia Barocca'.",
+          "The jars float with no contact shadow or shared light, like PNGs dropped on a cream fill.",
+          "The central jar covers the curved headline, leaving fragments ('ERVE · W … OW') that can't be read.",
+          "The curved type and maroon shape run off the bottom, so the largest typographic element never completes.",
+          "The left jar is cropped by the viewport into an unidentifiable green sliver.",
+          "The outlined pill with an orange circle, used for both IT/EN and MENU, is a familiar template control.",
+          "The 'Privacy & Cookies' link in its faint blob at the bottom left looks like a third-party widget left unstyled.",
+          "'SCROLL TO DISCOVER' is a stock prompt set very small in a thin serif on the maroon."
+        ]
+      },
+      "position": 2
+    },
+    {
+      "round": "journey",
+      "number": 4,
+      "pack": ".awwwards/jury/round-4",
+      "key": {
+        "A": "ref2",
+        "B": "ref1",
+        "C": "build",
+        "D": "ref3"
+      },
+      "build": ".awwwards/captures/strip-build.png",
+      "build_sha256": "fd110058c0dae713a0fb7fe3183060865f5c01a63821beec5e5080a84d741b8c",
+      "ranking": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "D": [
+          "Last frame: the blue cocktail glass sits on top of the 'Chill your spirit… what happens next is up to you' text block, so several words are unreadable.",
+          "The narration boxes (the wanderer, the portal, the hall of columns) use very small, tight all-caps text that nearly disappears next to the artwork.",
+          "The 'Hold & Move', 'Hold & Pour' and 'Hold' prompts are the same plain white circle stuck over the drawings.",
+          "Several transition frames are mostly blank paper or solid black with a sliver of art (the split columns, the lone semicircle, the black treeline), which reads as dead scroll in the strip."
+        ],
+        "B": [
+          "Opening frame: headline, 'About Delta' button, three numbered thumbnails, a Products tile, a Delta House ad, a Quiz card and a row of coloured tiles all compete on one screen.",
+          "The same pale pill button with a detached round arrow closes nearly every section (About Delta, History of Delta, The Coffee Cycle, D de Delta, Explore, Start Quiz, Sustainability).",
+          "Quiz section: one pouch render is repeated around a loose ring with only the colour and country changed, then fades into washed-out ghosts.",
+          "'The Culture of Coffee' is a stock split-column layout with two small thumbnails and large areas of empty cream.",
+          "'The Coffee Journal' is a standard three-card news grid with date and category pills.",
+          "'Journey of Coffee': the thin circle icons and body copy run across the conical hat and foliage, and the copy gets lost.",
+          "The fixed nav slices through headlines as they pass ('Coffee that awakens stories', 'The Coffee Journal').",
+          "Last frame: the translucent footer panel is laid over the Azores video while 'The First…' headline still shows through behind it.",
+          "Most of the strip is stacked sections moving up, with changes of background colour standing in for transitions."
+        ],
+        "C": [
+          "One bean sprite at much the same size and lighting fills the headline, fruit shapes, '$240' and the '9', so the material starts to look like a texture fill.",
+          "The flavour pictures are icon silhouettes masked with beans (strawberry, wine glass, droplet, almond, chocolate squares) and read as clip art.",
+          "Those silhouettes have hard coloured rims (orange on the citrus slice, red on the strawberry, pale on the almond) that look like cut-out edges.",
+          "Drying section: three near-identical wavy rectangles of dots differ mainly in tint.",
+          "Roaster drum: a flat ring with three straight bars and evenly spaced rivets reads as a vector diagram.",
+          "The same mottled stone or paper noise, crossed by faint grid lines, is recoloured for section after section.",
+          "Neblina, Ladera and Última Cosecha share one template: name, one-line note, three underlined flavour words, price, small button.",
+          "The bottom bar of nine tiny icons with barely legible labels sits on every frame and looks like a placeholder icon set.",
+          "Mid-transition frames leave faded text over loose beans (Ladera, Última Cosecha, 'Los sábados se visita').",
+          "Last frame: a bare order list with default plus/minus steppers beside a giant '9', plus fine print that appears to call it a sample number and demo site."
+        ],
+        "A": [
+          "All 24 frames are the same screen (logo, three jars, maroon arch); only the jar order and the rotation of the arch lettering change.",
+          "The 'Discover the product' pill stays in one fixed spot, covering the centre jar's label in many frames and hanging off its edge in others.",
+          "The jars are cut-outs with no contact shadow or surface, so they float over the arch like stickers.",
+          "The curved arch lettering is cropped by the bottom edge and hidden behind jars, leaving fragments such as 'ERVE · W' and 'ROW'.",
+          "The outer jars are blurred and sliced by the frame edges, like a default carousel depth effect.",
+          "'Scroll to discover', 'Privacy & Cookies' and the menu labels are tiny, and no other level of text supports the logo."
+        ]
+      },
+      "position": 3
+    },
+    {
+      "round": "journey",
+      "number": 5,
+      "pack": ".awwwards/jury/round-5",
+      "key": {
+        "A": "build",
+        "B": "ref2",
+        "C": "ref3",
+        "D": "ref1"
+      },
+      "build": ".awwwards/captures/strip-build.png",
+      "build_sha256": "c2c00ab40a252309c1ea356f8e8c11ecda176ecabc99025fa18dbe999a1630bc",
+      "ranking": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "C": [
+          "Frame 24 (last): the blue cocktail glass sits on top of the stacked slogan, so 'the night starts after dinner' and the lines around it collide and can barely be read",
+          "Frames 2, 3, 6, 15, 19, 20: narration is set in tiny all-caps inside plain white boxes, far weaker than the drawing and the title lettering",
+          "Frames 4, 6 and 14: caption boxes are sliced by the top or bottom of the viewport",
+          "Frames 5, 8 and 9 are mostly blank off-white with a strip of panel, and frame 10 is almost all black, so part of the scroll is just panels travelling up",
+          "Frames 7, 16 and 19: the 'Hold' prompts are the same plain white disc pasted over the art",
+          "The hard white nav rectangle cuts into the top right of every panel, and the thin script logo at top left nearly vanishes on the red and black frames",
+          "Frames 11 to 15: the three bottles are flat blue, green and yellow fills with little of the engraved modelling around them"
+        ],
+        "A": [
+          "Frames 9, 10, 12, 13, 14, 15: the flavour pictures are clip-art icons filled with granules (cacao pod, orange slice, honey drop, almond, strawberry, wine glass)",
+          "The same pellet, size and shading builds fruit, glass, map and lettering, so the wine glass and strawberry seeds read as coloured gravel",
+          "Frames 9 to 15: all three coffees use one product template (name, one line, three underlined flavour words, big price, small brown button), with only the side and background swapped",
+          "Frame 7: the giant bean is a smooth glossy clay object, a different material from the beans around it",
+          "Frames 5 and 6: the roaster drum is a flat grey ring with evenly spaced dots and three identical spokes, like a vector diagram",
+          "Backgrounds are stock-looking swatches (mottled paper, wood planks, green weave, burlap), and thin straight seams cross many of them",
+          "The nine-item bottom nav has tiny icons and unreadable labels and sits directly on the artwork in every frame",
+          "Frame 23: 'Los sábados se visita' runs up into the logo and top buttons",
+          "Frames 5, 14, 19, 21 and 23: headings and body copy are caught half faded and hard to read",
+          "Frame 24: the order card is a default form with minus and plus steppers, a $0 total and a placeholder phone number"
+        ],
+        "B": [
+          "In most frames the white 'Discover the product' pill lands on a jar label and covers part of the brand or product name",
+          "The curved headline is always cut off by the bottom edge and hidden behind jars, so no frame shows the whole sentence",
+          "All 24 frames are one composition (cream field, burgundy shape, arc of jars); only which jar is where changes",
+          "The jars float with no contact shadow or surface, like cut-outs on a flat background",
+          "Every jar has the same silver lid and near-identical highlight, which reads as one mockup with the label swapped",
+          "The outer jars are blurred and sliced by the left and right edges",
+          "The burgundy shape is a flat polygon with rounded corners and no texture or depth"
+        ],
+        "D": [
+          "Frame 1: headline, promo cards, quiz badge, three thumbnail tabs and a strip of coloured packs all compete over a darkened photo",
+          "Frames 3, 4, 8, 13, 14, 19, 21 and 23: section after section is a centred heading, small paragraph and the same pill button with a detached arrow circle",
+          "Frames 4 to 6: archive photos and objects are scattered evenly on faint orbit lines with no focal point",
+          "Frames 11 and 12: two hairline-divided columns with small thumbnails and large empty areas look like a stock layout module",
+          "Frames 14 to 17: the same pack cut-outs are dotted around an empty middle like stickers",
+          "Frames 17 to 19: the journal is a standard three-card blog row",
+          "Frames 7 and 8: thin outline icons and body text sit over the busy hat-and-leaves photo and get lost",
+          "The fixed nav pill cuts through headings and copy as they pass (frames 4, 12, 18)",
+          "Frame 24: the translucent footer is laid over the video headline, leaving muddy ghost lettering behind the links",
+          "Most of the strip is stacked sections moving up, with no transition that turns one into the next"
+        ]
+      },
+      "position": 2
+    },
+    {
+      "round": "hero",
+      "number": 6,
+      "pack": ".awwwards/jury/round-6",
+      "key": {
+        "A": "build",
+        "B": "ref2",
+        "C": "ref1",
+        "D": "ref3"
+      },
+      "build": ".awwwards/captures/hero.png",
+      "build_sha256": "e0305cffe5a007b43b466c98a0c1b16de3df7fdaa68263568d2e1184cf1b7929",
+      "ranking": [
+        "D",
+        "C",
+        "A",
+        "B"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "The rake at bottom right is filled with smooth brown gradients and has thin drawn-on cracks, a flat black bracket and dot rivets. It reads as vector clip art next to the more dimensional beans.",
+          "The beans in both headline lines repeat what looks like one or a few sprites, with the same orange highlight, dark crease and soft drop shadow, so the letters have no depth of pile.",
+          "The headline looks like a slab-serif mask filled with scattered beans: density is even from 'T' to 's', and there is no heaping, spill or gravity apart from a few edge strays.",
+          "Single loose beans at about (68,392), (498,476) and (1348,318) look sprinkled in by rule to fake randomness.",
+          "The furrows right of the rake are near-parallel, evenly spaced stripes that look drawn rather than raked.",
+          "The patio floor is a uniform mottled noise texture with ruled grooves at x≈460, x≈1150 and y≈355 that run behind the letters like an overlaid grid.",
+          "The nine bottom icons made of tiny dots ('Neblina', 'Sábados', 'Pedido') are illegible as symbols and read as placeholders spaced evenly across the width.",
+          "The rake sits on top of the bottom navigation and hides most of the 'Cada mes' icon.",
+          "The intro paragraph, the tiny 'Tu cursor es el rastrillo' line and the icon row are stacked tightly in the lower left, crowding the fold.",
+          "'Pedir café' is a plain flat rectangle and 'Sonido no' a plain underline, both unrelated to the tactile treatment of the rest."
+        ],
+        "B": [
+          "All the jars are hard cut-outs on flat cream with no contact shadow, reflection or shared light, so they look pasted on.",
+          "The edges of the orange marmalade jar and the pesto jar are soft and jagged around the lids and glass, as if from low-resolution PNGs upscaled and rotated.",
+          "The label on the central 'Sinfonia Barocca' jar is washed out at the top: the 'AGRUMEA Farm' wordmark nearly vanishes into the pink, and the side text is unreadable.",
+          "The jar at the far left is sliced by the frame and reads as a carousel caught mid-slide.",
+          "The curved orange lettering on the maroon shape is covered by the central jar and cut by the bottom edge, leaving fragments like 'ERVE · W' and 'OW' that cannot be read.",
+          "'SCROLL TO DISCOVER' is tiny, thin type placed over the giant curved lettering.",
+          "The outlined pill plus orange dot circle is used identically for 'IT / EN' and 'MENU', like a stock UI component.",
+          "The 'Privacy & Cookies' link sits in its own pale tab over the bottom-left corner of the composition."
+        ],
+        "C": [
+          "The stack of rounded translucent cards at right ('Products', 'The Azores coffee', 'Delta House', 'Quiz Delta') has mismatched styles and sizes and reads as a widget dashboard dropped over the photo.",
+          "The 'Quiz Delta' body copy is grey on dark blur and barely legible.",
+          "The 'Delta House' card is a light beige ad tile with its own logo and product render, clashing with the dark photograph.",
+          "The '01 / 02 / 03' thumbnail row with progress lines is the standard hero-slider template, with thumbnails too small to read.",
+          "The 'About Delta' pill with a detached arrow circle is a stock button pattern.",
+          "The strip of saturated blue, purple, pink, green and orange cards is chopped off at the bottom edge and breaks the warm brown palette.",
+          "A stray short vertical divider sits after 'JOURNAL' at x≈1246.",
+          "The wave-glyph button at top left has no label or evident purpose."
+        ],
+        "D": [
+          "The centre item of the top-right toggle, between 'EXPERIENCE' and 'COLLECTION', is a tiny red scribble that is illegible and looks like a broken image.",
+          "The white toggle box is a heavy UI slab that competes with the hand-drawn world around it.",
+          "The red sliver at the right edge (x≈1433, y 0–110) looks like a rendering artefact or a stray scrollbar.",
+          "The white blob at the bottom is a flat, hard-edged shape with no drawing inside it and reads as a half-loaded mask or paint splat.",
+          "The thin-line saint emblem and script logo at top left are too fine to read at this size."
+        ]
+      },
+      "position": 3
+    },
+    {
+      "round": "journey",
+      "number": 7,
+      "pack": ".awwwards/jury/round-7",
+      "key": {
+        "A": "ref3",
+        "B": "ref2",
+        "C": "build",
+        "D": "ref1"
+      },
+      "build": ".awwwards/captures/strip-build.png",
+      "build_sha256": "59416ae330b2ce94f2dce4d1ddacb418758f6c2f41247e2c9549ee6fff39ea58",
+      "ranking": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "reviewer": "subagent",
+      "tells": {
+        "A": [
+          "Row 6, frame 4: the blue cocktail glass sits on top of the stacked serif paragraph, so whole words are unreadable. The centred type runs edge to edge in its card with no breathing room.",
+          "The narration boxes (row 1, frames 2–4; row 2, frame 2; row 6 excepted) use very small sans text that reads like a placeholder caption next to the richly inked art and the display lettering.",
+          "The same white 'Experience / Collection' box and top-left logo sit on every frame and cut into the artwork and caption boxes (row 1, frame 4; row 2, frame 1).",
+          "The 'Hold & move', 'Hold & pour' and 'Hold' prompts are plain white circles that look like default UI dropped onto the drawing (row 2, frame 3; row 4, frame 4; row 5, frame 3).",
+          "Several captured states are mostly blank paper or flat black with a sliver of art (row 2, frame 4; row 3, frames 1 and 2), so the pacing between panels sags.",
+          "The three bottles are flat blue, green and yellow tubes with little engraving, weaker than the figure and architecture around them (row 4, frames 2 and 3)."
+        ],
+        "C": [
+          "Nearly every focal image is the same scattered-grain sprite with the same top light and drop shadow, recoloured: orange slice, plum, strawberry, wine glass, map, '$240' and '9'.",
+          "The flavour pictures are literal clip-art icons filled with grains: the honey drop with its white highlight, the strawberry with evenly spaced seeds, the outlined wine glass (rows 3 and 4).",
+          "Row 2, frame 3: the giant roasted bean is a smooth, plastic-looking 3D render, a different material from the grains around it.",
+          "The backgrounds look like stock textures swapped per section: crumpled paper, slate, wood, pink plaster, green linen, burlap. Faint tile seams cross the paper in rows 1 and 2.",
+          "A strip of nine tiny icons with barely legible labels sits along the bottom of every frame, directly over the grains in row 6.",
+          "Neblina, Ladera and Última Cosecha reuse one block of headline, description, three underlined tabs, price and small button, only mirrored or recoloured.",
+          "Headlines are caught washed out and hard to read (row 2, frame 1; row 4, frame 2; row 6, frames 1 and 3).",
+          "Row 6, frame 4: the order card with its zero steppers and '$0' total looks like a default form widget. A sample WhatsApp number and a demo disclaimer box are printed on the page."
+        ],
+        "D": [
+          "One cream pill button with a separate round arrow closes almost every section: About Delta, History of Delta, The Coffee Cycle, D de Delta, Explore, Start Quiz, Sustainability.",
+          "Row 1, frames 1 and 2: the hero stacks product, Delta House and quiz promo cards, numbered thumbnails and a headline, all competing, with tiny unreadable card text.",
+          "Rows 1 to 2: the archive photos, tin, fryer, TV and cup are scattered at random on thin dotted arcs, with large dead gaps and no reading order.",
+          "Row 4: the quiz is framed by the same few coffee-bag cutouts repeated in a ring, identically lit and merely tilted.",
+          "Rows 3 and 5: 'Culture of Coffee' and 'Coffee Journal' are standard CMS column and three-card blog grids with small thumbnails.",
+          "Most of the strip is stacked sections scrolling past, with flat colour blocks changing from brown to cream to green.",
+          "The floating nav bar slices through headlines and body text (row 1, frame 4; row 3, frame 4; row 5, frame 2)."
+        ],
+        "B": [
+          "All 24 frames are the same layout: logo, maroon rounded shape, three large jars and side jars rotating. Nothing develops from the first frame to the last.",
+          "The orange circular headline is never readable as a sentence. It is always cropped by the bottom edge and hidden behind the jars.",
+          "The 'Discover the product' pill stays at one fixed spot, landing on top of jar labels (row 1, frames 2 and 3) or floating beside a jar (row 2, frame 1).",
+          "The jars are cut-out packshots with no contact shadow or reflection, floating on flat cream.",
+          "Side jars are blurred and chopped by the frame edges, which reads like a stock carousel component.",
+          "'Scroll to discover', 'Privacy & Cookies', the menu pill and the language dots are tiny and nearly disappear.",
+          "The maroon shape is a flat polygon with softened corners that has no relation to the labels' organic illustration."
+        ]
+      },
+      "position": 2
+    }
+  ],
+  "approval": {
+    "comp": "a",
+    "sha256": "0d981fa6ae5623f2e4aa5a95bf27961c04983707ca0432b2d7486f784249a338",
+    "by": "jury",
+    "quote": ""
+  }
+}
