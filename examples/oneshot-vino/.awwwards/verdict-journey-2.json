@@ -1,0 +1,49 @@
+{
+  "ranking": ["B", "D", "C", "A"],
+  "tells": {
+    "A": [
+      "Every loteria card face reuses the same few flat clip-art objects: one stew bowl for both 'La Comida' and 'El Pozole', one wine bottle-and-glass for 'El Vino'/'La Botana', one beer bottle for 'La Caguama', repeated across 12+ cards in the top rows.",
+      "In 'Las seis botellas' and the mesa panels, photographic stock bottle cutouts with mismatched labels sit on flat cream cards with identical hard offset shadows, clashing with the flat illustrated cards beside them.",
+      "Each big color panel in 'Las mesas' (magenta, teal, blue, yellow) repeats the same three-card fan, same corn/lime/chip props, and the same tilted red 'LOTERIA!' stamp pasted near the top, so the sections read as one layout recolored.",
+      "Tiny yellow all-caps body copy and card labels on saturated magenta, aqua and yellow backgrounds are low-contrast and unreadable at normal size.",
+      "The top nav is a cramped row of tiny cream pill tabs with no clear brand lockup or active state, and the 'Cante su antojo' title is cropped at the top of frame 1.",
+      "As the color panels scroll past, headlines ('Con los tacos y antojitos', 'Para la comida corrida') collide with bottles and cards, and card faces are sliced at panel edges.",
+      "Depth is faked with uniform flat offset drop shadows on every card, table and bottle tile, making the whole page look like a sticker board.",
+      "'Armar el mandado' uses bare bright-yellow default-looking inputs and selects inside a plain white box, and the footer is a generic dark block of tiny link columns.",
+      "'La lista de espera' is a plain 3-column table template with tiny yellow text in cream cells, visually unrelated to the loteria card system, while the floating bottles and food props in the colored panels sit at mismatched scales with no matching realistic shadows."
+    ],
+    "B": [
+      "The globe-with-eyes and flower-faced mascot doodles, plus the three repeated line-art flowers at right of the manifesto text, are flat clip-art-style drawings with uniform thick strokes that sit awkwardly against the photographic coffee bag.",
+      "The coffee bag is a clean but mockup-like render: the label sticker carries busy filler microtext/barcode, and the bag floats over flat cream with little visible contact shadow, making the beans feel like a scattered overlay.",
+      "The sweatshirt in 'Collaboration avec des artistes d'ici' is a washed-out pale grey default apparel mockup on a flat mint rectangle; the chest print is barely legible and the garment has no grounded shadow.",
+      "The six bordered info boxes ('CLIMATOPOSITI-QUOI ?', 'NOTRE MISSION', etc.) are near-empty wireframe rectangles with one tiny line of copy each, all reusing the same circled-arrow chip.",
+      "The manifesto is one giant uppercase wall of repeated text filling the full width, used as texture rather than hierarchy, with only a small 'EN SAVOIR +' pill beneath.",
+      "The curved ticker 'VAGUE MONTANTE TORREFACTEUR DE L'ANNEE' and the oversized 'BINOCLE' wordmark collide and clip mid-letter at frame edges during scroll.",
+      "'GREENWASHING?' carries a soft blurred teal offset shadow that looks like a default layer style, beside a generic outlined oval map-pin pill.",
+      "The newsletter field is an empty outlined pill with a red 'GO' dot inside and no visible label, footer social links are microscopic, and the corner bag icon is a tiny flat clip.",
+      "The palette is essentially two flat fills (mustard cream and maroon) with almost no tonal depth beyond the single bag photo; sections change only by swapping background tint, so long stretches read as the same poster sliding upward."
+    ],
+    "C": [
+      "All 24 frames repeat the identical three-jar arc on the same flat maroon blob; only the jar set, tilt angle and background word swap, so the whole strip is a looping carousel rather than progressing page states.",
+      "The giant curved background words are clipped mid-letter at the left and right edges in every frame (only fragments like 'SERVE', 'ROW', 'PRE' remain), so the main typographic gesture never resolves into readable copy.",
+      "Jar labels mix incompatible design languages: a serif display label ('Sinfonia Barocca'), a plain grotesque ('Smeraldo'), a chunky retro script ('Fragole'), with varying label proportions, reading like stock packshots from different product lines composited into one family.",
+      "The center jar takes the same hero tilt angle in each set, so the rotation feels like a mechanical carousel template rather than bespoke art direction.",
+      "No headline, proposition or visible CTA exists in any of the 24 frames; only a tiny centered logo, a microscopic top-right pill and a hairline footer, leaving hierarchy empty.",
+      "Jar highlights appear as the same bright top-left specular strip even when jars are tilted, with almost no grounded shadow, so tilted jars look pasted onto the flat cream and maroon shapes.",
+      "The maroon hill is a single solid untextured blob, the top-left orange dot and top-right pill are generic UI marks, and large dead cream areas sit above a composition squeezed into the lower third.",
+      "The background letterforms all sit on the same circular arc around the hill and get cropped identically in every frame, so the only progression is a rotating text ring around a static arrangement."
+    ],
+    "D": [
+      "Every major section title uses the same tall condensed uppercase sans ('SINCE 1961, COFFEE THAT AWAKENS STORIES', 'THE JOURNEY OF COFFEE', 'D DE DELTA', 'THE COFFEE JOURNAL', 'POSITIVE IMPACT FROM THE ORIGIN TO THE CUP', 'THE FIRST PORTUGUESE COFFEE'), making the site read as one heading template repeated across modules.",
+      "The cream 'The Culture of Coffee / Coffee Science Centre / Barista Academy' frames look visually broken: 'Coffee' is cropped at the top edge, body copy sits in tiny cramped columns with large empty gaps, and headings and links drift without alignment.",
+      "The 'What is your coffee profile?' quiz scatters cloned flat cartoon coffee-bag stickers in near-regular rows over cream with swapped colorways, no shadows and a generic vector finish, like stock confetti.",
+      "The 'STORIES'/'D DE DELTA' scrapbook collage pastes cutout product tins, a cup, a jar and historical photos with identical thin white borders at inconsistent scales, floating in clusters with no grid.",
+      "'The Coffee Journal' cards mix generic stock-looking photos (delivery truck, award bag, red stage) with tiny body copy jammed under the left edge and uneven card spacing.",
+      "The six-portrait strip in 'D DE DELTA' crops every face into identical narrow panels like a stock diversity banner, with no captions or hierarchy.",
+      "Hero 'Delta, coffee with heart.' is set in a thin light sans with weak contrast over the busy roastery photo, while nav items are microscopic.",
+      "The 'Journey of Coffee' hotspot photo is overlaid with thin circled line icons that have no visible legend or labels in the strip, looking like a generic scrollytelling plugin wrapper.",
+      "Dark-brown, cream, dark-green and landscape sections keep switching palettes and treatments (museum timeline, card grid, sticker quiz, engraved botanical pattern, coastal photos), so nothing ties together as one art direction, and large dead beige areas expose template spacing."
+    ]
+  },
+  "context_seen": []
+}

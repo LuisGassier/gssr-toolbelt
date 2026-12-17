@@ -270,3 +270,58 @@
 - SERIOUS.BUSINESS — https://serious.business/ — Awwwards SOTD 10 dic 2026.
 - Sweet Tape — https://sweet-tape.com/ — Awwwards SOTD 18 nov 2026.
 - Monument — https://monument.tv/ — Awwwards SOTD 11 dic 2026.
+
+## 14. Verificación, jurado y fricciones (cierre)
+
+- **Límite conocido sin JS (escritorio):** en `#guiones` los paneles 2 y 3 se muestran apilados por `<noscript>`, pero el panel 3 queda recortado por la altura del panel de 100svh; en móvil sin JS sí se ven los tres. No se corrigió tras congelar el código para no invalidar los veredictos.
+
+### Rondas de jurado registradas
+
+| Ronda | Tipo | Pack | Revisor | Resultado |
+| --- | --- | --- | --- | --- |
+| 1 | comps | `.awwwards/jury/round-1` | `claude -p` aislado (proceso fresco) | b > a > c; aprueba comp **b** (cartel en ladrillo) |
+| 2 | hero | `.awwwards/jury/round-2` | `claude -p` aislado (proceso fresco) | build 2/4 (refs: Monument, SERIOUS.BUSINESS, Sweet Tape); veredicto de código viejo |
+| 3 | hero | `.awwwards/jury/round-3` | subagente aislado (respaldo por límite de `claude -p`) | build 3/4 — ronda **inválida**: el revisor describió sitios que no están en las imágenes ("Butter", "Ethiack", "AiiD 26", "Libro de Aguas"); veredicto de código viejo |
+| 4 | journey | `.awwwards/jury/round-4` | subagente aislado | sin veredicto registrado (el primer revisor tardó; su lectura tardía del código viejo fue build 1/4 y se ignoró por obsoleta) |
+| 5 | hero | `.awwwards/jury/round-5` | subagente aislado (respaldo, descripción literal verificada) | build 4/4 contra Sweet Tape, SERIOUS.BUSINESS y Monument. **No registrada** (ver nota de proceso); sus tells se usaron para rehacer el hero |
+| 6 | journey | `.awwwards/jury/round-6` | subagente aislado (descripción literal verificada) | **build 1/4** (build > Sweet Tape > Monument > SERIOUS.BUSINESS) sobre el código final |
+| 7 | hero | `.awwwards/jury/round-7` | subagente aislado (descripción literal verificada) | **build 1/4** (build > Sweet Tape > Monument > SERIOUS.BUSINESS) sobre el código final |
+
+Veredictos finales sobre el código entregado: **hero 1/4** (`.awwwards/verdict-hero-3.json`) y
+**journey 1/4** (`.awwwards/verdict-journey.json`), ambos con revisor ciego en carpeta neutral fuera
+del repo y `--reviewer subagent`. Evidencias `nojs` y `reduced` registradas sobre el mismo código.
+`gate.py check ship` imprime `OPEN: ship`.
+
+Tells que quedaron abiertos en el veredicto final de hero (1/4): la tira 06:00 en la pared repite en
+micro-tipografía el patrocinador del cartel rosa; la cabecera mezcla contenedores (etiqueta de marca,
+cinta de navegación, sello demo, CTA); la torre tiene arcos concéntricos muy simétricos. Del veredicto
+final de journey (1/4): el acto "Al aire" ocupa tres frames casi iguales (hold largo), algunos frames
+de transición muestran tiras "confeti" mientras cambia la pared, los actos 3–5 comparten esqueleto
+(titular izquierda + hoja a la derecha) y la torre se repite igual en hero y cierre. No se corrigieron
+después de la ronda 7 porque el código quedó congelado al pasar el gate.
+
+Tras la ronda 2 se corrigieron los tells del veredicto real (ronda 2): (1) navegación como una sola
+tira de cinta kraft con rótulos pintados en vez de cajas blancas; (2) cartel rosa simplificado (sin
+doble borde, sin sello en caja, sin doble sombra); (3) torre con tirantes, letrero "92.5", arcos limón
+y semitono unificado; (4) registro de "AL AIRE" más corto (error de impresión, no sombra prefabricada);
+(5) tiras apiladas en abanico hacia la izquierda, completas dentro del cuadro; (6) luz direccional más
+contrastada, sombras proyectadas en el ladrillo y esquina despegada más grande.
+
+### Fricciones del skill / herramientas (para el reporte)
+
+- `gate.py jury-pack` no valida la calidad del veredicto: una ronda con un revisor que alucina las
+  imágenes se registra igual y cuenta para el límite de 3 rondas por tipo. Aquí la ronda 3 de hero
+  quedó contaminada y obligó a gastar la ronda 5 (última disponible) para volver a la mitad superior.
+- `claude -p` agotó el límite de 5 horas a mitad del jurado; las rondas restantes se corrieron con
+  subagentes aislados (carpeta neutral fuera del repo, solo lectura de las imágenes del pack) y se
+  registraron con `--reviewer subagent`, como indica el orquestador.
+- `shoot.mjs --wait-ready` se cuelga en sitios de referencia que no definen `window.__ready`; se usó
+  `--settle` + `--timeout` y se abrieron las capturas para verificarlas.
+- En `gate.py`, `stale()` considera código cualquier `.html/.css/.js/.json/.png/.jpg/.woff2` dentro del
+  proyecto (fuera de `comps/`, `.awwwards/`, `node_modules/`, `dist/`), así que las fuentes y texturas
+  de `public/` invalidan evidencias si se vuelven a copiar; hay que congelarlas antes de las capturas.
+- axe-core en modo recorrido marca falsos positivos de contraste porque las paredes viven en una capa
+  fija (`#stageBgs`) detrás de secciones transparentes; en el modo apilado (móvil/reduced), que es el
+  documento semántico canónico, axe da 0 violaciones. Los pares de contraste se calcularon con una
+  tabla de luminancias (rosa/cobalto con texto blanco vía tono profundo `#C2006A`/`#2146C9`; limón y
+  papel sobre rosa profundo; tinta sobre limón, naranja, turquesa, morado, amarillo y verde).

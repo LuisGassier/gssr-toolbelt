@@ -1,0 +1,42 @@
+{
+  "ranking": ["A", "B", "C", "D"],
+  "tells": {
+    "A": [
+      "The 'What is your coffee profile?' quiz in rows 4-5 sits on a flat beige field with scattered floating pouch PNGs and a pill button, reading as a generic e-commerce quiz block.",
+      "The same rounded 'See more' pill and small circular arrow chip recur across D de Delta, Culture of Coffee, Coffee Science Centre, Barista Academy and The Coffee Journal, flattening distinct chapters into one component template.",
+      "Pouch cutouts in the beige scatter cast soft drop shadows that do not match the flat background, making them look pasted in as packshots.",
+      "The 'With a history...' row uses a uniform strip of five portrait/stock photos with mismatched colour grading, like filler imagery.",
+      "The small line icons and map/contour marks in The Journey of Coffee section are generic icon-set assets placed over a photographic hero.",
+      "Several chapters repeat the same centered stacked-heading plus small pill CTA pattern ('THE JOURNEY OF COFFEE', 'POSITIVE IMPACT FROM THE ORIGIN TO THE CUP', 'THE FIRST PORTUGUESE COFFEE'), so the lower strip changes subject but not layout."
+    ],
+    "B": [
+      "Every dish is the same recluttered clip-art card illustration (bean plate, taco plate, pink bottle) reused across the menu grid, Las mesas, mariscos and postres panels rather than plated food imagery.",
+      "In the long 'Las mesas' run, the same pair of bottles and taco plate collage is repeated in panel after panel while only the background colour changes, making it look like one collage template with swapped swatches.",
+      "The 'La tabla de cantos' price list uses plain ruled table rows on a cream box, which looks like an unstyled HTML table dropped into an illustrated site.",
+      "Large yellow display headings are cropped at panel edges and behind the sticky header ('con los tacos y antojitos'), reading as fixed-height text overflow rather than planned type.",
+      "The 'Cante su antojo' logo and header pills have rough bitmap edges and white halos, like low-resolution raster clip-art.",
+      "The 'Armar el mandado' and 'Apunte su pedido' form fields are plain white rectangles with default-looking borders and a flat yellow button, unlike the bespoke cards around them.",
+      "The 'Las seis botellas' product cards use identical upright bottle cutouts on plain white rectangles with tiny badge text, a generic product-grid template."
+    ],
+    "C": [
+      "The globe-with-flower-face mascot and small coffee-cup sticker are flat vector shapes repeated at several sizes, giving a template-illustration feel rather than a bespoke focal image.",
+      "The coffee bag in the cream section is the same static packshot marching diagonally through roughly a dozen consecutive frames with an identically scattered bean spill each time.",
+      "The 'Collaboration avec des artistes' section is just a flat green rectangle with a centered T-shirt mockup, like a print-on-demand placeholder.",
+      "The 'GREENWASHING?' block is a teal highlight slab over the same condensed headline style, adding an off-the-shelf 'edgy' section without a new composition.",
+      "The footer 'CONTACT / Inscrivez-vous a notre infolettre / ECRIVEZ-NOUS' uses generic pill inputs with a round 'OK' button and social row, a stock newsletter footer.",
+      "The 'NOS CAFES' area repeats identical text-plus-arrow boxes (Climato-pist-OH?, Pour une duree limitee, Livraison carbonneutre, Format 300 g), so the lower page is a grid of the same tile.",
+      "The giant BINOCLE wordmark is cropped identically under the sticky header across many frames, leaving the top half of the strip as the same view repeated."
+    ],
+    "D": [
+      "All 24 frames are essentially the same hero composition: four tilted jars above one burgundy hill with rotating orange words, so the strip shows almost no scroll progression.",
+      "The jars are repeated cutouts with the same silver-lid render and tilt, with a hard dark shadow under the central jar that makes it read as a packshot pasted onto a flat blob.",
+      "The orange word ring repeats the same bold all-caps words (PRESERVE, GROW, PROCESS) at the same scale in every frame, unrelated to which jar is featured.",
+      "The orange 'shop all' pill and tiny top navigation never change through the entire strip, the default shell of a product-shop template.",
+      "The jar labels use unrelated colour and type treatments (purple, green, blue, red, cream) that sit awkwardly against the uniform cream and burgundy palette, like separately sourced mockups.",
+      "No supporting copy, typographic hierarchy beyond the small logo, or secondary section ever appears, so the whole page is one looping product carousel."
+    ]
+  },
+  "context_seen": [
+    "No author, studio, credit, or provenance context was visible in the pack; the images contain only in-image site content: A is a Portuguese coffee-brand narrative, B is a Spanish-language taqueria menu and ordering page, C is a French coffee-roaster landing page (Binocle), and D is a jarred-food product hero loop."
+  ]
+}

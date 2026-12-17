@@ -19,6 +19,12 @@ result**, not on code or intentions.
       spotlight/magnetic/marquee/bento component collage; no grid+grain without world reason.
 - [ ] **Three-tell rule clear:** if three or more AI-era tells appear together, the world is
       a costume → return to world-building, do not recolor.
+- [ ] **Idea survives without the skin (style-neutral):** skeuomorphism, glass, dark HUD,
+      editorial and every style are welcome when the idiom drives structure, affordances and
+      states. No standard layout staged inside a notebook/device/frame with only decoration;
+      no recognizable AI kit used as identity without a structural rule. **Working-screen
+      test:** no prop or frame forces microtext, hidden controls or an unworkable 390px form;
+      secondary views and states still exist.
 - [ ] Logo-removal test passes: without the logo the page could only belong to this brand.
 - [ ] No primitives-kit 3D; if WebGL is used, it is asset-first or shader-first and passes
       the poster + "Three.js demo?" tests.
@@ -39,6 +45,9 @@ build a new world/comp; changing accent colors or adding effects will not pass G
       run of frames that is the same page moving up.
 - [ ] No template skeleton: centered hero + gradient + feature cards + logo cloud is gone or
       transformed beyond recognition; sections vary in composition/rhythm.
+- [ ] For operational apps (dashboards, portals, tools): **the operation is the composition**
+      — controls, map/levels/lists are placed for real work at real sizes, not staged as a
+      concept image; body text ≥ 15–16px, no microtext squeezed to fit a prop.
 - [ ] No generic claims, fake proof, lorem ipsum, or "placeholder" presented as final.
 - [ ] The content (headlines, labels, imagery) could only belong to this project.
 

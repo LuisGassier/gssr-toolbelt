@@ -79,37 +79,51 @@ export function rng(seed) {
 }
 
 // ---------------------------------------------------------------- botellas
-// viewBox local: 0 0 140 430. Devuelve <g>.
+// viewBox local: 0 0 140 430. Devuelve <g>. Estilo de imprenta: color plano,
+// banda de sombra, brillos en barra y contorno grueso (nada de vidrio "foto").
+export const GLASS = {
+  compa: ['#1a4031', '#0c2018', '#4f8a6a', '#f8eed8'],
+  guera: ['#a6c866', '#6c8e3c', '#eef7c4', '#4a6a24'],
+  rocio: ['#f29db4', '#c05a7c', '#ffe0e7', '#8a2c46'],
+  consentida: ['#556e20', '#30430f', '#a3bb52', '#26360c'],
+  prieto: ['#1e1526', '#0b0810', '#6a4a66', '#f8eed8'],
+  espumosa: ['#15392c', '#081812', '#4b7d66', '#f8eed8']
+};
 export function bottleG(id, o = {}) {
   const w = WINES[id];
   const { x = 0, y = 0, scale = 1, rot = 0, label = true, tag = '' } = o;
-  const g = { compa: 'g-tinto', guera: 'g-blanco', rocio: 'g-rosado', consentida: 'g-verde', prieto: 'g-prieto', espumosa: 'g-espumoso' }[id];
+  const [base, dark, light, hi] = GLASS[id];
   const spark = id === 'espumosa';
   const shape = spark
     ? 'M36 430 L36 250 Q36 214 52 196 Q58 160 56 126 L56 96 L50 92 L50 70 L90 70 L90 92 L84 96 L84 126 Q82 160 88 196 Q104 214 104 250 L104 430 Z'
     : 'M30 430 L30 236 Q30 186 56 162 L58 108 L56 104 L56 64 L84 64 L84 104 L82 108 L84 162 Q110 186 110 236 L110 430 Z';
-  const glow = spark
-    ? 'M46 268 Q46 232 60 210 L62 160 L62 120'
-    : 'M41 258 Q41 210 63 186 L66 128';
-  const capTop = spark ? 60 : 56, capBot = spark ? 104 : 104;
+  const capTop = 56, capBot = 102;
   let labelSvg = '';
   if (label) {
     const y0 = spark ? 262 : 232, h = spark ? 118 : 128;
     labelSvg = `<g transform="rotate(-1.5 70 ${y0 + h / 2})">
-      <path d="M${spark ? 40 : 34} ${y0 + 3} Q70 ${y0 - 3} ${spark ? 100 : 106} ${y0 + 2} L${spark ? 100 : 106} ${y0 + h - 2} Q70 ${y0 + h + 4} ${spark ? 40 : 34} ${y0 + h - 3} Z" fill="${w.label}" stroke="${P.ink}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M${spark ? 40 : 34} ${y0 + 3} Q70 ${y0 - 3} ${spark ? 100 : 106} ${y0 + 2} L${spark ? 100 : 106} ${y0 + h - 2} Q70 ${y0 + h + 4} ${spark ? 40 : 34} ${y0 + h - 3} Z" fill="${w.label}" stroke="${P.ink}" stroke-width="3.4" stroke-linejoin="round"/>
       <path d="M${spark ? 40 : 34} ${y0 + h - 26} L${spark ? 100 : 106} ${y0 + h - 26} L${spark ? 100 : 106} ${y0 + h - 2} Q70 ${y0 + h + 4} ${spark ? 40 : 34} ${y0 + h - 3} Z" fill="${w.strip}"/>
       ${labelArt(id, w, y0, h)}
     </g>`;
   }
   const tagSvg = tag ? `<g transform="translate(96 150)"><line x1="0" y1="0" x2="16" y2="-16" stroke="${P.ink}" stroke-width="2"/><g transform="rotate(8 16 -16)"><rect x="2" y="-42" width="48" height="30" rx="3" fill="${P.cream}" stroke="${P.ink}" stroke-width="2.4"/><path d="M10 -32 h32 M10 -24 h22" stroke="${P.ink}" stroke-width="2.2"/></g></g>` : '';
   return `<g class="bottle bottle-${id}" transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">
-    <ellipse cx="70" cy="428" rx="46" ry="9" fill="#120a06" opacity=".35"/>
-    <path d="${shape}" fill="url(#${g})" stroke="${P.ink}" stroke-width="4.5" stroke-linejoin="round"/>
-    <path d="${glow}" fill="none" stroke="${P.cream}" stroke-width="6" stroke-linecap="round" opacity=".42"/>
-    <path d="${spark ? 'M92 262 Q92 232 82 210' : 'M100 262 Q100 216 78 186'}" fill="none" stroke="${P.cream}" stroke-width="2.5" stroke-linecap="round" opacity=".28"/>
-    <path d="${spark ? 'M57 94 h26 M56 130 h28' : 'M57 106 h26 M58 110 h24'}" stroke="${P.ink}" stroke-width="2.2" opacity=".55"/>
-    <path d="M${spark ? 50 : 55} ${capTop} L${spark ? 90 : 85} ${capTop} L${spark ? 88 : 83} ${capBot} Q70 ${capBot + 5} ${spark ? 52 : 57} ${capBot} Z" fill="${w.cap}" stroke="${P.ink}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M${spark ? 58 : 61} ${capTop + 8} L${spark ? 62 : 65} ${capBot - 8}" stroke="${P.cream}" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+    <ellipse cx="70" cy="428" rx="48" ry="8" fill="#120a06" opacity=".32"/>
+    <path d="${shape}" fill="${base}" stroke="${P.ink}" stroke-width="5.5" stroke-linejoin="round"/>
+    ${spark
+      ? `<path d="M88 426 L88 254 Q86 224 78 206 L94 214 Q100 236 100 260 L100 426 Z" fill="${dark}" opacity=".7"/>
+         <rect x="43" y="262" width="10" height="132" rx="5" fill="${light}" opacity=".85"/>
+         <rect x="57" y="110" width="5" height="38" rx="2.5" fill="${light}" opacity=".8"/>
+         <path d="M42 250 Q44 228 56 208" fill="none" stroke="${light}" stroke-width="6" stroke-linecap="round" opacity=".85"/>`
+      : `<path d="M90 426 L90 240 Q90 214 100 198 L104 206 Q98 224 98 252 L98 426 Z" fill="${dark}" opacity=".75"/>
+         <rect x="39" y="250" width="10" height="150" rx="5" fill="${light}" opacity=".85"/>
+         <rect x="53" y="276" width="4.5" height="92" rx="2.2" fill="${hi}" opacity=".45"/>
+         <rect x="64" y="114" width="5" height="36" rx="2.5" fill="${light}" opacity=".8"/>
+         <path d="M39 246 Q42 204 62 184" fill="none" stroke="${light}" stroke-width="6.5" stroke-linecap="round" opacity=".85"/>`}
+    <path d="M${spark ? 54 : 58} 104 Q70 110 ${spark ? 86 : 82} 104" fill="none" stroke="${P.ink}" stroke-width="3" opacity=".6"/>
+    <path d="M${spark ? 50 : 55} ${capTop} L${spark ? 90 : 85} ${capTop} L${spark ? 88 : 83} ${capBot} Q70 ${capBot + 5} ${spark ? 52 : 57} ${capBot} Z" fill="${w.cap}" stroke="${P.ink}" stroke-width="4.4" stroke-linejoin="round"/>
+    <rect x="${spark ? 58 : 62}" y="${capTop + 8}" width="5" height="${capBot - capTop - 16}" rx="2.5" fill="${hi}" opacity=".5"/>
     ${spark ? `<path d="M50 76 h40 M50 84 h40" stroke="${P.ink}" stroke-width="2" opacity=".5"/><circle cx="70" cy="146" r="10" fill="${w.cap}" stroke="${P.ink}" stroke-width="3"/><path d="M62 146 q8 -8 16 0" fill="none" stroke="${P.ink}" stroke-width="2.4"/>` : ''}
     ${labelSvg}${tagSvg}
   </g>`;
@@ -458,7 +472,7 @@ export function cardBackG(o = {}) {
     <rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="8" fill="none" stroke="${P.cream}" stroke-width="4"/>
     <rect x="20" y="20" width="${w - 40}" height="${h - 40}" rx="4" fill="#e23a1e"/>
     ${Array.from({ length: 5 }, (_, i) => Array.from({ length: 6 }, (_, j) => `<circle cx="${38 + i * ((w - 76) / 4)}" cy="${40 + j * ((h - 80) / 5)}" r="5" fill="${(i + j) % 2 ? '#ffc21a' : '#f8eed8'}"/>`).join('')).join('')}
-    <rect x="${w / 2 - 74}" y="${h / 2 - 34}" width="148" height="68" rx="10" fill="#f8eed8" stroke="${P.ink}" stroke-width="5" transform="rotate(-5 ${w / 2} ${h / 2})"/>
-    <text x="${w / 2}" y="${h / 2 + 9}" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="25" fill="#e23a1e" transform="rotate(-5 ${w / 2} ${h / 2})">EL MANDADO</text>
+    <rect x="${w / 2 - 84}" y="${h / 2 - 30}" width="168" height="60" rx="10" fill="#f8eed8" stroke="${P.ink}" stroke-width="5" transform="rotate(-5 ${w / 2} ${h / 2})"/>
+    <text x="${w / 2}" y="${h / 2 + 7}" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="19" fill="#e23a1e" transform="rotate(-5 ${w / 2} ${h / 2})">EL MANDADO</text>
   </g>`;
 }

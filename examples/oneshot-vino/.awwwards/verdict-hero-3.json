@@ -1,0 +1,40 @@
+{
+  "ranking": ["A", "B", "C", "D"],
+  "tells": {
+    "A": [
+      "The left rail is nearly the same black as the canvas, so the logo, vertical MENU label and tiny hamburger lines at the bottom read as faint floating marks rather than a deliberate navigation structure.",
+      "The 'OUR VISION' eyebrow floats above the title in tiny tracked sans without locking to the serif line or the image column, reading like a default template label.",
+      "The monochrome ridge exits the bottom edge as a hard-cut strip and its upper tip fades into flattened shadow against flat black, making it look like a cut-out texture asset instead of a lit, physical object.",
+      "The overlapping strokes of the small top-left logo collapse into an indistinct scribble at this size.",
+      "The whole concept is the well-worn dark agency trope of grainy monochrome topography plus oversized Didone display type; there is no brand name, service, product or call to action beyond MENU.",
+      "The thin strokes of 'Compose' pass over the brightest folded part of the ridge, where the busy light texture competes with letter edges and weakens legibility."
+    ],
+    "B": [
+      "Three stacked dark-glass cards on the right sit over busy burlap and machinery; their labels ('The Azores coffee', 'The History of delta') are grey-on-dark-brown and the third card nearly dissolves into the background, so the panel reads as murky clutter.",
+      "The 'Products ->' pill straddles the top edge of the first card instead of aligning to the card grid, and the bottle inside that card is drowned by the dark brown tint.",
+      "The bottom carousel uses postage-stamp thumbnails with tiny 01/02/03 counters and two-line captions at near-illegible size, while the very bottom edge slices through a row of bright multicolored rounded tiles from the next section.",
+      "The header mixes three unrelated treatments: a black pill with a tiny squiggle at far left, a long translucent bar with the red triangle logo breaking out of its center, and a separate globe/EN capsule at right.",
+      "The beige 'About Delta' pill and the neighbouring circular arrow button differ in color and weight, reading as two competing affordances instead of one CTA.",
+      "The warm sepia grade pushes the whole factory photo toward a single brown tone, flattening the distinction between the foreground sacks, orange machinery and background walls."
+    ],
+    "C": [
+      "All ten cards are the same size in a rigid five-by-two grid with the same heavy black shadow, same numbered circle top-left, same price coin, same 'Va con...' pill and same cream field; the food illustrations (especially La Birria and El Pozole) float centered like clipart, making the grid read as an auto-filled catalog.",
+      "The card headers cycle arbitrary bright colors (orange, royal blue, hot pink, black, teal, maroon) with no apparent system, producing a rainbow checkerboard that competes with the red wall.",
+      "The four wine-bottle cards reuse essentially the same upright bottle silhouette and placement, varying only the label palette, which exposes a variation-template approach.",
+      "Typography splits into at least five competing voices: heavy slab 'Cante su antojo', rounded black nav and 'El Mandado' badge, outlined condensed all-caps card titles, typewriter disclaimer bottom-right and chunky black-on-yellow CTA; the blue 'su' in the headline reads as an arbitrary color swap.",
+      "The top bar is a flat dark-brown slab with a sticker logo jammed to the far left and two separate yellow buttons ('Datos de muestra' and 'Tu mandado') pulling attention away from the actual navigation.",
+      "The bottom-right typewriter disclaimer is set at roughly 8px and vanishes into the speckled red background, while the body paragraph beside the CTA is loosely ragged and crowded against the bottom edge.",
+      "The standalone illustrated bottle near the upper-right edge is sliced by the viewport and sits awkwardly beside card 05 like a stray decorative asset."
+    ],
+    "D": [
+      "The three jars wear three unrelated brand systems: orange botanical 'Marmellata di Arance', purple geometric 'Sinfonia Barocca' and cream/red 'Pesto Rosso', each rendering the wordmark differently, with unreadable garbled microtext wrapping the center purple label and chunky dry pieces inside that look like granola rather than caponata.",
+      "Left and right jars are tilted at arbitrary angles around a level center jar with no cast or contact shadows, so they read as pasted PNG mockups floating over the background rather than objects photographed in one space.",
+      "The giant orange serif phrase is cropped by both side edges and buried behind the maroon shape and center jar, leaving disconnected fragments ('ERVE · W' at left, 'ON' at right) that cannot be read without guessing.",
+      "The maroon backdrop is a flat vector blob with angular kinks and a hard edge, and orange letters on it have weak contrast; it looks like a default brush shape rather than a considered brand device.",
+      "The tiny centered logo lockup is over-ornamented, its line-art farm vignette turning into a smudge at that size while 'Farm' in thin orange script loses weight against the cream; it competes with the icon-free IT/EN capsules at left and MENU capsule at right.",
+      "A fourth jar is cut in half by the left viewport edge with a generic green label, making the framing look accidental.",
+      "'SCROLL TO DISCOVER' is set tiny in pale cream on the busy maroon area near the bottom, with insufficient contrast and no clear relationship to the giant letter fragments around it."
+    ]
+  },
+  "context_seen": []
+}

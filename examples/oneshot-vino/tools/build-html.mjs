@@ -32,15 +32,17 @@ function heroCards() {
       return `<a class="card card--food" href="#canto" data-canto="${f.id}" style="--tone:${c.tone};--r:${rot}deg;--i:${i}" aria-label="${c.cap}: ${f.name}. Va con ${w.name}. Tocar para cantar esta carta.">
         <span class="card__band"></span><span class="card__num">${cardNum(c.n)}</span>
         <span class="card__pic">${pic}</span>
-        <span class="card__cap">${c.cap}</span><span class="card__tint"></span>
+        <span class="card__cap">${c.cap}</span>
+        <span class="card__va">Va con ${w.name}</span><span class="card__tint"></span>
       </a>`;
     }
     const w = WINES[c.id];
-    const pic = `<svg viewBox="-10 -6 160 330" width="138" height="174" role="img" aria-label="Botella ${w.name}, ${w.tipo}">${bottleG(c.id, { x: 10, y: 6, scale: 0.74 })}</svg>`;
-    return `<a class="card card--bottle" href="#canto" data-canto="${WINE_PAIR[c.id]}" style="--tone:${c.tone};--r:${rot}deg;--i:${i}" aria-label="${c.cap}, ${w.tipo}, ${money(w.price)}. Va con ${FOODS[WINE_PAIR[c.id]].name}. Tocar para cantar.">
+    const pic = `<svg viewBox="-10 -6 160 330" width="144" height="180" role="img" aria-label="Botella ${w.name}, ${w.tipo}">${bottleG(c.id, { x: 10, y: 6, scale: 0.74 })}</svg>`;
+    return `<a class="card card--bottle" href="#canto" data-canto="${WINE_PAIR[c.id]}" style="--tone:${w.label};--r:${rot}deg;--i:${i}" aria-label="${c.cap}, ${w.tipo}, ${money(w.price)}. Va con ${FOODS[WINE_PAIR[c.id]].name}. Tocar para cantar.">
       <span class="card__band"></span><span class="card__num">${cardNum(c.n)}</span>
       <span class="card__pic">${pic}<i class="card__price">${money(w.price)}</i></span>
-      <span class="card__cap card__cap--sm">${c.cap}</span><span class="card__tint"></span>
+      <span class="card__cap card__cap--sm">${c.cap}</span>
+      <span class="card__tipo">${w.tipo}</span><span class="card__tint"></span>
     </a>`;
   }).join('\n');
 }
@@ -60,10 +62,10 @@ function tablaCantos() {
   const rows = Object.values(FOODS).map((f) => {
     const w = WINES[f.wine];
     return `<tr data-row="${f.id}">
-      <th scope="row"><span class="tc-carta"><svg viewBox="0 0 340 270" width="66" height="52" aria-hidden="true">${strip(foodSVG(f.id, { w: 340, h: 270 }))}</svg><span><b>${f.carta}</b><small>${f.name}</small></span></span></th>
+      <th scope="row"><span class="tc-carta"><svg viewBox="0 0 340 270" width="74" height="58" aria-hidden="true">${strip(foodSVG(f.id, { w: 340, h: 270 }))}</svg><span><b>${f.carta}</b><small>${f.name}</small></span></span></th>
       <td data-label="Le va"><b>${w.name}</b><small>${w.tipo} · ${money(w.price)}</small></td>
       <td data-label="Por qué">${f.why}</td>
-      <td class="tc-num" data-label="Rinde">1 botella<br>por cada ${f.capTxt}</td>
+      <td class="tc-num" data-label="Rinde"><b>1 botella</b><span>por cada ${f.capTxt}</span></td>
     </tr>`;
   }).join('\n');
   return `<table class="tabla-cantos">
@@ -75,7 +77,7 @@ function tablaCantos() {
 
 // ---------- acto 2: cuatro mesas
 const MESAS = [
-  { id: 1, tone: '#f7a1b8', ink: '#1c1410', cloth: '#b81764', titleId: 'mesa-t1', title: 'Con los tacos<br>y antojitos', cls: 'mesa--rosa',
+  { id: 1, tone: '#f7a1b8', ink: '#1c1410', cloth: '#a8125c', titleId: 'mesa-t1', title: 'Con los tacos<br>y antojitos', cls: 'mesa--rosa',
     lede: 'Lo que sale del comal y de la freidora se lleva con vinos jóvenes que no se ponen serios. Aquí no hay carta de tres páginas: hay dos cartas, y las dos pegan.',
     pairs: [
       { food: 'tacos', btn: 'Agregar tacos + El Compa Tinto · $95' },
@@ -148,8 +150,7 @@ function mesasTrack() {
           <div class="mesa__pairs">${pairsHtml}</div>
         </div>
         <div class="mesa__scene" aria-hidden="true">${mesaScene(m)}
-          <span class="stamp stamp--mesa">${m.id === 4 ? 'VA BIEN' : '¡LOTERÍA!'}</span>
-          <div class="mesa__limes"><svg viewBox="0 0 200 100" width="200" height="100" aria-hidden="true">${limesG({ x: 30, y: 50, scale: 0.8 })}</svg></div>
+          <div class="mesa__limes"><svg viewBox="0 0 200 100" width="190" height="95" aria-hidden="true">${limesG({ x: 30, y: 50, scale: 0.8 })}</svg></div>
         </div>
       </div>
     </article>`;
@@ -179,9 +180,7 @@ function bottleCards() {
 }
 
 function heroOverlays() {
-  return `<div class="hero__bottle hero__bottle--espumosa" aria-hidden="true"><svg viewBox="-6 -4 152 440" width="96" height="292">${bottleG('espumosa')}</svg></div>
-  <div class="hero__bottle hero__bottle--rocio" aria-hidden="true"><svg viewBox="-6 -4 152 440" width="132" height="404">${bottleG('rocio')}</svg></div>
-  <div class="hero__limes" aria-hidden="true"><svg viewBox="0 0 200 100" width="216" height="108">${limesG({ x: 36, y: 52, scale: 0.86 })}</svg></div>`;
+  return `<div class="hero__bottle hero__bottle--espumosa" aria-hidden="true"><svg viewBox="-6 -4 152 440" width="88" height="268">${bottleG('espumosa')}</svg></div>`;
 }
 
 const data = {

@@ -1,0 +1,39 @@
+{
+  "ranking": ["A", "C", "D", "B"],
+  "tells": {
+    "A": [
+      "Dense but disciplined Spanish-language layout: cream poster on a brick wall with a magenta block, navy headline and lime accents; reads as a real campaign for community-radio software.",
+      "Paper is given slight perspective and a fold/corner peel, and the brick backdrop carries contact shadows, so the mockup has believable depth.",
+      "The ticker ticket bottom-right duplicates the magenta poster's 'Voces del Río' sponsor copy in tiny type; at first-viewport size those micro-lines become decorative noise rather than readable content.",
+      "Top nav is three mismatched containers (cream logo card, cream pill, yellow DEMO chip, magenta CTA) with cramped tracking; the yellow chip's two-line label feels squeezed.",
+      "The custom radio-tower illustration with halftone dot patches is charming but the coloured concentric arcs are rigidly symmetrical, giving it a slightly clip-art vector feel."
+    ],
+    "B": [
+      "Pale-pink monochrome with an embossed pink smiley/'SB' badge: the focal object is low-contrast, relies on soft bevel shading and reads as a generic 3D icon rather than a crafted hero image.",
+      "'SERIOUS.BUSINESS' in a black serif is stretched edge-to-edge with almost no side margin; the thin mixed case/italic subline 'Premium Branding Agency for B2B Tech Scaleups' is docked under the centre of the wordmark and collides visually with the two dot in 'SERIOUS.'",
+      "Header controls are three identical white pill chips ('Let's work', 'Menu', arrow) sitting at inconsistent gaps; the right-hand arrow pill has no label or visible purpose.",
+      "The random light-blue cloud/real-estate thumbnail in the bottom-left corner introduces an unrelated imagery style with no caption or frame logic, typical of a template placeholder.",
+      "Empty pink field around the badge is huge and unmodulated; no grid, texture or secondary typographic layer binds the top wordmark to the centre object."
+    ],
+    "C": [
+      "Neon lime field over a dark-green wave with crumpled-paper texture, a glossy yellow tape roll, 'SWEET TAPE' badge and 'PULL ME' tab: clear 'stick by you' pun and strong award-bait colour.",
+      "Headline lockup is awkward: 'WE'RE' and 'HERE TO' sit on the same line flanking the sticker, while the badge overlaps the top of the 'STICK' letterforms, making 'SWEET TAPE' fight the giant type.",
+      "The tape roll is the only rendered object and its stack of discs is a simple extruded cylinder; the small ring label copy ('MADE IN MALAYSIA…') wraps into uneven micro-text and the bottom of the roll is clipped by the viewport edge.",
+      "Bottom-right toggle is a tiny generic white pill, and the top 'PULL ME' perforated tab floats in the corner without visually connecting to the composition.",
+      "Giant type is a single weight/size dark green with no optical kerning adjustments across the steep baseline; 'STICK' and 'BY YOU' feel scaled rather than typeset."
+    ],
+    "D": [
+      "Diagonal triptych of maroon, a pale-cyan diagonal strip, and orange-tinted TV-test-card lines under a giant condensed 'READY FOR MONUMENTAL TV?': bold editorial concept but busy.",
+      "The diagonal image inside the cyan strip is a blurry, washed-out, near-abstract frame; it is impossible to tell what the subject is, so the focal image lacks material, light and finish.",
+      "Headline words change colour (orange, off-white, black) exactly where they cross the diagonal shapes, and 'READY'/'MONUMENTAL' are partially clipped by the left rail; the forced blending hurts legibility more than it adds idea.",
+      "Orange body serif on dark maroon ('Monument is where great stories meet…') is low-contrast and small, with a second tiny sans paragraph below competing for the same corner.",
+      "Peripheral elements are cluttered template furniture: vertical 'SCROLL FOR MORE', 'MONUMENT' logo on a red rail, '12:04 PM MT' rotated with an unreadable tiny label, and a rotation-clipped 'Crafting TV that moves you' along the right edge."
+    ]
+  },
+  "context_seen": [
+    "A: Spanish-language product page for 'Cuadro Chico', software for community/indigenous radio stations in Mexico; headline 'Tu radio, AL AIRE y en orden'; nav items El dolor, El reloj, Patrocinios, Guiones, Bitácora, Planes; CTA 'Pedir prueba'; sample sponsor poster for 'Abarrotes La Esquina' and schedule ticket for 'Voces del Río'.",
+    "B: English agency site for 'SERIOUS.BUSINESS — Premium Branding Agency for B2B Tech Scaleups'; header CTAs 'Let's work', 'Menu'; centre embossed pink smiley with 'SB' monogram; small bottom-left thumbnail showing clouds and partial text '…holistic approach to …real estate'.",
+    "C: English packaging-tape brand site 'SWEET TAPE'; top-left line 'STICK WITH YOU THROUGH THREE GENERATIONS'; headline 'WE'RE HERE TO STICK BY YOU'; product render labelled 'OPP TAPE', 'MADE IN MALAYSIA', 'Perfect for sealing, packing & sticking with style'; top-right 'PULL ME' tab; sound toggle bottom-right.",
+    "D: English TV/streaming brand 'MONUMENT'; headline 'READY FOR MONUMENTAL TV?'; body copy 'Monument is where great stories meet great storytelling. From first spark to final cut, we craft unforgettable television.'; labels 'SCROLL FOR MORE', 'Crafting TV that moves you', clock '12:04 PM MT'."
+  ]
+}

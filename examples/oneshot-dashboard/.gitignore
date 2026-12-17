@@ -1,9 +1,0 @@
-node_modules/
-dist/
-# capturas de sitios de referencia y packs del jurado: solo locales
-.awwwards/jury/
-.awwwards/captures/ref-*
-.awwwards/captures/strip-ref-*
-# fuentes grandes CC0 usadas solo por las comps
-comps/assets-src/
-server.log

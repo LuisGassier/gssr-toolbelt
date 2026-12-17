@@ -6,6 +6,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const mxn = (n) => "$" + Math.round(n).toLocaleString("es-MX");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CHIP = { rosa: ["#C2006A", "#ffffff"], cobalto: ["#2146C9", "#ffffff"] };
+const chipBg = (c) => (CHIP[c] ? CHIP[c][0] : COLORS[c]);
+const chipFg = (c) => (CHIP[c] ? CHIP[c][1] : "#12182E");
 
 /* ------------------------------------------------------------------ estado */
 const LS_SPONSORS = "cc-demo-sponsors-v1";
@@ -74,7 +77,7 @@ function initMenu() {
     if (sheet.hidden) return;
     sheet.hidden = true;
     btn.setAttribute("aria-expanded", "false");
-    if (restore && lastFocus) lastFocus.focus();
+    if (restore) (lastFocus && lastFocus !== document.body ? lastFocus : btn).focus();
   };
   btn.addEventListener("click", () => (sheet.hidden ? open() : shut()));
   close.addEventListener("click", () => shut());
@@ -104,12 +107,6 @@ function arcPath(r, a0, a1) {
 function showsForDay(day) {
   return SHOWS.filter((s) => s.days.includes(day)).sort((a, b) => a.start - b.start);
 }
-function mentionTimes(sp) {
-  // horas de mención dentro de un bloque (de muestra): reparte al centro del bloque si es personalizado
-  const show = SHOWS[sp.show ?? 0];
-  return SHOWS.find((s) => s.i === (sp.show ?? 0));
-}
-
 function renderArcs(day, sel, animate) {
   const g = $("#wheelArcs");
   if (!g) return;
@@ -151,7 +148,7 @@ function renderWheel(animate = true) {
   const list = showsForDay(day);
   const listEl = $("#dayList");
   listEl.innerHTML = list.map((s) =>
-    `<button type="button" class="blk" data-show="${s.i}" aria-pressed="${s.i === sel}" aria-label="${s.hr} ${esc(s.title)}, locuta ${esc(s.loc)}" style="--c:${COLORS[s.color]}">
+    `<button type="button" class="blk" data-show="${s.i}" aria-pressed="${s.i === sel}" style="--c:${chipBg(s.color)};--t:${chipFg(s.color)}">
       <span class="bhr">${s.hr}</span><span class="bt"><b>${esc(s.title)}</b><small>${esc(s.loc)}</small></span></button>`).join("");
   const show = SHOWS[sel] || list[0];
   const ficha = $("#ficha");
@@ -321,8 +318,9 @@ function initBoleta() {
   const labelSubmit = submit.textContent;
   let lastPayload = null;
 
+  const ERR_IDS = { radio: "eRadio", nombre: "eName", contacto: "eContact" };
   const setErr = (id, msg) => {
-    const input = fields[id], err = $("#e" + id[0].toUpperCase() + id.slice(1));
+    const input = fields[id], err = $("#" + ERR_IDS[id]);
     if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
     if (err) err.textContent = msg || "";
   };
@@ -381,6 +379,7 @@ function initBoleta() {
   function showSuccess(d) {
     lastPayload = d;
     form.hidden = true;
+    if ($("#boletaNext")) $("#boletaNext").hidden = true;
     savedBox.hidden = true;
     success.hidden = false;
     $("#okFolio").textContent = `folio ${d.folio}`;
@@ -433,6 +432,7 @@ function initBoleta() {
     errorsBox.hidden = true;
     success.hidden = true;
     form.hidden = false;
+    if ($("#boletaNext")) $("#boletaNext").hidden = false;
     savedBox.hidden = true;
     fields.radio.focus();
   });
@@ -451,8 +451,8 @@ function initBoleta() {
         document.body.appendChild(ta); ta.select();
         const ok = document.execCommand("copy");
         ta.remove();
-        msg.textContent = ok ? "Boleta copiada al portapapeles." : "No se pudo copiar sola: selecciona el texto de la boleta y cópialo.";
-      } catch { msg.textContent = "No se pudo copiar sola: selecciona el texto de la boleta y cópialo."; }
+        msg.textContent = ok ? "Boleta copiada al portapapeles." : "No se pudo copiar sola. Tu boleta está guardada en este navegador; también puedes mandarla por WhatsApp.";
+      } catch { msg.textContent = "No se pudo copiar sola. Tu boleta está guardada en este navegador; también puedes mandarla por WhatsApp."; }
     }
   });
 

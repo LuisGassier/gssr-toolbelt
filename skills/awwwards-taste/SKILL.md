@@ -37,6 +37,9 @@ visitor.
    fails. Restraint applies to palette and material, not to the chosen ambition.
 5. **World before style.** Grow it from the audience's real world (ref 10); refuse the
    category rut and its predictable opposite. Logo-removal test must fail for other brands.
+   Any style is welcome — skeuomorphism, glass, dark HUD, editorial — when the metaphor
+   changes how the product is organised and operated. Pass the idea-survival test (ref 09):
+   if stripping the look leaves nothing, it was costume, not a direction.
 6. **Craft floor** (ref 09) before any UI edit. Passing its bans is necessary and proves
    nothing about taste: compliance is not quality.
 7. **Real content only**, written before layout. No invented proof.

@@ -1,0 +1,37 @@
+{
+  "ranking": ["B", "A", "C", "D"],
+  "tells": {
+    "A": [
+      "All ten cards use the same stamped component: colored top band, circled number at left, thick dark outline, centered illustration, outlined all-caps title, and a rounded pairing pill at the bottom; the repetition is most mechanical across cards 06–10.",
+      "The focal illustrations are flat clip-art vectors with uniform dark outlines and almost no material or lighting change: the tortillas on El Taco, the meat cubes on La Carnita, and the Pozole bowl share the same tan/orange fills and sticker-like shadows.",
+      "The decorative wine bottle at the upper right floats at a tilt with no cast shadow and is wedged into the gutter beside card 05, while the banner behind it ends in a generic torn-paper edge.",
+      "The four yellow price circles are identical sticker badges dropped onto the wine cards; on card 04 and card 09 they crowd the right ends of the long titles, making those labels feel fitted after the fact.",
+      "The red background relies on evenly sprinkled speckles plus a dark vignette, and the brown navigation bar uses a vague wood texture, both of which read as default textured fills rather than art direction.",
+      "The bottom-right sample disclaimer is set in tiny, low-contrast type under the cards, so it reads as fine print padding rather than an intentional footer."
+    ],
+    "B": [
+      "The right-hand overlay is a cluttered stack: 'The Azores coffee' is dimmed almost to illegibility, 'Delta House' beside it is bright, and 'The History of delta' below is ghosted into dark brown, so the three cards look like incompatible hover states.",
+      "The glass navigation bar, pill 'About Delta' button, detached circular arrow, and centered triangle logo breaking the bar are a recognizable premium-corporate hero kit rather than a brand-specific navigation idea.",
+      "The bottom carousel and the right product panel both compete with the sack photograph; thumbnails 02 and 03 carry tiny captions ('The first Portuguese coffee', 'There is a lot of Portugal in Delta.') that are too small to scan in the first viewport.",
+      "A row of six saturated colored blocks peeks in at the very bottom edge beneath the warm sepia hero, abruptly breaking the palette and making the frame look like a sliced portion of a longer page.",
+      "In the overlay, the heading 'The History of delta' drops the brand's capital D used everywhere else, a small copy inconsistency visible in the first viewport."
+    ],
+    "C": [
+      "All three jars are pasted cutouts floating on flat cream with no contact shadow, reflection, or shared light direction; the center Sinfonia Barocca jar ends abruptly at the bottom, and the silver lids cast no shadow onto the background.",
+      "A fourth green jar is sliced off by the far-left edge, leaving a dangling sliver that reads like accidental carousel overflow rather than a deliberate crop.",
+      "The oversized orange lettering behind the blob is reduced to fragments ('...ERVE · W' and '...ON'), clipped by the frame, the shape, and the jars, so the main typographic gesture cannot be read at first viewport.",
+      "The dark-red organic blob is a flat, hard-edged vector shape dropped behind photoreal bottles, a familiar cutout-plus-blob-plus-giant-type product-hero formula.",
+      "The page lacks a readable headline or call to action: the detailed farmer logo at top center and the tiny 8px-ish 'SCROLL TO DISCOVER' at the bottom are the only text cues, while the main labels live on the moving product photography."
+    ],
+    "D": [
+      "The headline's final word breaks against the bright texture: it visibly reads as 'Imagin & Compose', with the end of 'Imagine' lost over the rock, while the ampersand overlaps the rock and the descender of the g, making the display line a legibility accident.",
+      "The focal object is an unidentifiable monochrome crumpled rock/asteroid texture that fades into black at top and bottom; it gives dramatic surface contrast but no product, place, person, or specific metaphor to remember.",
+      "The left rail is a generic dark rounded sidebar with a three-stroke chevron mark, vertically rotated 'MENU', and two-line hamburger at the bottom; it has no compositional relationship to the diagonal rock or the serif headline.",
+      "The whole layout follows the stock dark-agency recipe: black field, tiny tracked eyebrow 'OUR VISION', giant thin high-contrast serif, grayscale 3D texture, and a narrow vertical menu rail.",
+      "The headline block and the textured subject are both centered but offset from each other without a clean baseline or grid relationship, leaving a large dead black pocket on the right while information is compressed into the rail."
+    ]
+  },
+  "context_seen": [
+    "No author-identifying context was visible; only on-canvas subject cues appeared: A presents itself as a Spanish-language sample site with fictional brand, market, prices and WhatsApp, B presents as the Delta Cafés corporate site, C as the Agruma Farm preserve shop, and D as a studio-style 'Our Vision' landing page."
+  ]
+}

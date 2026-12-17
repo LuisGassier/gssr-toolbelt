@@ -64,10 +64,33 @@ recognisable 2024–2026 patterns.
   placeholder people (John Doe / Acme Corp) as final content.**
 - **BAN — gimmick interaction:** a "console"/command palette/chat wrapper/conversational
   flow whose function is still a four-field form and whose purpose is looking technical.
+- **BAN — style as costume (any style).** Skeuomorphism, glass, dark HUD, brutalist, editorial,
+  analog, minimalism are all welcome when the chosen idiom carries the product's idea into
+  structure, behaviour and states. What is banned is a style wrapper around a layout that
+  would be unchanged without it: a standard two-column dashboard photographed as a notebook on
+  a wooden desk with no change to navigation, data or operation; glass cards over the same
+  landing skeleton; a HUD skin with fake telemetry. **The physical or stylistic metaphor must
+  determine how the thing is organised and operated** — a calculator's keys, a mixing desk's
+  channels, a ledger whose rows, folios and seals are the data model. If it is only a frame,
+  cut the frame or build a real idea.
+- **BAN — recognizable AI "kits" used as identity.** The warm-analog kit (cream paper + wood
+  + rubber stamp + ribbon + handwriting font + hand-drawn map + display serif) and its
+  siblings (dark graphite + neon HUD + mono labels; purple gradient + glass cards + bento;
+  "editorial newspaper" serif + grain + column rules) are default answers, not directions.
+  Encountering one is a signal to ask whether the product actually lives there; it is not an
+  automatic fail. Keep the style only if you can name the structural rule it creates that no
+  other brand could use.
 
 > **Three-tell rule.** If three or more of the banned tells appear together, the direction is
 > an AI-era template regardless of how polished it is. Do not soften it with a new accent
 > colour: produce a new world (see `10-world-building-and-frontier-territories.md`).
+
+> **Seen in testing (2026-12):** a water-board dashboard was staged as an open ledger on a
+> wooden desk — ribbon, rubber stamp, handwriting font, hand-drawn canal map, paper tabs. A
+> model jury ranked it 1st of 4 because the density read as "warm and detailed"; under the
+> frame it was a two-column dashboard with 13px body text. The failure was not skeuomorphism:
+> it was costume plus a jury shown only a still. A richly detailed HUD or glass mockup would
+> fool the same jury. Briefs that hand out props and gates that judge one cover reproduce it.
 
 ---
 
@@ -90,6 +113,16 @@ If the only answer is "it looks premium" or "Awwwards sites do it", remove it.
 4. **World-before-web test:** what did this cultural world look like before websites (posters,
    ledgers, instruments, catalogues, signage, maps, films)? Borrow structure, not just
    texture.
+5. **Idea-survival test (style swap):** imagine the chosen style replaced by a neutral theme.
+   What remains: a distinct interaction model, spatial logic, data model or signature
+   behaviour — or nothing? If the only thing lost is "it looks like a notebook / HUD / glass /
+   newspaper", it was a skin. A metaphor that genuinely drives affordances survives because
+   the structure is the idea (a mixing desk where channels are live tracks, a ledger whose
+   rows and seals are the data model, a calculator's keys).
+6. **Working-screen test:** would a stranger call it "an app dressed as X" instead of a tool
+   they could use? If a frame, prop or texture forces microtext, clipped controls, hidden
+   actions, or the concept collapses in its secondary views, other states or 390px, it is a
+   concept shot, not an interface. As a working screen the operation itself is the composition.
 
 ---
 

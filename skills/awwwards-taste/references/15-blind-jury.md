@@ -42,11 +42,20 @@ one state turns into the next, and how much of the strip is just a page moving u
 >
 > Judge: (1) is there one clear idea you could describe tomorrow; (2) quality of the focal
 > image: material, light, depth, finish; (3) typography: hierarchy, craft, relation to the
-> image; (4) composition; (5) would you believe a studio was paid for this.
+> image; (4) composition; (5) would you believe a studio was paid for this; (6) originality:
+> is there a real product idea here, or a category cliché / predictable costume (the
+> "handmade analog" notebook on a desk, the dark neon HUD, the purple glass bento, the
+> editorial newspaper)? Any style is valid — skeuomorphism, glass, dark HUD, editorial —
+> when the metaphor changes how the product is organised and operated rather than only
+> framing a standard layout: cover the look and ask what distinct interaction, spatial model
+> or behaviour remains. (7) for product, tool or app screens: could someone use it at a glance
+> at working size, or is it a staged concept shot?
 >
-> For every image list the concrete things that make it look cheap, templated or generated,
-> pointing at the place ("every ice block has the same orange rim"), never adjectives alone.
-> An empty list is allowed only if you found none.
+> For every image list the concrete things that make it look cheap, templated, generated or
+> a costume — style wrappers over an unchanged standard layout, arbitrary prop density,
+> microtext squeezed to fit a frame, fake data chrome, recognizable AI kits used as identity
+> — pointing at the place ("every ice block has the same orange rim"), never adjectives
+> alone. An empty list is allowed only if you found none.
 >
 > Reply with only this JSON, no other text:
 > `{"ranking": ["B","A","D","C"], "tells": {"A": ["…"], "B": ["…"]}, "context_seen": "anything you were told about these sites or their authors before opening the images, or 'none'"}`
@@ -72,6 +81,14 @@ output has text around the JSON, keep only the JSON. It may still know the accou
 email: read `context_seen`, say so in the handoff, and use a person who does not know the brand
 when the decision matters. One verdict is noisy; the gate keeps the worst one for the same code.
 
-Ranking in the top half against awarded sites is evidence the work is competitive, not that the site is
-award-level. Say exactly that. Famous references may be recognised by the reviewer, which
-biases in their favour.
+Ranking in the top half against awarded sites is evidence the work is competitive, not that
+the site is award-level. Say exactly that. Famous references may be recognised by the reviewer,
+which biases in their favour.
+
+**Model juries have a bias.** Reviewers from the same model family reward density, craft and
+surface "warmth" and can rank a richly dressed concept first — a staged notebook-on-a-desk, a
+hyper-detailed HUD, a glass composition — even when it frames a standard layout. A top-half
+verdict does not prove the work is free of slop or that the idea is original. When a build
+wins on styling, run the idea-survival test (ref 09) yourself and check real working sizes on
+operational apps. A human creative director's critique overrides a model verdict: if the
+human calls it slop or costume, rework the direction — do not argue with the verdict.

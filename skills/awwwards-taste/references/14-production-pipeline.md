@@ -18,6 +18,19 @@ which comp won, what the others were, and that they never saw them.
 
 ## Phase 0 — Producibility (before any comp)
 
+A brief states audience, job, real scene, tension, constraints and refusals; it never hands
+out props as the idea. If the brief you receive lists props (paper, stamps, handwriting, tape,
+cassettes, ledger lines), rebuild the product's mechanism, data and audience work first and
+let the material change the interface structure — a prop list is mood, not a design (ref 09,
+idea-survival test).
+
+Before any visual choice, write each direction's **mechanism sentence**: what the interface
+does differently for the user, with no material, colour, font or prop named (e.g. "flow is
+redistributed live as a gate moves and every parcel shows its state"; "a weekly clock where
+shows snap to air time and conflicts rebalance"). If the sentence only describes how it looks,
+it is style, not an idea; a skeuomorphic, glass, HUD or editorial direction passes only when
+its metaphor generates the navigation, controls, data display, motion and states.
+
 For each candidate world, write what carries every important image:
 
 | Image | Carried by | Obtained how | Achievable here? |
@@ -40,15 +53,23 @@ Declare each carrier: `gate.py asset --name … --kind … --file … --license 
 ## Phase 1 — Comps (no production code yet)
 
 Make 3 first-viewport comps (2 minimum) as 1440×900 captures, each a **different world**:
-different material, composition and light, not three palettes. Give every comp the same number of passes: a
-favourite polished five times against two drafts is not a choice. Comps may be rough in code and
-must be finished in appearance: real copy, real assets, final lighting. A wireframe cannot be
+different material, composition, light, **interface structure and focal carrier** — not three
+palettes and not one map/illustration/copy deck re-skinned three ways. Each comp gets its own
+focal asset and its own copy angle. Give every comp the same number of passes: a favourite
+polished five times against two drafts is not a choice. Comps may be rough in code and must
+be finished in appearance: real copy, real assets, final lighting. A wireframe cannot be
 judged.
 
 ```bash
 node <awwwards-3d>/scripts/shoot.mjs --dir comps --page a.html --out .awwwards/comps/a.png --wait-ready
-python3 scripts/gate.py comp --id a --file .awwwards/comps/a.png --world "Talavera sign wall"
+python3 scripts/gate.py comp --id a --file .awwwards/comps/a.png \
+  --world "Talavera sign wall" --form "full-bleed tile wall as menu" --focal "painted phrase made of tiles"
 ```
+
+`--world` names the world, `--form` what the interface structurally *is* (e.g. "live hydraulic
+cross-section", not "paper card"), and `--focal` what carries the focal image. The gate rejects
+near-duplicate world/form/focal across comps; if the three could be swapped by changing
+background and chrome, make a different world instead.
 
 Open every capture and fix what you would not defend before showing it. Expect 3–6 passes per
 comp; a first render is a draft.

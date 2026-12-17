@@ -22,6 +22,22 @@ Write two sentences:
 Both are ruts. Keep them out of the candidate list, or spend at most one candidate on the
 brief's literal metaphor. The rest must come from elsewhere in the audience's real world.
 
+Operational tools (dashboards, SaaS, portals) have the same pair: the category page is a
+sidebar + KPI cards + table (usually blue/grey, or dark with neon HUD); the predictable
+"original" answer is the opposite costume — cream paper, wood texture, stamps, ribbon,
+handwriting font, hand-drawn map, often staged as a physical object on a desk. The second is
+more dangerous because it looks warm and detailed and fools a model jury. None of these looks
+is banned: glass, HUD, skeuomorphism, editorial, brutalist and minimal can all be
+award-level. What is banned is picking a look as a substitute for an idea. The test is
+whether the metaphor changes how the product is structured and operated (a real mixing desk
+where each channel is a live track; a ledger whose rows, folios and seals are the data model
+and every action writes there) and survives all states and 390px.
+
+If a brief that reaches you lists props ("cuaderno rayado, letra a mano, sellos, casetes,
+papel de estraza"), treat it as mood, not a mandate: rebuild the world from the product's
+mechanism, data and the audience's work, and let the material earn its place by changing
+structure. Do not pass a prop list on to the next builder as if it were the idea.
+
 Also write: **mechanism** (what this product actually does, in one sentence), **audience's
 real scene** (where/when/with whom they use it), and **cultural home** (what visual and
 material traditions surround that scene — print, instruments, places, music, architecture,
@@ -84,6 +100,13 @@ available assets and tools at high craft. If a direction needs real photography 
 execute exceptionally (typography, print graphics, shader, SVG/Canvas diagrams, public-domain
 archival imagery, procedural print plates).
 
+For comps, "different worlds" means different **material, composition, light, interface
+structure and focal carrier**. Each comp needs its own focal asset and its own copy angle:
+never paste the same map, illustration, screenshot or copy block into three layouts and call
+it a choice. If the three comps could be swapped by changing background and chrome, they are
+one world in three costumes — make a new one (the gate records `--world`, `--form` and
+`--focal` and rejects repeated form/focal).
+
 Then run the **filter** on each:
 
 - **Obviousness:** would a model trained on 2024–2026 web design output this as its first
@@ -135,6 +158,7 @@ and a frontier opportunity. You may blend one host + at most two guest traits on
 | **Civic broadsheet / classifieds** | Front pages, columns, headlines, notices, stamps | Headline hierarchy, column grids, public notices, stamp overlays, real typographic density | Scroll as edition/page turns, horizontal front-page strip, type-driven acts |
 | **Fashion editorial issue** | Masthead, spreads, captions, inserts, cover lines | Extreme editorial layout, image cropping, pull quotes as typography, page folios | Horizontal page-turning act; image planes with displacement/halftone in 3D |
 | **Early computing manual / GUI archaeology** | Mainframe manuals, paper tape, pixel grids, floppy labels | Manual diagrams, monospaced only where it's real data, pixel/bitmap as artifact — not a fake terminal skin | Scroll as boot/manual chapter; real device/paper planes in 3D; careful: terminal costume is rut |
+| **Water works / civil hydraulic signage** | Concrete dams, steel sluice gates, painted stencil numbers, staff gauges, canal cross-sections, turn tickets | Live hydraulic schematic as the page; level as type/fill; gates as real controls; proportions encode flow | Scroll/operation as water distribution: gates open, levels move, parcels flip state in a full-bleed cross-section |
 
 ---
 

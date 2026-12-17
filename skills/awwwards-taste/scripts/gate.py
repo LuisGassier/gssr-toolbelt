@@ -4,7 +4,8 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
 
     gate.py init --mode guided|oneshot --boldness sober|expressive|extreme
     gate.py asset --name oak --kind texture --file assets/oak/color.jpg --license CC0 --source URL
-    gate.py comp  --id a --file shots/a.png --world "Talavera sign wall"
+    gate.py comp  --id a --file shots/a.png --world "Talavera sign wall" \
+                  --form "full-bleed tile wall as menu" --focal "painted phrase made of tiles"
     gate.py jury-pack --round comps                      # anonymises the comps
     gate.py jury-pack --round hero --build hero.png --ref r1.png --ref r2.png --ref r3.png
     gate.py jury-record --round hero --verdict verdict.json --reviewer subagent
@@ -49,7 +50,8 @@ CODE_SUFFIXES = {".html", ".htm", ".css", ".scss", ".js", ".mjs", ".cjs", ".ts",
                  ".glsl", ".vert", ".frag", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2",
                  ".hdr", ".glb", ".gltf", ".bin", ".mp4", ".webm"}
 NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".astro", ".git", ".awwwards", "shots", "comps",
-            "coverage", ".playwright-mcp", "__pycache__"}
+            "coverage", ".playwright-mcp", "__pycache__",
+            ".claude", ".agents", ".codex", ".cursor", ".impeccable", "venv", ".venv"}
 EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet"}
 
 
@@ -71,6 +73,23 @@ def digest(path: str) -> str:
 def dhash(path: str) -> int:
     pixels = list(Image.open(path).convert("L").resize((9, 8)).getdata())
     return sum(1 << i for i, (r, c) in enumerate((r, c) for r in range(8) for c in range(8)) if pixels[r * 9 + c] > pixels[r * 9 + c + 1])
+
+
+def _words(text: str) -> set[str]:
+    import re
+    import unicodedata
+    norm = unicodedata.normalize("NFKD", (text or "").lower()).encode("ascii", "ignore").decode()
+    stop = {"de", "del", "la", "el", "los", "las", "un", "una", "unos", "unas", "y", "o", "en", "con",
+            "sobre", "para", "por", "que", "al", "se", "su", "sus", "the", "a", "an", "of", "and", "in",
+            "on", "with", "to", "or", "for", "from"}
+    return {t for t in re.findall(r"[a-z0-9]+", norm) if len(t) >= 3 and t not in stop}
+
+
+def _too_close(a: str, b: str) -> bool:
+    ta, tb = _words(a), _words(b)
+    if not ta or not tb:
+        return (a or "").strip().lower() == (b or "").strip().lower()
+    return len(ta & tb) / len(ta | tb) >= 0.6
 
 
 def code_files() -> list[Path]:
@@ -137,6 +156,22 @@ def comps_problems(state: dict) -> list[str]:
                 for b, hb in hashes[i + 1:]:
                     if bin(ha ^ hb).count("1") <= 6:
                         problems.append(f"comps '{a}' and '{b}' share one layout: make a different world, not a recolour")
+    # One idea re-skinned is not three worlds. Opt-in for old states; required by the skill docs:
+    # every comp declares its interface form and its focal carrier, and none may repeat.
+    if any(c.get("form") or c.get("focal") for c in comps):
+        missing = [c["id"] for c in comps if not (c.get("form") and c.get("focal"))]
+        if missing:
+            problems.append(f"comp(s) {', '.join(missing)}: declare --form and --focal on every comp "
+                            "(what the interface structurally is / what carries the focal image)")
+        else:
+            for field in ("world", "form", "focal"):
+                for i, a in enumerate(comps):
+                    for b in comps[i + 1:]:
+                        if _too_close(a.get(field, ""), b.get(field, "")):
+                            problems.append(
+                                f"comps '{a['id']}' and '{b['id']}' share the same {field} "
+                                f"('{a.get(field)}'): different worlds need a different structure and "
+                                "focal carrier, not one idea re-skinned")
     return problems
 
 
@@ -289,6 +324,8 @@ def main() -> int:
     c.add_argument("--id", required=True)
     c.add_argument("--file", required=True)
     c.add_argument("--world", required=True)
+    c.add_argument("--form", default="", help="structural idea: what the interface is and how it works, no style adjectives (e.g. 'live hydraulic cross-section')")
+    c.add_argument("--focal", default="", help="what carries the focal image (e.g. 'live canal map', not 'hand-drawn map')")
     p = sub.add_parser("jury-pack")
     p.add_argument("--round", required=True, choices=["comps", "hero", "journey"])
     p.add_argument("--build")
@@ -330,7 +367,8 @@ def main() -> int:
             print("BLOCKED: comps\n  - " + "\n  - ".join(problems))
             return 1
         state["comps"] = [x for x in state["comps"] if x["id"] != args.id]
-        state["comps"].append({"id": args.id, "file": need_file(args.file), "world": args.world, "sha256": digest(args.file)})
+        state["comps"].append({"id": args.id, "file": need_file(args.file), "world": args.world,
+                               "form": args.form, "focal": args.focal, "sha256": digest(args.file)})
         save(state)
     elif args.command == "jury-pack":
         jury_pack(state, args.round, args.build, args.ref, args.reopen)

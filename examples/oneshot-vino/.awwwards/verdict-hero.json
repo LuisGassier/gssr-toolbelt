@@ -1,0 +1,48 @@
+{
+  "ranking": ["A", "B", "D", "C"],
+  "tells": {
+    "A": [
+      "Left rail is a generic dark vertical pill: rotated 'MENU' label sits mid-rail while the hamburger glyph is stranded at the bottom with no shared alignment or visible state",
+      "Tiny 'OUR VISION' kicker floats in empty black space above the headline with no grid anchor to either the text or the sculpture",
+      "The hairline headline 'Imagin & Compose' crosses the busiest mid-grey part of the rock, so the thin strokes of 'in' and the ampersand lose contrast over the noisy texture",
+      "Monochrome rock reads as a stock AI/noise-displaced 3D render: glossy specular streaks at the upper right look like render artifacts rather than real stone",
+      "Top-left monogram is an unreadable generic line glyph, and there is no CTA or secondary copy, only a menu",
+      "Left half is dead black negative space while all weight is lumped in the lower-right diagonal, making the frame feel like a Behance mood mockup"
+    ],
+    "B": [
+      "Right-hand card stack collides with the hero photo and with itself: the 'The Azores coffee' tile is clipped on its left edge so its packshot and label are cut off",
+      "Underlying 'The History of delta' card has its body copy at near-zero contrast on a dark blur, effectively illegible",
+      "A sliver of the next section's blue/green/magenta tiles peeks along the very bottom edge like an unclipped overflow strip",
+      "Translucent nav pill has uneven grouping: three items crowded on the left, three on the right, and the red Delta triangle breaks out of the pill instead of aligning with its baseline",
+      "Pill 'Products →' button hovers over the Azores tile edge, competing with the card's own arrow glyph",
+      "Warm brown grade is applied to the whole frame, muddying the white nav type and red logo along with the photo; the sack stack is competently shot but the conveyor lines lead out of frame with no focal payoff",
+      "Bottom thumbnail rail labels ('01 Delta, coffee with heart.') wrap into cramped two-line serifs next to 56px thumbnails"
+    ],
+    "D": [
+      "Right-hand sub-copy 'El Mandado / Vino para comer con las manos…' sits on top of the torn tan banner's right edge, so text and banner border collide",
+      "All ten cards repeat one identical template (numbered circle, colour bar, clip-art icon, heavy label); the header bars cycle through red/blue/pink/teal/yellow with no system tied to category or price",
+      "Card 04 'El Compa Tinto' uses a photographic bottle cutout while every neighbouring card is a cartoon drawing, breaking the illustration language",
+      "Bottom-left pink bottle and lime slice are sliced by the viewport edge and then buried under the yellow 'Cante su carta' button",
+      "Top-right bottle sticks out awkwardly between the nav and card 05, half-hidden and clipped by the card frame",
+      "The '¡LOTERÍA!' stamp crosses the border of cards 02 and 03 and lands over the quesadilla and card 03's magenta bar, reading as a collision rather than a deliberate seal",
+      "Bottom-right demo disclaimer is tiny, dense serif at roughly 8px and unreadable against the red wrinkles",
+      "Red cloth background texture visibly tiles and is crushed by the bright yellow buttons and torn banner, creating too many competing focal points in one viewport"
+    ],
+    "C": [
+      "Giant rotated orange display text is clipped by the viewport on three sides into fragments ('ERVE · W… ON'), and the 'O' runs under the right jar, so the slogan cannot be read",
+      "Jars are borderless cutout product photos floating with no contact shadows or ground plane, each tilted at an arbitrary rotation",
+      "Far-left green jar is half-cropped by the frame edge and duplicates the silhouette of the orange jar; the extreme left shows only a jar sliver",
+      "The burgundy blob is an arbitrary rounded lump unrelated to the jars, and its curve slices through the middle of the 'Sinfonia Barocca' jar",
+      "Lighting and scale are mismatched: the centre jar is large and crisp while 'Pesto Rosso' at right is smaller and softer, and the three jars do not share a light direction",
+      "Brand identity is inconsistent across the pasted labels: 'AGRUMEA Farm' appears in a script logo, a serif wordmark and a third reversed mark on the same hero",
+      "Tiny flourish-serif 'SCROLL TO DISCOVER' sits low-contrast on maroon and clashes with the rustic script logo above",
+      "Header uses the default mirrored outline pills (IT/EN top-left, MENU + orange dot top-right) with no custom navigation logic"
+    ]
+  },
+  "context_seen": [
+    "D's footer states it is a sample/demo site ('Datos de muestra', 'Sitio de muestra: la marca, el mercado, los precios y el WhatsApp son inventados'), so its brand and prices are fictional",
+    "B presents the existing Delta Cafés coffee brand with Portuguese-market copy and product lines",
+    "C presents a branded food-product range, Agruma Farm, with Italian/English language toggle",
+    "A is a self-referential studio/portfolio-style splash using 'OUR VISION' rather than a named product"
+  ]
+}

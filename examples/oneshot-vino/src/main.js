@@ -135,7 +135,7 @@ function renderFoodFace() {
   slotFood.dataset.empty = 'false';
   slotFood.innerHTML = `<div class="facecard facecard--food" style="--tone:${f.tone}">
     <span class="facecard__band"></span><span class="facecard__num">${num}</span>
-    <div class="facecard__pic"><svg viewBox="0 0 340 270" aria-hidden="true">${foodG(f.id)}</svg></div>
+    <div class="facecard__pic"><svg viewBox="0 0 340 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${foodG(f.id)}</svg></div>
     <span class="facecard__cap">${f.carta.toUpperCase()}</span>
     <span class="facecard__sub" id="face-food-sub">${fmtQty(f, qty)}</span>
   </div>`;
@@ -145,7 +145,7 @@ function renderWineFace(animate) {
   slotWine.dataset.empty = 'false';
   slotWine.innerHTML = `<div class="facecard facecard--wine" style="--tone:${w.label}">
     <span class="facecard__band"></span><span class="facecard__num">${CARTA_NUM[w.id]}</span>
-    <div class="facecard__pic"><svg viewBox="-8 -4 156 440" aria-hidden="true">${bottleG(w.id)}</svg></div>
+    <div class="facecard__pic"><svg viewBox="-4 -4 148 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${bottleG(w.id)}</svg></div>
     <span class="facecard__cap">${w.name.toUpperCase()}</span>
     <span class="facecard__sub">${w.tipo} · ${money(w.price)}</span>
     <span class="facecard__price">×${n}</span>
@@ -170,7 +170,7 @@ function updateTicket(animate) {
   if (animate && !reduce()) ticket.classList.add('is-printing');
 }
 
-function selectFood(id, { fromHero = false } = {}) {
+function selectFood(id, { fromHero = false, silent = false } = {}) {
   if (!F[id]) return;
   sel = id; qty = F[id].def;
   $$('.pick', app).forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === id ? 'true' : 'false'));
@@ -184,7 +184,7 @@ function selectFood(id, { fromHero = false } = {}) {
   addCanto.disabled = false; resetCanto.hidden = false;
   addCanto.classList.remove('is-done'); addCanto.textContent = 'Agregar a mi mandado';
   const f = F[id], w = W[f.wine], n = bottlesFor(f, qty);
-  announce(`Para ${fmtQty(f, qty)} de ${shortName(f)} le va ${w.name}, ${w.tipo.toLowerCase()}: ${n} ${n === 1 ? 'botella' : 'botellas'}, ${money(n * w.price)}. ${f.why}`);
+  if (!silent) announce(`Para ${fmtQty(f, qty)} de ${shortName(f)} le va ${w.name}, ${w.tipo.toLowerCase()}: ${n} ${n === 1 ? 'botella' : 'botellas'}, ${money(n * w.price)}. ${f.why}`);
   if (fromHero) setTimeout(() => { const p = app.querySelector(`[data-pick="${id}"]`); if (p) p.focus({ preventScroll: true }); }, 80);
 }
 
@@ -229,18 +229,10 @@ addCanto.addEventListener('click', () => {
   setTimeout(() => { addCanto.classList.remove('is-done'); addCanto.textContent = 'Agregar a mi mandado'; }, 1600);
 });
 resetCanto.addEventListener('click', () => {
-  sel = null; qty = 0;
-  $$('.pick', app).forEach((b) => b.setAttribute('aria-pressed', 'false'));
-  $$('.tabla-cantos tbody tr').forEach((tr) => { tr.classList.remove('is-on'); tr.removeAttribute('aria-current'); });
-  slotFood.innerHTML = backFoodHTML; slotWine.innerHTML = backWineHTML;
-  slotFood.dataset.empty = 'true'; slotWine.dataset.empty = 'true';
-  slotFood.classList.remove('is-in'); slotWine.classList.remove('is-slam');
-  stampCanto.classList.remove('is-on'); stampCanto.style.opacity = '';
-  tAntojo.textContent = '— ESPERANDO CANTO —'; tWine.textContent = 'Elija una carta'; tCalc.textContent = ''; tWhy.textContent = ''; tTotal.textContent = '$0'; tStamp.classList.remove('is-on');
-  addCanto.disabled = true; resetCanto.hidden = true;
-  refreshQtyUI();
-  announce('Canto borrado. Elija otra carta para volver a cantar.');
-  const p = app.querySelector('.pick[aria-pressed="false"]'); if (p) p.focus({ preventScroll: true });
+  selectFood('carnitas', { silent: true });
+  addCanto.textContent = 'Agregar a mi mandado';
+  announce('Listo para otro canto. Elija otra carta de la izquierda.');
+  const p = $('.pick[data-pick="tacos"]', app); if (p) p.focus({ preventScroll: true });
 });
 
 /* cartas del hero → el canto */
@@ -386,6 +378,12 @@ otroBtn.addEventListener('click', () => {
   setFolio();
 });
 
-/* init */
+/* init: la casa arranca con un canto de ejemplo (sin anunciarlo) */
 renderCart();
+selectFood('carnitas', { silent: true });
 refreshQtyUI();
+
+/* aviso para capturas: fuentes listas y un cuadro pintado */
+Promise.all([document.fonts.ready, document.fonts.load('400 40px "Bowlby One"'), document.fonts.load('800 16px Archivo')]).then(() => {
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.__ready = true; }));
+});
