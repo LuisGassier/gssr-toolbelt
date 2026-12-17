@@ -91,6 +91,16 @@ needs exploring before code)
 For redesigns, an image-first pass can compare "current vs proposed" hero at the same viewport
 and must replace the incumbent world, not split the difference with it.
 
+## 3b. The design.md gate (all modes)
+
+Before production HTML/CSS/JS exists, fill `assets/templates/design-md.md` and run the cold-read
+test in `references/11-design-md-first-and-live-teardown.md`. The direction card is the pitch;
+`design.md` is the build contract — especially its **chrome table** (why the masthead, menu,
+footer, buttons, tabs and forms are world objects rather than default UI) and its
+**dynamic-life map** (what moves at idle, on pointer, on scroll and on click in every act).
+If the build needs something not in design.md, update the document first. Mode A may draft
+design.md if the user asks for a full proposal; Mode B/C write it immediately after choosing.
+
 ## 4. Stack detection and setup
 
 **Inspect first, assume second.** Look for `package.json`, lockfile, framework configs, CSS
@@ -117,7 +127,8 @@ the direction uses. See `references/07-stack-and-scaffold.md` for the concrete s
 | Step | Output artifact | Quality bar |
 | --- | --- | --- |
 | 1. Intake + rut | Intake notes + assumptions + category rut/opposite | Facts vs assumptions separated; keep-list for redesigns; no AI-era starter pack |
-| 2. World-building | 7 visual systems + 3 complete worlds | ≥3 material families; weird constraints; obviousness/logo/costume tests passed |
+| 2. World-building | 7 visual systems + 3 complete worlds + live teardown notes | ≥3 material families; weird constraints; obviousness/logo/costume tests passed; 3 live refs with URL/date + mechanics |
+| 2b. **design.md** | Filled `assets/templates/design-md.md` copied to project root **before production code** | Cold-read passed; chrome table, act/scroll handoffs, dynamic-life map, copy, a11y, budgets and kill list complete |
 | 2b. Comps | 2–3 comps/style frames (1440×900) + analysis | World and scroll story legible at first viewport; not category template |
 | 3. Direction set (Explore) | 3 world directions + recommendation | Different worlds, not palette/style-family variations |
 | 4. Direction lock | `direction-card.md` (full) | World, weird constraint, tokens, type, grid, motion, scroll mechanics, UX, WebGL approach, refusals |

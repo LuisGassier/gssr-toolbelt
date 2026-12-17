@@ -1,10 +1,10 @@
 ---
 name: awwwards-webgl
-description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: shader hero backgrounds, image/video displacement and reveals, curved galleries, scroll-driven 3D scenes, kinetic 3D type, fluid/ink, GPU particles, glass/chrome material accents, shader transitions and post-processing — with strict performance budgets, lazy loading, static fallbacks, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, or when WebGL is meant to be the signature moment of a site."
+description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: dynamic multi-act 3D systems, shader hero backgrounds, asset-first engraving/cut-out worlds, custom hardware geometry, GLB/HDRI pipelines, real-time scroll camera rails, scroll-cinema frame sequences baked from your own 3D scene, rotary scenes, image/video displacement, curved galleries, kinetic 3D type, fluid/ink and GPU particles, shader transitions and post-processing — with strict performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, a living 3D-heavy landing page, or when WebGL is meant to be the protagonist of a site."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.1.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -35,8 +35,14 @@ networks.
   Full rules, craft floor and review rubric: `references/09-craft-floor-and-primitives-ban.md`.
 - **DOM owns content.** Headings, copy, links, CTAs, prices live in semantic HTML; the canvas
   is `aria-hidden` decoration/presentation, with a real DOM link/image for media it depicts.
-- **Poster and fallback always.** A static poster/frame renders before load, for WebGL failure,
-  low-power/mobile fallback, and reduced motion. LCP must not depend on the canvas.
+- **Poster and fallback always.** A static poster/frame captured from the **real scene** renders
+  before load, for WebGL failure, low-power/mobile fallback, and reduced motion. LCP must not
+  depend on the canvas. Phones, save-data and reduced motion do not download Three.js or
+  textures when the hero uses an art-directed poster/plate instead.
+- **Alive across acts, not hero-only.** 3D-heavy briefs need a stage map and dynamic-life map:
+  hero + at least one authored mid-page 3D/cinema act + a closing scene or captured film, with
+  one heavy carrier (real-time camera rail, rotary scene, pre-rendered frame-sequence film, or
+  hybrid) and explicit scene handoffs. See `references/10-dynamic-3d-systems-and-pipelines.md`.
 - **Cheap by default.** Clamp DPR (≤ 1.5–2), lazy-mount near viewport, pause offscreen and on
   hidden tabs, avoid per-frame allocations, cap particles/passes/texture sizes, size the
   canvas by its CSS box, clean up GPU resources and listeners on unmount.
@@ -71,7 +77,10 @@ would be screenshotted as a Three.js demo, rework it before coding. If the conce
 
 ### 3. Pick a signature blueprint
 
-Choose **one** blueprint from `references/08-scene-blueprints.md`: atmospheres/mesh gradient,
+Choose **one** heavy carrier/bluprint from `references/08-scene-blueprints.md` and
+`references/10-dynamic-3d-systems-and-pipelines.md` (multi-act living world, real-time camera
+rail, rotary scroll scene, pre-rendered scroll-cinema film, asset-first cut-out theatre, or a
+single signature scene): atmospheres/mesh gradient,
 liquid object hero, editorial distortion gallery, scroll story stage, kinetic 3D type, curved
 draggable gallery, fluid/ink bloom, orbital data/globe, or product stage/turntable. Any
 secondary WebGL use is low-cost (grain, one hover distortion). Avoid stacking bloom + DoF +
@@ -143,6 +152,12 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 - **Signature scene blueprints + code skeletons** → `references/08-scene-blueprints.md`
 - **Craft floor, primitives/demo ban, asset-vs-shader, art-direction proof, scene review
   rubric, non-3D alternatives** → `references/09-craft-floor-and-primitives-ban.md`
+- **Dynamic multi-act 3D systems, engraving/paper/GLB/HDRI pipelines, tone-mapping fix, poster
+  capture from the real scene, deterministic scroll-cinema frame baking, budgets and QA** →
+  `references/10-dynamic-3d-systems-and-pipelines.md` (use `scripts/render_film_frames.js` +
+  `scripts/encode_film_frames.py` for deterministic frames/WebP + budget report)
+- **Runtime hygiene, adaptive quality tiers, renderer/loop/resource/a11y checklist** →
+  `references/11-runtime-hygiene-and-adaptive-quality.md`
 
 ## Working inside a larger build
 
@@ -174,18 +189,31 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 - [ ] Primitives-kit ban respected and Three.js demo smell test passed: no icosahedron/torus/
       sphere/cylinder/box + particles + sprite-glow protagonist; any primitives earned as a
       conceptual system with custom material/composition; fresh-eyes scene rubric (09) ≥ 10/14.
-- [ ] Craft floor met: custom materials/light/env, bespoke composition with DOM typography,
-      one focal motion, shared grain/dither, disciplined camera/FOV, designed fallback poster.
+- [ ] Craft floor met: custom materials/light/env (tone mapping + environment for PBR),
+      bespoke composition with DOM typography, one focal motion, disciplined camera/FOV,
+      designed fallback poster captured from the real scene.
+- [ ] Dynamic-life/stage map written for every 3D act; one heavy carrier budgeted; scene
+      handoffs clean; phone/reduced/save-data never download Three or heavy textures; blocked
+      Three import shows poster + `no-webgl` cleanly.
 - [ ] Palette/material/grain match the site; DOM typography composed with the scene; text
       contrast verified over the busiest frames.
 - [ ] Canvas is `aria-hidden`; all content/links/CTAs exist in semantic DOM; LCP independent
       of canvas.
 - [ ] Poster/fallback before load, on WebGL error, context loss, low-power/mobile, reduced
       motion; error boundary present; no blank/console-broken states.
+- [ ] Runtime hygiene (ref 11): one renderer or documented two-context architecture; no
+      per-frame allocations; `InstancedMesh`/merge for repetition ≥50; shared raycaster/NDC;
+      `setAnimationLoop(null)`/pause offscreen+hidden; live `matchMedia`; dispose geometry/
+      material/textures/renderer; resize/DPR handled; antialias only at construction.
+- [ ] Adaptive quality tiers defined (DPR, shadows, passes, particles, 30/60 cap, poster/frames
+      fallback); mobile/reduced/Save-Data skips Three/heavy frames; blocked import/context loss
+      shows poster cleanly; local FPS/time/device recorded and field CWV not claimed unless measured.
 - [ ] Lazy mount near viewport, pause offscreen/hidden, DPR clamped, rAF/disposers/listeners
       cleaned up on unmount; no React state per frame; no per-frame allocations.
-- [ ] Budgets respected: pixel area/DPR, texture sizes/formats, particle/instance counts,
-      post passes, JS size; 60fps target checked on mid mobile or explicitly caveated.
+- [ ] Budgets respected: unique transferred bytes (desktop initial, lazy film, mobile initial),
+      pixel area/DPR, texture sizes/formats, particle/instance counts, post passes, JS size;
+      60fps target checked on mid hardware or explicitly caveated; scroll-cinema frames counted
+      and lazily loaded with poster/failed-frame fallback.
 - [ ] Pointer/scroll interactions smoothed and clamped; scroll not blocked; touch and keyboard
       have equivalent access to any 3D-mediated content.
 - [ ] Original code and licensed assets only.

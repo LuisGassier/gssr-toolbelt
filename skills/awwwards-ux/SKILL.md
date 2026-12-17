@@ -1,10 +1,10 @@
 ---
 name: awwwards-ux
-description: "Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters, and data displays with bold original interaction models that keep the job-to-be-done and accessibility. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive, or Awwwards-level without breaking usability."
+description: "Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters, and data displays with bold original interaction models that keep the job-to-be-done and accessibility, and write explicit chrome UX contracts for world-object mastheads, mobile programme overlays, fused/colophon footers, scroll-synced tabs/carousels, ticket forms and crank actions. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, footer or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive, or Awwwards-level without breaking usability."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.1.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -95,6 +95,15 @@ Fill `assets/templates/interaction-spec.md`: job, default → concept, anatomy, 
 microcopy strings, motion tokens, mobile recomposition, reduced-motion/no-JS behavior,
 analytics (when real), and acceptance criteria. No spec, no build for non-standard controls.
 
+### 4b. Chrome UX contracts (for nav, menu, footer, tabs, carousels, forms)
+
+When `design.md` / `awwwards-components` reimagines chrome as world objects, load
+`references/09-chrome-ux-contracts.md` and write the concrete contract before build: anchor
+landing offsets, hide-on-scroll exceptions, mobile overlay focus trap/return, footer
+crank/disclosure, scroll-synced tab↔progress wiring, hidden-panel semantics, form error/receipt
+scroll/focus behaviour. If a bold chrome idea cannot meet these contracts, simplify the
+mechanism rather than dropping the usability rule.
+
 ### 5. Build: semantic first, then enhance
 
 1. Render the flow with native/semantic elements and real content; it must work without JS.
@@ -157,6 +166,13 @@ Load the reference for the surface you are reinventing:
   reduced motion, touch, testing, and when native is the right answer.
 - `references/08-anti-gimmick-ux.md` — costume vs. reinvention test, world-derived interaction,
   content-first rule, frontier UX bar, and when to ship the calmer honest interaction.
+- `references/09-chrome-ux-contracts.md` — masthead active/anchor/hide rules, mobile programme
+  overlay focus trap, footer playbill crank/disclosure, scroll-synced tablists/carousels,
+  ticket-form errors/receipts, and the chrome state test matrix.
+- `references/10-state-workbench-and-stress.md` — state workbench (`?__state=` dev route),
+  cue-gated adversarial stress harness, `Scenario / Observed / Owner` reporting, one-axis
+  variant discipline (`Right when / Costs`), and UI/a11y edge cases (IME, chips, live regions,
+  hit areas, toasts, reduced-motion JS gate).
 
 ## Working inside a larger build
 
@@ -184,10 +200,19 @@ Load the reference for the surface you are reinventing:
 - [ ] Visible affordance, hint, and progress; not hover-only; label names the value.
 - [ ] Three concepts considered for the signature flow (or explicit reason not to).
 - [ ] Boldness budget respected: 1–2 L2+ moments; navigation and critical steps stay predictable.
-- [ ] Keyboard, screen reader semantics, direct-input fallback, error recovery verified.
+- [ ] Keyboard, screen reader semantics, direct-input fallback, error recovery verified; for
+      custom controls a state workbench covers idle/hover/focus/active/selected/disabled/
+      loading/error/success/empty/partial states with product-shaped fixtures, and an
+      adversarial stress pass records `Scenario / Observed / Owner` + what was not tested.
+- [ ] One-axis variants (when comparing directions) state the axis, same content/viewport,
+      `Right when / Costs`, disclosed widths, and the chosen decision is recorded in the ledger.
 - [ ] Mobile, reduced motion, and no-JS paths designed; targets and contrast pass.
 - [ ] Microcopy specific (labels, hints, errors with recovery, success, empty states).
 - [ ] Anti-gimmick gate passed (`references/08-anti-gimmick-ux.md`): strip test and content test
       pass; interaction comes from the brand's real world, not a terminal/HUD/console costume;
       frontier UX bar met (≥ 9/12, no zero) — otherwise the calmer honest interaction shipped.
+- [ ] Chrome UX contracts met (if chrome is reimagined): anchors land below masthead, mobile
+      overlay traps/restores focus, tabs/arrows/scroll stay in sync with ARIA tablist on divs,
+      form errors focus first invalid and receipt scrolls inside viewport, footer crank and
+      disclosures work by keyboard/touch; verified in the state test matrix.
 - [ ] The result feels like this brand's interaction, not a renamed library toy.

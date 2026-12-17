@@ -1,10 +1,10 @@
 ---
 name: awwwards-motion
-description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, velocity effects), reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion (motion/react), CSS scroll-driven animations and View Transitions when each is the right tool. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive, or inaccessible."
+description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, scroll cinema/frame-sequence film, rotary scroll scenes, velocity effects), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion (motion/react), CSS scroll-driven animations and View Transitions when each is the right tool. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive, or inaccessible."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.1.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -22,7 +22,13 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
 - **Purpose per beat.** Every animation names its job (orient, narrative, causal, continuity,
   spatial, emotion). If it has none, delete it.
 - **One focal motion per view, 1–2 signature scroll moments per page.** Supporting motion is
-  quieter. Not every section splits text, tilts, or scrubs.
+  quieter. Not every section splits text, tilts, or scrubs. Pick **one heavy cinematic carrier**
+  (pre-rendered frame-sequence film, real-time camera rail, rotary scroll scene, scrubbed short
+  video or depth-parallax) and keep the rest lighter.
+- **Alive beyond the hero.** A showcase page must not be a 3D hero over static sections. Write a
+  dynamic-life map for every act (idle ambient, scroll-linked, pointer, intentional click,
+  fallback); ambient loops are slow and ignorable, pause offscreen/hidden, and cycle only when
+  the world calls for it. See `references/10-scroll-cinema-and-continuous-life.md`.
 - **Compose the scroll at page level.** A full-page/signature/showcase page combines **at least
   3 distinct scroll mechanics** and at least one direction- or space-changing act (pinned
   horizontal pan, zoom-through/mask into the next chapter, scrubbed 3D camera journey, sticky
@@ -31,8 +37,10 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   `references/09-scroll-composition-and-handoffs.md`.
 - **Content visible without motion.** No `opacity: 0` trap waiting for JS/scroll; the page
   reads with JS disabled, reduced motion, or a failed shader.
-- **Reduced motion is a designed mode.** Swap scrub/parallax/autoplay/pins for instant or
-  short opacity/cut states; never remove information.
+- **Reduced motion is a designed mode.** `prefers-reduced-motion` is honored in CSS and JS
+  (matchMedia/MotionConfig/useReducedMotion/GSAP matchMedia), not only a CSS animation reset.
+  Swap scrub/parallax/autoplay/pins for instant or short opacity/cut states; never remove
+  information.
 - **Native scroll wins.** No scroll hijacking; pins release; anchors, back/forward, keyboard,
   and trackpads work; fast scrolling stays responsive.
 - **Transform/opacity (plus clip-path/mask) only.** No layout-property animation; one rAF
@@ -40,7 +48,12 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
 - **Cleanup everything.** ScrollTriggers, timelines, observers, listeners, Lenis instance, rAF
   loops destroyed on unmount/route change.
 - **Tokens, not improv.** Durations, easings, and stagger come from a shared motion token set
-  (CSS + JS mirror).
+  (CSS + JS mirror). House defaults, frequency gate and 0.1× slow-motion QA live in
+  `references/11-house-motion-defaults-and-slow-motion-qa.md`.
+- **Frequency gate + hygiene.** High-frequency UI (hover/menu/tabs/keystrokes) is instant or
+  ≤150 ms with no long entrance; signature durations are reserved for low-frequency beats. No
+  `transition: all`; `transitionend` never gates correctness; cancel/replace prior tweens;
+  `will-change` only after observed need; reduced motion is implemented in JS config + CSS.
 
 ## Workflow
 
@@ -52,7 +65,9 @@ Decide what stays still (aim for calm sections between focal ones).
 
 ### 2. Write the motion score (and the scroll composition map)
 
-For full-page, signature, showcase, campaign, or editorial work, fill
+For 3D-heavy or "dynamic" briefs, choose the one heavy carrier, the continuity object/device and
+write the dynamic-life map for every act before coding. For full-page, signature, showcase,
+campaign, or editorial work, fill
 `assets/templates/scroll-composition.md` before or alongside the motion score: per chapter —
 scroll axis/direction, trigger/pin/scrub, what changes in space or state, handoff into the next
 chapter, focal motion, reduced-motion substitute, mobile behavior. Require **≥3 distinct scroll
@@ -85,8 +100,9 @@ simplifications. Details and code in `references/02-scroll-architecture.md`.
 ### 5. Implement patterns from the library
 
 Pick recipes from the references; adapt them to the direction's tokens and content. Build
-semantic, visible content first; layer motion; add pins/scrub/3D last and test with fast
-scroll, resize, and route changes.
+semantic, visible content first; layer motion; add pins/scrub/scroll-cinema/3D last and test
+with fast scroll, resize, and route changes. For scroll-cinema/frame-sequence acts, budget
+frames and keep the poster + all copy visible on mobile/reduced/no-JS (see reference 10).
 
 ### 6. Verify and tune
 
@@ -109,6 +125,9 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 
 ## Pattern index
 
+- **Principles, tokens, reduced-motion rules & timings** → `references/00-principles-and-tokens.md`
+- **Stack and engine selection (CSS/Motion/GSAP/Lenis/View Transitions)** →
+  `references/01-stack-and-selection.md`
 - **Scroll architecture & setup** → `references/02-scroll-architecture.md`
 - **Scroll patterns** — preloader handoff, pinned story, sticky stack, horizontal pan,
   parallax, clip/mask reveals, image sequence, scroll video, velocity skew, scroll-linked text
@@ -123,6 +142,13 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 - **Score template, tuning & QA** → `references/08-motion-score-and-qa.md`
 - **Page-level scroll composition, chapter handoffs, direction budget & blueprints** →
   `references/09-scroll-composition-and-handoffs.md`
+- **Scroll cinema (frame sequences, film scrub, camera rails), rotary scroll, continuous idle
+  life, dynamic-life map & slow-motion QA** → `references/10-scroll-cinema-and-continuous-life.md`
+- **House motion defaults, frequency gate, 0.1× frame-step review, state/transition hygiene,
+  symptom→cause table** → `references/11-house-motion-defaults-and-slow-motion-qa.md`
+- **Companion scripts:** `awwwards-audit/scripts/playwright_audit.js` captures scroll-frame
+  evidence + overflow/payload; `awwwards-webgl/scripts/render_film_frames.js` +
+  `encode_film_frames.py` bake/encode pre-rendered scroll-cinema frames with a budget check.
 
 ## Working inside a larger build
 
@@ -163,6 +189,10 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 - [ ] Full-page/signature work has a scroll composition map: ≥3 distinct scroll mechanics,
       ≥1 direction/space-changing act, explicit handoff contract at every chapter seam; no
       vertical-only showcase, no gimmick axes, no dead scroll gaps or double-pinning conflicts.
+- [ ] One heavy cinematic carrier chosen and budgeted; scroll-cinema frames lazy-load, paint
+      without blank frames, and are skipped on mobile/reduced with poster + stacked copy.
+- [ ] Dynamic-life map covers every act; ambient life has hierarchy and pauses offscreen/hidden;
+      no act falls back to a static section unless it is an intentional quiet interval.
 - [ ] Scroll sequence verified in browser via recorded frames/contact sheet or video (or every
       key scroll state captured), including handoff seams and reverse scroll — not only code
       review or per-section screenshots.
@@ -173,4 +203,10 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
       leaks; nothing renders offscreen/hidden.
 - [ ] Focus visibility and keyboard access unaffected by motion; overlays trap/restore focus.
 - [ ] Preloader ≤ ~1.5s intentional, skippable, never blocks LCP content.
+- [ ] Key transitions reviewed at 0.1×/frame steps for ease and pop; frequency gate checked
+      (high-frequency UI plays instant/≤150 ms with no long entrance); house defaults/tokens
+      followed or deviations documented; `transition: all` absent; `transitionend` never gates
+      correctness; cancel/replace prior tweens; `will-change` only after observed need.
+- [ ] Reduced-motion gate implemented in JS (`matchMedia`/`MotionConfig`/`useReducedMotion`) and
+      CSS; sticky/GSAP pin teardown leaves native overflow/snap or stacked cards working.
 - [ ] Page feels choreographed as one piece — calm where it should be, alive where it matters.

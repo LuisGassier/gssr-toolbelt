@@ -134,3 +134,80 @@ queries (`evals/trigger-queries.json` / `evals/trigger-catalog.md`) are defined 
 behaviorally run in this addendum. The static scanner's own unit tests (7/7 on risky/clean/
 edge fixtures) were executed during research; see the scanner section in
 `skills/awwwards-audit/references/05-static-scanner.md`.
+
+---
+
+# Addendum 2 — December 2026: `awwwards-*` v1.2 hardening + V2/V3 real-prompt tests
+
+After the first `awwwards-*` suite run, the user tested the skills on a real brief
+(Software Ramirez, Spanish software agency) and judged V1 weak (AI-era dark HUD, vertical-only
+scroll, primitive 3D). The suite was hardened to **v1.1** (world-building, craft floor,
+scroll composition, frontier calibration), then V2 was built and judged **≈500/1000** on the
+user's Awwwards scale (much better, but topbar/footer still felt generic and 3D needed to be
+more dynamic). V3 + **v1.2** answer that feedback.
+
+## Suite v1.2 (all six skills bumped to 1.2.0)
+
+- `awwwards-taste`: mandatory **`design.md` before production code** (`assets/templates/design-md.md`)
+  with cold-read gate; new references **`11-design-md-first-and-live-teardown.md`** (design.md
+  protocol, live teardown method, chrome-as-world tests, dynamic-life map, visual iteration loop,
+  2026 frontier teardown findings) and **`12-visual-lock-and-section-variety.md`** (one frame
+  per section, Direction Lock + Style Anchor, falsifiable Composition Variety Check, five-axis
+  image→code extraction, self-tests, decision ledger); workflow/direction-card/quality gates updated.
+- `awwwards-motion`: new **`10-scroll-cinema-and-continuous-life.md`** — one heavy carrier choice,
+  frame-sequence film runtime, rotary scroll choreography, continuous life hierarchy, slow-motion
+  /frequency QA, verification.
+- `awwwards-webgl`: new **`10-dynamic-3d-systems-and-pipelines.md`** — multi-act/multi-canvas
+  architecture, engraving cut-out + light-cutout shader, procedural hardware, CC0 GLB/HDRI +
+  optimise + tone-mapping fix, real-scene poster capture, deterministic frame baking and budgets,
+  fallback ladder, QA.
+- `awwwards-components`: new **`11-chrome-craft-nav-footer.md`** — world-object patterns for
+  mastheads/nav, mobile programme menus, fused/colophon footers, CTAs, forms, tabs/drawers;
+  state/accessibility contracts; swap/crop/keyboard/axe tests; microcopy.
+- `awwwards-audit`: new **`07-chrome-and-dynamic-craft.md`** — design.md/ratified-spec check,
+  chrome audit + swap/crop/state tests, rhythm triggers, dynamic-life table, scroll-cinema
+  mechanism table, fresh-load breakpoint/`bp−1` evidence loop, certain-vs-lead, statuses,
+  slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
+- `awwwards-ux`: new **`09-chrome-ux-contracts.md`** — anchor/active/hide rules, mobile overlay
+  focus trap/restore, footer crank/disclosure, scroll-synced tablists/carousels, ticket-form
+  errors/receipts, chrome state test matrix.
+- Research inputs (in temp research dir, 2026-12-17): 5 MIT GitHub skill repos
+  (`ui-ux-pro-max-skill`, `taste-skill-classics`, `jakubkrehel/skills`, `interface-design`,
+  `imagegen-skills`), MotionSites Academy + public MIT `Motionsites-AI/claude-skill`, and 7 live
+  frontier captures (Monet 100, Yogi Suria, Nick Ho, EDOLUS, Lidar Drone, Anime.js, Beyond Aero).
+  Only principles/mechanics were adapted; no assets/code copied.
+- Validation: `python3 scripts/validate-skills.py` → **30 skills, 0 errors**; `evals/build-evals.py`
+  regenerates evals; `awwwards-taste` gained eval id 2
+  `design-md-chrome-and-dynamic-3d-before-build` (defined; not yet run by a separate agent).
+
+## V2 test — `evals/runs/playground/software-ramirez-v2/` (server 4174)
+
+Warm-paper engineering folio (Met CC0 engravings, Fraunces/Big Shoulders/Newsreader), sticky hero
+zoom + pinned horizontal 4-plate folio + sticky method sheets + archive tabs + ticket form +
+cobalt colophon. Final local QA: axe 0, Playwright desktop/mobile interactions pass, reduced
+motion/no-JS/fallback pass, no overflow 360–1920, desktop ≈2.7 MB unique, mobile ≈1.4 MB with
+WebGL skipped; scanner 16 findings (0 high/critical) triaged. User score ≈**5.0/10 (≈500/1000)**;
+known limits: topbar/footer stayed conventional, 3D mostly layered plates/background, sample
+content only. See `HANDOFF.md` in that folder.
+
+## V3 test — `evals/runs/playground/software-ramirez-v3/` (server 4175)
+
+**TALLER RAMIREZ — TEATRO DE LAS MÁQUINAS (Temporada 01).** `design.md` written first, then built:
+live 3D paper-theatre hero (custom halftone sun shader, brass armillary, 10 engraving cut-outs,
+ink dust, idle + pointer + scroll camera push), scroll-driven **rotary 3D carousel** (#wheelStage
+inside sticky pin, 4 stations, paper DOM sheets synced with tabs/arrows), **28-frame 3D corridor
+film** baked locally and scrubbed on canvas by scroll (1.8 MB lazy), CSS 3D shadowbox cabinet,
+ticket-stock form + stamped receipt, playbill footer with working crank and live 3D outro.
+Bespoke chrome: playbill tab rail + orbital seal + ticket-stub CTA; mobile **Programa** overlay.
+
+| Check | V3 result |
+| --- | --- |
+| Axe WCAG 2.2 A/AA + best practice | **0 violations** in 13 states (desktop: hero/wheel/film/archive/form errors/receipt/colophon-open; mobile: hero/menu/film/commission/colophon; reduced hero) |
+| Interactions | wheel tabs/arrows → station + scroll progress; film frame 09/28 & step sync; drawers Arrow/End; form errors focus + receipt top 150 px + stamp; credits toggle; crank → y=0; mobile menu link lands title 68 px below 66 px bar; mobile rail tab scrollLeft 344; all pass, console clean |
+| Overflow | none at 360, 390, 430, 560, 768, 860, 861, 1024, 1280, 1440, 1920 |
+| Reduced / no-JS / blocked WebGL | poster + all 4 stations & 4 film steps visible, no errors, no overflow; blocked Three import → `no-webgl` + poster |
+| Payload (unique, local) | desktop initial **3.27 MB**; after lazy film **5.77 MB** (28 frames = 1.8 MB + archive lazy); mobile **1.43 MB**, 0 film frames, scripts only Lenis/GSAP/main/ScrollTrigger (no Three) |
+| Static scanner | 8 findings, 0 critical/high, 1 medium `z-index-abuse` (intentional layered chrome/canvas); lows triaged (art-directed gradients, inline scene colours, eager in-view mobile art, decorative CSS loops disabled under reduced motion, explicit input focus ring, cached rAF rect reads, test-script placeholder in `raw/`) |
+| Self-audit (new calibration) | **7.2/10 (≈720/1000)**, range 6.9–7.35; no pattern-collage cap; Frontier gap: real proof/case content, continuous single-world camera rail / deeper GLB-relief 3D, field CWV/mid-device FPS, sound + live mobile 3D. Details/math in V3 `HANDOFF.md`. |
+
+Screenshots/contact sheets and raw QA JSON are in `software-ramirez-v3/shots/`.

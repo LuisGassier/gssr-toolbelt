@@ -4,9 +4,15 @@ Use when the startup mode is **Image-first** (or when visual ambiguity is high).
 directional mockups, analyze them, then build to match the composition (not as a picture pasted
 into a page).
 
-If the environment has an image-generation tool, call it with one prompt per direction. If not,
-write the prompt into the project notes and build a quick HTML/CSS "style frame" (one static
-viewport) instead; label it clearly.
+> **v1.3:** when the sibling `awwwards-visuals` skill is available, use its section-pack
+> pipeline and `assets/templates/` (Direction Lock, Style Anchor, one frame per section,
+> Composition Variety Check) instead of single mockups. This file remains the compact fallback.
+> One hero mood board is not a page contract; prefer one horizontal frame per section or a
+> sequential pack with consistent tokens.
+
+If the environment has an image-generation tool, call it with one prompt per section/direction
+(with Direction Lock + Style Anchor repeated). If not, build quick HTML/CSS "style frames" (one
+static viewport per key section) and label them clearly as comps.
 
 ## Prompt skeleton
 

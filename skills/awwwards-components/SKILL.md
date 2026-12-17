@@ -1,10 +1,10 @@
 ---
 name: awwwards-components
-description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components on demand — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, navigation, overlays and more — with production code, a small typed API, polished states, accessibility, reduced motion, plus a stack-agnostic spec and vanilla recipe. Use when asked to build, invent, or beautify a specific component, section, or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits registry items to a brand, or when a non-React stack needs the same effect. This is a component generation system, not a fixed library."
+description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components on demand — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, and especially anti-generic chrome (mastheads/nav rails, mobile programme overlays, playbill/fused footers, ticket CTAs, tabs/drawers, form stationery) — with production code, a small typed API, polished states, semantic design tokens (tokens.json/CSS vars, computed contrast preview), accessibility, reduced motion, plus a stack-agnostic spec and vanilla recipe. Use when asked to build, invent, or beautify a specific component, section, navigation, footer, menu, CTA or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits registry items to a brand, or when a non-React stack needs the same effect. This is a component generation system, not a fixed library."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.1.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -34,8 +34,11 @@ not a fixed library to paste from.
   important is hover-only or motion-only.
 - **Lightest technique that achieves the idea.** CSS → Motion → GSAP → Canvas 2D → WebGL.
   A hover effect never justifies Three.js.
-- **Tokens, not hardcoded brand values.** Colors/type/radii/easings come from CSS variables or
-  Tailwind theme tokens; adapt to the project's existing versions and conventions.
+- **Tokens, not hardcoded brand values.** Components consume **semantic tokens** (CSS variables/
+  Tailwind theme tokens) and document their token roles/slots; never ad-hoc hex in component
+  internals. When `tokens.json` exists, validate contrast with computed ratios and zero-JS
+  preview (see `references/12-design-system-artifacts-and-token-consumption.md`) — never claim
+  an uncomputed contrast ratio.
 - **No dependency bloat or remote-asset traps.** Self-contained: local helpers, no remote
   images required, no unlisted packages, deterministic SSR-safe markup.
 - **Document like a product.** Usage, props, states, a11y/motion/perf notes, agnostic spec.
@@ -61,6 +64,11 @@ AI-era tics (eyebrow badges, gradient-clipped headings, glass pills, spotlight c
 CTAs, mono/HUD costume, `01/02/03` pills, generic bento, fake terminals, purple/blue glows)
 unless they are truly content-derived and custom-crafted. If the brief is generic, derive the
 micro-world from the brand's real audience and content; never dress the category costume.
+
+For chrome components (masthead, section nav, mobile menu, footer, CTA, tabs, form stationery),
+load `references/11-chrome-craft-nav-footer.md` and choose a **world-object pattern** explicitly:
+state the generic default refused, the world object/behaviour, why it survives the swap/crop
+tests, and its mobile + keyboard contract before choosing a taxonomy family.
 
 Then pick the family from the taxonomy (`references/01-taxonomy-text.md` through
 `references/05-taxonomy-scroll-and-webgl.md`) and the specific pattern(s) that fit.
@@ -123,6 +131,8 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 | Non-React / vanilla | Portable spec format + runnable HTML/CSS/JS recipes | `references/07-agnostic-specs-and-vanilla.md` |
 | Generation prompts | Compact copy-ready briefs per component family, registry adaptation, port and polish pass | `references/09-generation-prompts.md` |
 | World fit & anti-slop | Components inherit a world; AI-era tics to refuse; world-fit tests; craft floor; 0–2 rubric; brief contract | `references/10-world-fit-and-anti-slop.md` |
+| Chrome craft | World-object nav/masthead/menu/footer/CTA/tabs/form patterns; anti-generic defaults; a11y/state contracts; swap/crop/keyboard tests | `references/11-chrome-craft-nav-footer.md` |
+| Design-system artifacts & token consumption | Semantic tokens via CSS variables, `tokens.json`/`tokens.css`, zero-JS computed-contrast preview, component specs in `system.md`, unused/undefined token checks | `references/12-design-system-artifacts-and-token-consumption.md` · `assets/templates/tokens.example.json` |
 
 ## Using external registries (optional, never default)
 
@@ -153,7 +163,13 @@ Default remains: **generate a bespoke component** that fits the direction.
       error/reduced-motion) plus browser surfaces (`::selection`, scrollbar, caret); or
       unverified areas explicitly stated.
 - [ ] One sentence names the idea; the component is not a generic card/button with a gradient.
+- [ ] Chrome components (nav, menu, footer, CTA, tabs, forms) pass world-object, swap, crop,
+      keyboard and 390px tests; no stock logo+links+pill bar, plain link-list menu or 4-column
+      footer unless a documented world reason forces it.
 - [ ] Looks derived from the direction tokens; works in a real layout at mobile and desktop.
+- [ ] Component internals consume semantic tokens (no ad-hoc hex), token roles/slots are
+      documented for `system.md`, contrast is computed (not claimed) and unused/undefined
+      variables checked where tooling exists.
 - [ ] Small typed API; defaults look excellent; no dead props, `any`, or console logs.
 - [ ] Hover/focus-visible/active/disabled/loading/error/empty/success states as relevant.
 - [ ] Keyboard and screen-reader semantics verified by reasoning; direct-input fallback for

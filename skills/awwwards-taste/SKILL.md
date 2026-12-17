@@ -1,10 +1,10 @@
 ---
 name: awwwards-taste
-description: "Creative director and orchestrator for building or redesigning Awwwards-level websites: choose a specific art direction (style family, palette, typography, composition, material), produce three distinct creative directions or a direct/image-first direction lock, write a section beat sheet, compose bespoke UX, scroll, WebGL and component moments, and enforce anti-generic, accessibility, performance and responsive quality gates. Use when asked to create a whole website, landing page, portfolio, brand experience or campaign microsite that should feel ultra-modern and memorable, to redesign an existing site, to propose a visual direction or 'qué estilo me queda', or when the quality bar is 'Awwwards-level' rather than a single one-off component or effect."
+description: "Creative director and orchestrator for building or redesigning Awwwards-level websites: choose a specific art direction (style, palette, typography, composition, material), write a mandatory design.md before production code (world, anti-generic chrome, beat/scroll map, dynamic 3D map, QA gates), persist decisions in a system ledger with tokens.json/computed-contrast preview, produce three distinct directions or an image-first direction lock, write a beat sheet, compose UX/scroll/WebGL/components, and enforce anti-slop, accessibility, performance and responsive gates. Use when asked to create a whole website, landing page, portfolio, brand experience or campaign microsite that should feel ultra-modern and memorable, to redesign an existing site, to propose a visual direction or 'qué estilo me queda', or when the quality bar is 'Awwwards-level' rather than a single one-off component or effect."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.1.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -24,6 +24,24 @@ visitor.
 
 ## Non-negotiables
 
+- **Persistent system + computed tokens (v1.3).** Projects that continue past one pass keep a
+  `system.md`/`DESIGN.md` memory (Direction → Tokens → Patterns → Decisions ledger → page
+  overrides) alongside `tokens.json` → `tokens.css` → zero-JS `preview.html` with **computed**
+  WCAG contrast badges. Never claim a contrast ratio you did not compute; document ratified
+  decisions so later audits/fixes exempt intentional owned choices. Use
+  `scripts/tokens_preview.py`, `assets/templates/tokens.example.json` and `assets/templates/system.md`
+  (see `references/13-persistent-system-and-computed-tokens.md`).
+- **design.md before production code.** After the direction is locked, write `design.md`
+  (`assets/templates/design-md.md`) before any production HTML/CSS/JS: world sentence,
+  continuity object, visual tokens, **anti-generic chrome table** (masthead, section nav, mobile
+  menu, footer, CTAs, forms, tabs/cards), act/scroll map with handoffs, 3D/media/dynamic-life
+  system, copy, accessibility, budgets and kill list. A cold reader must be able to describe the
+  world, why the logo cannot be swapped, and what makes nav/footer specific objects. Code that
+  drifts from design.md is a bug; revise the document deliberately if the direction changes.
+- **Chrome is designed, not inherited.** Masthead, mobile menu, footer, buttons, tabs and forms
+  are recurring world objects, not default bars and link columns. Refuse logo + links + pill CTA
+  and 4-column footers; pass the swap, crop, keyboard and 390px tests. See
+  `references/11-design-md-first-and-live-teardown.md`.
 - **World before style.** A style family is vocabulary, not a direction. Build a concrete
   world from the audience's real cultural world (see `references/10-world-building-and-frontier-territories.md`);
   reject the category rut and the "edgy AI default". If three or more AI-era tells appear
@@ -41,8 +59,13 @@ visitor.
   facts or clearly labeled sample content; write copy before/during layout, not after.
 - **Scroll must change meaning or space.** A vertical page with a fixed 3D background is not
   scrollytelling. Showcase pages combine ≥3 distinct scroll mechanics including at least one
-  direction/space change with explicit chapter handoffs. Verify motion by frame
+  direction/space change with explicit chapter handoffs. For 3D-heavy briefs, make the world
+  *dynamic everywhere*: one heavy scroll-cinema/3D mechanic plus designed ambient, pointer and
+  click life in every act — not a 3D hero over a static page. Verify motion by frame
   sequence/contact sheet/video, not stills only.
+- **Study live, then make it yours.** Tear down 3 live references for mechanics and chrome
+  evidence (URL + date, screenshots, DOM/network notes), never copy skins, assets or layouts.
+  Iterate on rendered frames for at least two passes after first render.
 - **Restraint.** One focal point per view, one authored motion moment per act, one accent
   family, one material story. Quiet sections make loud ones work.
 - **Boldness with usability.** Novel interactions keep visible affordances, keyboard/SR
@@ -145,8 +168,40 @@ or to name a guest trait; never let "family + patterns" replace the world. Then 
   placeholder discipline, editorial devices, QA.
 - `references/08-mechanism-bank.md` — 40+ reusable mechanics observed on award-winning sites
   (hero/nav/scroll/type/WebGL/pacing/UX/loading) with cautions and combining rules.
+- `references/11-design-md-first-and-live-teardown.md` — mandatory design.md protocol,
+  cold-read test, live teardown method, chrome-as-world tests, dynamic-life map, visual
+  iteration loop and frontier findings from 2026 live SOTD/MotionSites research.
+- `references/12-visual-lock-and-section-variety.md` — image-first / static-frame comps: one
+  frame per section, Direction Lock + Style Anchor, falsifiable Composition Variety Check,
+  five-axis image→code extraction, self-tests and decision ledger.
+- `references/13-persistent-system-and-computed-tokens.md` — persistent `system.md`/ledger,
+  `tokens.json` + generated `tokens.css`/zero-JS `preview.html` with computed WCAG ratios,
+  CSS variable checks, exemptions and workflow; run `scripts/tokens_preview.py`.
+- Sibling `awwwards-visuals` (when available) — dedicated image-first / section-pack pipeline;
+  use it instead of ad-hoc prompts for comps and image-generated campaigns.
 
-### 4. Write the beat sheet
+### 3b. Choose image-first / persistent artifacts deliberately
+
+When comps are needed and an image tool is available, use the `awwwards-visuals` sibling (or
+`references/12-visual-lock-and-section-variety.md` if unavailable) to produce one frame per
+section with Direction Lock, Style Anchor and a Composition Variety Check — never a single hero
+mood board. For multi-session or handoff builds, create `tokens.json` from your design tokens
+and run `python3 scripts/tokens_preview.py --tokens tokens.json --out .` to generate
+`tokens.css`, `preview.html` (computed contrast badges) and `tokens-report.json`; write key
+ratified decisions into `system.md` / design.md §12.
+
+### 4. Write `design.md` — mandatory before production code
+
+Copy `assets/templates/design-md.md` to `design.md` in the project and fill every section
+before creating production HTML/CSS/JS. The chrome table, act/scroll table, dynamic-life map,
+copy/microcopy, accessibility contract, budgets and kill list are not optional. Run the
+cold-read test in `references/11-design-md-first-and-live-teardown.md`: a stranger must be able
+to state the world, the continuity object, why logo/copy cannot be swapped, what the masthead
+and footer are as objects, what changes in each act, and what is deliberately refused. Also
+record the live teardown evidence (3 references, URL + date, mechanics) and the first-pass
+rendered critique plan. If the direction later shifts, update `design.md` first.
+
+### 5. Write the beat sheet
 
 Use `assets/templates/section-beat-sheet.md`. A page has 6–10 beats, each with a distinct job
 (hook → tension → story → proof → offer → action), layout stance, focal element, real content,
@@ -155,10 +210,12 @@ signature-moment marker (max 1–2 per page). Follow the world's objects (plates
 folios, rooms) if numbering/labels come from the world. Define the mobile recomposition and
 reduced-motion/no-JS fallback per beat before coding.
 
-### 5. Build in a safe, authored order
+### 6. Build in a safe, authored order
 
-1. **Scaffold & tokens** (`references/07-stack-and-scaffold.md`): fonts, `@theme` tokens,
-   shell (skip link, landmarks, noise overlay, focus styles, metadata).
+1. **Scaffold & tokens** (`references/07-stack-and-scaffold.md`): confirm `design.md` exists
+   and passes cold-read; then fonts, `@theme` tokens, shell (skip link, landmarks, overlays,
+   focus styles, metadata) and the **designed chrome objects** (masthead, mobile programme,
+   footer, ticket/CTA, form stationery) before section content.
 2. **Semantic content** for every beat with real copy and images — works without JS/motion.
 3. **Compositions** per beat at desktop and mobile (type, grid, imagery, material).
 4. **Interaction models** (UX): for any flow that isn't a plain link/button, write the
@@ -176,7 +233,7 @@ reduced-motion/no-JS fallback per beat before coding.
 8. **Polish & verify**: responsive 360–1920, keyboard, reduced motion, no-JS, contrast,
    overflow, console, LCP/CLS/INP-sensitive paths; run builds/screenshots when tooling allows.
 
-### 6. Run the quality gates
+### 7. Run the quality gates
 
 Work through `references/06-quality-gates.md` and `references/09-craft-floor-and-bans.md`
 and fix what fails. Verify by looking at the rendered result at desktop + mobile and by
@@ -216,6 +273,9 @@ stated in the direction card with a ratio and a reason — not accidental collag
 - **Direction artifact(s):** 3 world-based directions (Explore) or a full direction card with
   world/territory, weird constraint, scroll composition and refusals; comps/style frames and
   image-first prompts/analysis when used.
+- **`design.md`:** the filled, cold-read-passed build contract written before production code —
+  world, tokens, chrome table, act/scroll map, 3D/dynamic-life map, copy, a11y, budgets, kill
+  list — kept current when the direction evolves.
 - **Beat sheet:** beats, content, layout, UX/motion/WebGL roles, signature moments, mobile and
   reduced-motion notes.
 - **Build:** code + tokens + content + assets; custom interaction specs; motion/3D
@@ -230,6 +290,17 @@ note, a 2–3 row beat sheet and the relevant gates still apply.
 
 - [ ] Direction card exists with world/territory, rut left behind, weird constraint,
       signature moment and refusals; logo-removal and obviousness tests pass.
+- [ ] **`design.md` written before production code** and cold-read passed: world sentence,
+      continuity object, visual tokens, chrome table, act/scroll table with handoffs,
+      3D/dynamic-life system, copy, accessibility, budgets and kill list.
+- [ ] When the project persists beyond one pass: `system.md`/decision ledger + `tokens.json` →
+      generated `tokens.css`/`preview.html`; contrast ratios computed (never claimed); CSS
+      variables used/undefined checked; component reads tokens, not ad-hoc literals.
+- [ ] **Chrome passes the anti-generic tests:** masthead, mobile menu, footer, CTAs, tabs and
+      forms are world objects (not stock navbar/footer/columns); swap/crop/keyboard/390px tests
+      pass; 3D/scroll world stays dynamic past the hero (ambient + pointer + scroll + clicks).
+- [ ] 3 live references torn down (URL + date, mechanics/screenshots) and at least two rendered
+      visual passes completed after first render; no copied skins, assets or layouts.
 - [ ] **Craft floor (`09`) passes:** no eyebrow/kicker labels, no decorative `CAP./01–02`
       chrome, no fake telemetry/coordinates/availability, no mono-as-costume, no aforistic
       AI copy cadence, no dark-HUD/glass/spotlight-card starter pack; three-tell rule clear.

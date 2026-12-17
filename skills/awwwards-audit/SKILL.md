@@ -1,10 +1,10 @@
 ---
 name: awwwards-audit
-description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, WebGL/3D, UX originality, accessibility, performance, responsive behavior, and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions, and an optional fix pass. Includes a dependency-free static scanner for motion/WebGL/a11y/performance signs. Use when asked to review, critique, score, or audit a website or UI, explain why a page feels generic or 'not Awwwards enough', judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested."
+description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft (mastheads, menus, footers, CTAs, forms), dynamic life, UX originality, accessibility, performance, responsive behavior, and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions, and an optional diff-scoped fix pass. Ships executable evidence tools (dependency-free static scanner + Playwright browser audit for axe, fresh-load breakpoint/bp−1 overflow, payload, reduced/no-JS/fallback; contact sheet), design.md/ratified-decision exemptions, "What is NOT slop" filter, and scroll-cinema verification. Use when asked to review, critique, score, or audit a website or UI, explain why a page feels generic or 'not Awwwards enough', judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.1.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -31,8 +31,12 @@ necessary, verify, and re-score.
   screenshots, code, scanner) and the limits.
 - **Judge fitness for purpose, not maximalism.** A restrained editorial site can outscore a
   loud 3D site; award-level means authored, coherent, usable, performant — not "more effects".
-- **Keep what works.** Always list strengths and a keep-list; never recommend genericizing a
-  distinctive choice just because it is unusual.
+- **Keep what works / exemption filter.** Always list strengths and a keep-list; never
+  recommend genericizing a distinctive choice just because it is unusual. Before findings or
+  fixes, write the **"What is NOT slop" / ratified decisions** list (see
+  `references/08-executable-evidence-and-deslop.md`): motivated boldness, documented
+  `design.md`/`system.md` ledger decisions, outside-diff code, system/linter-owned patterns and
+  working conventional fallbacks are exempt unless they break a11y, usability or performance.
 - **No generic advice.** "Improve contrast", "add whitespace", "animate more" is not a
   finding. Name the element, the problem, the consequence, and a concrete fix direction.
 - **Boldness is not a free pass.** Score usability/accessibility/performance honestly even on
@@ -69,11 +73,15 @@ scoring from source/HTML only or ask for screenshots.
 ### Step 1 — Gather evidence
 
 - **Screenshots/renders**: 1440×900 hero + scrolled sections; 390×844 mobile; interaction
-  states (hover/focus/menu/open/error) when possible. Look at them; describe what you see
-  before judging.
+  states (hover/focus/menu/open/error) when possible. Capture chrome separately (masthead,
+  open menu, footer, active tab, form error/receipt) for the swap/crop tests in
+  `references/07-chrome-and-dynamic-craft.md`. For responsive findings, open a **fresh page per
+  width** at each breakpoint `bp` and `bp−1px`, plus 320/360/390/768/1024/1440/1920 and
+  landscape 844×390; don't predict layout behavior from CSS alone.
 - **Runtime/probing** (when browser tooling is available): scroll behavior, sticky/pinned
   states, loading/entrance behavior, console errors, network heaviness, fonts, detected libs,
   interactive states, reduced-motion emulation.
+- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/08-executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and mark each `Fixed / Left for you / Fixed, not verified`.
 - **Source**: inspect key files (layout, hero, CSS tokens, animation/WebGL setup, forms/nav)
   and/or run the static scanner:
   `python3 scripts/awwwards_scan.py <project-path> --format markdown` (see
@@ -85,7 +93,8 @@ scoring from source/HTML only or ask for screenshots.
 
 ### Step 2 — Calibrate and score with anchors
 
-**First calibrate against the frontier** (`references/06-frontier-calibration.md`):
+**First calibrate against the frontier** (`references/06-frontier-calibration.md`) and the
+chrome/dynamic-life/scroll-cinema tests in `references/07-chrome-and-dynamic-craft.md`:
 benchmark side by side against **3 live Awwwards references** (URL + date, not memory), judge
 the first 5 seconds and the full scroll sequence, and require video/frame-sequence evidence
 for Motion/Scroll/WebGL (stills cannot justify > 2 without `[inferred]` labeling). List
@@ -109,6 +118,11 @@ ownable world, no 4 without a named live reference-level comparison; tidy + deri
   HUD costume, type trio, `[CAP. 0x]`, fake Q1 2027 availability, mono as costume, primitive
   3D, AI copy cadence, proof-free claims) — mark each trait *owned* or *borrowed*; don't
   flag brand-owned traits.
+- **Chrome gap + dynamic-world gap**: name the world-object test results for masthead/menu/
+  footer/CTA/forms and list every act's dynamic life (idle/scroll/pointer/click). A 3D hero
+  over static sections fails "3D protagonist"; a stock navbar/footer caps chrome/art craft.
+- **Scroll-cinema evidence**: identify frame-sequence vs real-time camera rail vs scrubbed
+  video vs rotary scene from network/DOM/frames; count mechanics and check budgets/fallbacks.
 - **Frontier gap**: what a 9+ site in this category has that this site doesn't, grounded in
   the 3 live references; answer "is this Awwwards level?" plainly, without rubric inflation.
 - **Signature gap**: the 1–2 moves that would most change a jury's verdict (concept, focal
@@ -123,10 +137,15 @@ Then produce a **Now / Next / Later** plan with observable expected outcomes. In
 
 ### Step 5 — Fix mode (only if requested)
 
-Apply P0/P1 fixes with minimal diffs. Prefer systemic token/primitive fixes over section
-patches when the issue repeats. Keep accessibility and performance wins paired with visual
-changes. After changes: render/re-check, re-run the scanner if applicable, log each finding →
-change → verification → residual risk, and report the new score delta honestly.
+Apply P0/P1 fixes with minimal diffs, **diff-scoped and repair-never-redesign**: keep the
+world, content job and owned chrome; banned fake remedies include piling on effects/glow to
+hide weak hierarchy, swapping a distinctive choice for a stock skeleton, or deleting accessible
+fallbacks. Prefer systemic token/primitive fixes over section patches when an issue repeats.
+Use the tell → in-world replacement table (ref 08), exempt documented decisions, run the state
+workbench/stress checks for custom controls (`awwwards-ux/references/10-state-workbench-and-stress.md`),
+and pair accessibility/performance wins with visual changes. After changes: render/re-check
+with before/after evidence, re-run the scanner/browser audit, record statuses
+`Fixed / Left for you / Fixed, not verified`, and report the new score delta honestly.
 
 ## Rubric at a glance
 
@@ -158,6 +177,19 @@ Reference files:
 - `references/06-frontier-calibration.md` — why audits over-score, live-reference benchmark
   protocol, pattern-collage cap, dimension frontier tests, AI-slop tell checklist, rescored
   calibration case, Frontier gap reporting rule.
+- `references/07-chrome-and-dynamic-craft.md` — design.md/ratified-spec check, chrome audit
+  (swap/crop/state tests, generic delators, countable rhythm triggers), dynamic-life table,
+  scroll-cinema mechanism verification, fresh-load viewport evidence loop, certain-vs-lead,
+  slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
+- `references/08-executable-evidence-and-deslop.md` — bundled `playwright_audit.js` /
+  `contact_sheet.py` usage, evidence tiers/statuses, certain-vs-lead, **What is NOT slop**
+  exemption filter, diff-scoped deslop + repair-never-redesign, change-scoped/variant review,
+  audit checklist.
+- `references/05-static-scanner.md` is unchanged; `scripts/playwright_audit.js` +
+  `scripts/contact_sheet.py` are the browser/visual companions.
+  (swap/crop/state tests, generic delators, countable rhythm triggers), dynamic-life table,
+  scroll-cinema mechanism verification, fresh-load viewport evidence loop, certain-vs-lead,
+  slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
 - `assets/templates/audit-report.md` — fill-in report template.
 - `scripts/awwwards_scan.py` — dependency-free static heuristic scanner (Python 3.9+ stdlib).
 
@@ -185,8 +217,17 @@ Reference files:
 - [ ] Profile, scope, evidence, and limits are stated before the score.
 - [ ] Benchmarked side by side against **3 live Awwwards references** (URLs + date viewed);
   first 5 seconds and full scroll sequence judged.
+- [ ] `design.md`/ratified spec read when present; intentional documented decisions treated as
+  owned (unless they break a11y/perf/usability); no missing spec penalty by itself.
+- [ ] Chrome audited as world objects (swap/crop/state tests + open menu/footer/tab/form
+  captures); countable rhythm triggers reported with motivated exceptions.
+- [ ] Dynamic-life table filled per act; scroll-cinema mechanism verified from network/DOM/
+  frames with frame budget + lazy/fallback/mobile policy; no hero-only 3D halo.
+- [ ] Responsive findings confirmed on fresh loads at each breakpoint and `bp−1px`; statuses
+  Fixed / Left for you / Fixed, not verified; no-browser claims separated into certain vs lead.
 - [ ] **Video/frame-sequence evidence** used for Motion/Scroll/WebGL; stills-only scores
-  labeled `[inferred]`/provisional and capped at 2.
+  labeled `[inferred]`/provisional and capped at 2. Key transitions reviewed at 0.1×/frame
+  steps; frequency gate and `transitionend`-not-gating-correctness checked.
 - [ ] Generic/AI-patterned traits listed *before* scoring, marked *owned* vs *borrowed* with
   evidence; brand-owned traits not flagged.
 - [ ] **AI-slop tells** explicitly listed when present (with exact strings/locations) or
@@ -197,6 +238,12 @@ Reference files:
   "is this Awwwards level?" answered plainly.
 - [ ] No inflated scores: no Art 3 without an ownable world, no Art 4 without reference-level
   comparison; every dimension score has observed evidence and a reason it is not higher.
+- [ ] "What is NOT slop"/ratified decisions written before scoring/fixing; legitimate owned
+  choices exempted. In fix mode: diff-scoped tells/replacements, repair-never-redesign,
+  before/after evidence, statuses `Fixed / Left / Fixed, not verified`.
+- [ ] Browser evidence (when tooling available): `playwright_audit.js` run for axe/overflow/
+  payload/reduced/no-JS/fallback, fresh-load `bp` & `bp−1px` widths; custom controls checked
+  with state workbench/stress matrix (`awwwards-ux/references/10-state-workbench-and-stress.md`).
 - [ ] No invented metrics/checks; inferred items are labeled.
 - [ ] Strengths and keep-list included; findings are specific and actionable (not generic).
 - [ ] Top findings ranked by impact × effort; plan has Now/Next/Later and observable outcomes.

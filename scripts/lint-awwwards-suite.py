@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Lint the awwwards-* skill suite for internal consistency.
+
+Checks (beyond scripts/validate-skills.py):
+  - required files + frontmatter metadata + version consistency across the suite
+  - dead relative paths and unlisted reference/script files in SKILL.md
+  - evals.json validity, trigger coverage (positive + negative), build-evals catalog sync
+  - required workflow sections and evidence/status tokens in references
+  - cross-skill links (visuals <-> taste, token tooling, QA scripts)
+  - trigger-catalog coverage for every awwwards skill
+
+Usage:
+    python3 scripts/lint-awwwards-suite.py
+    python3 scripts/lint-awwwards-suite.py --json
+Exit codes: 0 pass (warnings allowed), 1 errors.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "skills"
+PATH_RE = re.compile(r"(?:\(|`)((?:references|scripts|assets)/[^)`\s]+)")
+REQUIRED_SECTIONS = ("non-negotiable", "workflow")
+SKILL_NEEDLES = {
+    "awwwards-taste": ["design.md", "chrome", "tokens.json", "Quality gate"],
+    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate"],
+    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate"],
+    "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate"],
+    "awwwards-webgl": ["fallback", "poster", "Quality gate"],
+    "awwwards-components": ["world-fit", "states", "Quality gate"],
+    "awwwards-audit": ["Frontier gap", "Fixed, not verified", "Measured", "Quality gate"],
+}
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, dict[str, str]], str]:
+    """Tiny parser: top-level string keys + one-level nested map (metadata)."""
+    out: dict[str, dict[str, str]] = {"_": {}}
+    if not text.startswith("---"):
+        return out, text
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return out, text
+    current = "_"
+    for raw in parts[1].splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        line = raw.strip()
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        k = k.strip(); v = v.strip().strip('"').strip("'")
+        if indent == 0:
+            if not v:
+                current = k
+                out.setdefault(current, {})
+            else:
+                current = "_"
+                out["_"][k] = v
+        else:
+            if current != "_":
+                out[current][k] = v
+    return out, parts[2]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    skills = sorted(p for p in SKILLS.glob("awwwards-*") if p.is_dir() and not p.name.endswith("-workspace"))
+    errors: list[str] = []
+    warnings: list[str] = []
+    info: dict = {"skills": [], "versions": {}, "evals": {}, "trigger_coverage": {}}
+
+    if not skills:
+        errors.append("no awwwards-* skills found")
+    build_file = ROOT / "evals" / "build-evals.py"
+    build_text = build_file.read_text(encoding="utf-8") if build_file.is_file() else ""
+    trigger_queries_path = ROOT / "evals" / "trigger-queries.json"
+    trigger_catalog = ROOT / "evals" / "trigger-catalog.md"
+    try:
+        tq = json.loads(trigger_queries_path.read_text(encoding="utf-8")) if trigger_queries_path.is_file() else []
+    except Exception as exc:  # noqa: BLE001
+        tq = []; errors.append(f"trigger-queries.json unreadable: {exc}")
+    tq_catalog = trigger_catalog.read_text(encoding="utf-8") if trigger_catalog.is_file() else ""
+
+    for skill_dir in skills:
+        name = skill_dir.name
+        entry = {"name": name, "files": 0}
+        sk = skill_dir / "SKILL.md"
+        if not sk.is_file():
+            errors.append(f"{name}: missing SKILL.md")
+            continue
+        text = sk.read_text(encoding="utf-8")
+        fm, body = parse_frontmatter(text)
+        top = fm.get("_", {})
+        meta = fm.get("metadata", {})
+        if top.get("name") != name:
+            errors.append(f"{name}: frontmatter name mismatch ({top.get('name')!r})")
+        desc = top.get("description", "")
+        if not desc:
+            errors.append(f"{name}: missing description")
+        elif len(desc) > 1024:
+            errors.append(f"{name}: description >1024 chars ({len(desc)})")
+        if top.get("license") != "MIT":
+            warnings.append(f"{name}: license is not MIT")
+        ver = meta.get("version", "")
+        if not re.match(r"^\d+\.\d+\.\d+$", ver):
+            errors.append(f"{name}: invalid/missing metadata.version {ver!r}")
+        else:
+            info["versions"][name] = ver
+        if not meta.get("updated"):
+            warnings.append(f"{name}: missing metadata.updated")
+        if len(body.splitlines()) > 500:
+            errors.append(f"{name}: SKILL.md body >500 lines ({len(body.splitlines())})")
+
+        low = text.lower()
+        for sec in REQUIRED_SECTIONS:
+            if sec not in low:
+                errors.append(f"{name}: SKILL.md missing required section containing '{sec}'")
+        for needle in SKILL_NEEDLES.get(name, []):
+            if needle.lower() not in low:
+                errors.append(f"{name}: SKILL.md missing required token '{needle}'")
+
+        # path checks in SKILL.md + reference files listed
+        mentioned = set()
+        for m in PATH_RE.finditer(text):
+            rel = m.group(1).rstrip(".,;:")
+            if rel.endswith("/"):
+                continue
+            if any(ch in rel for ch in ("<", ">", "*", "{")):
+                continue
+            mentioned.add(rel)
+            if not (skill_dir / rel).exists():
+                errors.append(f"{name}: dead path in SKILL.md -> {rel}")
+        refs = sorted((skill_dir / "references").glob("*.md")) if (skill_dir / "references").is_dir() else []
+        for ref in refs:
+            rel = f"references/{ref.name}"
+            if rel not in mentioned:
+                errors.append(f"{name}: reference not listed in SKILL.md -> {rel}")
+        for script in sorted((skill_dir / "scripts").glob("*")) if (skill_dir / "scripts").is_dir() else []:
+            if script.is_file() and not script.name.startswith("."):
+                rel = f"scripts/{script.name}"
+                if rel not in mentioned:
+                    errors.append(f"{name}: script not mentioned in SKILL.md -> {rel}")
+        entry["files"] = sum(1 for p in skill_dir.rglob("*") if p.is_file())
+
+        # evals json
+        ev_path = skill_dir / "evals" / "evals.json"
+        if not ev_path.is_file():
+            errors.append(f"{name}: missing evals/evals.json")
+        else:
+            try:
+                ev = json.loads(ev_path.read_text(encoding="utf-8"))
+                if ev.get("skill_name") != name:
+                    errors.append(f"{name}: evals.json skill_name mismatch")
+                evals = ev.get("evals", [])
+                if not evals:
+                    errors.append(f"{name}: evals.json has no evals")
+                ids = [e.get("id") for e in evals]
+                if len(ids) != len(set(ids)):
+                    errors.append(f"{name}: duplicate eval ids")
+                for e in evals:
+                    loc = f"{name}#eval{e.get('id')}"
+                    for field in ("name", "prompt", "expected_output", "assertions"):
+                        if not e.get(field):
+                            errors.append(f"{loc}: missing {field}")
+                    if isinstance(e.get("assertions"), list) and len(e["assertions"]) < 5:
+                        warnings.append(f"{loc}: fewer than 5 assertions")
+                    names = [x.get("name") for x in evals]
+                    if len(names) != len(set(names)):
+                        errors.append(f"{name}: duplicate eval names")
+                info["evals"][name] = [{"id": e.get("id"), "name": e.get("name"), "assertions": len(e.get("assertions", []))} for e in evals]
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{name}: evals.json invalid: {exc}")
+
+        # build-evals catalog sync
+        if build_file.is_file() and f'"{name}"' not in build_text:
+            errors.append(f"{name}: not present in evals/build-evals.py EVALS catalog (build would not regenerate it)")
+
+        # trigger coverage
+        pos = [q for q in tq if q.get("skill") == name and q.get("should_trigger") is True]
+        neg = [q for q in tq if q.get("skill") == name and q.get("should_trigger") is False]
+        info["trigger_coverage"][name] = {"positive": len(pos), "negative": len(neg)}
+        if not pos:
+            errors.append(f"{name}: no positive trigger query in evals/trigger-queries.json")
+        if not neg:
+            errors.append(f"{name}: no negative trigger query in evals/trigger-queries.json")
+        if trigger_catalog.is_file() and f"## {name}" not in tq_catalog:
+            warnings.append(f"{name}: no section in evals/trigger-catalog.md")
+        entry["version"] = ver
+        info["skills"].append(entry)
+
+    # cross-skill consistency
+    if len(set(info["versions"].values())) > 1:
+        errors.append(f"suite version mismatch: {info['versions']}")
+    skill_names = {s.name for s in skills}
+    if "awwwards-visuals" in skill_names:
+        taste = (SKILLS / "awwwards-taste" / "SKILL.md").read_text(encoding="utf-8") if (SKILLS / "awwwards-taste" / "SKILL.md").is_file() else ""
+        if "awwwards-visuals" not in taste:
+            errors.append("awwwards-taste: does not link sibling awwwards-visuals")
+    # evidence status tokens / detection tables for audit
+    audit_refs = "\n".join(p.read_text(encoding="utf-8") for p in sorted((SKILLS / "awwwards-audit" / "references").glob("*.md"))) if (SKILLS / "awwwards-audit" / "references").is_dir() else ""
+    for tok in ("Fixed, not verified", "Fixed / Left for you / Fixed, not verified", "Measured", "Derived", "Inferred", "What is NOT slop"):
+        if tok not in audit_refs:
+            warnings.append(f"awwwards-audit references: status/evidence token missing: {tok!r}")
+    # conflict check: budget constants in token preview example if present
+    ex = SKILLS / "awwwards-taste" / "assets" / "templates" / "tokens.example.json"
+    if ex.is_file():
+        try:
+            json.loads(ex.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"tokens.example.json invalid: {exc}")
+
+    result = {"ok": not errors, "skills": len(skills), "versions": info["versions"], "eval_count": sum(len(v) for v in info["evals"].values()), "evals": info["evals"], "trigger_coverage": info["trigger_coverage"], "errors": errors, "warnings": warnings}
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        print(f"awwwards suite lint | skills={len(skills)} versions={sorted(set(info['versions'].values()))} evals={result['eval_count']} errors={len(errors)} warnings={len(warnings)}")
+        for e in errors:
+            print("  ERROR:", e)
+        for w in warnings:
+            print("  warn:", w)
+        if not errors:
+            print("  OK: suite internal consistency checks passed")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

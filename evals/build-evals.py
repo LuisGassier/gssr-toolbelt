@@ -475,6 +475,38 @@ EVALS = {
                 "Avoids generic earth-tone wellness clichés and keeps the drop/waitlist job clear",
             ],
         },
+        {
+            "name": "design-md-chrome-and-dynamic-3d-before-build",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "Build the new landing page for a Spanish software workshop (producto digital, "
+                "plataformas, IA aplicada y cloud). The client wants a 3D-heavy, fully dynamic "
+                "site that feels Awwwards-level, with no AI slop and non-generic "
+                "navigation/footer. Before writing any production code, write design.md: world "
+                "sentence, tokens, anti-generic chrome table (masthead, mobile menu, footer, "
+                "CTA, tabs, forms), act/scroll table with >=3 mechanics and handoffs, "
+                "3D/dynamic-life map with fallbacks and budgets, copy and kill list. Then "
+                "implement a hero plus at least two more living acts, capture poster fallbacks, "
+                "and verify with browser screenshots."
+            ),
+            "expected_output": (
+                "A filled design.md written before code (cold-read testable: world, continuity "
+                "object, swap test, chrome objects, act/scroll table, dynamic-life map, 3D "
+                "pipeline/budgets, kill list), followed by a built page whose chrome and middle "
+                "acts stay in the world rather than defaulting to a stock navbar/footer and "
+                "static sections; includes poster/fallback and verification evidence."
+            ),
+            "assertions": [
+                "Writes and fills design.md before creating production HTML/CSS/JS",
+                "Names one ownable world sentence, a continuity device or explicit act structure and what would be refused",
+                "Designs masthead, mobile menu, footer, CTA, tabs and form as world objects with swap/crop/keyboard tests rather than stock UI",
+                "Defines >=3 scroll mechanics including a direction/space change with explicit handoffs, plus one heavy carrier choice",
+                "Writes a dynamic-life map covering idle/scroll/pointer/click/fallback for every act (not hero-only 3D)",
+                "Specifies asset-first/shader-first 3D pipeline, budgets, poster fallbacks and mobile/reduced/no-JS behaviour",
+                "Implements at least hero + two living acts with non-generic chrome and sample content labelled honestly",
+                "Verifies rendered desktop/mobile frames, keyboard, axe, reduced-motion/no-JS and payload; updates design.md if direction shifts",
+            ],
+        },
     ],
     "awwwards-ux": {
         "name": "reinvent-contact-and-pricing",
