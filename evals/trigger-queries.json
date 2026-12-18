@@ -215,6 +215,16 @@
     "prompt": "Quiero rediseñar la web de mi estudio de arquitectura para que se sienta a nivel Awwwards; propón direcciones creativas y constrúyela."
   },
   {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Construye el panel de operaciones de mi empresa a nivel Awwwards: nada de dashboard típico, que tenga un concepto visual propio y estados cuidados."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Quiero que mi sitio sea como https://gsap.com: sácale la estructura y la interacción y adáptalo a mi marca."
+  },
+  {
     "skill": "awwwards-ux",
     "should_trigger": true,
     "prompt": "Nuestro formulario de contacto y la sección de precios funcionan pero son genéricos; replantea la interacción para que sea original sin perder conversión."
@@ -243,6 +253,11 @@
     "skill": "awwwards-taste",
     "should_trigger": false,
     "prompt": "Fix a typo in the pricing section heading."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Add a loading spinner to the orders table in the existing dashboard."
   },
   {
     "skill": "awwwards-ux",

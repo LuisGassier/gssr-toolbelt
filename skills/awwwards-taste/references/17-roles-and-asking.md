@@ -1,0 +1,104 @@
+# Roles, asking, design.md and token budget
+
+The workflow in `SKILL.md` is seven roles. A role is not a persona to act out: it is a **hand-off
+with an artifact**. Each one reads the previous artifact, asks the user only what is still
+missing, and leaves one short document or one recorded gate command.
+
+## 1. The seven roles
+
+| # | Role | Reads | Produces | Done when |
+| --- | --- | --- | --- | --- |
+| 1 | Strategist | request, repo, existing site, design.md | brief: business, audience, action, facts, material, boldness, **surface**, design.md decision | `gate.py check comps` stops asking about the brief |
+| 2 | Concept director | brief, studied mechanisms (library first) | seven worlds → three directions, each one mechanism sentence, shown on the decision page | the user picked (or delegated) and `direction --from-page` ran |
+| 3 | Art director | the picked direction | the four axes: style, realism, layout, motion (ref 19); the comps | the user approved a comp |
+| 4 | Production designer | direction, producibility table | named source for every image, engine or model | every asset declared, none depends on something unobtainable |
+| 5 | Interaction and motion director | direction, surface | the signature moment (landing) or the state map (app, flow), reduced-motion twin | it is drawn in the comp or in the state list |
+| 6 | System engineer | approved comp | design.md: tokens, chrome, rules, budgets | cold-read test passes (ref 11) |
+| 7 | Builder and critic | design.md, comp | hero → jury, rest, verification | `gate.py check ship` is `OPEN` |
+
+Roles 3, 4 and 5 meet in the **comp**: it is the one place where the art, what can be produced
+and how it moves are checked together. If a comp promises something role 4 cannot make, change the
+comp before anything is built.
+
+## 2. Asking: never assume what the user can answer
+
+Derive what the files and the request already say; ask for the rest **in one message**, in the
+user's language, with choices where possible (the structured question tool if there is one), then
+**end the turn**. Questions are about the product and the audience, never about CSS or named
+styles: nobody can choose "claymorphism" in the abstract. Show it (decision page) instead.
+
+| When | Ask | How |
+| --- | --- | --- |
+| Role 1 | business, who visits and why, the one action, real facts and proof, material they have, how bold, what the thing is (surface) | one message, three boldness options each with an example in their own terms |
+| Role 1, design.md found | reuse it or replace it (section 3) | in the same message |
+| Role 2 | which direction | decision page, never a wall of chat |
+| Role 3 | the axes | not asked separately: each direction card states them; picking the card approves them. A change comes in the steer box |
+| Role 3 | which comp | decision page |
+| Role 5 | only what changes the signature (e.g. "should the cursor be part of it?") | inside the comp review, not before |
+
+**Delegation.** "Decide tú", "lo que creas mejor", "sorpréndeme" are answers. Record them with the
+user's words (`--from delegated --quote "…"`), per field: they may delegate the style and still
+answer the business. A delegated field is not a licence to be quick: run the internal tournament
+(seven worlds, producibility, three directions), pick the strongest, write why in the handoff, and
+still pass the jury. In `oneshot` mode every field behaves as delegated.
+
+Placeholders (`[negocio]`) are missing answers. Never invent a business, prices, proof or contact.
+
+## 3. An existing design.md
+
+`gate.py init` looks for `design.md` / `DESIGN.md` (root or `docs/`). When one exists the gate
+blocks until the user chose, and a model may not decide for them:
+
+- **reuse**: the world is settled. Skip study, directions and axes. Derive three *structures* for
+  the new surface (layout, flow, states) inside that system; comps are structures in the system's
+  own look; the system's tokens and chrome are law. Do not edit design.md unless the user approves
+  a system change.
+- **replace**: a new world from zero. Product truth, content, function and constraints stay; the
+  old look is evidence and an anti-reference, never a starting point to polish. Never split the
+  difference. When the new one is approved, keep the old as `design.previous.md`, then write the
+  new design.md.
+
+If none exists there is nothing to ask: the build writes one (role 6). If the user says they do
+not know, explain both in one sentence each and recommend one with the reason.
+
+## 4. The decision page
+
+Directions and comps are chosen by looking. Write a small payload; do not describe the options
+in chat as well.
+
+```bash
+node scripts/decide.mjs --kind direction --payload .awwwards/direction.json
+python3 scripts/gate.py direction --from-page      # records the pick and its four axes
+```
+
+Payload (`decide.mjs` header documents every field): `title`, `lead`, `lang`, and `options[]` with
+`id`, `label` (two or three plain words), `thesis` (one sentence a non-designer follows),
+`mechanism`, `first_viewport`, `journey`, `material`, `from` (the studied domain it grows from),
+`risk`, `axes{style,realism,layout,motion}`, `image` (optional) and `recommended` on exactly one.
+
+- Images are optional and cheap: a library thumbnail of the closest reference, or one rough
+  static frame (30–60 lines of HTML, no engines, one pass). Never a polished comp per option.
+- The page offers *choose*, *decide for me* (directions only) and *none of these* with a steer. On
+  `none of these`, build a new hand that changes what the steer names; after two re-rolls ask what
+  quality is missing instead of rolling again.
+- Exit `3` means nobody answered yet: run it again. Never choose for them. If no browser can open
+  (remote shell), show the same cards as text and record with `direction --option … --pick … --quote`.
+- Comps use `--kind comp` and `approve --from-page`. The page cannot prove a person clicked; do
+  not write the answer file yourself.
+
+## 5. Token budget
+
+The goal is a great result **without** a bottomless run. Rules that cost little and protect the
+result:
+
+1. Read the reference for the step you are in; the `SKILL.md` table says which.
+2. `gate.py next` instead of reading the state; the library card instead of a web search.
+3. Words first. Rough frames only for the shortlist; **at most two** comps get polish passes, and
+   every comp gets the same first pass (a favourite polished five times beside a draft is not a choice).
+4. Reuse before writing: engines in `awwwards-3d/assets`, registry primitives (`awwwards-components`
+   ref 08) adapted to tokens, library mechanisms.
+5. Jury only on the hero and on the journey or state strip, at most three rounds each; fix what the
+   jury names (its tells) before asking again.
+6. Do not re-print files in chat; report paths and decisions.
+7. Stop and ask when the same defect survives two rounds: more passes are not the answer, the idea
+   or the focal asset is.

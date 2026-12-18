@@ -28,7 +28,13 @@ reviewer that has only the pictures.
 No subagent and no person available: review it yourself, record `--reviewer self`, and report
 the hero as unverified. The ship gate stays blocked by design.
 
-## Judge journeys, not covers
+## Judge journeys and states, not covers
+
+For an `app` or `flow` the strip is a sequence of interaction states (ref 18) and the round is
+called `states`: `gate.py jury-pack --round states --build states.png --ref …`. Add to the prompt:
+"Each image is a strip of one product in use, left to right, top to bottom. Also judge how well
+empty, loading, error and success states are designed, and whether the chrome belongs to the same world."
+
 
 For any site meant to scroll, capture frames for your build and for each reference (ref 16),
 tile each into one sheet and pack the sheets. Add to the prompt: "Each image is a filmstrip of

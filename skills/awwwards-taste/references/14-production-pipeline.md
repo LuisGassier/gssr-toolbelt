@@ -1,7 +1,13 @@
 # Production pipeline — gated, not self-declared
 
 Quality comes from stopping at the right places. `scripts/gate.py` keeps the state on disk and
-refuses to open a phase whose evidence is missing. Run it from the project root.
+refuses to open a phase whose evidence is missing. Run it from the project root; `gate.py next`
+prints the first unmet requirement so you do not have to read the state to know what is left.
+
+The brief also records the **surface** (`landing`, `experience`, `app`, `flow`, `component`; ref 18),
+whether an existing **design.md** is reused or replaced (ref 17 §3; with *reuse* the world work is
+skipped), and the four **art axes** (ref 19), which `direction --from-page` records from the
+card the user picked.
 
 ## Two modes
 
@@ -76,9 +82,11 @@ background and chrome, make a different world instead.
 Open every capture and fix what you would not defend before showing it. Expect 3–6 passes per
 comp; a first render is a draft.
 
-- `guided`: show the images, say what each one costs, recommend one, **end your turn**. Record
-  the answer with `gate.py approve --comp a --by user --quote "…"`. Never write the quote for
-  them or take silence as approval.
+- `guided`: show the images on the decision page (`node scripts/decide.mjs --kind comp --payload …`),
+  say what each one costs, recommend one, **end your turn**, then `gate.py approve --from-page`
+  (or, with no browser, `approve --comp a --by user --quote "…"`). Never write the quote for them
+  or take silence as approval. Give every comp the same first pass; only the shortlisted comps
+  get more (ref 17 §5).
 - `oneshot`: `gate.py jury-pack --round comps`, run the jury (ref 15), `jury-record`.
 
 Without `awwwards-3d` installed, capture with any headless browser; only the PNGs matter.
@@ -108,8 +116,11 @@ hero? Flat cards on a flat ground after a rich hero is the usual failure.
 
 ## Phase 4 — Verify and ship
 
-Above `sober`, record the whole scroll of your build and of the references as filmstrips
-(ref 16) and run the `journey` jury round (`init --static` only for pages nobody is meant to
+For an `app` or `flow`, the journey is the sequence of states: record it with
+`shoot.mjs --steps` (ref 18) and run the `states` round instead of `journey`; the no-JS capture is
+not required because a client-rendered app is blank without scripts by design, and `component`
+needs only the hero round. Above `sober`, for pages, record the whole scroll of your build and of
+the references as filmstrips (ref 16) and run the `journey` jury round (`init --static` only for pages nobody is meant to
 travel through). Look at the page as other visitors get it, and register both captures:
 
 ```bash

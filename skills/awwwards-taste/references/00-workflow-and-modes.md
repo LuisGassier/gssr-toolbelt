@@ -1,8 +1,12 @@
 # Workflow, Modes, and Orchestration
 
-This file is the operating manual for an award-level web engagement: how to read the request,
+This file is the operating manual for an award-level engagement: how to read the request,
 pick a startup mode, choose the right specialists, and produce artifacts that keep the build
 coherent.
+
+> The seven hand-offs, the ask-first protocol, the design.md decision and the decision page live
+> in `SKILL.md` and `references/17-roles-and-asking.md`; where this file and those differ, they
+> win. This file keeps the startup modes and the direction-set format.
 
 ## 1. Route the request first
 

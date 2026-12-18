@@ -1,0 +1,35 @@
+# Reference library
+
+Mechanism cards: what a reference *does*, described precisely enough to transplant the mechanism
+into a different world without copying its skin. The library replaces "search the web for today's
+winners" as the default input to role 2, so runs start from the same, curated material.
+
+## How the skill uses it
+
+1. Role 2 opens `INDEX.md` and picks **three** cards with different mechanisms, one from outside
+   the client's trade, and one that fits the chosen `surface`.
+2. It records each live site with `shoot.mjs --sheet` (the gate needs the capture's origin) and
+   `gate.py study`, writing the mechanism in its own words.
+3. If the matrix has a gap for the surface or paradigm in question, it may search the web to
+   complement, and proposes a new card to the user afterwards.
+
+Cards describe; they never license copying. Take the mechanism, not the skin, assets or layout.
+
+## Adding a card
+
+1. Run `node scripts/teardown.mjs --url https://… --out .awwwards/refs/<host>`. It measures type, colour,
+   hover, cursor, motion, libraries, network, no-JS, reduced motion and 390px, records the scroll as
+   `strip.png`, and writes `teardown.md`: a draft of the card with every measurable field filled in.
+2. Save `teardown.md` as `<kind>-<slug>.md` (`site-`, `own-`, `reg-` for a registry pattern) and fill the
+   "(you)" fields by looking at the site: mechanism, journey, what the easing and cursor *mean*, take /
+   do not take. Leave `—` where you could not observe; never guess. The checklist at the end of
+   `_template.md` is what a complete teardown covers.
+3. For an app, record states by hand into your own folder: `shoot.mjs --url … --steps states.json --sheet
+   states.png` (ref 18).
+4. Add one row to `INDEX.md` and mark the matrix cell.
+
+## Rights
+
+Store descriptions, measurements, the URL and the date. Do not commit screenshots of other
+people's sites (the repo is distributable); keep them in `.awwwards/refs/` locally. Images of
+this repo's own builds are fine.

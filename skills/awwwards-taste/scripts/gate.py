@@ -2,10 +2,16 @@
 """Quality gates for an Awwwards build. State lives in .awwwards/ so a phase cannot be skipped
 by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 = usage.
 
-    gate.py init --mode guided|oneshot
+    gate.py init --mode guided|oneshot            # also looks for an existing design.md
+    gate.py next                                    # the one thing to do now (read this instead of the whole state)
     gate.py brief --field business --value "tostador de café en Coatepec" --from user
+    gate.py brief --field surface --value app --from user       # landing|experience|app|flow|component
+    gate.py brief --field designmd --value reuse --from user    # only when one exists: reuse|replace
+    gate.py brief --field reference --value https://… --from user   # "I want it like this": that site is the study; two directions are enough
     gate.py study --strip .awwwards/study/a.png --mechanism "the cards re-form from a cylinder into a wall as you scroll"
+    gate.py direction --from-page                   # after `decide.mjs` returned the user's pick (records its axes too)
     gate.py direction --option "Patio: …" --option "Costal: …" --option "Carta: …" --pick Patio --quote "…"
+    gate.py brief --field style --value "skeuomorphic, lit by one hard sun" --from direction   # also: realism, layout, motion
     gate.py asset --name oak --kind texture --file assets/oak/color.jpg --license CC0 --source URL
     gate.py comp  --id a --file shots/a.png --world "Talavera sign wall" \
                   --form "full-bleed tile wall as menu" --focal "painted phrase made of tiles"
@@ -14,7 +20,9 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
     gate.py jury-record --round hero --verdict verdict.json --reviewer subagent
     gate.py jury-pack --round journey --build strip.png --ref s1.png --ref s2.png --ref s3.png
     gate.py evidence --name nojs --file .awwwards/captures/nojs.png      # also: --name reduced
+    gate.py approve --from-page                     # after `decide.mjs --kind comp`
     gate.py approve --comp a --by user --quote "the user's own words"
+    gate.py jury-pack --round states --build strip.png --ref …  # apps and flows: a strip of interaction states
     gate.py check comps|build|ship
     gate.py status
 
@@ -51,8 +59,13 @@ MIN_REFERENCES = 3
 MAX_ROUNDS = 3  # per hero / journey; more needs the user's words (--reopen)
 BOLDNESS = ["sober", "expressive", "extreme"]
 BRIEF = ["business", "audience", "action", "facts", "material", "boldness"]
+SURFACES = ["landing", "experience", "app", "flow", "component"]
+AXES = ["style", "realism", "layout", "motion"]  # art direction: derived from the concept, approved with the direction
+DESIGNMD_CHOICES = ["reuse", "replace"]
+DESIGNMD_PATHS = ["design.md", "DESIGN.md", "docs/design.md", "docs/DESIGN.md"]
+ROUNDS = ["comps", "hero", "journey", "states"]
 MAY_ASSUME = {"audience"}  # in guided mode everything else comes from the user, the repo, or an explicit "you decide"
-SOURCES = ["user", "repo", "assumed", "delegated"]
+SOURCES = ["user", "repo", "assumed", "delegated", "direction"]  # direction: the user picked a card that stated it
 MIN_DIRECTIONS = 3
 MIN_STUDIES = 3
 MIN_STUDY_FRAMES = 6  # a journey, not one screenshot
@@ -63,6 +76,7 @@ NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".as
             "coverage", ".playwright-mcp", "__pycache__",
             ".claude", ".agents", ".codex", ".cursor", ".impeccable", "venv", ".venv"}
 EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet"}
+SCHEMA = 5
 
 
 def load() -> dict:
@@ -132,24 +146,65 @@ def need_file(path: str) -> str:
 
 # ---------------------------------------------------------------- gates
 
+def field(state: dict, name: str) -> str:
+    return state.get("brief", {}).get(name, {}).get("value", "")
+
+
+def surface(state: dict) -> str:
+    return field(state, "surface")
+
+
+def inherits(state: dict) -> bool:
+    """The user chose to build inside the design.md that already exists: the world is not up for debate."""
+    return field(state, "designmd") == "reuse"
+
+
+def required_fields(state: dict) -> list[str]:
+    fields = list(BRIEF)
+    if state.get("schema", 1) >= 5:
+        fields.append("surface")
+        if state.get("designmd", {}).get("found"):
+            fields.append("designmd")
+    return fields
+
+
 def brief_problems(state: dict) -> list[str]:
     if state.get("schema", 1) < 3:
         return []
     brief, problems = state.get("brief", {}), []
-    missing = [f for f in BRIEF if f not in brief]
+    missing = [f for f in required_fields(state) if f not in brief]
+    if "designmd" in missing:
+        found = state["designmd"]["found"]
+        missing.remove("designmd")
+        problems.append(f"{found} already exists: ask the user whether to reuse it (the new work lives inside that system) "
+                        "or replace it (a new world from zero), then `gate.py brief --field designmd --value reuse|replace --from user`")
     if missing:
         problems.append(f"brief incomplete ({', '.join(missing)}): ask the user, then `gate.py brief --field … --value … --from …`")
     if state["mode"] == "guided":
         guessed = [f for f, item in brief.items() if item["from"] == "assumed" and f not in MAY_ASSUME]
         if guessed:
             problems.append(f"guided mode: {', '.join(guessed)} cannot be assumed; ask the user")
+        if brief.get("designmd", {}).get("from") == "repo":
+            problems.append("designmd: only the user decides whether an existing design.md is reused")
     return problems
 
 
-def direction_problems(state: dict) -> list[str]:
-    if state.get("schema", 1) < 3 or state["mode"] != "guided" or state.get("direction"):
+def axes_problems(state: dict) -> list[str]:
+    """Style, realism, layout and motion come out of the concept and are approved with the direction."""
+    if state.get("schema", 1) < 5 or inherits(state):
         return []
-    return [f"the user has not chosen a direction: offer {MIN_DIRECTIONS} in words, end your turn, then `gate.py direction`"]
+    missing = [a for a in AXES if a not in state.get("brief", {})]
+    if missing:
+        return [f"art direction axes not recorded ({', '.join(missing)}): they come from the direction the user picked "
+                "(`gate.py direction --from-page` records them) or from their words (`gate.py brief --field … --from user|delegated`)"]
+    return []
+
+
+def direction_problems(state: dict) -> list[str]:
+    if state.get("schema", 1) < 3 or state["mode"] != "guided" or state.get("direction") or inherits(state):
+        return []
+    return [f"the user has not chosen a direction: offer {min_directions(state)} in words on the decision page "
+            "(`decide.mjs`), end your turn, then `gate.py direction --from-page`"]
 
 
 def provenance(image: str) -> dict:
@@ -167,18 +222,35 @@ def provenance(image: str) -> dict:
     return {**data, "host": host}
 
 
+def reference(state: dict) -> str:
+    """Host of the site the user wants theirs to be like, if they named one."""
+    return (urlparse(field(state, "reference")).hostname or "").removeprefix("www.")
+
+
+def min_studies(state: dict) -> int:
+    return 1 if reference(state) else MIN_STUDIES
+
+
+def min_directions(state: dict) -> int:
+    """With a reference the choice is how close to stay to it, not which world: two honest options are enough."""
+    return 2 if reference(state) else MIN_DIRECTIONS
+
+
 def studies_required(state: dict) -> bool:
     return (state.get("schema", 1) >= 4 and not state.get("static") and not state.get("study_skip")
-            and state.get("boldness") != "sober")
+            and state.get("boldness") != "sober" and not inherits(state))
 
 
 def study_problems(state: dict) -> list[str]:
     if not studies_required(state):
         return []
     studies = state.get("studies", [])
-    if len(studies) < MIN_STUDIES:
-        return [f"{len(studies)} awarded site(s) studied; {MIN_STUDIES} needed before proposing or building "
+    if len(studies) < min_studies(state):
+        return [f"{len(studies)} awarded site(s) studied; {min_studies(state)} needed before proposing or building "
                 "(record each scroll with shoot.mjs --sheet, then `gate.py study`)"]
+    if reference(state) and not any(x["host"] == reference(state) for x in studies):
+        return [f"the reference {reference(state)} has not been studied: `teardown.mjs --url …` records its scroll as strip.png; "
+                "then `gate.py study --strip … --mechanism …`"]
     return [f"study of {s['host']}: its filmstrip is missing or changed" for s in studies
             if not Path(s["strip"]).is_file() or digest(s["strip"]) != s["sha256"]]
 
@@ -197,7 +269,7 @@ def record_study(state: dict, strip: str, mechanism: str) -> None:
     studies.append({"host": origin["host"], "url": origin["url"], "captured": origin["captured"], "strip": strip,
                     "sha256": digest(strip), "mechanism": mechanism})
     state["studies"] = studies
-    print(f"studied {origin['host']} ({len(studies)}/{MIN_STUDIES})")
+    print(f"studied {origin['host']} ({len(studies)}/{min_studies(state)})")
 
 
 def assets_problems(state: dict) -> list[str]:
@@ -266,14 +338,25 @@ def approval_problems(state: dict) -> list[str]:
 
 
 def required_rounds(state: dict) -> list[str]:
+    """What the jury must see. A landing is judged as a journey; an app as its main screen plus a strip of states."""
+    kind = surface(state)
+    if kind in ("app", "flow"):
+        return ["hero", "states"]
+    if kind == "component":
+        return ["hero"]
     scrolls = not state.get("static") and state.get("boldness") != "sober"
     return ["hero", "journey"] if scrolls else ["hero"]
+
+
+def evidence_required(state: dict) -> dict:
+    """A no-JS capture of a client-rendered app is a blank page by design; reduced motion still applies."""
+    return {k: v for k, v in EVIDENCE.items() if not (k == "nojs" and surface(state) in ("app", "flow"))}
 
 
 def ship_problems(state: dict) -> list[str]:
     code = code_hash()
     problems = [p for name in required_rounds(state) for p in round_problems(state, name, code)]
-    for name, how in EVIDENCE.items():
+    for name, how in evidence_required(state).items():
         item = state.get("evidence", {}).get(name)
         if not item:
             problems.append(f"no '{name}' capture: take it with {how}, look at it, then `gate.py evidence --name {name} --file …`")
@@ -285,7 +368,7 @@ def ship_problems(state: dict) -> list[str]:
 def round_problems(state: dict, name: str, code: str) -> list[str]:
     rounds = [r for r in state["jury"] if r["round"] == name and r.get("ranking") and r["reviewer"] != "self"]
     if not rounds:
-        return [f"the {name} has not faced an outside jury (`gate.py jury-pack --round {name}`, then `jury-record`)"]
+        return [f"the {name} round has not faced an outside jury (`gate.py jury-pack --round {name}`, then `jury-record`)"]
     current = [r for r in rounds if r.get("code_sha") == code]
     if not current:
         return [f"{name}: the code changed after the last verdict: capture again and run a new round"]
@@ -298,9 +381,9 @@ def round_problems(state: dict, name: str, code: str) -> list[str]:
 
 
 GATES = {
-    "comps": [brief_problems, study_problems, direction_problems, assets_problems],
-    "build": [brief_problems, study_problems, direction_problems, assets_problems, comps_problems, approval_problems],
-    "ship": [brief_problems, study_problems, direction_problems, assets_problems, comps_problems, approval_problems, ship_problems],
+    "comps": [brief_problems, study_problems, direction_problems, axes_problems, assets_problems],
+    "build": [brief_problems, study_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems],
+    "ship": [brief_problems, study_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems, ship_problems],
 }
 
 
@@ -312,6 +395,87 @@ def check(state: dict, gate: str) -> int:
             print(f"  - {p}")
         return 1
     print(f"OPEN: {gate}")
+    return 0
+
+
+# ---------------------------------------------------------------- decisions made on the page
+
+def read_decision(kind: str) -> dict:
+    """The answer a person gave on the decision page (decide.mjs writes it; nothing else should)."""
+    path = HOME / f"decision-{kind}.json"
+    if not path.is_file():
+        raise SystemExit(f"no {kind} decision: run `node scripts/decide.mjs --kind {kind} --payload …` and wait for the user's answer")
+    data = json.loads(path.read_text())
+    if data.get("by") != "page" or data.get("kind") != kind or not data.get("options"):
+        raise SystemExit(f"{path} is not an answer from the decision page")
+    if data.get("choice") == "reroll":
+        raise SystemExit(f"the user wants a new hand, not one of these. Their steer: {data.get('steer') or '(none)'}")
+    return data
+
+
+def option_text(option: dict) -> str:
+    return " — ".join(x for x in (option.get("label"), option.get("thesis"), option.get("mechanism"),
+                                  f"grows from {option['from']}" if option.get("from") else "") if x)
+
+
+def pick_from_page(state: dict) -> None:
+    data = read_decision("direction")
+    options, steer = data["options"], (data.get("steer") or "").strip()
+    delegated = data["choice"] == "delegate"
+    pick = (next((o for o in options if o.get("recommended")), options[0]) if delegated
+            else next((o for o in options if o["id"] == data["choice"]), None))
+    if not pick:
+        raise SystemExit(f"the answer names '{data['choice']}', which is not one of the options")
+    texts = [option_text(o) for o in options]
+    if len(options) < min_directions(state):
+        raise SystemExit(f"offer at least {min_directions(state)} directions")
+    if problems := study_problems(state):
+        raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+    if studies_required(state):
+        hosts = [s["host"] for s in state["studies"]]
+        blind = [t for t in texts if not any(h in t.lower() for h in hosts)]
+        if blind:
+            raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}): fill `from` in the option; missing in: {blind[0][:60]}")
+    quote = (f'left it to the model on the decision page: "{steer}"' if delegated else f'chose "{pick["label"]}" on the decision page'
+             + (f' and asked: "{steer}"' if steer else ""))
+    state["direction"] = {"offered": texts, "pick": pick["label"], "quote": quote, "steer": steer, "by": "page"}
+    for axis in AXES:
+        if str(pick.get("axes", {}).get(axis, "")).strip():
+            state.setdefault("brief", {})[axis] = {"value": pick["axes"][axis].strip(), "from": "delegated" if delegated else "direction", "quote": quote}
+    save(state)
+    print(f"direction: {pick['label']} ({'delegated' if delegated else 'chosen by the user'})")
+    if steer:
+        print(f"the user's change to apply when building it: {steer}")
+    if missing := [a for a in AXES if a not in state["brief"]]:
+        print(f"axes still to record: {', '.join(missing)} (the picked card did not state them)")
+
+
+def approve_from_page(state: dict) -> None:
+    data = read_decision("comp")
+    if data["choice"] == "delegate":
+        raise SystemExit("approving a comp needs the user's click; a comp is not delegated")
+    comp = next((x for x in state["comps"] if x["id"] == data["choice"]), None)
+    if not comp:
+        raise SystemExit(f"the answer names '{data['choice']}', which is not a registered comp")
+    steer = (data.get("steer") or "").strip()
+    quote = f'approved comp "{comp["id"]}" on the decision page' + (f' and asked: "{steer}"' if steer else "")
+    state["approval"] = {"comp": comp["id"], "sha256": comp["sha256"], "by": "user", "quote": quote}
+    save(state)
+    print(f"comp '{comp['id']}' approved by the user" + (f"; apply their change: {steer}" if steer else ""))
+
+
+def next_step(state: dict) -> int:
+    """The first unmet requirement, in the order the work happens. Cheaper than reading the state."""
+    for gate in ("comps", "build", "ship"):
+        problems = [p for fn in GATES[gate] for p in fn(state)]
+        if problems:
+            print(f"NEXT (gate '{gate}' is blocked):")
+            for p in problems[:3]:
+                print(f"  - {p}")
+            if len(problems) > 3:
+                print(f"  (+{len(problems) - 3} more after these)")
+            return 1
+    print("NEXT: every gate is open. Report what was verified and what was not.")
     return 0
 
 
@@ -398,7 +562,7 @@ def main() -> int:
     i.add_argument("--boldness", choices=BOLDNESS, help="normally set with `brief --field boldness`, which records who chose it")
     i.add_argument("--static", action="store_true", help="a page that is not meant to be scrolled through: no journey round")
     b = sub.add_parser("brief")
-    b.add_argument("--field", required=True, choices=BRIEF)
+    b.add_argument("--field", required=True, choices=BRIEF + ["surface", "designmd", "reference"] + AXES)
     b.add_argument("--value", required=True)
     b.add_argument("--from", dest="source", required=True, choices=SOURCES)
     b.add_argument("--quote", default="", help="required with --from delegated: the user's words")
@@ -409,8 +573,9 @@ def main() -> int:
     s.add_argument("--quote", default="", help="with --skip: the user's words accepting it")
     d = sub.add_parser("direction")
     d.add_argument("--option", action="append", default=[], help="one per direction offered, as shown to the user")
-    d.add_argument("--pick", required=True)
-    d.add_argument("--quote", required=True, help="the user's words, verbatim")
+    d.add_argument("--from-page", action="store_true", help="take the user's pick (and its axes) from the decision page answer")
+    d.add_argument("--pick")
+    d.add_argument("--quote", help="the user's words, verbatim")
     a = sub.add_parser("asset")
     a.add_argument("--name", required=True)
     a.add_argument("--kind", required=True, choices=FILE_KINDS + CODE_KINDS)
@@ -424,7 +589,7 @@ def main() -> int:
     c.add_argument("--form", default="", help="structural idea: what the interface is and how it works, no style adjectives (e.g. 'live hydraulic cross-section')")
     c.add_argument("--focal", default="", help="what carries the focal image (e.g. 'live canal map', not 'hand-drawn map')")
     p = sub.add_parser("jury-pack")
-    p.add_argument("--round", required=True, choices=["comps", "hero", "journey"])
+    p.add_argument("--round", required=True, choices=ROUNDS)
     p.add_argument("--build")
     p.add_argument("--ref", action="append", default=[])
     p.add_argument("--reopen", help="the user's words asking for another round after the limit")
@@ -432,24 +597,30 @@ def main() -> int:
     e.add_argument("--name", required=True, choices=list(EVIDENCE))
     e.add_argument("--file", required=True)
     r = sub.add_parser("jury-record")
-    r.add_argument("--round", required=True, choices=["comps", "hero", "journey"])
+    r.add_argument("--round", required=True, choices=ROUNDS)
     r.add_argument("--verdict", required=True)
     r.add_argument("--reviewer", required=True, choices=["subagent", "human", "self"])
     v = sub.add_parser("approve")
-    v.add_argument("--comp", required=True)
-    v.add_argument("--by", required=True, choices=["user"])
-    v.add_argument("--quote", required=True, help="the user's words, verbatim")
+    v.add_argument("--from-page", action="store_true", help="take the user's click from the decision page answer")
+    v.add_argument("--comp")
+    v.add_argument("--by", choices=["user"])
+    v.add_argument("--quote", help="the user's words, verbatim")
     sub.add_parser("check").add_argument("gate", choices=GATES)
     sub.add_parser("status")
+    sub.add_parser("next")
     args = parser.parse_args()
 
     if args.command == "init":
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists")
-        save({"schema": 4, "brief": {}, "studies": [], "study_skip": None, "direction": None, "mode": args.mode, "boldness": args.boldness, "static": args.static, "assets": [], "comps": [],
-              "jury": [], "evidence": {}, "approval": None})
+        found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
+        save({"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
+              "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None})
         (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\n**/*ref-*\n")
-        print(f"initialised ({args.mode}). Next: record the brief")
+        print(f"initialised ({args.mode}).")
+        if found:
+            print(f"{found} already exists: before anything else ask the user whether to reuse it or replace it with a new one")
+        print("Next: `gate.py next`")
         return 0
 
     state = load()
@@ -463,11 +634,33 @@ def main() -> int:
             if value not in BOLDNESS:
                 raise SystemExit(f"boldness is one of: {', '.join(BOLDNESS)}")
             state["boldness"] = value
+        if args.field == "reference":
+            link = urlparse(value)
+            if link.scheme not in ("http", "https") or "." not in (link.hostname or "") or link.hostname.endswith(".local") or link.hostname.startswith(("127.", "192.168.", "10.")):
+                raise SystemExit("reference is a live public URL (https://…)")
+            if args.source not in ("user", "repo"):
+                raise SystemExit("the reference comes from the user's words or the repo, not from you")
+        if args.field == "surface" and value not in SURFACES:
+            raise SystemExit(f"surface is one of: {', '.join(SURFACES)}")
+        if args.field == "designmd":
+            if value not in DESIGNMD_CHOICES:
+                raise SystemExit(f"designmd is one of: {', '.join(DESIGNMD_CHOICES)}")
+            if not state.get("designmd", {}).get("found"):
+                raise SystemExit("there is no design.md here: nothing to reuse or replace")
+        if args.source == "direction":
+            if args.field not in AXES:
+                raise SystemExit("--from direction only fits the art direction axes (style, realism, layout, motion)")
+            if not state.get("direction"):
+                raise SystemExit("--from direction needs a direction the user has picked (`gate.py direction --from-page`)")
         state.setdefault("brief", {})[args.field] = {"value": value, "from": args.source, "quote": args.quote}
         save(state)
+    elif args.command == "direction" and args.from_page:
+        pick_from_page(state)
     elif args.command == "direction":
-        if len(args.option) < MIN_DIRECTIONS:
-            raise SystemExit(f"offer at least {MIN_DIRECTIONS} directions (--option each)")
+        if not args.pick or not args.quote:
+            raise SystemExit("--pick and --quote are required (or --from-page)")
+        if len(args.option) < min_directions(state):
+            raise SystemExit(f"offer at least {min_directions(state)} directions (--option each)")
         if not args.quote.strip():
             raise SystemExit("--quote must carry the user's words")
         if problems := study_problems(state):
@@ -495,7 +688,7 @@ def main() -> int:
         state["assets"].append({k: getattr(args, k) for k in ("name", "kind", "file", "license", "source")})
         save(state)
     elif args.command == "comp":
-        if problems := brief_problems(state) + study_problems(state) + direction_problems(state) + assets_problems(state):
+        if problems := brief_problems(state) + study_problems(state) + direction_problems(state) + axes_problems(state) + assets_problems(state):
             print("BLOCKED: comps\n  - " + "\n  - ".join(problems))
             return 1
         state["comps"] = [x for x in state["comps"] if x["id"] != args.id]
@@ -512,7 +705,11 @@ def main() -> int:
         save(state)
     elif args.command == "jury-record":
         jury_record(state, args.round, args.verdict, args.reviewer)
+    elif args.command == "approve" and args.from_page:
+        approve_from_page(state)
     elif args.command == "approve":
+        if not args.comp or not args.by or not args.quote:
+            raise SystemExit("--comp, --by and --quote are required (or --from-page)")
         comp = next((x for x in state["comps"] if x["id"] == args.comp), None)
         if not comp:
             raise SystemExit(f"unknown comp '{args.comp}'")
@@ -523,8 +720,15 @@ def main() -> int:
         print(f"comp '{comp['id']}' approved")
     elif args.command == "check":
         return check(state, args.gate)
+    elif args.command == "next":
+        return next_step(state)
     elif args.command == "status":
-        print(f"mode: {state['mode']} · boldness: {state.get('boldness', '?')} · assets: {len(state['assets'])} · comps: {len(state['comps'])}")
+        axes = ", ".join(f"{a}={state.get('brief', {}).get(a, {}).get('value', '?')[:28]}" for a in AXES) if state.get("schema", 1) >= 5 else ""
+        print(f"mode: {state['mode']} · surface: {surface(state) or '?'} · boldness: {state.get('boldness', '?')} · "
+              f"design.md: {field(state, 'designmd') or ('none' if not state.get('designmd', {}).get('found') else '?')} · "
+              f"assets: {len(state['assets'])} · comps: {len(state['comps'])}")
+        if axes:
+            print(f"axes: {axes}")
         return max(check(state, gate) for gate in GATES)
     return 0
 

@@ -4,7 +4,7 @@ description: "Obtain or build the 3D models, materials and lighting that make a 
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -90,6 +90,14 @@ node scripts/shoot.mjs --url http://localhost:3000 --frames 24 --wheel auto --ou
 It sends real wheel events, so it also works on sites with smooth or virtual scroll. For other
 people's sites add `--clean` (cookie walls, award badges) and `--click-text "Enter,Yes"` for
 entry screens; `--no-js`, `--reduced-motion` and `--full` show what other visitors get.
+
+For an app there is no scroll to record; record its **states** instead. `--steps` takes a JSON list
+of actions (`hover`, `click`, `click_text`, `type`, `key`, `scroll`, `wait`, `shot`, each by CSS
+selector or visible label) and saves one frame after each:
+
+```bash
+node scripts/shoot.mjs --url http://localhost:5173 --steps .awwwards/states.json --out states/ --sheet states.png
+```
 
 ## Delivery
 

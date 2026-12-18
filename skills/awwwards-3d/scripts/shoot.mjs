@@ -9,6 +9,9 @@
 // label, in order. --wheel auto covers the whole page: by its height when it scrolls natively,
 // otherwise (virtual scroll) by wheeling until it stops changing and sampling evenly, so both
 // kinds of site get a fair strip.
+//   --steps file.json  the states of an app instead of a scroll: a list of actions, one frame after each
+//                      [{"hover":".card"},{"click":"#open"},{"type":"input[name=q]","text":"cafe"},{"key":"Escape"},
+//                       {"click_text":"Pedir"},{"scroll":600},{"wait":800},{"shot":true}]   (--sheet tiles them)
 //   --clean            remove cookie walls and award badges from the DOM (reference sites)
 //   --remove "a,.b"    also remove these selectors
 //   --no-js, --reduced-motion, --full (whole page): the states a visitor may really get
@@ -180,15 +183,52 @@ try {
     await writeFile(file, Buffer.from(data, "base64"));
   };
 
-  if (args.frames) {
-    const frames = Number(args.frames), gap = Number(args.gap ?? 900);
+  /* The states of an app: act, settle, capture. Each step except "wait" ends with a frame. */
+  const runSteps = async (source) => {
+    const steps = JSON.parse(String(source).trim().startsWith("[") ? source : await readFile(source, "utf8"));
+    const KEYS = { Enter: 13, Escape: 27, Tab: 9, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, " ": 32, Backspace: 8 };
+    const where = (selector) => evaluate(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null;
+      e.scrollIntoView({ block: "center", inline: "center" }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    const label = (text) => evaluate(`(() => { const want = ${JSON.stringify(String(text).trim().toLowerCase())};
+      const hit = [...document.querySelectorAll("button, a, [role=button], [role=tab], [role=menuitem], label, summary, div, span, p")]
+        .filter((e) => (e.innerText || "").trim().toLowerCase() === want && e.getBoundingClientRect().width > 0).pop();
+      if (!hit) return null; hit.scrollIntoView({ block: "center" }); const r = hit.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    const click = async ([x, y]) => { await mouse("mouseMoved", { x, y }); await mouse("mousePressed", { x, y, button: "left", clickCount: 1 }); await mouse("mouseReleased", { x, y, button: "left", clickCount: 1 }); };
+    const frames = [];
+    for (const [n, step] of steps.entries()) {
+      if (step.wait) { await pause(Number(step.wait)); continue; }
+      let at = null, what = "";
+      if (step.hover || step.click || step.type) { what = step.hover ?? step.click ?? step.type; at = await where(what); }
+      else if (step.click_text) { what = step.click_text; at = await label(what); }
+      const targeted = step.hover || step.click || step.type || step.click_text;
+      if (targeted && !at) console.log(`note: step ${n + 1}: nothing matches "${what}"`);
+      if (at && step.hover) await mouse("mouseMoved", { x: at[0], y: at[1] });
+      if (at && (step.click || step.click_text)) await click(at);
+      if (at && step.type) { await click(at); await call("Input.insertText", { text: String(step.text ?? "") }); }
+      if (step.key) {
+        const code = KEYS[step.key] ?? 0;
+        await call("Input.dispatchKeyEvent", { type: "rawKeyDown", key: step.key, code: step.key, windowsVirtualKeyCode: code });
+        await call("Input.dispatchKeyEvent", { type: "keyUp", key: step.key, code: step.key, windowsVirtualKeyCode: code });
+      }
+      if (step.scroll) for (let k = 0; k < 6; k++) { await mouse("mouseWheel", { deltaX: 0, deltaY: Number(step.scroll) / 6 }); await pause(60); }
+      await pause(Number(step.settle ?? 700));
+      frames.push(await shot());
+    }
+    return frames;
+  };
+
+  if (args.frames || args.steps) {
+    const frames = Number(args.frames ?? 0), gap = Number(args.gap ?? 900);
     const wheel = async (distance) => {
       for (let k = 0; k < 6; k++) { await mouse("mouseWheel", { deltaX: 0, deltaY: distance / 6 }); await pause(60); }
       await pause(gap);
     };
     const length = await evaluate("document.documentElement.scrollHeight - innerHeight");
     let pictures = [], step = Number(args.wheel ?? height * 0.8);
-    if (args.wheel === "auto" && !(length > height)) {
+    if (args.steps) {
+      pictures = await runSteps(args.steps);
+      console.log(`captured ${pictures.length} states`);
+    } else if (args.wheel === "auto" && !(length > height)) {
       /* Virtual scroll reports no length: walk until it stops changing, then sample evenly. */
       const { targetId: helper } = await send("Target.createTarget", { url: "about:blank", background: true });
       const { sessionId: lab } = await send("Target.attachToTarget", { targetId: helper, flatten: true });
