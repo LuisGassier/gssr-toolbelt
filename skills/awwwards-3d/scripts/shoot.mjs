@@ -6,12 +6,16 @@
 // --frames N scrolls with real wheel events (works with smooth/virtual scroll) and saves
 // f00.png..; --sheet file.png also tiles them into one filmstrip; --click x,y first dismisses an
 // "enter" screen (several: x,y;x,y), --click-text "Enter,Yes" presses entry/age buttons by their
-// label, in order. --wheel auto covers the whole page: by its height when it scrolls natively,
+// label, in order (it waits up to --click-timeout 25000 ms for each to appear, so a loader may finish). --wheel auto covers the whole page: by its height when it scrolls natively,
 // otherwise (virtual scroll) by wheeling until it stops changing and sampling evenly, so both
 // kinds of site get a fair strip.
 //   --steps file.json  the states of an app instead of a scroll: a list of actions, one frame after each
 //                      [{"hover":".card"},{"click":"#open"},{"type":"input[name=q]","text":"cafe"},{"key":"Escape"},
 //                       {"click_text":"Pedir"},{"scroll":600},{"wait":800},{"shot":true}]   (--sheet tiles them)
+//   --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
+//                      gestures that open a site (click/hover by [x,y] or selector, drag, hold, move, key, scroll, wait);
+//                      a JSON file works too. --do-wait ms (1500) is the pause after the last one.
+//   --wait-for SEL     wait until a selector is visible; "!SEL" waits until it is gone (loaders)
 //   --clean            remove cookie walls and award badges from the DOM (reference sites)
 //   --remove "a,.b"    also remove these selectors
 //   --no-js, --reduced-motion, --full (whole page): the states a visitor may really get
@@ -140,19 +144,57 @@ try {
     await mouse("mouseReleased", { x, y, button: "left", clickCount: 1 });
     await pause(Number(args["click-wait"] ?? 3500));
   };
+  if (typeof args["wait-for"] === "string") {            // a selector to be visible, or "!selector" to be gone (a loader)
+    const gone = args["wait-for"].startsWith("!"), sel = gone ? args["wait-for"].slice(1) : args["wait-for"], t0 = Date.now();
+    const test = `(() => { const e = document.querySelector(${JSON.stringify(sel)}); const s = e && getComputedStyle(e); const v = !!e && e.getBoundingClientRect().width > 0 && s.visibility !== "hidden" && s.display !== "none" && parseFloat(s.opacity) > 0.05; return ${gone ? "!v" : "v"}; })()`;
+    while (!(await evaluate(test)) && Date.now() - t0 < timeout) await pause(250);
+  }
   for (const point of args.click ? String(args.click).split(";") : []) await press(...point.split(",").map(Number));
   for (const label of typeof args["click-text"] === "string" ? args["click-text"].split(",") : []) {
-    const at = await evaluate(`(() => {
-      const want = ${JSON.stringify(label.trim().toLowerCase())};
-      const hit = [...document.querySelectorAll("button, a, [role=button], div, span, p")]
-        .filter((e) => (e.innerText || "").trim().toLowerCase() === want && e.getBoundingClientRect().width > 0).pop();
+    const find = () => evaluate(`(() => {
+      const norm = (t) => String(t || "").replace(/[\u2018\u2019\u201B\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\\s+/g, " ").trim().toLowerCase();
+      const want = norm(${JSON.stringify(label)});
+      const els = [...document.querySelectorAll("button, a, [role=button], div, span, p")].filter((e) => e.getBoundingClientRect().width > 0);
+      const hit = els.filter((e) => norm(e.innerText) === want).pop() || els.filter((e) => norm(e.innerText).includes(want) && norm(e.innerText).length < want.length + 24).pop();
       if (!hit) return null;
       const r = hit.getBoundingClientRect();
       return [r.x + r.width / 2, r.y + r.height / 2];
     })()`);
+    let at = await find();                                   // a loader may still be running: wait for the button to exist
+    const t0 = Date.now();
+    while (!at && Date.now() - t0 < Number(args["click-timeout"] ?? 25000)) { await pause(500); at = await find(); }
     if (at) await press(...at);
-    else console.log(`note: nothing on screen says "${label}"`);
+    else console.log(`note: nothing on screen says "${label}" (waited ${Math.round((Date.now() - t0) / 1000)}s; raise --click-timeout or use --wait-for)`);
   }
+  const MOVE = (x, y, extra = {}) => mouse("mouseMoved", { x, y, ...extra }), DOWN = (x, y) => mouse("mousePressed", { x, y, button: "left", clickCount: 1, buttons: 1 }), UP = (x, y) => mouse("mouseReleased", { x, y, button: "left", clickCount: 1 });
+  const WHEEL = (dy) => mouse("mouseWheel", { deltaX: 0, deltaY: dy });
+  /* Gestures that open a site ("pop the top", hold to enter, drag): --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
+     or a JSON file. click/hover take [x,y] or a selector; also key, scroll, move, wait. Look at hero.png first to see what the gate asks for. */
+  const doActions = async (source) => {
+    const list = JSON.parse(String(source).trim().startsWith("[") ? source : await readFile(source, "utf8"));
+    const KEYS = { Enter: 13, Escape: 27, Tab: 9, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, " ": 32 };
+    const at = async (t) => (Array.isArray(t) ? t : evaluate(`(() => { const e = document.querySelector(${JSON.stringify(t)}); if (!e) return null; e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`));
+    for (const [n, a] of list.entries()) {
+      if (a.wait) { await pause(Number(a.wait)); continue; }
+      if (a.move) await MOVE(...a.move);
+      else if (a.drag) {
+        const [x1, y1, x2, y2] = a.drag, steps = 10;
+        await MOVE(x1, y1); await pause(300); await DOWN(x1, y1);
+        for (let k = 1; k <= steps; k++) { await MOVE(Math.round(x1 + ((x2 - x1) * k) / steps), Math.round(y1 + ((y2 - y1) * k) / steps), { buttons: 1 }); await pause(Number(a.ms ?? 500) / steps); }
+        await UP(x2, y2);
+      } else if (a.hold) { const [x, y] = a.hold; await MOVE(x, y); await pause(300); await DOWN(x, y); await pause(Number(a.ms ?? 1500)); await UP(x, y); }
+      else if (a.hover || a.click) {
+        const p = await at(a.hover ?? a.click);
+        if (!p) console.log(`note: --do step ${n + 1}: nothing matches ${JSON.stringify(a.hover ?? a.click)}`);
+        else { await MOVE(p[0], p[1]); if (a.click) { await pause(300); await DOWN(p[0], p[1]); await pause(80); await UP(p[0], p[1]); } }
+      } else if (a.key) {
+        for (const type of ["rawKeyDown", "keyUp"]) await call("Input.dispatchKeyEvent", { type, key: a.key, code: a.key, windowsVirtualKeyCode: KEYS[a.key] ?? 0 });
+      } else if (a.scroll) { for (let k = 0; k < 6; k++) { await MOVE(Math.round(width / 2), Math.round(height / 2)); await WHEEL(Number(a.scroll) / 6); await pause(60); } }
+      await pause(Number(a.settle ?? 500));
+    }
+    await pause(Number(args["do-wait"] ?? 1500));
+  };
+  if (args.do) await doActions(args.do);
   /* Cookie walls, consent managers and award badges are not part of a site's design. */
   const removed = new Set();
   const tidy = async () => {

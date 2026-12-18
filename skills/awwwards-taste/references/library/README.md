@@ -17,9 +17,11 @@ Cards describe; they never license copying. Take the mechanism, not the skin, as
 
 ## Adding a card
 
-1. Run `node scripts/teardown.mjs --url https://… --out .awwwards/refs/<host>`. It measures type, colour,
-   hover, cursor, motion, libraries, network, no-JS, reduced motion and 390px, records the scroll as
-   `strip.png`, and writes `teardown.md`: a draft of the card with every measurable field filled in.
+1. Run `node scripts/teardown.mjs --url https://… --out .awwwards/refs/<host> --deep`. It measures type,
+   colour, hover, keyboard, cursor, motion, libraries, network, no-JS, reduced motion and 390px, samples
+   the scroll, records it as `strip.png`, and writes `teardown.md`: a draft of the card with every
+   measurable field filled in. If `hero-*.png` shows a loader or an entry gate, re-run with `--click-text`,
+   `--wait-for` or `--remove` (ref 20 §2).
 2. Save `teardown.md` as `<kind>-<slug>.md` (`site-`, `own-`, `reg-` for a registry pattern) and fill the
    "(you)" fields by looking at the site: mechanism, journey, what the easing and cursor *mean*, take /
    do not take. Leave `—` where you could not observe; never guess. The checklist at the end of

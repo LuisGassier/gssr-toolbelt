@@ -6,6 +6,21 @@
 //   node teardown.mjs --dir ./dist --page index.html             # your own build, served locally
 //   node teardown.mjs --url … --out refs/site --widths 1440,768,390 --hover 8 --no-strip
 //
+// Getting past what stands in front of a site (same meaning as in shoot.mjs, forwarded to its strip):
+//   --click-text "Enter,Yes"   press entry/age buttons by their label, in order (waits up to --click-timeout 25000 ms for each to appear)      --click x,y;x,y
+//   --wait-for ".app"          wait until a selector is visible; "!.loader" waits until it is gone
+//   --remove ".popup,#chat"    delete these elements before measuring (consent walls go by default)
+//   --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
+//                              gestures that open a site: "pop the top", hold to enter, drag (click/hover by [x,y] or
+//                              selector, drag, hold, move, key, scroll, wait). Look at hero-*.png first to see what it asks.
+//   --settle 8000              ms to wait after load (loaders)      --keep-banners   do not remove consent walls
+//   --no-probes                do not install the in-page recorders (listeners, rAF, canvas contexts) if a site breaks with them
+//
+// --deep adds the slow passes (about a minute more): the scroll sampled step by step (pins, scrub,
+// transforms, scrubbed video, canvas that responds, virtual scroll, files fetched while scrolling),
+// a cursor catalogue (crops with the pointer over each kind of target, follower lag), the footer, the
+// open mobile menu, and a 390px scroll strip.
+//
 // It writes, in --out:
 //   teardown.json   everything measured (read the parts you need)
 //   teardown.md     a draft of the library card (references/library/_template.md): measured
@@ -38,7 +53,7 @@ for (let i = 2; i < process.argv.length; i++) {
   args[key] = next === undefined || next.startsWith("--") ? true : process.argv[++i];
 }
 if (!args.url && !args.dir) {
-  console.error("usage: teardown.mjs (--url U | --dir D [--page P]) [--out DIR] [--widths 1440,390] [--hover 6] [--settle 2500] [--no-strip] [--keep-banners]");
+  console.error("usage: teardown.mjs (--url U | --dir D [--page P]) [--out DIR] [--widths 1440,390] [--hover 6] [--settle 2500] [--no-strip] [--keep-banners] [--click-text A,B] [--click x,y] [--wait-for SEL] [--remove SEL] [--deep]");
   process.exit(2);
 }
 const widths = String(args.widths ?? "1440,390").split(",").map(Number).filter(Boolean);
@@ -63,7 +78,8 @@ if (args.dir) {
   server = createServer(async (req, res) => {
     const file = resolve(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
     if (!file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
-    try { res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(await readFile(file)); } catch { res.writeHead(404).end(); }
+    let body; try { body = await readFile(file); } catch { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(body);
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   url = `http://127.0.0.1:${server.address().port}/${args.page ?? "index.html"}`;
@@ -71,6 +87,7 @@ if (args.dir) {
 const host = new URL(url).hostname.replace(/^www\./, "") || "local";
 const out = resolve(typeof args.out === "string" ? args.out : join(".awwwards", "refs", host.replace(/[^a-z0-9.-]/gi, "-")));
 await mkdir(join(out, "hover"), { recursive: true });
+await mkdir(join(out, "keyboard"), { recursive: true });
 
 /* ------------------------------------------------------------------ in the page */
 
@@ -98,6 +115,34 @@ function installProbes() {
   } catch { /* an observer type may not exist */ }
 }
 
+/* Things that behave like pop-ups: a dialog, anything with a close control, or a small box docked to an edge
+   (chat bubbles, toasts). Fixed text that is simply part of a pinned layout is not one. */
+function findOverlays(vw, vh) {
+  const out = [];
+  for (const e of document.querySelectorAll("body *")) {
+    const s = getComputedStyle(e);
+    if (s.position !== "fixed" || s.visibility === "hidden" || s.display === "none" || parseFloat(s.opacity) < 0.05) continue;
+    const r = e.getBoundingClientRect(), area = (r.width * r.height) / (vw * vh), text = (e.innerText || "").trim();
+    if (area < 0.015 || r.width < 120 || r.height < 40) continue;
+    if (e.querySelector("canvas") || e.tagName === "CANVAS" || e.matches("header, nav") || e.closest("header, nav")) continue;
+    if (r.top <= 4 && r.height < vh * 0.2 && r.width > vw * 0.9) continue; // the header bar
+    if (text.length < 8 && !e.querySelector("iframe")) continue;
+    if (out.some((o) => o.contains(e))) continue;
+    const dialog = e.matches("dialog, [role=dialog], [aria-modal=true]") || !!e.querySelector("[role=dialog], dialog");
+    const close = [...e.querySelectorAll("button, [role=button], a, [aria-label], [title]")].some((c) => /^(×|✕|✖|x|close|dismiss|no thanks|not now|got it|accept all|accept|reject all)$/i.test((c.innerText || "").trim()) || /\b(close|dismiss)\b/i.test((c.getAttribute("aria-label") || "") + " " + (c.getAttribute("title") || "")));
+    const docked = r.top > 4 && area < 0.3 && (r.bottom >= vh - 48 || r.left <= 48 || r.right >= vw - 48);
+    const reason = dialog ? "dialog" : close ? "close control" : docked ? "docked to an edge" : null;
+    if (!reason) continue;
+    e.__tdReason = reason;
+    out.push(e);
+  }
+  return out.slice(0, 8);
+}
+function overlaysReport() {
+  const cut = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
+  return findOverlays(innerWidth, innerHeight).map((e) => ({ sel: e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""), label: cut(e.innerText, 60), reason: e.__tdReason }));
+}
+
 /* Runs inside the page after it settled: reads computed styles and the DOM, returns plain data. */
 function collectInPage(opts) {
   const vw = innerWidth, vh = innerHeight;
@@ -110,7 +155,8 @@ function collectInPage(opts) {
   const rect = (e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y + scrollY), w: Math.round(r.width), h: Math.round(r.height) }; };
   const shown = (e) => { const r = e.getBoundingClientRect(); const s = style(e); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none" && parseFloat(s.opacity) > 0.02; };
   const short = (e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
-  const label = (e) => cut(e.innerText || e.getAttribute("aria-label") || e.getAttribute("title") || e.querySelector("img[alt]")?.alt || "", 60);
+  /* roll-on-hover buttons print their label twice ("Store STORE"): keep one */
+  const label = (e) => { const t = cut(e.innerText || e.getAttribute("aria-label") || e.getAttribute("title") || e.querySelector("img[alt]")?.alt || "", 60); const m = /^(.{2,}?)\s+\1$/i.exec(t); return m ? m[1] : t; };
   const bgOf = (e) => {
     for (let n = e; n; n = n.parentElement) {
       const s = style(n);
@@ -125,6 +171,7 @@ function collectInPage(opts) {
 
   /* consent walls and award badges are not part of a site's design */
   const removed = [];
+  if (opts.remove) for (const e of document.querySelectorAll(opts.remove)) { removed.push(short(e)); e.remove(); }
   if (opts.clean) {
     for (const e of document.querySelectorAll('a[href*="awwwards.com"], #onetrust-consent-sdk, #CybotCookiebotDialog, #CybotCookiebotDialogBodyUnderlay, #usercentrics-root, #didomi-host, #cookiescript_injected, .cc-window, .cky-consent-container')) { removed.push(short(e)); e.remove(); }
     for (const e of document.querySelectorAll("body *")) {
@@ -172,12 +219,21 @@ function collectInPage(opts) {
     if (e.matches("a[href], button, [role=button], [role=tab], [role=menuitem], summary, input, select, textarea, [tabindex]:not([tabindex='-1'])")) interactive.push(e);
   }
 
+  /* actions: filled, outlined or button-named, short label, not inside a pop-up */
+  const overlayEls = findOverlays(vw, vh);
+  const inOverlay = (e) => !!e.closest("dialog, [role=dialog], [aria-modal=true]") || overlayEls.some((o) => o.contains(e));
+  const ctaScore = (e) => {
+    const s = style(e), r = e.getBoundingClientRect(), bg = parse(s.backgroundColor), txt = label(e);
+    if (!txt || txt.length > 32 || r.width * r.height < 1500) return 0;
+    return (bg && bg.a > 0.5 ? 3 : 0) + (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none" ? 2 : 0) + (/btn|button|cta|action|primary/i.test(String(e.className)) || e.getAttribute("role") === "button" ? 2 : 0) + (e.tagName === "BUTTON" ? 1 : 0) + (r.top < vh * 1.5 ? 1 : 0);
+  };
+  const actions = interactive.filter((e) => ["A", "BUTTON"].includes(e.tagName) && shown(e) && !inOverlay(e) && ctaScore(e) >= 3).sort((a, b) => ctaScore(b) - ctaScore(a) || b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height);
+
   /* hover candidates: navigation, the loudest actions, cards that look clickable, an image link */
   const pick = [];
   const add = (e, kind) => { if (e && e.getBoundingClientRect().height <= vh * 0.5 && !pick.some((p) => p.e === e || p.e.contains(e) || e.contains(p.e))) pick.push({ e, kind }); };
   [...document.querySelectorAll("header a, nav a")].filter(shown).slice(0, 2).forEach((e) => add(e, "nav"));
-  interactive.filter((e) => ["A", "BUTTON"].includes(e.tagName) && parse(style(e).backgroundColor)?.a > 0.5 && e.getBoundingClientRect().width * e.getBoundingClientRect().height > 2000)
-    .sort((a, b) => b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height).slice(0, 2).forEach((e) => add(e, "action"));
+  actions.slice(0, 2).forEach((e) => add(e, "action"));
   all.filter((e) => shown(e) && style(e).cursor === "pointer" && !["A", "BUTTON"].includes(e.tagName) && e.getBoundingClientRect().width * e.getBoundingClientRect().height > 20000).slice(0, 2).forEach((e) => add(e, "card"));
   interactive.filter((e) => e.tagName === "A" && e.querySelector("img, canvas, video") && shown(e)).slice(0, 1).forEach((e) => add(e, "media link"));
   interactive.filter((e) => e.tagName === "A" && shown(e) && !e.closest("header, nav")).slice(0, 1).forEach((e) => add(e, "body link"));
@@ -197,7 +253,7 @@ function collectInPage(opts) {
 
   const headings = [...document.querySelectorAll("h1, h2, h3")].filter(shown).slice(0, 24).map((h) => ({ level: h.tagName.toLowerCase(), text: cut(h.innerText, 80) }));
   const navLabels = [...document.querySelectorAll("header a, nav a, header button")].filter(shown).map((e) => label(e)).filter(Boolean).slice(0, 14);
-  const ctas = interactive.filter((e) => ["A", "BUTTON"].includes(e.tagName) && parse(style(e).backgroundColor)?.a > 0.5 && shown(e)).map((e) => label(e)).filter(Boolean).slice(0, 6);
+  const ctas = [...new Set(actions.map((e) => label(e)))].slice(0, 6);
   const sections = [...document.querySelectorAll("main > *, body > section, section")].filter(shown);
   const canvases = [...document.querySelectorAll("canvas")].filter(shown).map((c) => ({ w: c.width, h: c.height, css: rect(c), position: style(c).position, sel: short(c) })).slice(0, 6);
   const videos = [...document.querySelectorAll("video")].map((v) => ({ autoplay: v.autoplay, loop: v.loop, muted: v.muted, playsInline: v.playsInline, w: v.videoWidth, h: v.videoHeight, src: cut(v.currentSrc || v.src, 80) })).slice(0, 6);
@@ -227,13 +283,36 @@ function collectInPage(opts) {
     motion: { transitions: top(transitions, 8), animations: top(animations, 8), runningAnimations: document.getAnimations().length, gsap: gsapInfo },
     media: { canvases, videos, images: { count: imgs.length, lazy: imgs.filter((i) => i.loading === "lazy").length, noAlt: imgs.filter((i) => !i.hasAttribute("alt")).length, formats: top(new Map(imgs.map((i) => [(i.currentSrc || i.src).split("?")[0].split(".").pop().slice(0, 5), 1])), 6).map((x) => x[0]) }, iframes: document.querySelectorAll("iframe").length, svgInline: document.querySelectorAll("svg").length },
     fonts: [...document.fonts].filter((f) => f.status === "loaded").map((f) => ({ family: f.family.replace(/["']/g, ""), weight: f.weight, style: f.style })).slice(0, 16),
-    libs: libsGlobal,
+    menuTagged: (menuBtn && (menuBtn.setAttribute("data-td-menu", "1"), true)) || false,
+    libs: libsGlobal, overlays: overlayEls.map((e) => ({ sel: short(e), label: cut(e.innerText, 60), reason: e.__tdReason })),
+    domLibs: [[".lenis, html.lenis", "Lenis"], ["[data-scroll-container], .locomotive-scroll, html.has-scroll-smooth", "Locomotive Scroll"], ["[data-barba]", "Barba.js"], [".swiper, .swiper-wrapper", "Swiper"], ["[data-splitting], .splitting", "Splitting"],
+      ["astro-island", "Astro"], ["html[data-wf-page], [data-w-id]", "Webflow"], ["spline-viewer", "Spline"], ["lottie-player, dotlottie-player", "Lottie"], ["model-viewer", "model-viewer"]].filter(([q]) => document.querySelector(q)).map(([, n]) => n),
     a11y: { h1: document.querySelectorAll("h1").length, imgsWithoutAlt: imgs.filter((i) => !i.hasAttribute("alt")).length, buttonsWithoutName: [...document.querySelectorAll("button")].filter((b) => !(b.innerText || b.getAttribute("aria-label") || b.getAttribute("title") || "").trim()).length, linksWithoutName: [...document.querySelectorAll("a[href]")].filter((a) => !(a.innerText || a.getAttribute("aria-label") || a.getAttribute("title") || a.querySelector("img[alt]")?.alt || "").trim()).length, skipLink: !!document.querySelector("a[href^='#main'], a[href^='#content'], a.skip, a[class*=skip]"), htmlLang: !!document.documentElement.lang },
     text: { chars: cut(document.body.innerText || "", 100000).length, h1: cut(document.querySelector("h1")?.innerText, 100) },
     probes: window.__td ? { ...window.__td, ctx: [...new Set(window.__td.ctx)] } : null,
     /* CSS that never crossed the network: <style> tags and constructed sheets (linked sheets are read from the network) */
     inlineCss: [...document.querySelectorAll("style")].map((t) => t.textContent).concat([...document.adoptedStyleSheets].map((sh) => { try { return [...sh.cssRules].map((r) => r.cssText).join("\n"); } catch { return ""; } })).join("\n").slice(0, 2_000_000),
   };
+}
+
+/* The scroll, one step: where we are, what moves with transforms, what video is doing. */
+function scrollSampleInPage() {
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  if (window.__tdT === undefined) {
+    const els = [...document.querySelectorAll("body *")].filter((e) => { const s = getComputedStyle(e); return s.position !== "fixed" && (s.transform !== "none" || s.willChange.includes("transform")) && e.getBoundingClientRect().width > 4; }).slice(0, 80);
+    els.forEach((e, i) => e.setAttribute("data-td-t", String(i)));
+    window.__tdT = els.length;
+  }
+  const transforms = [];
+  for (let i = 0; i < window.__tdT; i++) { const e = document.querySelector('[data-td-t="' + i + '"]'); transforms.push(e ? getComputedStyle(e).transform : null); }
+  return { scrollY: Math.round(scrollY), max, pct: +((scrollY / max) * 100).toFixed(1), transforms, animations: document.getAnimations().length,
+    videos: [...document.querySelectorAll("video")].slice(0, 4).map((v) => ({ t: +v.currentTime.toFixed(2), paused: v.paused, dur: +(v.duration || 0).toFixed(1) })) };
+}
+function scrollTriggersInPage() {
+  const ST = window.ScrollTrigger;
+  if (!ST || !ST.getAll) return null;
+  const name = (e) => (e && e.tagName ? e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/)[0] : "") : null);
+  return ST.getAll().slice(0, 60).map((st) => ({ trigger: name(st.trigger), start: Math.round(st.start), end: Math.round(st.end), pin: !!st.pin, scrub: st.vars && st.vars.scrub !== undefined ? st.vars.scrub : false, snap: !!(st.vars && st.vars.snap) }));
 }
 
 /* One element's look, for before/after a hover. */
@@ -245,8 +324,10 @@ function snapshotInPage(id) {
   const own = Object.fromEntries(props.map((p) => [p, s[p]]));
   const kids = {};
   for (const [i, c] of [...e.querySelectorAll("*")].slice(0, 12).entries()) { const cs = getComputedStyle(c); kids[i + ":" + c.tagName.toLowerCase()] = { transform: cs.transform, opacity: cs.opacity, color: cs.color, backgroundColor: cs.backgroundColor, clipPath: cs.clipPath }; }
+  const pseudo = {};
+  for (const pe of ["::before", "::after"]) { const ps = getComputedStyle(e, pe); if (ps.content !== "none" && ps.content !== "normal") pseudo[pe] = { transform: ps.transform, opacity: ps.opacity, backgroundColor: ps.backgroundColor, width: ps.width, height: ps.height, clipPath: ps.clipPath, color: ps.color }; }
   const r = e.getBoundingClientRect();
-  return { own, kids, transition: s.transitionProperty + " " + s.transitionDuration + " " + s.transitionTimingFunction, box: { x: r.x, y: r.y, w: r.width, h: r.height } };
+  return { own, kids, pseudo, transition: s.transitionProperty + " " + s.transitionDuration + " " + s.transitionTimingFunction, box: { x: r.x, y: r.y, w: r.width, h: r.height } };
 }
 
 /* ------------------------------------------------------------------ analysing what the network carried */
@@ -257,12 +338,16 @@ const MOTION_FEATURES = {
   ":focus-visible": /:focus-visible/, "container queries": /@container/, "modern colour (oklch/lab/color-mix)": /oklch\(|oklab\(|lab\(|color-mix\(/, "scroll-snap": /scroll-snap-type/, "text-wrap balance/pretty": /text-wrap\s*:\s*(balance|pretty)/,
   "custom cursor (cursor:none)": /cursor\s*:\s*none/, "will-change": /will-change/,
 };
-const SCRIPT_SIGNATURES = [
-  ["GSAP", /\bgsap\b|TweenMax|TweenLite/], ["ScrollTrigger", /ScrollTrigger/], ["SplitText", /SplitText/], ["Lenis", /\blenis\b|Lenis/i], ["Locomotive Scroll", /locomotive/i], ["three.js", /WebGLRenderer|THREE\.|three\/build/],
-  ["react-three-fiber", /@react-three\/fiber|react-three-fiber/], ["Framer Motion / motion", /framer-motion|motion\/react|useMotionValue/], ["Barba.js", /barba/i], ["Swiper", /swiper/i], ["Lottie", /lottie|bodymovin/i],
-  ["PixiJS", /PIXI\.|pixi\.js/], ["OGL", /\bogl\b/i], ["Rive", /@rive-app|rive-canvas/], ["Spline", /@splinetool|spline-viewer/], ["Theatre.js", /@theatre\//], ["anime.js", /anime\.min|animejs/], ["p5.js", /p5\.js|p5\.min/], ["WebGPU", /navigator\.gpu/],
-  ["Draco / KTX2 / GLTF", /DRACOLoader|KTX2Loader|GLTFLoader/], ["Howler / Web Audio", /Howl\b|howler|AudioContext/], ["Matter.js", /matter-js|Matter\./],
+/* Tokens only the library itself produces (an API call, a package name): a bare word in a bundle proves nothing. */
+const STRONG = [
+  ["GSAP", /\bgsap\.(to|from|fromTo|timeline|registerPlugin|set|quickTo)\b|gsap-core/], ["ScrollTrigger", /ScrollTrigger\.(create|getAll|refresh|batch|register)|registerPlugin\([^)]*ScrollTrigger/], ["SplitText", /SplitText\.create|new\s+SplitText/],
+  ["Lenis", /new\s+[\w.$]*Lenis\b|@studio-freight\/lenis|lenis\.(raf|scrollTo|on)\(/], ["Locomotive Scroll", /locomotive-scroll|new\s+\w*LocomotiveScroll/], ["three.js", /new\s+[\w.$]*WebGLRenderer\b|THREE\.WebGLRenderer|from\s*["']three["']/],
+  ["react-three-fiber", /@react-three\/fiber|__r3f/], ["Framer Motion / motion", /framer-motion|AnimatePresence|useMotionValue|motion\/react/], ["Barba.js", /barba\.init\(|@barba\/core|data-barba/], ["Swiper", /new\s+Swiper\(|swiper-wrapper/],
+  ["Lottie", /lottie\.loadAnimation|lottie-web|bodymovin\.loadAnimation|dotlottie/i], ["PixiJS", /PIXI\.Application|new\s+PIXI\.|@pixi\//], ["OGL", /from\s*["']ogl["']|\bogl\/src/], ["Rive", /@rive-app|rive-canvas/], ["Spline", /@splinetool|spline-viewer/],
+  ["Theatre.js", /@theatre\/(core|studio)/], ["anime.js", /anime\.min\.js|animejs/], ["p5.js", /p5\.(min\.)?js|new\s+p5\(/], ["WebGPU", /navigator\.gpu\.requestAdapter/], ["Draco / KTX2 / GLTF", /DRACOLoader|KTX2Loader|GLTFLoader/],
+  ["Howler", /new\s+Howl\(|howler(\.min)?\.js/], ["Matter.js", /matter-js|Matter\.Engine/],
 ];
+const URL_HINTS = [["GSAP", /gsap/i], ["ScrollTrigger", /scrolltrigger/i], ["SplitText", /splittext/i], ["Lenis", /lenis/i], ["Locomotive Scroll", /locomotive/i], ["three.js", /three(\.module)?(\.min)?\.js|\/three\//i], ["Swiper", /swiper/i], ["Lottie", /lottie/i], ["PixiJS", /pixi/i], ["Barba.js", /barba/i]];
 
 function analyseCss(texts) {
   const css = texts.join("\n");
@@ -316,14 +401,14 @@ try {
   const call = (method, params) => send(method, params, sessionId);
   for (const d of ["Page", "Runtime", "Network", "DOM"]) await call(`${d}.enable`);
   const evaluate = async (expression) => { const r = await call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
-  await call("Page.addScriptToEvaluateOnNewDocument", { source: `(${installProbes.toString()})()` });
+  if (!args["no-probes"]) await call("Page.addScriptToEvaluateOnNewDocument", { source: `(${installProbes.toString()})()` });
 
   /* the network of the first pass: what a visit costs, and the CSS and scripts to read */
   const requests = new Map(), bodies = { css: [], js: [] };
-  let recording = true;
+  let recording = true, phase = "load";
   handlers.push(async (method, p) => {
     if (!recording) return;
-    if (method === "Network.responseReceived") requests.set(p.requestId, { url: p.response.url, type: p.type, status: p.response.status, mime: p.response.mimeType, bytes: 0 });
+    if (method === "Network.responseReceived") requests.set(p.requestId, { url: p.response.url, type: p.type, status: p.response.status, mime: p.response.mimeType, bytes: 0, phase });
     if (method === "Network.loadingFinished" && requests.has(p.requestId)) {
       const r = requests.get(p.requestId); r.bytes = p.encodedDataLength;
       if ((r.type === "Stylesheet" || r.type === "Script") && r.bytes < 3_000_000 && !r.url.startsWith("data:")) {
@@ -332,9 +417,24 @@ try {
     }
   });
 
-  const shot = async (file, clip) => { const { data } = await call("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 } } : {}) }); await writeFile(file, Buffer.from(data, "base64")); };
-  const load = async (width, { noJs = false, reduced = false } = {}) => {
-    const height = heightFor(width);
+  /* A second, blank tab does the arithmetic on pictures: how much of the screen changed between two captures. */
+  const { targetId: helperId } = await send("Target.createTarget", { url: "about:blank", background: true });
+  const { sessionId: lab } = await send("Target.attachToTarget", { targetId: helperId, flatten: true });
+  const diffPng = async (a, b, width = 0) => (await send("Runtime.evaluate", { awaitPromise: true, returnByValue: true, expression: `(async () => {
+    const load = (d) => createImageBitmap(new Blob([Uint8Array.from(atob(d), (c) => c.charCodeAt(0))], { type: "image/png" }));
+    const [A, B] = await Promise.all([load(${JSON.stringify(a)}), load(${JSON.stringify(b)})]);
+    const W = Math.min(A.width, B.width), H = Math.min(A.height, B.height), k = ${Number(width)} ? Math.min(1, ${Number(width)} / W) : 1, w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k));
+    const px = (I) => { const c = new OffscreenCanvas(w, h), g = c.getContext("2d"); g.drawImage(I, 0, 0, w, h); return g.getImageData(0, 0, w, h).data; };
+    const x = px(A), y = px(B); let n = 0, sum = 0;
+    for (let i = 0; i < x.length; i += 4) { const d = Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]); sum += d; if (d > 40) n++; }
+    return { changed: n / (x.length / 4), mean: sum / (x.length / 4) / 3 }; })()` }, lab)).result.value;
+  const grab = async (clip) => (await call("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 } } : {}) })).data;
+  const shot = async (file, clip) => writeFile(file, Buffer.from(await grab(clip), "base64"));
+  const pct = (x) => +(x * 100).toFixed(2);
+  const HELPERS = findOverlays.toString();
+  const run = (fn, arg) => evaluate(`(() => { ${HELPERS}\n return (${fn.toString()})(${JSON.stringify(arg)}); })()`);
+  const load = async (w, { noJs = false, reduced = false } = {}) => {
+    width = w; height = heightFor(w);
     await call("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
     await call("Emulation.setScriptExecutionDisabled", { value: noJs });
     await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" }] });
@@ -342,29 +442,90 @@ try {
     const started = Date.now();
     while (!(await evaluate("document.readyState === 'complete'"))) { if (Date.now() - started > timeout) throw new Error("timed out loading the page"); await pause(200); }
     if (!noJs) await evaluate("document.fonts.ready.then(() => true)");
+    if (!noJs && args["wait-for"]) await waitFor(String(args["wait-for"]));
+    if (!noJs) await enter();
     await pause(settle);
+    if (!noJs && args.do) {                              // gestures need the loader to be over, so after the settle
+      const before = await grab();
+      await doActions(args.do);
+      const moved = await diffPng(before, await grab(), 240);
+      if (moved.changed < 0.02) console.log(`note: --do changed only ${pct(moved.changed)}% of the screen. A gate that animates in ignores early clicks: put {"wait":6000} first, move the pointer over the target, then click; open hero-*.png to check.`);
+    }
     return height;
   };
   const mouse = (type, x, y, extra = {}) => call("Input.dispatchMouseEvent", { type, x, y, ...extra });
+  const press = async (x, y) => { await mouse("mouseMoved", x, y); await mouse("mousePressed", x, y, { button: "left", clickCount: 1 }); await mouse("mouseReleased", x, y, { button: "left", clickCount: 1 }); await pause(Number(args["click-wait"] ?? 2500)); };
+  const waitFor = async (spec) => {
+    const gone = spec.startsWith("!"), sel = gone ? spec.slice(1) : spec, t0 = Date.now();
+    const test = `(() => { const e = document.querySelector(${JSON.stringify(sel)}); const s = e && getComputedStyle(e); const v = !!e && e.getBoundingClientRect().width > 0 && s.visibility !== "hidden" && s.display !== "none" && parseFloat(s.opacity) > 0.05; return ${gone ? "!v" : "v"}; })()`;
+    while (!(await evaluate(test))) { if (Date.now() - t0 > timeout) { console.log(`note: --wait-for ${spec} never became true`); return; } await pause(250); }
+  };
+  /* entry screens and age gates: the same --click and --click-text as shoot.mjs */
+  let width = widths[0], height = heightFor(widths[0]);
+  const MOVE = (x, y, extra = {}) => mouse("mouseMoved", x, y, extra), DOWN = (x, y) => mouse("mousePressed", x, y, { button: "left", clickCount: 1, buttons: 1 }), UP = (x, y) => mouse("mouseReleased", x, y, { button: "left", clickCount: 1 });
+  const WHEEL = (dy) => mouse("mouseWheel", Math.round(width / 2), Math.round(heightFor(width) / 2), { deltaX: 0, deltaY: dy });
+  /* Gestures that open a site ("pop the top", hold to enter, drag): --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
+     or a JSON file. click/hover take [x,y] or a selector; also key, scroll, move, wait. Look at hero.png first to see what the gate asks for. */
+  const doActions = async (source) => {
+    const list = JSON.parse(String(source).trim().startsWith("[") ? source : await readFile(source, "utf8"));
+    const KEYS = { Enter: 13, Escape: 27, Tab: 9, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, " ": 32 };
+    const at = async (t) => (Array.isArray(t) ? t : evaluate(`(() => { const e = document.querySelector(${JSON.stringify(t)}); if (!e) return null; e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`));
+    for (const [n, a] of list.entries()) {
+      if (a.wait) { await pause(Number(a.wait)); continue; }
+      if (a.move) await MOVE(...a.move);
+      else if (a.drag) {
+        const [x1, y1, x2, y2] = a.drag, steps = 10;
+        await MOVE(x1, y1); await pause(300); await DOWN(x1, y1);
+        for (let k = 1; k <= steps; k++) { await MOVE(Math.round(x1 + ((x2 - x1) * k) / steps), Math.round(y1 + ((y2 - y1) * k) / steps), { buttons: 1 }); await pause(Number(a.ms ?? 500) / steps); }
+        await UP(x2, y2);
+      } else if (a.hold) { const [x, y] = a.hold; await MOVE(x, y); await pause(300); await DOWN(x, y); await pause(Number(a.ms ?? 1500)); await UP(x, y); }
+      else if (a.hover || a.click) {
+        const p = await at(a.hover ?? a.click);
+        if (!p) console.log(`note: --do step ${n + 1}: nothing matches ${JSON.stringify(a.hover ?? a.click)}`);
+        else { await MOVE(p[0], p[1]); if (a.click) { await pause(300); await DOWN(p[0], p[1]); await pause(80); await UP(p[0], p[1]); } }
+      } else if (a.key) {
+        for (const type of ["rawKeyDown", "keyUp"]) await call("Input.dispatchKeyEvent", { type, key: a.key, code: a.key, windowsVirtualKeyCode: KEYS[a.key] ?? 0 });
+      } else if (a.scroll) { for (let k = 0; k < 6; k++) { await WHEEL(Number(a.scroll) / 6); await pause(60); } }
+      await pause(Number(a.settle ?? 500));
+    }
+    await pause(Number(args["do-wait"] ?? 1500));
+  };
+  const entered = new Set();   // a site that remembers the visitor shows no gate on the next load
+  const enter = async () => {
+    for (const point of typeof args.click === "string" ? args.click.split(";") : []) await press(...point.split(",").map(Number));
+    for (const text of typeof args["click-text"] === "string" ? args["click-text"].split(",") : []) {
+      const find = () => evaluate(`(() => { const norm = (t) => String(t || "").replace(/[\u2018\u2019\u201B\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\\s+/g, " ").trim().toLowerCase();
+        const want = norm(${JSON.stringify(text)}), els = [...document.querySelectorAll("button, a, [role=button], div, span, p, label")].filter((e) => e.getBoundingClientRect().width > 0);
+        const hit = els.filter((e) => norm(e.innerText) === want).pop() || els.filter((e) => norm(e.innerText).includes(want) && norm(e.innerText).length < want.length + 24).pop();
+        if (!hit) return null; const r = hit.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      /* a loader may still be running: wait for the button to exist */
+      let at = await find(); const t0 = Date.now();
+      const patience = entered.has(text) ? 3000 : Number(args["click-timeout"] ?? 25000);
+      while (!at && Date.now() - t0 < patience) { await pause(500); at = await find(); }
+      if (at) { await press(...at); entered.add(text); }
+      else if (!entered.has(text)) console.log(`note: nothing on screen says "${text}" (waited ${Math.round((Date.now() - t0) / 1000)}s; raise --click-timeout or use --wait-for)`);
+    }
+  };
 
   const result = { url, host, captured: new Date().toISOString().slice(0, 10), tool: "teardown.mjs", widths: {}, note: "Strings are cut to 80 characters. Measured, not copied." };
 
   /* ---- desktop pass: everything, with the network recorded */
-  const opts = { clean: !args["keep-banners"], hover: hoverMax };
+  const opts = { clean: !args["keep-banners"], hover: hoverMax, remove: typeof args.remove === "string" ? args.remove : "" };
   const desktopWidth = widths[0];
   const dh = await load(desktopWidth);
-  recording = false; // the passes below would double-count requests
   const idleFrames = async () => { const a = await evaluate("window.__td ? window.__td.rafCalls : 0"); await pause(2000); const b = await evaluate("window.__td ? window.__td.rafCalls : 0"); return Math.round((b - a) / 2); };
-  const desktop = await evaluate(`(${collectInPage.toString()})(${JSON.stringify(opts)})`);
+  const desktop = await run(collectInPage, opts);
   desktop.motion.rafPerSecondAtIdle = await idleFrames();
   await shot(join(out, `hero-${desktopWidth}.png`));
+  { const a = await grab(), _ = await pause(1200), b = await grab(); desktop.motion.ambientPixelsChangedPct = pct((await diffPng(a, b, 360)).changed); }
 
   /* cursor: does anything follow the pointer? */
   const rects = async () => evaluate(`[...document.querySelectorAll("[data-td-cursor]")].map((e) => { const r = e.getBoundingClientRect(); return [e.getAttribute("data-td-cursor"), Math.round(r.x), Math.round(r.y)]; })`);
   const before = await rects();
   await mouse("mouseMoved", 160, 160); await pause(350); await mouse("mouseMoved", Math.round(desktopWidth * 0.62), Math.round(dh * 0.55)); await pause(900);
   const after = await rects();
-  const followers = after.filter(([id, x, y]) => { const b = before.find((q) => q[0] === id); return b && (Math.abs(b[1] - x) > 40 || Math.abs(b[2] - y) > 40); }).map(([id]) => desktop.interaction.cursorCandidates.find((c) => String(c.id) === id)?.sel);
+  const followerIds = after.filter(([id, x, y]) => { const b = before.find((q) => q[0] === id); return b && (Math.abs(b[1] - x) > 40 || Math.abs(b[2] - y) > 40); }).map(([id]) => id);
+  const followers = followerIds.map((id) => desktop.interaction.cursorCandidates.find((c) => String(c.id) === id)?.sel);
   const listeners = desktop.probes?.listeners ?? {};
   const drawnInCanvas = !followers.length && (listeners.pointermove || listeners.mousemove) && desktop.media.canvases.some((c) => c.position === "fixed" && c.css.w >= desktopWidth * 0.8);
   desktop.interaction.customCursor = { followers, nativeOnBody: desktop.interaction.cursors[0]?.[0] ?? null, hidesNative: desktop.interaction.cursors.some(([c]) => c === "none"),
@@ -377,6 +538,7 @@ try {
   const y1 = await evaluate("scrollY");
   desktop.scroll.wheelMoved = Math.round(y1 - y0);
   desktop.scroll.kind = desktop.scroll.height <= dh + 2 ? "no page scroll (single screen or virtual scroll)" : /lenis/.test(desktop.scroll.htmlClasses) ? "native position, smoothed (Lenis)" : y1 > y0 ? "native" : "wheel did not move the page";
+  desktop.overlaysAfterScroll = await run(overlaysReport, null);
   await evaluate("scrollTo(0, 0)"); await pause(600);
 
   /* hover: the computed-style diff and a before/after crop of each candidate */
@@ -385,29 +547,135 @@ try {
     try {
       await evaluate(`document.querySelector('[data-td="${c.id}"]').scrollIntoView({ block: "center" })`); await pause(250);
       await mouse("mouseMoved", 5, 5); await pause(500);
-      const a = await evaluate(`(${snapshotInPage.toString()})(${c.id})`);
+      const a = await run(snapshotInPage, c.id);
       if (!a) continue;
-      const pad = 40, clip = { x: Math.max(0, a.box.x - pad), y: Math.max(0, a.box.y - pad), width: Math.min(desktopWidth, a.box.w + pad * 2), height: Math.min(dh, a.box.h + pad * 2) };
+      const [sx, sy] = await evaluate("[scrollX, scrollY]");
+      /* the screenshot clip is in page coordinates, the element box in viewport coordinates */
+      const pad = 40, clip = { x: Math.max(0, a.box.x + sx - pad), y: Math.max(0, a.box.y + sy - pad), width: Math.min(desktopWidth, a.box.w + pad * 2), height: Math.min(dh, a.box.h + pad * 2) };
       if (clip.width < 8 || clip.height < 8) continue;
-      await shot(join(out, "hover", `${c.id}-before.png`), clip);
+      const before = await grab(clip); await writeFile(join(out, "hover", `${c.id}-before.png`), Buffer.from(before, "base64"));
       await mouse("mouseMoved", Math.round(a.box.x + a.box.w / 2), Math.round(a.box.y + a.box.h / 2)); await pause(650);
-      const b = await evaluate(`(${snapshotInPage.toString()})(${c.id})`);
-      await shot(join(out, "hover", `${c.id}-after.png`), clip);
+      const b = await run(snapshotInPage, c.id);
+      const after = await grab(clip); await writeFile(join(out, "hover", `${c.id}-after.png`), Buffer.from(after, "base64"));
       const diff = {};
       for (const k of Object.keys(a.own)) if (a.own[k] !== b.own[k]) diff[k] = [String(a.own[k]).slice(0, 60), String(b.own[k]).slice(0, 60)];
       const kids = Object.entries(a.kids).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(b.kids[k])).length;
-      desktop.interaction.hover.push({ kind: c.kind, sel: c.sel, label: c.label, changed: diff, childrenChanged: kids, transition: a.transition.slice(0, 120), crops: [`hover/${c.id}-before.png`, `hover/${c.id}-after.png`] });
+      const pseudo = Object.keys({ ...a.pseudo, ...b.pseudo }).filter((k) => JSON.stringify(a.pseudo[k]) !== JSON.stringify(b.pseudo[k]));
+      const px = await diffPng(before, after);
+      desktop.interaction.hover.push({ kind: c.kind, sel: c.sel, label: c.label, changed: diff, childrenChanged: kids, pseudoChanged: pseudo, pixelsChangedPct: pct(px.changed),
+        transition: a.transition.slice(0, 120), crops: [`hover/${c.id}-before.png`, `hover/${c.id}-after.png`] });
     } catch (e) { desktop.interaction.hover.push({ kind: c.kind, sel: c.sel, error: String(e.message).slice(0, 80) }); }
   }
   await mouse("mouseMoved", 5, 5);
+
+  /* keyboard: ten Tab stops, what holds focus and whether it can be seen */
+  desktop.keyboard = { stops: [] };
+  await evaluate("scrollTo(0, 0); document.activeElement && document.activeElement.blur && document.activeElement.blur()"); await pause(400);
+  const tab = async () => { for (const type of ["rawKeyDown", "keyUp"]) await call("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 }); await pause(260); };
+  for (let k = 0; k < 10; k++) {
+    await tab();
+    const f = await evaluate(`(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect();
+      return { tag: e.tagName.toLowerCase(), label: (e.innerText || e.getAttribute("aria-label") || e.getAttribute("title") || "").trim().replace(/\s+/g, " ").slice(0, 40), outline: s.outlineStyle === "none" ? "none" : s.outlineWidth + " " + s.outlineStyle + " " + s.outlineColor, boxShadow: s.boxShadow === "none" ? "none" : s.boxShadow.slice(0, 60), inView: r.bottom > 0 && r.top < innerHeight,
+        box: { x: r.x, y: r.y, w: r.width, h: r.height }, scroll: [scrollX, scrollY] }; })()`);
+    if (!f) { desktop.keyboard.stops.push(null); continue; }
+    f.visibleIndicator = f.outline !== "none" || f.boxShadow !== "none";
+    if (f.box.w > 4 && f.box.h > 4 && f.inView) {
+      const pad = 30, clip = { x: Math.max(0, f.box.x + f.scroll[0] - pad), y: Math.max(0, f.box.y + f.scroll[1] - pad), width: Math.min(desktopWidth, f.box.w + pad * 2), height: Math.min(dh, f.box.h + pad * 2) };
+      const focused = await grab(clip);
+      if (desktop.keyboard.stops.filter(Boolean).filter((x) => x.crop).length < 4) { await writeFile(join(out, "keyboard", `${k + 1}.png`), Buffer.from(focused, "base64")); f.crop = `keyboard/${k + 1}.png`; }
+      await evaluate("document.activeElement && document.activeElement.blur()"); await pause(250);   // Tab continues from here
+      const plain = await grab(clip);
+      f.focusPixelsChangedPct = pct((await diffPng(focused, plain)).changed);
+      if (f.focusPixelsChangedPct >= 0.5) f.visibleIndicator = true;
+    }
+    delete f.scroll; delete f.box;
+    desktop.keyboard.stops.push(f);
+  }
+  const reached = desktop.keyboard.stops.filter(Boolean);
+  desktop.keyboard.summary = { reached: reached.length, lostFocus: desktop.keyboard.stops.length - reached.length, withoutVisibleIndicator: reached.filter((f) => !f.visibleIndicator).length, checkedByPixels: reached.filter((f) => f.focusPixelsChangedPct !== undefined).length, firstStop: reached[0]?.label || reached[0]?.tag || null };
+  await evaluate("scrollTo(0, 0)"); await pause(500);
+
+  /* ---- --deep: the scroll step by step, the cursor over each kind of target, the footer */
+  if (args.deep) {
+    phase = "scroll";
+    const sc = desktop.scrollytelling = { steps: [], scrollTriggers: null, classification: [] };
+    await evaluate("scrollTo(0, 0)"); await pause(900);
+    let previous = await grab(), last = await run(scrollSampleInPage, null);
+    const stepCount = Math.min(18, Math.max(8, Math.round(desktop.scroll.viewports * 1.2)));
+    for (let i = 0; i < stepCount; i++) {
+      const before = requests.size;
+      for (let k = 0; k < 6; k++) { await mouse("mouseWheel", Math.round(desktopWidth / 2), Math.round(dh / 2), { deltaX: 0, deltaY: (dh * 0.8) / 6 }); await pause(60); }
+      await pause(900);
+      const m = await run(scrollSampleInPage, null), img = await grab(), px = await diffPng(previous, img, 240);
+      previous = img;
+      const moved = m.transforms.reduce((n, t, j) => n + (t !== last.transforms[j] ? 1 : 0), 0);
+      sc.steps.push({ i, scrollY: m.scrollY, pct: m.pct, newRequests: requests.size - before, pixelsChangedPct: pct(px.changed), transformsChanged: moved, videos: m.videos, animations: m.animations });
+      last = m;
+    }
+    sc.scrollTriggers = await run(scrollTriggersInPage, null);
+    const fileSeq = new Map();
+    for (const r of requests.values()) if (r.phase === "scroll" && /\.(jpe?g|png|webp|avif)(\?|$)/i.test(r.url)) { const k = r.url.replace(/\d+/g, "#"); fileSeq.set(k, (fileSeq.get(k) || 0) + 1); }
+    const sequence = [...fileSeq.entries()].sort((a, b) => b[1] - a[1])[0];
+    const stillPage = sc.steps.every((x) => x.scrollY === sc.steps[0].scrollY);
+    const avg = (f) => sc.steps.reduce((n, x) => n + f(x), 0) / Math.max(1, sc.steps.length);
+    const videoMoved = sc.steps.some((x, j) => j && x.videos.some((v, q) => v.paused && sc.steps[j - 1].videos[q] && v.t !== sc.steps[j - 1].videos[q].t));
+    const bigCanvas = desktop.media.canvases.some((c) => c.css.w >= desktopWidth * 0.8 && c.css.h >= dh * 0.6);
+    const add = (kind, confidence, evidence) => sc.classification.push({ kind, confidence, evidence });
+    if (stillPage && avg((x) => x.pixelsChangedPct) > 1) add("virtual scroll (the page content changes but the document never scrolls)", "high", `scrollY stayed ${sc.steps[0].scrollY}, ${pct(avg((x) => x.pixelsChangedPct) / 100)}% of pixels changed per wheel step`);
+    if (sc.scrollTriggers?.some((t) => t.pin)) add("pinned stages (GSAP ScrollTrigger pin)", "high", `${sc.scrollTriggers.filter((t) => t.pin).length} pinned triggers`);
+    if (sc.scrollTriggers?.some((t) => t.scrub)) add("scrubbed animation (GSAP ScrollTrigger scrub)", "high", `${sc.scrollTriggers.filter((t) => t.scrub).length} scrubbed triggers`);
+    if (sequence && sequence[1] >= 12) add("frame sequence (images swapped as you scroll)", "medium", `${sequence[1]} files named like ${sequence[0].replace(/^https?:\/\/[^/]+/, "").slice(0, 70)} loaded while scrolling`);
+    if (videoMoved) add("scrubbed video (currentTime follows the scroll while paused)", "high", "a paused video changed time between scroll steps");
+    if (bigCanvas && avg((x) => x.pixelsChangedPct) > 4 && !stillPage) add("a full-viewport canvas/WebGL scene is on screen while the page scrolls", "low", `${pct(avg((x) => x.pixelsChangedPct) / 100)}% of pixels change per step; whether the scene responds to the scroll is not proven: compare frames in the strip`);
+    else if (bigCanvas && stillPage) add("canvas/WebGL scene driven by virtual scroll", "medium", "full-viewport canvas, document does not scroll");
+    if (avg((x) => x.transformsChanged) >= 5) add("DOM motion driven by transforms (parallax, reveals)", "medium", `~${Math.round(avg((x) => x.transformsChanged))} elements change transform per step`);
+    if (desktop.layout.fixed.some((f) => f.position === "sticky" && f.rect.h >= dh * 0.9)) add("sticky stage (an element a viewport tall stays while content passes)", "medium", `${desktop.layout.fixed.filter((f) => f.position === "sticky" && f.rect.h >= dh * 0.9).length} sticky element(s) ≥ 90% of the viewport`);
+    if (!sc.classification.length) {
+      const rich = avg((x) => x.pixelsChangedPct) > 8;
+      add(rich ? "visually rich scroll whose mechanism was not identified automatically" : "plain scroll (no pinning, scrub, sequence or scene response detected)", "low",
+        rich ? `${pct(avg((x) => x.pixelsChangedPct) / 100)}% of pixels change per step but no pin, scrub, sequence or scrubbed video was found (a bundled GSAP is not readable from outside); open the strip` : "nothing above matched; look at the strip");
+    }
+    const scrollFiles = [...requests.values()].filter((r) => r.phase === "scroll");
+    result.duringScroll = { requests: scrollFiles.length, KB: Math.round(scrollFiles.reduce((n, r) => n + r.bytes, 0) / 1024), byType: scrollFiles.reduce((o, r) => ((o[r.type] = (o[r.type] || 0) + 1), o), {}) };
+    try { await evaluate("scrollTo(0, document.documentElement.scrollHeight)"); await pause(1500); await shot(join(out, `footer-${desktopWidth}.png`)); desktop.footerShot = `footer-${desktopWidth}.png`; } catch { /* virtual scroll has no bottom */ }
+    await evaluate("scrollTo(0, 0)"); await pause(800);
+    phase = "load";
+
+    /* cursor catalogue: the pointer over each kind of target, with the crop around it */
+    await mkdir(join(out, "cursor"), { recursive: true });
+    const aim = [{ kind: "empty area", x: Math.round(desktopWidth * 0.5), y: Math.round(dh * 0.5) }, ...desktop.interaction.hoverCandidates.filter((c) => c.inView).map((c) => ({ kind: c.kind, label: c.label, x: Math.round(c.box.x + c.box.w / 2), y: Math.round(c.box.y + c.box.h / 2) })), { kind: "corner", x: 40, y: dh - 40 }];
+    desktop.interaction.cursorCatalogue = [];
+    let at = [5, 5];
+    for (const [n, t] of aim.entries()) {
+      for (let k = 1; k <= 3; k++) { await mouse("mouseMoved", Math.round(at[0] + ((t.x - at[0]) * k) / 3), Math.round(at[1] + ((t.y - at[1]) * k) / 3)); await pause(60); }
+      at = [t.x, t.y]; await pause(900);
+      const c = 360, clip = { x: Math.max(0, Math.min(desktopWidth - c, t.x - c / 2)), y: Math.max(0, Math.min(dh - c, t.y - c / 2)), width: c, height: c };
+      await shot(join(out, "cursor", `${n}-${t.kind.replace(/\s+/g, "-")}.png`), clip);
+      desktop.interaction.cursorCatalogue.push({ kind: t.kind, label: t.label || "", crop: `cursor/${n}-${t.kind.replace(/\s+/g, "-")}.png` });
+    }
+    if (followerIds.length) {
+      await mouse("mouseMoved", 100, 100); await pause(1000);
+      const where = () => evaluate(`(() => { const e = document.querySelector('[data-td-cursor="${followerIds[0]}"]'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      const t0 = Date.now(); await mouse("mouseMoved", 1000, 600);
+      let reached = null;
+      for (let k = 0; k < 25 && reached === null; k++) { const p = await where(); if (p && Math.hypot(p[0] - 1000, p[1] - 600) < 24) reached = Date.now() - t0; else await pause(40); }
+      desktop.interaction.followerLagMs = reached ?? ">1000";
+    }
+    await mouse("mouseMoved", 5, 5);
+  }
+  recording = false; // the passes below would double-count requests
   result.widths[desktopWidth] = desktop;
 
   /* ---- other widths: what is recomposed */
   for (const w of widths.slice(1)) {
     const h = await load(w);
-    const d = await evaluate(`(${collectInPage.toString()})(${JSON.stringify({ ...opts, hover: 0 })})`);
+    const d = await run(collectInPage, { ...opts, hover: 0 });
     await shot(join(out, `hero-${w}.png`));
-    result.widths[w] = { viewport: d.viewport, scroll: d.scroll, type: { byVolume: d.type.byVolume.slice(0, 6), distinctSizes: d.type.distinctSizes }, layout: d.layout, interaction: { menuButton: d.interaction.menuButton, interactiveCount: d.interaction.interactiveCount }, content: { navLabels: d.content.navLabels }, shape: d.shape };
+    let menuShot = null;
+    if (args.deep && d.menuTagged) {
+      try { const at = await evaluate(`(() => { const e = document.querySelector('[data-td-menu]'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`); if (at) { await press(...at); await shot(join(out, `menu-${w}.png`)); menuShot = `menu-${w}.png`; } } catch { /* no menu to open */ }
+    }
+    result.widths[w] = { menuOpenShot: menuShot, viewport: d.viewport, scroll: d.scroll, type: { byVolume: d.type.byVolume.slice(0, 6), distinctSizes: d.type.distinctSizes }, layout: d.layout, interaction: { menuButton: d.interaction.menuButton, interactiveCount: d.interaction.interactiveCount }, content: { navLabels: d.content.navLabels }, shape: d.shape };
   }
 
   /* ---- what other visitors get */
@@ -416,7 +684,9 @@ try {
   await shot(join(out, "nojs.png"));
   await load(desktopWidth, { reduced: true });
   result.reducedMotion = { runningAnimations: await evaluate("document.getAnimations().length"), rafPerSecondAtIdle: await idleFrames() };
-  result.reducedMotion.stillDrawingEveryFrame = result.reducedMotion.rafPerSecondAtIdle > 20;
+  { const a = await grab(), _ = await pause(1200), b = await grab(); result.reducedMotion.pixelsChangedPct = pct((await diffPng(a, b, 360)).changed); }
+  const rm = result.reducedMotion;
+  rm.verdict = rm.pixelsChangedPct >= 0.3 ? "still visibly animating" : rm.rafPerSecondAtIdle > 20 ? "a render loop or ticker runs, but nothing visibly changes" : "calm";
 
   /* ---- what the network carried */
   const files = [...requests.values()];
@@ -434,7 +704,14 @@ try {
     video: files.filter((r) => r.type === "Media" || /\.(mp4|webm)(\?|$)/i.test(r.url)).map((r) => ({ KB: Math.round(r.bytes / 1024), url: r.url.replace(/^https?:\/\/[^/]+/, "").slice(0, 80) })).slice(0, 4),
   };
   result.css = css;
-  result.libs = [...new Set([...desktop.libs, ...SCRIPT_SIGNATURES.filter(([, re]) => re.test(scriptText) || re.test(scriptUrls)).map(([n]) => n)])];
+  const found = new Map();
+  const note = (name, how) => { const e = found.get(name) || new Set(); e.add(how); found.set(name, e); };
+  for (const g of desktop.libs) note(g.replace(/\s+(r?[\d.]+)$/, "").replace(/^gsap$/i, "GSAP").replace(/^Three$/i, "three.js"), "runtime");
+  for (const n of desktop.domLibs) note(n, "dom");
+  for (const [n, re] of URL_HINTS) if (re.test(scriptUrls)) note(n, "script url");
+  for (const [n, re] of STRONG) if (re.test(scriptText)) note(n, "bundle");
+  result.libsDetail = [...found.entries()].map(([name, how]) => ({ name, evidence: [...how], confidence: how.has("runtime") || how.has("script url") ? "high" : "medium" })).sort((a, b) => (a.confidence === b.confidence ? 0 : a.confidence === "high" ? -1 : 1));
+  result.libs = result.libsDetail.map((l) => `${l.name} (${l.evidence.join(", ")})`);
   result.performance = { lcp: desktop.probes?.lcp ?? null, cls: desktop.probes ? +desktop.probes.cls.toFixed(3) : null, longTasks: desktop.probes?.longTasks ?? null, longestTaskMs: desktop.probes?.longest ?? null, canvasContexts: desktop.probes?.ctx ?? [] };
   result.behaviour = { listeners: desktop.probes?.listeners ?? {}, waapiCalls: desktop.probes?.waapi ?? 0, audioContexts: desktop.probes?.audio ?? 0, mediaQueriesAsked: desktop.probes?.matchMedia ?? [] };
 
@@ -445,9 +722,12 @@ try {
   if (!args["no-strip"] && args.url) {
     const here = dirname(fileURLToPath(import.meta.url));
     const shoot = [join(here, "..", "..", "awwwards-3d", "scripts", "shoot.mjs"), join(here, "shoot.mjs")].find(existsSync);
+    const forward = ["click-text", "click", "remove", "wait-for", "do", "do-wait", "click-timeout"].flatMap((k) => (typeof args[k] === "string" ? [`--${k}`, args[k]] : []));
+    const strip = (name, frames, extra = []) => new Promise((done) => spawn(process.execPath, [shoot, "--url", url, "--clean", "--frames", String(frames), "--wheel", "auto", "--out", join(out, `${name}-frames`), "--sheet", join(out, `${name}.png`), "--settle", String(settle), ...forward, ...extra], { stdio: "inherit" }).on("exit", done));
     if (shoot) {
       console.log("recording the scroll with shoot.mjs…");
-      await new Promise((done) => spawn(process.execPath, [shoot, "--url", url, "--clean", "--frames", "16", "--wheel", "auto", "--out", join(out, "strip-frames"), "--sheet", join(out, "strip.png")], { stdio: "inherit" }).on("exit", done));
+      await strip("strip", 16);
+      if (args.deep && widths.length > 1) await strip(`strip-${widths[widths.length - 1]}`, 12, ["--width", String(widths[widths.length - 1]), "--height", String(heightFor(widths[widths.length - 1]))]);
     } else console.log("note: awwwards-3d/scripts/shoot.mjs not found next to this skill; record the scroll yourself: shoot.mjs --url … --clean --frames 16 --wheel auto --sheet strip.png");
   }
   console.log(`\nteardown of ${host} written to ${out}\n  teardown.md   a draft library card: read it first\n  teardown.json everything measured\n  hero-*.png, nojs.png, hover/*, strip.png`);
@@ -470,7 +750,12 @@ function cardDraft(r, w) {
   const small = r.widths[widths[widths.length - 1]];
   const sigRows = list(d.type.byVolume).slice(0, 8).map((s) => `| ${s.family} | ${s.size} | ${s.weight} | ${s.tracking} | ${s.leading} | ${s.transform !== "none" ? s.transform : ""}${s.italic === "italic" ? " italic" : ""} | ${s.tags.join(", ")} | ${s.contrast ?? "—"} | ${s.sample.replace(/\|/g, "/")} |`);
   const hexRows = (rows) => list(rows).map(([c, n]) => `\`${c}\``).join(" · ") || "—";
-  const hoverRows = list(d.interaction.hover).map((h) => h.error ? `| ${h.kind} | ${h.sel} | (${h.error}) |  |` : `| ${h.kind} | ${h.label || h.sel} | ${Object.keys(h.changed).length ? Object.entries(h.changed).map(([k, v]) => `${k}: ${v[0]} → ${v[1]}`).join("; ").slice(0, 200) : h.childrenChanged ? `children changed (${h.childrenChanged})` : "no visible change"} | ${h.transition} |`);
+  const hoverWhat = (h) => Object.keys(h.changed).length ? Object.entries(h.changed).map(([k, v]) => `${k}: ${v[0]} → ${v[1]}`).join("; ").slice(0, 200)
+    : h.pseudoChanged?.length ? `pseudo-element changes (${h.pseudoChanged.join(", ")})` : h.childrenChanged ? `children changed (${h.childrenChanged})`
+    : h.pixelsChangedPct >= 0.5 ? "changes outside computed style (SVG, canvas, background or text swap)" : "no visible change";
+  const hoverRows = list(d.interaction.hover).map((h) => h.error ? `| ${h.kind} | ${h.sel} | (${h.error}) |  |  |` : `| ${h.kind} | ${h.label || h.sel} | ${hoverWhat(h)} | ${h.pixelsChangedPct}% | ${h.transition} |`);
+  const kb = d.keyboard?.summary, kbRows = list(d.keyboard?.stops).filter(Boolean).slice(0, 10).map((f) => `| ${f.tag} | ${f.label || "—"} | ${f.outline} | ${f.visibleIndicator ? "yes" : "**no**"} | ${f.crop ? `\`${f.crop}\`` : ""} |`);
+  const overlays = [...list(d.overlays), ...list(d.overlaysAfterScroll)].filter((o, i, a) => a.findIndex((q) => q.sel === o.sel) === i);
   const vars = Object.entries(r.css.customProperties).slice(0, 24).map(([k, v]) => `\`${k}: ${v}\``).join("  ");
   return `# ${r.host} — (write the mechanism in one sentence, no style words)
 
@@ -524,25 +809,62 @@ ${sigRows.join("\n")}
 - CSS transitions (property duration easing): ${list(d.motion.transitions).slice(0, 5).map(([x, n]) => `\`${x}\` ×${n}`).join("; ") || "—"}
 - CSS animations: ${list(d.motion.animations).slice(0, 5).map(([x, n]) => `\`${x}\` ×${n}`).join("; ") || "—"} · @keyframes ${r.css.keyframeCount}${r.css.keyframes.length ? ` (${r.css.keyframes.slice(0, 8).join(", ")})` : ""}
 - Durations in CSS: ${r.css.durations.map(([x, n]) => `${x}×${n}`).join(", ") || "—"} · easings: ${r.css.easings.map(([x, n]) => `${x}×${n}`).join(", ") || "—"}
+- Ambient life: ${d.motion.ambientPixelsChangedPct}% of pixels change in 1.2 s with nobody touching it${d.motion.ambientPixelsChangedPct < 0.3 ? " (static at rest)" : " (the page moves on its own)"}
 - JS-driven: ${d.motion.gsap ? `GSAP, ${d.motion.gsap.tweens} tweens alive · ` : ""}rAF ${d.motion.rafPerSecondAtIdle}/s at idle (${d.motion.rafPerSecondAtIdle > 20 ? "a render loop runs while nothing happens" : "no constant loop"}) · WAAPI calls ${r.behaviour.waapiCalls} · audio contexts ${r.behaviour.audioContexts}
 - Listeners registered: ${Object.entries(r.behaviour.listeners).map(([k, v]) => `${k}×${v}`).join(", ") || "—"}
 - Features in CSS: ${r.css.features.join(", ") || "—"}
 - **Cursor:** ${d.interaction.customCursor.followers.length ? `custom — followed the pointer: ${d.interaction.customCursor.followers.join(", ")}` : d.interaction.customCursor.hidesNative ? "native hidden somewhere (cursor:none), no follower found" : d.interaction.customCursor.maybeDrawnInCanvas ? "native in CSS, but a pointer listener and a full-viewport canvas exist: **the pointer may be drawn inside the canvas** (move the mouse and look)" : "native"} · values in use: ${list(d.interaction.cursors).map(([c, n]) => `${c}×${n}`).join(", ")}
 - **Hover** (computed diff; crops in \`hover/\`):
 
-| kind | element | what changes | transition |
-| --- | --- | --- | --- |
-${hoverRows.join("\n") || "| — | — | — | — |"}
+| kind | element | what changes | pixels | transition |
+| --- | --- | --- | --- | --- |
+${hoverRows.join("\n") || "| — | — | — | — | — |"}
+
+- **Keyboard** (10 Tab presses): reached ${kb?.reached ?? "—"} stops, focus lost ${kb?.lostFocus ?? "—"}×, ${kb?.withoutVisibleIndicator ?? "—"} with no visible focus change (no outline or shadow, and ≤0.5% of the pixels around it differ with and without focus; ${kb?.checkedByPixels ?? 0} checked by pixels); first stop: ${kb?.firstStop ? `"${kb.firstStop}"` : "—"}
+
+| tag | label | outline | visible | crop |
+| --- | --- | --- | --- | --- |
+${kbRows.join("\n") || "| — | — | — | — | — |"}
 
 - (you) Feel of the easing, weight, anticipation, overshoot, what the cursor *means*: —
 
+${deepSection(r, d, w)}
 ## Take / do not take (you)
 - **Take:** —
 - **Do not take:** the skin, assets, layout, copy.
 
 ## Known weaknesses (measured)
 - LCP ${r.performance.lcp ? `${r.performance.lcp.at}ms (${r.performance.lcp.tag ?? "?"})` : "—"} · CLS ${r.performance.cls ?? "—"} · long tasks ${r.performance.longTasks ?? "—"} (longest ${r.performance.longestTaskMs ?? "—"}ms)
-- No-JS: ${r.noJs.chars} characters of text${r.noJs.h1 ? `, h1 "${r.noJs.h1}"` : ", no h1"} (\`nojs.png\`) · reduced motion: ${r.reducedMotion.runningAnimations} animations running, ${r.reducedMotion.stillDrawingEveryFrame ? "**still redrawing every frame**" : "calm"}
+- No-JS: ${r.noJs.chars} characters of text${r.noJs.h1 ? `, h1 "${r.noJs.h1}"` : ", no h1"} (\`nojs.png\`) · reduced motion: ${r.reducedMotion.runningAnimations} animations running, rAF ${r.reducedMotion.rafPerSecondAtIdle}/s, ${r.reducedMotion.pixelsChangedPct}% of pixels change in 1.2 s → **${r.reducedMotion.verdict}**
+- Overlays over the page: ${overlays.length ? overlays.map((o) => `${o.sel} "${o.label}" (${o.reason})`).join("; ") + (overlays.some((o) => o.reason !== "docked to an edge") ? " — **pop-ups like these cover the scroll strip; re-run with `--remove` for them**" : " — docked UI, probably part of the design") : "none seen"}
 - Accessibility basics: h1×${d.a11y.h1} · images without alt ${d.a11y.imgsWithoutAlt} · buttons without a name ${d.a11y.buttonsWithoutName} · links without a name ${d.a11y.linksWithoutName} · skip link ${d.a11y.skipLink ? "yes" : "no"} · landmarks ${Object.entries(d.layout.landmarks).filter(([, v]) => v).map(([k]) => k).join(", ") || "none"}
+`;
+}
+
+function deepSection(r, d, w) {
+  const sc = d.scrollytelling;
+  if (!sc) return "## Scroll, cursor and chrome (not measured)\nRun again with `--deep` for the scroll sampled step by step, the cursor catalogue, the footer and the open mobile menu.\n";
+  const rows = sc.classification.map((c) => `| ${c.kind} | ${c.confidence} | ${c.evidence} |`);
+  const trig = (sc.scrollTriggers || []).slice(0, 14).map((t) => `| ${t.trigger ?? "—"} | ${t.start}–${t.end} | ${t.pin ? "pin" : ""} | ${t.scrub === false ? "" : `scrub ${t.scrub}`} | ${t.snap ? "snap" : ""} |`);
+  const stepRows = sc.steps.map((x) => `${x.pct}%·${x.pixelsChangedPct}px·${x.newRequests}req`).join("  ");
+  const cur = (d.interaction.cursorCatalogue || []).map((c) => `| ${c.kind} | ${c.label || "—"} | \`${c.crop}\` |`);
+  const ds = r.duringScroll;
+  return `## Scroll behaviour (measured with --deep; the classification is a guess with its evidence, look at the strip)
+
+| what it looks like | confidence | evidence |
+| --- | --- | --- |
+${rows.join("\n")}
+
+- Files fetched *while scrolling*: ${ds ? `${ds.requests} requests, ${ds.KB} KB (${Object.entries(ds.byType).map(([k, v]) => `${k} ${v}`).join(", ") || "none"})` : "—"}
+- Per wheel step (scroll% · % of pixels that changed · new requests): ${stepRows}
+${trig.length ? `\nScrollTrigger instances (${sc.scrollTriggers.length}):\n\n| trigger | start–end (px) | pin | scrub | snap |\n| --- | --- | --- | --- | --- |\n${trig.join("\n")}\n` : ""}
+## Cursor catalogue (crops of the pointer over each kind of target)
+
+${cur.length ? `| target | label | crop |\n| --- | --- | --- |\n${cur.join("\n")}\n` : "—"}
+${d.interaction.followerLagMs !== undefined ? `- Follower lag: ${d.interaction.followerLagMs}${typeof d.interaction.followerLagMs === "number" ? " ms to reach the pointer" : ""}` : "- No DOM follower to time"}
+
+## Chrome seen
+- Footer: ${d.footerShot ? `\`${d.footerShot}\`` : "not captured (virtual scroll or no bottom)"}
+- Mobile menu open: ${Object.entries(r.widths).filter(([k, v]) => k != w && v.menuOpenShot).map(([k, v]) => `\`${v.menuOpenShot}\``).join(", ") || "not captured (no menu button found)"} · small-width strip: \`strip-${widths[widths.length - 1]}.png\` if recorded
 `;
 }

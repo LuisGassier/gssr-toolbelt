@@ -25,9 +25,39 @@ node scripts/teardown.mjs --url https://… --out .awwwards/refs/<host>
 ```
 
 It measures a real browser session: type as used, colours by weight, CSS variables, radii, shadows,
-spacing, fonts, layout, scroll kind, hover diffs with before/after crops, cursor (native or
-following), motion durations and easings, libraries, canvases, media, network weight, LCP/CLS,
-no-JS, reduced motion, 390px, accessibility basics, plus the scroll as `strip.png`.
+spacing, fonts, layout, scroll kind, hover diffs (computed style *and* a pixel diff, with before/after
+crops), a 10-stop keyboard pass, cursor (native, following, or possibly drawn in the canvas), motion
+durations and easings, libraries *with the evidence for each*, canvases, media, network weight,
+LCP/CLS, no-JS, reduced motion (judged by pixels, not by a render loop), 390px, accessibility basics,
+plus the scroll as `strip.png`.
+
+**Getting past what stands in front of the site.** Entry gates, age checks and loaders are the usual
+reason a teardown measures the wrong screen. `--click-text "I'M READY TO PARTY"` waits (up to
+`--click-timeout`, 25 s) for the button to exist and presses it; `--wait-for ".app"` waits until a
+selector is visible and `--wait-for "!.loader"` until it is gone; `--remove ".popup,#chat"` deletes
+pop-ups before measuring and before the strip; `--settle 8000` waits longer after load. **Gates that need a gesture.** Some sites open with an interaction ("pop the top", hold to enter, drag a
+handle). `--do` replays one: `--do '[{"wait":6000},{"move":[718,450]},{"wait":500},{"click":[718,450]},{"wait":4000}]'`
+(`click`/`hover` take `[x,y]` or a selector; also `drag`, `hold`, `move`, `key`, `scroll`, `wait`; a JSON file
+works too). Two things learned on a real site: **wait first**, because a gate that animates in ignores early
+clicks (the same click at 4 s did nothing and at 8 s worked), and the tool warns when `--do` changed less than
+2% of the screen. Ask the person what the gesture is, or read the cursor hint and the listeners in
+`teardown.json` (`mousedown`, `wheel`, `keydown`) to guess. Then, on a virtual-scroll site, the landing starts
+after the gate: `--deep` samples it.
+
+Open
+`hero-*.png` first: if it shows a loader or a gate, re-run with these. The card lists pop-ups it saw
+("Overlays over the page") so you know what to remove.
+
+**`--deep`** (about a minute more) samples the scroll step by step and says what it looks like, with its
+evidence and a confidence (pinned stages, scrub, frame sequence, scrubbed video, transform-driven motion,
+virtual scroll, a canvas on screen), counts the files fetched *while scrolling*, reads ScrollTrigger
+instances when GSAP is global, makes a cursor catalogue (crops with the pointer over each kind of
+target, follower lag), and captures the footer, the open mobile menu and a 390px strip.
+
+**What it cannot do.** The scroll classification is a guess: look at the strip. A bundled GSAP is
+invisible from outside, so its ScrollTriggers are not listed. Library detection by bundle uses strict
+tokens, so a minified or unusual build can be missed (the card says where each library was seen).
+What a canvas or WebGL scene draws, and what a gesture feels like, are judged by eye.
 
 Read **`teardown.md`** (a draft library card) first; open `hero-*.png`, `strip.png` and the hover
 crops that matter; go to `teardown.json` only for a number you need. Then fill by hand what only a

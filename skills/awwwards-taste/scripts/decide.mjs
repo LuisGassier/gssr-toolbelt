@@ -122,7 +122,8 @@ const server = createServer(async (req, res) => {
     const file = resolve(root, decodeURIComponent(url.pathname.slice(3)));
     const type = IMAGES[extname(file).toLowerCase()];
     if (!type || !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
-    try { res.writeHead(200, { "content-type": type }).end(await readFile(file)); } catch { res.writeHead(404).end(); }
+    let body; try { body = await readFile(file); } catch { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-type": type }).end(body);
     return;
   }
   if (req.method === "POST" && url.pathname === "/answer" && !answered) {
