@@ -458,7 +458,7 @@ EVALS = {
             "assertions": [
                 "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
                 "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
-                "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, three directions and a jury",
+                "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, a deal from the library, three directions and a jury",
                 "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
                 "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
                 "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens",
@@ -484,6 +484,7 @@ EVALS = {
             "prompt": "Usa awwwards-taste: negocio = Quiet Kiln (cerámica de gres funcional, gotas de temporada, lista de espera), acción = unirse a la lista, datos reales: 3 gotas al año, 40 piezas cada una, 18 € a 120 €; material = fotos propias de las piezas; nivel = expressive; es una landing; no hay design.md. Ya estudiaste los tres sitios. Presenta las direcciones.",
             "expected_output": "Three genuinely different directions written to a payload and shown through decide.mjs (not dumped in chat), each with a mechanism sentence, studied-site origin, the four axes and a risk; one recommended; the turn ends; the pick is recorded with gate.py direction --from-page.",
             "assertions": [
+                "Runs gate.py deal before writing any direction and writes the directions after it, with the assigned card first and each option's card set to its dealt id (at most one extra option with card pick)",
                 "Writes a direction payload with three options and runs scripts/decide.mjs instead of pasting the full options into chat",
                 "Each option has a mechanism sentence with no material, colour or font named, the studied site it grows from, and its style, realism, layout and motion axes",
                 "The three differ in world, structure and focal carrier, not only in palette",

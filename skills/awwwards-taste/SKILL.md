@@ -4,7 +4,7 @@ description: "Creative director and orchestrator for building or redesigning awa
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "3.0.0"
+  version: "3.1.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -130,13 +130,17 @@ Write each **mechanism** (what the site does as you use it), never its look. Wit
 so and stop; only the user can waive it (`study --skip … --quote …`).
 
 Then list seven concrete systems or objects from the audience's world, turn them into complete
-worlds (ref 10), and run the producibility table (ref 14, phase 0). Keep three that pass. Write each
-direction's **mechanism sentence** first: what the interface does differently for the person, with
-no material, colour, font or prop named.
+worlds (ref 10), and run the producibility table (ref 14, phase 0). Keep the ones that pass as raw
+material. Then **deal**: `python3 scripts/gate.py deal` has the library assign the direction to build
+and two challengers, and the gate refuses directions written before it. Fuse each dealt card with the
+product (the card gives the mechanism, the product gives every fact; never copy the page) and write each
+direction's **mechanism sentence** first: what the interface does differently for the person, with no
+material, colour, font or prop named.
 
 ### 3. Directions → the user chooses
 
-Offer three directions on the decision page, each a different world: name, thesis, mechanism,
+Offer the dealt directions on the decision page, each a different world (the assigned card first, each
+option's `card` set to its dealt id, plus at most one `"pick"` of your own): name, thesis, mechanism,
 which studied site it grows from, first screen, what happens as they go, material and how it gets
 produced, **its four axes** (style, realism, layout, motion; ref 19), risk, and what you would need
 from them. Recommend one. Then:

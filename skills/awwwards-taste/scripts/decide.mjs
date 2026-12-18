@@ -11,7 +11,7 @@
 //   { "title": "Elige una dirección para Altura Nueve", "lead": "optional line", "lang": "es",
 //     "options": [{ "id": "a", "label": "Patio de secado", "thesis": "one plain sentence",
 //        "mechanism": "what the interface does differently", "first_viewport": "…", "journey": "…",
-//        "material": "how it gets made", "from": "studied-site.com", "risk": "…",
+//        "material": "how it gets made", "from": "studied-site.com", "card": "site-slosh", "risk": "…",
 //        "axes": { "style": "…", "realism": "…", "layout": "…", "motion": "…" },
 //        "image": "comps/a.png", "recommended": true }] }
 // `image` is a path inside the current folder (png/jpg/webp/svg). `axes` are recorded with the pick.
@@ -49,11 +49,11 @@ const IMAGES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg
 const es = (payload.lang ?? "es") !== "en";
 const T = es
   ? { pick: "Elegir esta", delegate: "Decide tú", reroll: "Ninguna: muéstrame otras", steer: "¿Algo que cambiar? (opcional)", recommended: "Recomendada",
-      mechanism: "Qué hace distinto", first_viewport: "Primera pantalla", journey: "Al recorrerla", material: "Cómo se produce", from: "Crece de", risk: "Riesgo",
+      mechanism: "Qué hace distinto", card: "Mecánica de la biblioteca", first_viewport: "Primera pantalla", journey: "Al recorrerla", material: "Cómo se produce", from: "Crece de", risk: "Riesgo",
       style: "Estilo", realism: "Realismo", layout: "Layout", motion: "Movimiento", done: "Listo. Vuelve a la terminal: la elección ya quedó registrada.",
       note: "Esta página solo guarda tu elección en tu equipo; no envía nada a internet.", approve: "Aprobar este comp", comps: "Comp" }
   : { pick: "Choose this one", delegate: "You decide", reroll: "None of these: show me others", steer: "Anything to change? (optional)", recommended: "Recommended",
-      mechanism: "What it does differently", first_viewport: "First screen", journey: "As you go through it", material: "How it gets made", from: "Grows from", risk: "Risk",
+      mechanism: "What it does differently", card: "Library card", first_viewport: "First screen", journey: "As you go through it", material: "How it gets made", from: "Grows from", risk: "Risk",
       style: "Style", realism: "Realism", layout: "Layout", motion: "Motion", done: "Done. Go back to the terminal: your choice is recorded.",
       note: "This page only saves your choice on your machine; nothing is sent to the internet.", approve: "Approve this comp", comps: "Comp" };
 
@@ -92,7 +92,7 @@ fetch("/payload.json?t="+TOKEN).then(r=>r.json()).then((p)=>{
     else card.append(el("div","noshot","—"));
     const body=el("div","body"); const name=el("h2","name",o.label); if(o.recommended){name.append(el("span","rec",T.recommended))}
     body.append(name, el("p","thesis",o.thesis));
-    const dl=el("dl"); for(const k of ["mechanism","first_viewport","journey","material","from","risk"]){ if(!o[k]) continue; const d=el("div"); d.append(el("dt",null,T[k]), el("dd",null,o[k])); dl.append(d) }
+    const dl=el("dl"); for(const k of ["mechanism","first_viewport","journey","material","from","card","risk"]){ if(!o[k]) continue; const d=el("div"); d.append(el("dt",null,T[k]), el("dd",null,o[k])); dl.append(d) }
     body.append(dl);
     if(o.axes){const ax=el("div","axes"); for(const k of ["style","realism","layout","motion"]){ if(!o.axes[k]) continue; const s=el("span"); s.append(el("b",null,T[k]+": "), document.createTextNode(o.axes[k])); ax.append(s)} body.append(ax)}
     card.append(body); $("#grid").append(card);
@@ -136,7 +136,7 @@ const server = createServer(async (req, res) => {
     answered = true;
     const answer = {
       by: "page", kind, choice: data.choice, steer: String(data.steer ?? "").slice(0, 1200), at: new Date().toISOString(), payload_sha256: sha,
-      options: options.map(({ id, label, thesis, mechanism, from, axes, recommended }) => ({ id, label, thesis, mechanism, from, axes, recommended })),
+      options: options.map(({ id, label, thesis, mechanism, from, axes, recommended, card }) => ({ id, label, thesis, mechanism, from, axes, recommended, card })),
     };
     await mkdir(dirname(resolve(out)), { recursive: true });
     await writeFile(out, JSON.stringify(answer, null, 2) + "\n");

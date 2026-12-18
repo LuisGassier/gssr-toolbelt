@@ -6,8 +6,14 @@ winners" as the default input to role 2, so runs start from the same, curated ma
 
 ## How the skill uses it
 
-1. Role 2 opens `INDEX.md` and picks **three** cards with different mechanisms, one from outside
-   the client's trade, and one that fits the chosen `surface`.
+0. **The deal.** `gate.py deal` reads the table in `INDEX.md` (one row per card: the link in the first
+   cell, the axes written as `style · realism · layout · motion`) and assigns one card as the direction to
+   build plus two challengers that organise the interface differently. It records a seed, a re-roll
+   (`--reroll`, with the user's steer) never repeats a dealt card, and it needs at least 4 cards. This is
+   what keeps every run from converging on the category default, so the more varied the library, the
+   better the deal. A reference URL or a reused design.md skips it.
+1. Role 2 studies the dealt cards that are live sites (and others to reach the number the gate asks for),
+   one from outside the client's trade, and one that fits the chosen `surface`.
 2. It records each live site with `shoot.mjs --sheet` (the gate needs the capture's origin) and
    `gate.py study`, writing the mechanism in its own words.
 3. If the matrix has a gap for the surface or paradigm in question, it may search the web to
@@ -28,7 +34,7 @@ Cards describe; they never license copying. Take the mechanism, not the skin, as
    `_template.md` is what a complete teardown covers.
 3. For an app, record states by hand into your own folder: `shoot.mjs --url … --steps states.json --sheet
    states.png` (ref 18).
-4. Add one row to `INDEX.md` and mark the matrix cell.
+4. Add one row to `INDEX.md` (it is what the deal reads) and mark the matrix cell.
 
 ## Rights
 

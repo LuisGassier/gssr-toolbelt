@@ -74,7 +74,10 @@ python3 scripts/gate.py direction --from-page      # records the pick and its fo
 Payload (`decide.mjs` header documents every field): `title`, `lead`, `lang`, and `options[]` with
 `id`, `label` (two or three plain words), `thesis` (one sentence a non-designer follows),
 `mechanism`, `first_viewport`, `journey`, `material`, `from` (the studied domain it grows from),
-`risk`, `axes{style,realism,layout,motion}`, `image` (optional) and `recommended` on exactly one.
+`risk`, `axes{style,realism,layout,motion}`, `card` (the library card it grows from: the dealt id, or `"pick"` for
+your own idea, at most one), `image` (optional) and `recommended` on exactly one. The directions come
+after `gate.py deal`, which assigns the one to build and two challengers from `references/library/INDEX.md`;
+the gate refuses an option set that omits the assigned card or names one that was not dealt.
 
 - Images are optional and cheap: a library thumbnail of the closest reference, or one rough
   static frame (30–60 lines of HTML, no engines, one pass). Never a polished comp per option.

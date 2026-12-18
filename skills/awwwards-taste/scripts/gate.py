@@ -4,6 +4,7 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
 
     gate.py init --mode guided|oneshot            # also looks for an existing design.md
     gate.py next                                    # the one thing to do now (read this instead of the whole state)
+    gate.py deal [--reroll --steer "…"]             # the library assigns the direction to build + two challengers; write directions AFTER it
     gate.py brief --field business --value "tostador de café en Coatepec" --from user
     gate.py brief --field surface --value app --from user       # landing|experience|app|flow|component
     gate.py brief --field designmd --value reuse --from user    # only when one exists: reuse|replace
@@ -40,6 +41,8 @@ import hashlib
 import json
 import os
 import random
+import re
+import secrets
 import shutil
 import sys
 from pathlib import Path
@@ -77,6 +80,7 @@ NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".as
             ".claude", ".agents", ".codex", ".cursor", ".impeccable", "venv", ".venv"}
 EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet"}
 SCHEMA = 5
+LIBRARY_INDEX = Path(__file__).resolve().parent.parent / "references" / "library" / "INDEX.md"
 
 
 def load() -> dict:
@@ -380,10 +384,94 @@ def round_problems(state: dict, name: str, code: str) -> list[str]:
     return []
 
 
+# ---------------------------------------------------------------- the deal
+
+def library_cards() -> list[dict]:
+    """The cards listed in references/library/INDEX.md: id, file, surface, mechanism, axes (the single source of truth)."""
+    if not LIBRARY_INDEX.is_file():
+        return []
+    cards = []
+    for line in LIBRARY_INDEX.read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        link = re.match(r"\[([\w.-]+)\]\(([^)]+)\)", cells[0]) if len(cells) >= 5 else None
+        if not link:
+            continue
+        axes = [a.strip() for a in cells[4].split("·")]
+        cards.append({"id": link.group(1), "file": link.group(2), "kind": cells[1], "surface": cells[2], "mechanism": cells[3],
+                      "axes": cells[4], "layout": axes[2] if len(axes) > 2 else ""})
+    return cards
+
+
+def deal_problems(state: dict) -> list[str]:
+    if not state.get("deal_on") or state.get("deal") or reference(state) or inherits(state) or "surface" not in state.get("brief", {}):
+        return []
+    return ["no deal yet: `gate.py deal` assigns the direction to build and two challengers from the library; "
+            "write the directions after it, each naming its dealt card"]
+
+
+def deal_check(state: dict, cards: list[str]) -> None:
+    """Every direction grows from a dealt card (or is the one 'pick' of your own); the assigned card is among them."""
+    deal = state.get("deal")
+    if not deal:
+        return
+    dealt = [deal["assigned"], *deal["challengers"]]
+    if deal["assigned"] not in cards:
+        raise SystemExit(f"the assigned card {deal['assigned']} is not one of the directions: fuse it with the product, it is the direction to build unless the user picks another "
+                         "(set `card` on the option)")
+    stray = [c for c in cards if c not in dealt and c != "pick"]
+    if stray or cards.count("pick") > 1:
+        raise SystemExit(f"each direction names a dealt card ({', '.join(dealt)}); at most one may be your own, with card \"pick\" (not: {', '.join(stray) or 'two picks'})")
+
+
+def deal(state: dict, reroll: bool, steer: str) -> None:
+    cards = library_cards()
+    if len(cards) < 4:
+        raise SystemExit(f"the library lists {len(cards)} card(s); a deal needs at least 4 to be a choice (add cards: references/library/README.md)")
+    prev = state.get("deal")
+    if reroll and not prev:
+        raise SystemExit("no hand to re-roll: run `gate.py deal` first")
+    seed = prev["seed"] if reroll else secrets.token_hex(8)
+    n = prev["round"] + 1 if reroll else 0
+    history = list(prev["history"]) if reroll else []
+    pool = [c for c in cards if c["id"] not in history]
+    if len(pool) < 3:
+        pool, history = cards, []
+        print("note: every card has been dealt once; starting over")
+    rng = random.Random(f"{seed}:{n}")
+    assigned = rng.choice(pool)
+    rest = [c for c in pool if c is not assigned]
+    rng.shuffle(rest)
+    chosen, layouts = [], {assigned["layout"]}
+    for c in rest:                                    # prefer challengers that organise the interface differently
+        if len(chosen) < 2 and c["layout"] not in layouts:
+            chosen.append(c)
+            layouts.add(c["layout"])
+    for c in rest:
+        if len(chosen) < 2 and c not in chosen:
+            chosen.append(c)
+    state["deal"] = {"seed": seed, "round": n, "assigned": assigned["id"], "challengers": [c["id"] for c in chosen],
+                     "history": history + [assigned["id"]] + [c["id"] for c in chosen], "steer": steer, "surface": field(state, "surface")}
+    state["direction"] = None if reroll else state.get("direction")   # a new hand makes an old choice stale
+    save(state)
+    kind = surface(state)
+    print(f"DEAL seed:{seed} round:{n}" + (f" steer: {steer}" if steer else ""))
+    for role, c in [("ASSIGNED (the direction to build)", assigned)] + [("CHALLENGER", c) for c in chosen]:
+        fit = "fits this surface" if kind and kind in c["surface"] else f"other surface ({c['surface']}): transplant the mechanism, never the page"
+        print(f"\n{role}: {c['id']}  [{fit}]\n  mechanism: {c['mechanism']}\n  axes: {c['axes']}\n  read: references/library/{c['file']}")
+    print("""
+How to use the hand (this is the whole procedure):
+  1. Read only these cards. The card supplies the mechanism and its grammar; the product supplies every fact. Fuse, do not copy.
+  2. Weigh each fused challenger against the assigned direction on two things only: does the audience recognise itself, is the product clear.
+     A challenger that loses still donates one discipline (a commitment, a rhythm), never its clothes.
+  3. Write the directions now, not before: the assigned one first, each option with `card` set to its dealt id.
+     You may add one more option with card "pick" (your own strongest grounded idea) and its honest risk.
+  4. Offer them on the decision page. If the user says "none", `gate.py deal --reroll --steer "…"`; never average two hands.""")
+
+
 GATES = {
-    "comps": [brief_problems, study_problems, direction_problems, axes_problems, assets_problems],
-    "build": [brief_problems, study_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems],
-    "ship": [brief_problems, study_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems, ship_problems],
+    "comps": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, assets_problems],
+    "build": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems],
+    "ship": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems, ship_problems],
 }
 
 
@@ -414,7 +502,7 @@ def read_decision(kind: str) -> dict:
 
 
 def option_text(option: dict) -> str:
-    return " — ".join(x for x in (option.get("label"), option.get("thesis"), option.get("mechanism"),
+    return " — ".join(x for x in (option.get("label"), option.get("thesis"), option.get("mechanism"), f"card {option['card']}" if option.get("card") else "",
                                   f"grows from {option['from']}" if option.get("from") else "") if x)
 
 
@@ -427,6 +515,9 @@ def pick_from_page(state: dict) -> None:
     if not pick:
         raise SystemExit(f"the answer names '{data['choice']}', which is not one of the options")
     texts = [option_text(o) for o in options]
+    if problems := deal_problems(state):
+        raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+    deal_check(state, [o.get("card") for o in options])
     if len(options) < min_directions(state):
         raise SystemExit(f"offer at least {min_directions(state)} directions")
     if problems := study_problems(state):
@@ -608,13 +699,16 @@ def main() -> int:
     sub.add_parser("check").add_argument("gate", choices=GATES)
     sub.add_parser("status")
     sub.add_parser("next")
+    dl = sub.add_parser("deal")
+    dl.add_argument("--reroll", action="store_true", help="the user rejected this hand: deal another (same seed, cards already dealt are excluded)")
+    dl.add_argument("--steer", default="", help="the user's words about what the next hand should change")
     args = parser.parse_args()
 
     if args.command == "init":
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists")
         found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
-        save({"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
+        save({"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "deal_on": LIBRARY_INDEX.is_file(), "deal": None, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
               "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None})
         (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\n**/*ref-*\n")
         print(f"initialised ({args.mode}).")
@@ -659,6 +753,10 @@ def main() -> int:
     elif args.command == "direction":
         if not args.pick or not args.quote:
             raise SystemExit("--pick and --quote are required (or --from-page)")
+        if problems := deal_problems(state):
+            raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+        if state.get("deal") and state["deal"]["assigned"] not in " ".join(args.option):
+            raise SystemExit(f"name the assigned card {state['deal']['assigned']} in one of the options")
         if len(args.option) < min_directions(state):
             raise SystemExit(f"offer at least {min_directions(state)} directions (--option each)")
         if not args.quote.strip():
@@ -688,7 +786,7 @@ def main() -> int:
         state["assets"].append({k: getattr(args, k) for k in ("name", "kind", "file", "license", "source")})
         save(state)
     elif args.command == "comp":
-        if problems := brief_problems(state) + study_problems(state) + direction_problems(state) + axes_problems(state) + assets_problems(state):
+        if problems := brief_problems(state) + study_problems(state) + deal_problems(state) + direction_problems(state) + axes_problems(state) + assets_problems(state):
             print("BLOCKED: comps\n  - " + "\n  - ".join(problems))
             return 1
         state["comps"] = [x for x in state["comps"] if x["id"] != args.id]
@@ -720,6 +818,13 @@ def main() -> int:
         print(f"comp '{comp['id']}' approved")
     elif args.command == "check":
         return check(state, args.gate)
+    elif args.command == "deal":
+        if problems := brief_problems(state):
+            print("BLOCKED: the deal needs the brief first\n  - " + "\n  - ".join(problems))
+            return 1
+        if reference(state) or inherits(state):
+            raise SystemExit("no deal: the direction is already pinned (a reference URL or a reused design.md)")
+        deal(state, args.reroll, args.steer.strip())
     elif args.command == "next":
         return next_step(state)
     elif args.command == "status":
@@ -729,6 +834,9 @@ def main() -> int:
               f"assets: {len(state['assets'])} · comps: {len(state['comps'])}")
         if axes:
             print(f"axes: {axes}")
+        if state.get("deal"):
+            d = state["deal"]
+            print(f"deal: seed {d['seed']} round {d['round']} · assigned {d['assigned']} · challengers {', '.join(d['challengers'])}")
         return max(check(state, gate) for gate in GATES)
     return 0
 

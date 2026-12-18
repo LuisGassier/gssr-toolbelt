@@ -55,6 +55,9 @@ nearest one you can execute well. Their call.
 Proof must be real. A client's work is shown with screenshots or photos of that work. A logo on
 a white tile is not proof. If there are none, ask for them; meanwhile mark the slot `SAMPLE`.
 
+After the producibility table, run `gate.py deal` (ref 17 §4): the library assigns the direction to build
+and two challengers, and the directions are written after it.
+
 Declare each carrier: `gate.py asset --name … --kind … --file … --license … --source …`
 (`type`, `shader` and `geometry` need no file). For 3D and materials use `awwwards-3d`.
 
