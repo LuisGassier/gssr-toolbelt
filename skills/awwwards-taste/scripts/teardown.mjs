@@ -13,6 +13,9 @@
 //   --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
 //                              gestures that open a site: "pop the top", hold to enter, drag (click/hover by [x,y] or
 //                              selector, drag, hold, move, key, scroll, wait). Look at hero-*.png first to see what it asks.
+//                              also strokes with the button held ({"circle":[cx,cy,r],"turns":1.08,"ms":1500}, {"path":[[x,y],...]})
+//                              and text ({"type":"Luis","into":"input"} then {"key":"Enter"}) for draw-a-zero and nickname gates.
+//                              A captcha / bot wall is detected and reported (the strip is skipped), never solved.
 //   --settle 8000              ms to wait after load (loaders)      --keep-banners   do not remove consent walls
 //   --no-probes                do not install the in-page recorders (listeners, rAF, canvas contexts) if a site breaks with them
 //
@@ -131,7 +134,8 @@ function findOverlays(vw, vh) {
     const dialog = e.matches("dialog, [role=dialog], [aria-modal=true]") || !!e.querySelector("[role=dialog], dialog");
     const close = [...e.querySelectorAll("button, [role=button], a, [aria-label], [title]")].some((c) => /^(×|✕|✖|x|close|dismiss|no thanks|not now|got it|accept all|accept|reject all)$/i.test((c.innerText || "").trim()) || /\b(close|dismiss)\b/i.test((c.getAttribute("aria-label") || "") + " " + (c.getAttribute("title") || "")));
     const docked = r.top > 4 && area < 0.3 && (r.bottom >= vh - 48 || r.left <= 48 || r.right >= vw - 48);
-    const reason = dialog ? "dialog" : close ? "close control" : docked ? "docked to an edge" : null;
+    const covers = area >= 0.35 && s.pointerEvents !== "none";   // a modal need not have a close button or a dialog role
+    const reason = dialog ? "dialog" : close ? "close control" : docked ? "docked to an edge" : covers ? "fixed layer over the page: a modal, or the app shell itself (check the strip)" : null;
     if (!reason) continue;
     e.__tdReason = reason;
     out.push(e);
@@ -446,15 +450,15 @@ try {
     if (!noJs) await enter();
     await pause(settle);
     if (!noJs && args.do) {                              // gestures need the loader to be over, so after the settle
-      const before = await grab();
+      const before = await grab(), textOf = () => evaluate("(document.body?.innerText || '').replace(/\\s+/g, ' ').trim()"), textBefore = await textOf();
       await doActions(args.do);
       const moved = await diffPng(before, await grab(), 240);
-      if (moved.changed < 0.02) console.log(`note: --do changed only ${pct(moved.changed)}% of the screen. A gate that animates in ignores early clicks: put {"wait":6000} first, move the pointer over the target, then click; open hero-*.png to check.`);
+      if (moved.changed < 0.02 && (await textOf()) === textBefore) console.log(`note: --do changed only ${pct(moved.changed)}% of the screen. A gate that animates in ignores early clicks: put {"wait":6000} first, move the pointer over the target, then click; open hero-*.png to check.`);
     }
     return height;
   };
   const mouse = (type, x, y, extra = {}) => call("Input.dispatchMouseEvent", { type, x, y, ...extra });
-  const press = async (x, y) => { await mouse("mouseMoved", x, y); await mouse("mousePressed", x, y, { button: "left", clickCount: 1 }); await mouse("mouseReleased", x, y, { button: "left", clickCount: 1 }); await pause(Number(args["click-wait"] ?? 2500)); };
+  const press = async (x, y) => { await mouse("mouseMoved", x, y); await pause(400); await mouse("mousePressed", x, y, { button: "left", clickCount: 1 }); await mouse("mouseReleased", x, y, { button: "left", clickCount: 1 }); await pause(Number(args["click-wait"] ?? 2500)); };
   const waitFor = async (spec) => {
     const gone = spec.startsWith("!"), sel = gone ? spec.slice(1) : spec, t0 = Date.now();
     const test = `(() => { const e = document.querySelector(${JSON.stringify(sel)}); const s = e && getComputedStyle(e); const v = !!e && e.getBoundingClientRect().width > 0 && s.visibility !== "hidden" && s.display !== "none" && parseFloat(s.opacity) > 0.05; return ${gone ? "!v" : "v"}; })()`;
@@ -465,7 +469,7 @@ try {
   const MOVE = (x, y, extra = {}) => mouse("mouseMoved", x, y, extra), DOWN = (x, y) => mouse("mousePressed", x, y, { button: "left", clickCount: 1, buttons: 1 }), UP = (x, y) => mouse("mouseReleased", x, y, { button: "left", clickCount: 1 });
   const WHEEL = (dy) => mouse("mouseWheel", Math.round(width / 2), Math.round(heightFor(width) / 2), { deltaX: 0, deltaY: dy });
   /* Gestures that open a site ("pop the top", hold to enter, drag): --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
-     or a JSON file. click/hover take [x,y] or a selector; also key, scroll, move, wait. Look at hero.png first to see what the gate asks for. */
+     or a JSON file. click/hover take [x,y] or a selector; also key, scroll, move, wait, and the strokes {"circle":[cx,cy,r]} / {"path":[[x,y],...]} (button held) and {"type":"text","into":"input"}. Look at hero.png first to see what the gate asks for. */
   const doActions = async (source) => {
     const list = JSON.parse(String(source).trim().startsWith("[") ? source : await readFile(source, "utf8"));
     const KEYS = { Enter: 13, Escape: 27, Tab: 9, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, " ": 32 };
@@ -478,6 +482,28 @@ try {
         await MOVE(x1, y1); await pause(300); await DOWN(x1, y1);
         for (let k = 1; k <= steps; k++) { await MOVE(Math.round(x1 + ((x2 - x1) * k) / steps), Math.round(y1 + ((y2 - y1) * k) / steps), { buttons: 1 }); await pause(Number(a.ms ?? 500) / steps); }
         await UP(x2, y2);
+      } else if (a.path || a.circle) {
+        // a stroke with the button held: [[x,y],...] or {"circle":[cx,cy,r],"turns":1.08}; "down":false only moves
+        let pts = a.path;
+        if (a.circle) {
+          const [cx, cy, r] = a.circle, turns = Number(a.turns ?? 1.08), n = Math.max(24, Math.round(48 * turns));
+          pts = Array.from({ length: n + 1 }, (_, k) => { const t = -Math.PI / 2 + (2 * Math.PI * turns * k) / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
+        }
+        const down = a.down !== false, [x0, y0] = pts[0], last = pts[pts.length - 1], dt = Number(a.ms ?? 1500) / pts.length;
+        await MOVE(Math.round(x0), Math.round(y0)); await pause(300);
+        if (down) await DOWN(Math.round(x0), Math.round(y0));
+        for (const [x, y] of pts.slice(1)) { await MOVE(Math.round(x), Math.round(y), down ? { buttons: 1 } : {}); await pause(dt); }
+        if (down) await UP(Math.round(last[0]), Math.round(last[1]));
+      } else if (a.type !== undefined) {
+        // type text into the focused element; "into" (selector or [x,y]) is clicked first to focus it
+        const into = a.text !== undefined ? a.type : a.into;   // {"type":"Luis","into":"input"} or, as in --steps, {"type":"input","text":"Luis"}
+        if (a.text !== undefined) a.type = a.text;
+        if (into) { const p = await at(into); if (!p) console.log(`note: --do step ${n + 1}: nothing matches ${JSON.stringify(into)}`); else { await MOVE(p[0], p[1]); await pause(200); await DOWN(p[0], p[1]); await pause(80); await UP(p[0], p[1]); await pause(300); } }
+        for (const ch of String(a.type)) {
+          if (ch.charCodeAt(0) < 128) { await call("Input.dispatchKeyEvent", { type: "keyDown", key: ch, text: ch, unmodifiedText: ch }); await call("Input.dispatchKeyEvent", { type: "keyUp", key: ch }); }
+          else await call("Input.insertText", { text: ch });
+          await pause(Number(a.delay ?? 40));
+        }
       } else if (a.hold) { const [x, y] = a.hold; await MOVE(x, y); await pause(300); await DOWN(x, y); await pause(Number(a.ms ?? 1500)); await UP(x, y); }
       else if (a.hover || a.click) {
         const p = await at(a.hover ?? a.click);
@@ -486,6 +512,7 @@ try {
       } else if (a.key) {
         for (const type of ["rawKeyDown", "keyUp"]) await call("Input.dispatchKeyEvent", { type, key: a.key, code: a.key, windowsVirtualKeyCode: KEYS[a.key] ?? 0 });
       } else if (a.scroll) { for (let k = 0; k < 6; k++) { await WHEEL(Number(a.scroll) / 6); await pause(60); } }
+      else if (!a.wait) console.log(`note: --do step ${n + 1} has no known action (${Object.keys(a).join(", ")}); known: click, hover, move, drag, path, circle, hold, type, key, scroll, wait`);
       await pause(Number(a.settle ?? 500));
     }
     await pause(Number(args["do-wait"] ?? 1500));
@@ -495,14 +522,29 @@ try {
     for (const point of typeof args.click === "string" ? args.click.split(";") : []) await press(...point.split(",").map(Number));
     for (const text of typeof args["click-text"] === "string" ? args["click-text"].split(",") : []) {
       const find = () => evaluate(`(() => { const norm = (t) => String(t || "").replace(/[\u2018\u2019\u201B\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\\s+/g, " ").trim().toLowerCase();
-        const want = norm(${JSON.stringify(text)}), els = [...document.querySelectorAll("button, a, [role=button], div, span, p, label")].filter((e) => e.getBoundingClientRect().width > 0);
-        const hit = els.filter((e) => norm(e.innerText) === want).pop() || els.filter((e) => norm(e.innerText).includes(want) && norm(e.innerText).length < want.length + 24).pop();
+        const vis = (e) => { for (let n = e; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n); if (s.visibility === "hidden" || s.display === "none") return false; } return true; }; /* not opacity: split-text buttons keep their container at 0 while the letters show */ const want = norm(${JSON.stringify(text)}), els = [...document.querySelectorAll("button, a, [role=button], div, span, p, label")].filter((e) => e.getBoundingClientRect().width > 0);
+        const clickable = (e) => { let sc = 0; for (let n = e; n && n !== document.documentElement; n = n.parentElement) { if (/^(button|a)$/i.test(n.tagName) || n.getAttribute("role") === "button") sc = Math.max(sc, 2); if (getComputedStyle(n).cursor === "pointer") sc = Math.max(sc, 1); } return sc; };
+        const area = (e) => { const r = e.getBoundingClientRect(); return r.width * r.height; };
+        /* a site may render each label twice (an accessible copy and the painted one): take the one a visitor can press */
+        const exact = els.filter((e) => norm(e.innerText) === want), hit = exact.length ? exact.filter(vis).sort((a, b) => clickable(b) - clickable(a) || area(b) - area(a))[0] : els.filter((e) => norm(e.innerText).includes(want) && norm(e.innerText).length < want.length + 24 && vis(e)).pop();
         if (!hit) return null; const r = hit.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
       /* a loader may still be running: wait for the button to exist */
       let at = await find(); const t0 = Date.now();
       const patience = entered.has(text) ? 3000 : Number(args["click-timeout"] ?? 25000);
       while (!at && Date.now() - t0 < patience) { await pause(500); at = await find(); }
-      if (at) { await press(...at); entered.add(text); }
+      if (at) {
+        /* a button that is still animating in ignores the first click: if nothing on the page changed and the label is still there, press again */
+        const snapshot = () => evaluate("(document.body?.innerText || '').replace(/\\s+/g, ' ').trim()");
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          const before = await snapshot();
+          await press(...at);
+          const again = await find();
+          if ((await snapshot()) !== before || !again) break;
+          console.log(`note: pressing "${text}" at ${Math.round(at[0])},${Math.round(at[1])} changed nothing (try ${attempt}/3); pressing again`);
+          at = again; await pause(1500);
+        }
+        entered.add(text);
+      }
       else if (!entered.has(text)) console.log(`note: nothing on screen says "${text}" (waited ${Math.round((Date.now() - t0) / 1000)}s; raise --click-timeout or use --wait-for)`);
     }
   };
@@ -515,6 +557,25 @@ try {
   const dh = await load(desktopWidth);
   const idleFrames = async () => { const a = await evaluate("window.__td ? window.__td.rafCalls : 0"); await pause(2000); const b = await evaluate("window.__td ? window.__td.rafCalls : 0"); return Math.round((b - a) / 2); };
   const desktop = await run(collectInPage, opts);
+  /* Is this the site, or something standing in front of it? A bot wall (headless Chrome is often served one although plain HTTP is not),
+     or an entry gate nobody opened, makes every number below describe the gate. Say so in the output instead of letting it pass. */
+  {
+    const seen = await evaluate(`(() => { const t = (document.body?.innerText || "").replace(/\\s+/g, " ").trim();
+      const labels = [...document.querySelectorAll("button, a, [role=button], div, span")].filter((e) => e.children.length === 0 && e.getBoundingClientRect().width > 0).map((e) => (e.innerText || "").trim()).filter((x) => x && x.length < 40).slice(0, 80);
+      return { title: document.title, text: t.slice(0, 300), length: t.length, labels }; })()`);
+    const BLOCK = /security check|captcha|verify (that )?you(?: are|'re) (a )?human|just a moment|attention required|access denied|checking (your|if the) browser|are you a (ro)?bot|unusual traffic|request blocked|enable javascript and cookies|ddos protection|request cannot be processed|blocked and logged|your request has been blocked|access to this page has been denied|you have been blocked|error 1020/i;
+    const GATE_LABEL = /^(enter|start|begin|enter site|enter the [\w ]{2,24}|click to enter|hold to enter|tap to (enter|start)|let'?s go|launch|play)$/i;
+    const GATE_TEXT = /(draw an? |press and hold|hold to |drag to |type your|enter your (name|nick)\w*|swipe to|click anywhere to)[\w ]{0,20}/i;
+    const opened = !!(args.click || args["click-text"] || args.do);
+    const guard = {};
+    if (BLOCK.test(`${seen.title} ${seen.text}`) && seen.length < 1500) guard.blocked = { title: seen.title, text: seen.text.slice(0, 160) };
+    const label = seen.labels.find((l) => GATE_LABEL.test(l)), gestureText = GATE_TEXT.exec(seen.text)?.[0];
+    if (!guard.blocked && !opened && (label || (gestureText && seen.length < 600))) guard.gate = { label: label || null, text: gestureText || null };
+    if (guard.blocked) console.log(`WARNING: this looks like a bot wall, not the site ("${guard.blocked.title}" / "${guard.blocked.text.slice(0, 80)}"). Every measurement below describes the wall, the strip is skipped (--force keeps it), and teardown.md says so. Try CHROME_PATH with a headed Chrome, or measure by hand.`);
+    if (guard.gate) console.log(`WARNING: the first screen looks like an entry gate (${guard.gate.label ? `a "${guard.gate.label}" control` : `"${guard.gate.text}"`}) and no --click-text / --click / --do was given: the numbers below describe the gate. Open hero-${desktopWidth}.png, then re-run with the gesture that opens it.`);
+    if (guard.blocked || guard.gate) result.guard = guard;
+    if (opened) result.entry = Object.fromEntries(["click-text", "click", "do", "wait-for", "remove", "settle"].filter((k) => args[k] !== undefined).map((k) => [k, String(args[k]).slice(0, 300)]));
+  }
   desktop.motion.rafPerSecondAtIdle = await idleFrames();
   await shot(join(out, `hero-${desktopWidth}.png`));
   { const a = await grab(), _ = await pause(1200), b = await grab(); desktop.motion.ambientPixelsChangedPct = pct((await diffPng(a, b, 360)).changed); }
@@ -539,7 +600,7 @@ try {
   desktop.scroll.wheelMoved = Math.round(y1 - y0);
   desktop.scroll.kind = desktop.scroll.height <= dh + 2 ? "no page scroll (single screen or virtual scroll)" : /lenis/.test(desktop.scroll.htmlClasses) ? "native position, smoothed (Lenis)" : y1 > y0 ? "native" : "wheel did not move the page";
   desktop.overlaysAfterScroll = await run(overlaysReport, null);
-  await evaluate("scrollTo(0, 0)"); await pause(600);
+  await evaluate("(window.lenis && window.lenis.scrollTo && window.lenis.scrollTo(0, { immediate: true, force: true }), scrollTo({ top: 0, left: 0, behavior: 'instant' }))"); await pause(600);
 
   /* hover: the computed-style diff and a before/after crop of each candidate */
   desktop.interaction.hover = [];
@@ -570,7 +631,7 @@ try {
 
   /* keyboard: ten Tab stops, what holds focus and whether it can be seen */
   desktop.keyboard = { stops: [] };
-  await evaluate("scrollTo(0, 0); document.activeElement && document.activeElement.blur && document.activeElement.blur()"); await pause(400);
+  await evaluate("(window.lenis && window.lenis.scrollTo && window.lenis.scrollTo(0, { immediate: true, force: true }), scrollTo({ top: 0, left: 0, behavior: 'instant' })); document.activeElement && document.activeElement.blur && document.activeElement.blur()"); await pause(400);
   const tab = async () => { for (const type of ["rawKeyDown", "keyUp"]) await call("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 }); await pause(260); };
   for (let k = 0; k < 10; k++) {
     await tab();
@@ -593,13 +654,17 @@ try {
   }
   const reached = desktop.keyboard.stops.filter(Boolean);
   desktop.keyboard.summary = { reached: reached.length, lostFocus: desktop.keyboard.stops.length - reached.length, withoutVisibleIndicator: reached.filter((f) => !f.visibleIndicator).length, checkedByPixels: reached.filter((f) => f.focusPixelsChangedPct !== undefined).length, firstStop: reached[0]?.label || reached[0]?.tag || null };
-  await evaluate("scrollTo(0, 0)"); await pause(500);
+  await evaluate("(window.lenis && window.lenis.scrollTo && window.lenis.scrollTo(0, { immediate: true, force: true }), scrollTo({ top: 0, left: 0, behavior: 'instant' }))"); await pause(500);
 
   /* ---- --deep: the scroll step by step, the cursor over each kind of target, the footer */
   if (args.deep) {
     phase = "scroll";
     const sc = desktop.scrollytelling = { steps: [], scrollTriggers: null, classification: [] };
-    await evaluate("scrollTo(0, 0)"); await pause(900);
+    await evaluate("(window.lenis && window.lenis.scrollTo && window.lenis.scrollTo(0, { immediate: true, force: true }), scrollTo({ top: 0, left: 0, behavior: 'instant' }))"); await pause(900);
+    if (desktop.scroll.height <= dh + 2) {   // virtual scroll: the earlier wheel steps moved it and scrollTo does not; wheel back to the start
+      for (let k = 0; k < 30; k++) { await mouse("mouseWheel", Math.round(desktopWidth / 2), Math.round(dh / 2), { deltaX: 0, deltaY: -600 }); await pause(40); }
+      await pause(1500);
+    }
     let previous = await grab(), last = await run(scrollSampleInPage, null);
     const stepCount = Math.min(18, Math.max(8, Math.round(desktop.scroll.viewports * 1.2)));
     for (let i = 0; i < stepCount; i++) {
@@ -613,6 +678,7 @@ try {
       last = m;
     }
     sc.scrollTriggers = await run(scrollTriggersInPage, null);
+    desktop.overlaysAfterDeep = await run(overlaysReport, null);   // a pop-up that arrives after some seconds or some scroll
     const fileSeq = new Map();
     for (const r of requests.values()) if (r.phase === "scroll" && /\.(jpe?g|png|webp|avif)(\?|$)/i.test(r.url)) { const k = r.url.replace(/\d+/g, "#"); fileSeq.set(k, (fileSeq.get(k) || 0) + 1); }
     const sequence = [...fileSeq.entries()].sort((a, b) => b[1] - a[1])[0];
@@ -638,7 +704,7 @@ try {
     const scrollFiles = [...requests.values()].filter((r) => r.phase === "scroll");
     result.duringScroll = { requests: scrollFiles.length, KB: Math.round(scrollFiles.reduce((n, r) => n + r.bytes, 0) / 1024), byType: scrollFiles.reduce((o, r) => ((o[r.type] = (o[r.type] || 0) + 1), o), {}) };
     try { await evaluate("scrollTo(0, document.documentElement.scrollHeight)"); await pause(1500); await shot(join(out, `footer-${desktopWidth}.png`)); desktop.footerShot = `footer-${desktopWidth}.png`; } catch { /* virtual scroll has no bottom */ }
-    await evaluate("scrollTo(0, 0)"); await pause(800);
+    await evaluate("(window.lenis && window.lenis.scrollTo && window.lenis.scrollTo(0, { immediate: true, force: true }), scrollTo({ top: 0, left: 0, behavior: 'instant' }))"); await pause(800);
     phase = "load";
 
     /* cursor catalogue: the pointer over each kind of target, with the crop around it */
@@ -719,7 +785,8 @@ try {
   await writeFile(join(out, "teardown.md"), cardDraft(result, desktopWidth));
 
   /* ---- the scroll as a filmstrip the gates accept (needs the live URL and sibling skill awwwards-3d) */
-  if (!args["no-strip"] && args.url) {
+  if (result.guard?.blocked && !args.force) console.log("note: strip skipped because the page is a bot wall (--force records it anyway).");
+  else if (!args["no-strip"] && args.url) {
     const here = dirname(fileURLToPath(import.meta.url));
     const shoot = [join(here, "..", "..", "awwwards-3d", "scripts", "shoot.mjs"), join(here, "shoot.mjs")].find(existsSync);
     const forward = ["click-text", "click", "remove", "wait-for", "do", "do-wait", "click-timeout"].flatMap((k) => (typeof args[k] === "string" ? [`--${k}`, args[k]] : []));
@@ -744,6 +811,14 @@ process.exit(code);
 
 /* ------------------------------------------------------------------ the card draft */
 
+function guardNotes(r) {
+  const out = [];
+  if (r.guard?.blocked) out.push(`> **BLOCKED.** Chrome was served a bot wall ("${r.guard.blocked.title}"), so nothing below describes the site. Do not turn this into a card.`);
+  if (r.guard?.gate) out.push(`> **GATE NOT OPENED.** The first screen is an entry gate (${r.guard.gate.label ? `"${r.guard.gate.label}"` : `"${r.guard.gate.text}"`}); every figure below measures the gate. Re-run with --click-text / --do.`);
+  if (r.entry) out.push(`> **Measured after:** ${Object.entries(r.entry).map(([k, v]) => `\`--${k} ${v}\``).join(" ")}. Weights and requests are post-entry; the gate alone weighs less.`);
+  return out.length ? out.join("\n") + "\n\n" : "";
+}
+
 function cardDraft(r, w) {
   const d = r.widths[w], list = (a) => (a && a.length ? a : []);
   const t = (rows, head) => (rows.length ? `${head}\n${rows.join("\n")}\n` : "");
@@ -755,14 +830,14 @@ function cardDraft(r, w) {
     : h.pixelsChangedPct >= 0.5 ? "changes outside computed style (SVG, canvas, background or text swap)" : "no visible change";
   const hoverRows = list(d.interaction.hover).map((h) => h.error ? `| ${h.kind} | ${h.sel} | (${h.error}) |  |  |` : `| ${h.kind} | ${h.label || h.sel} | ${hoverWhat(h)} | ${h.pixelsChangedPct}% | ${h.transition} |`);
   const kb = d.keyboard?.summary, kbRows = list(d.keyboard?.stops).filter(Boolean).slice(0, 10).map((f) => `| ${f.tag} | ${f.label || "—"} | ${f.outline} | ${f.visibleIndicator ? "yes" : "**no**"} | ${f.crop ? `\`${f.crop}\`` : ""} |`);
-  const overlays = [...list(d.overlays), ...list(d.overlaysAfterScroll)].filter((o, i, a) => a.findIndex((q) => q.sel === o.sel) === i);
+  const overlays = [...list(d.overlays), ...list(d.overlaysAfterScroll), ...list(d.overlaysAfterDeep)].filter((o, i, a) => a.findIndex((q) => q.sel === o.sel) === i);
   const vars = Object.entries(r.css.customProperties).slice(0, 24).map(([k, v]) => `\`${k}: ${v}\``).join("  ");
   return `# ${r.host} — (write the mechanism in one sentence, no style words)
 
 > Draft written by \`teardown.mjs\` on ${r.captured}. **Measured** facts are filled in; every "—" and every
 > "(you)" is something only a person can judge. Strings are cut to 80 characters; nothing is copied.
 
-- **id:** \`site-${r.host.replace(/[^a-z0-9]+/gi, "-")}\` · **kind:** site · **url:** ${r.url} · **captured:** ${r.captured}
+${guardNotes(r)}- **id:** \`site-${r.host.replace(/[^a-z0-9]+/gi, "-")}\` · **kind:** site · **url:** ${r.url} · **captured:** ${r.captured}
 - **surface:** (you) · **axes:** (you: style · realism 0–4 · layout paradigm · motion philosophy)
 - **tech seen:** ${r.libs.join(", ") || "—"} ${d.probes?.ctx?.length ? `· canvas contexts: ${d.probes.ctx.join(", ")}` : ""}
 

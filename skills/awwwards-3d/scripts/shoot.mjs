@@ -14,6 +14,8 @@
 //                       {"click_text":"Pedir"},{"scroll":600},{"wait":800},{"shot":true}]   (--sheet tiles them)
 //   --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
 //                      gestures that open a site (click/hover by [x,y] or selector, drag, hold, move, key, scroll, wait);
+//                      strokes with the button held: {"circle":[cx,cy,r],"turns":1.08,"ms":1500} or {"path":[[x,y],...]};
+//                      text: {"type":"Luis","into":"input"} (the field is clicked first), then {"key":"Enter"}.
 //                      a JSON file works too. --do-wait ms (1500) is the pause after the last one.
 //   --wait-for SEL     wait until a selector is visible; "!SEL" waits until it is gone (loaders)
 //   --clean            remove cookie walls and award badges from the DOM (reference sites)
@@ -140,6 +142,7 @@ try {
   const mouse = (type, extra) => call("Input.dispatchMouseEvent", { type, x: width / 2, y: height / 2, ...extra });
   const press = async (x, y) => {
     await mouse("mouseMoved", { x, y });
+    await pause(400);                                          // hover first: some buttons arm on pointerenter
     await mouse("mousePressed", { x, y, button: "left", clickCount: 1 });
     await mouse("mouseReleased", { x, y, button: "left", clickCount: 1 });
     await pause(Number(args["click-wait"] ?? 3500));
@@ -153,9 +156,12 @@ try {
   for (const label of typeof args["click-text"] === "string" ? args["click-text"].split(",") : []) {
     const find = () => evaluate(`(() => {
       const norm = (t) => String(t || "").replace(/[\u2018\u2019\u201B\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\\s+/g, " ").trim().toLowerCase();
-      const want = norm(${JSON.stringify(label)});
+      const vis = (e) => { for (let n = e; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n); if (s.visibility === "hidden" || s.display === "none") return false; } return true; }; /* not opacity: split-text buttons keep their container at 0 while the letters show */ const want = norm(${JSON.stringify(label)});
       const els = [...document.querySelectorAll("button, a, [role=button], div, span, p")].filter((e) => e.getBoundingClientRect().width > 0);
-      const hit = els.filter((e) => norm(e.innerText) === want).pop() || els.filter((e) => norm(e.innerText).includes(want) && norm(e.innerText).length < want.length + 24).pop();
+      const clickable = (e) => { let sc = 0; for (let n = e; n && n !== document.documentElement; n = n.parentElement) { if (/^(button|a)$/i.test(n.tagName) || n.getAttribute("role") === "button") sc = Math.max(sc, 2); if (getComputedStyle(n).cursor === "pointer") sc = Math.max(sc, 1); } return sc; };
+        const area = (e) => { const r = e.getBoundingClientRect(); return r.width * r.height; };
+        /* a site may render each label twice (an accessible copy and the painted one): take the one a visitor can press */
+        const exact = els.filter((e) => norm(e.innerText) === want), hit = exact.length ? exact.filter(vis).sort((a, b) => clickable(b) - clickable(a) || area(b) - area(a))[0] : els.filter((e) => norm(e.innerText).includes(want) && norm(e.innerText).length < want.length + 24 && vis(e)).pop();
       if (!hit) return null;
       const r = hit.getBoundingClientRect();
       return [r.x + r.width / 2, r.y + r.height / 2];
@@ -169,7 +175,7 @@ try {
   const MOVE = (x, y, extra = {}) => mouse("mouseMoved", { x, y, ...extra }), DOWN = (x, y) => mouse("mousePressed", { x, y, button: "left", clickCount: 1, buttons: 1 }), UP = (x, y) => mouse("mouseReleased", { x, y, button: "left", clickCount: 1 });
   const WHEEL = (dy) => mouse("mouseWheel", { deltaX: 0, deltaY: dy });
   /* Gestures that open a site ("pop the top", hold to enter, drag): --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
-     or a JSON file. click/hover take [x,y] or a selector; also key, scroll, move, wait. Look at hero.png first to see what the gate asks for. */
+     or a JSON file. click/hover take [x,y] or a selector; also key, scroll, move, wait, and the strokes {"circle":[cx,cy,r]} / {"path":[[x,y],...]} (button held) and {"type":"text","into":"input"}. Look at hero.png first to see what the gate asks for. */
   const doActions = async (source) => {
     const list = JSON.parse(String(source).trim().startsWith("[") ? source : await readFile(source, "utf8"));
     const KEYS = { Enter: 13, Escape: 27, Tab: 9, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, " ": 32 };
@@ -182,6 +188,28 @@ try {
         await MOVE(x1, y1); await pause(300); await DOWN(x1, y1);
         for (let k = 1; k <= steps; k++) { await MOVE(Math.round(x1 + ((x2 - x1) * k) / steps), Math.round(y1 + ((y2 - y1) * k) / steps), { buttons: 1 }); await pause(Number(a.ms ?? 500) / steps); }
         await UP(x2, y2);
+      } else if (a.path || a.circle) {
+        // a stroke with the button held: [[x,y],...] or {"circle":[cx,cy,r],"turns":1.08}; "down":false only moves
+        let pts = a.path;
+        if (a.circle) {
+          const [cx, cy, r] = a.circle, turns = Number(a.turns ?? 1.08), n = Math.max(24, Math.round(48 * turns));
+          pts = Array.from({ length: n + 1 }, (_, k) => { const t = -Math.PI / 2 + (2 * Math.PI * turns * k) / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
+        }
+        const down = a.down !== false, [x0, y0] = pts[0], last = pts[pts.length - 1], dt = Number(a.ms ?? 1500) / pts.length;
+        await MOVE(Math.round(x0), Math.round(y0)); await pause(300);
+        if (down) await DOWN(Math.round(x0), Math.round(y0));
+        for (const [x, y] of pts.slice(1)) { await MOVE(Math.round(x), Math.round(y), down ? { buttons: 1 } : {}); await pause(dt); }
+        if (down) await UP(Math.round(last[0]), Math.round(last[1]));
+      } else if (a.type !== undefined) {
+        // type text into the focused element; "into" (selector or [x,y]) is clicked first to focus it
+        const into = a.text !== undefined ? a.type : a.into;   // {"type":"Luis","into":"input"} or, as in --steps, {"type":"input","text":"Luis"}
+        if (a.text !== undefined) a.type = a.text;
+        if (into) { const p = await at(into); if (!p) console.log(`note: --do step ${n + 1}: nothing matches ${JSON.stringify(into)}`); else { await MOVE(p[0], p[1]); await pause(200); await DOWN(p[0], p[1]); await pause(80); await UP(p[0], p[1]); await pause(300); } }
+        for (const ch of String(a.type)) {
+          if (ch.charCodeAt(0) < 128) { await call("Input.dispatchKeyEvent", { type: "keyDown", key: ch, text: ch, unmodifiedText: ch }); await call("Input.dispatchKeyEvent", { type: "keyUp", key: ch }); }
+          else await call("Input.insertText", { text: ch });
+          await pause(Number(a.delay ?? 40));
+        }
       } else if (a.hold) { const [x, y] = a.hold; await MOVE(x, y); await pause(300); await DOWN(x, y); await pause(Number(a.ms ?? 1500)); await UP(x, y); }
       else if (a.hover || a.click) {
         const p = await at(a.hover ?? a.click);
@@ -190,6 +218,7 @@ try {
       } else if (a.key) {
         for (const type of ["rawKeyDown", "keyUp"]) await call("Input.dispatchKeyEvent", { type, key: a.key, code: a.key, windowsVirtualKeyCode: KEYS[a.key] ?? 0 });
       } else if (a.scroll) { for (let k = 0; k < 6; k++) { await MOVE(Math.round(width / 2), Math.round(height / 2)); await WHEEL(Number(a.scroll) / 6); await pause(60); } }
+      else if (!a.wait) console.log(`note: --do step ${n + 1} has no known action (${Object.keys(a).join(", ")}); known: click, hover, move, drag, path, circle, hold, type, key, scroll, wait`);
       await pause(Number(a.settle ?? 500));
     }
     await pause(Number(args["do-wait"] ?? 1500));

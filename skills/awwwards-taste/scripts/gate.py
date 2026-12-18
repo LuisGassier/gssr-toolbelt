@@ -386,6 +386,23 @@ def round_problems(state: dict, name: str, code: str) -> list[str]:
 
 # ---------------------------------------------------------------- the deal
 
+# The nine layout paradigms of the coverage matrix (INDEX.md). Rows may word the layout freely
+# ("One stage", "one stage then sections", "gated virtual-scroll sequence"); the deal compares the paradigm, not the words.
+PARADIGMS = [("canvas / map", ("canvas", "map")), ("workbench", ("workbench", "console", "instrument panel")), ("deck", ("deck", "slides")),
+             ("split-world", ("split-world", "split world", "split screen")), ("index + detail", ("index", "detail")),
+             ("editorial grid", ("editorial", "grid", "spreads")), ("timeline / journey", ("timeline", "journey", "chapter")),
+             ("spatial", ("spatial", "camera through", "walk-through")), ("one stage", ("stage", "sequence", "state machine", "one screen"))]
+
+
+def layout_key(text: str) -> str:
+    """Canonical paradigm for a free-form layout phrase; an unknown phrase stays itself (lower-cased)."""
+    t = re.sub(r"\s+", " ", text.lower()).strip()
+    for key, needles in PARADIGMS:
+        if any(n in t for n in needles):
+            return key
+    return t
+
+
 def library_cards() -> list[dict]:
     """The cards listed in references/library/INDEX.md: id, file, surface, mechanism, axes (the single source of truth)."""
     if not LIBRARY_INDEX.is_file():
@@ -398,7 +415,7 @@ def library_cards() -> list[dict]:
             continue
         axes = [a.strip() for a in cells[4].split("·")]
         cards.append({"id": link.group(1), "file": link.group(2), "kind": cells[1], "surface": cells[2], "mechanism": cells[3],
-                      "axes": cells[4], "layout": axes[2] if len(axes) > 2 else ""})
+                      "axes": cells[4], "layout": layout_key(axes[2]) if len(axes) > 2 else ""})
     return cards
 
 

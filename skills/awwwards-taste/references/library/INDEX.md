@@ -20,13 +20,21 @@ complement, then propose a card.
 | [site-quynh-folio](site-quynh-folio.md) | site | landing | scrolling flips a split-screen portfolio index while a dial and clock track the current project | Instrument / HUD over lit illustration · 1–2 · Index + detail · Scroll-linked formation |
 | [site-casa-momo](site-casa-momo.md) | site | landing | scrolling walks a filmed apartment tour: a scrubbed room video and editorial spreads on alternating fields | Cinematic / photographic · 3–4 · Editorial grid · Scroll-linked formation (scrubbed video) + Ambient life |
 | [site-pda-archi](site-pda-archi.md) | site | landing | a full-bleed building film opens into a cream-and-black editorial project index | Editorial print · 3 · Editorial grid · Choreographed reveal + Scroll-linked formation |
+| [site-laboiteaslides](site-laboiteaslides.md) | site | landing | you scroll through a deck of full-screen slides, each replacing the viewport with one message and a glass shard | Flat graphic / poster · 1–2 · Deck · Scroll-linked formation + Ambient life |
+| [site-premotio](site-premotio.md) | site | landing | scattered design cards re-form into presets, editor panels and a phone as a motion tool explains itself | Flat graphic / poster · 1–2 · One stage · Scroll-linked formation + Ambient life |
+| [site-ethiack](site-ethiack.md) | site | landing | a security dossier plays inside a persistent developer console: night city, threat typography and product cards switch on tabs | Instrument / HUD · 2–3 · Workbench · Scroll-linked formation (scrubbed video) + Ambient life |
+| [site-chande-bootcamp](site-chande-bootcamp.md) | site | landing | three days of a design retreat unfold as scrolling spreads of portraits, tickets, pixel grids and a workshop timetable | Collage / handmade · 1–2 · Editorial grid · Choreographed reveal + Scroll-linked formation |
+| [site-opportunity-root](site-opportunity-root.md) | site | experience | a research report reads as a scrollable magazine of numbered chapters, photo collages and animated data graphics | Editorial print · 2–3 · Editorial grid · Scroll-linked formation + Choreographed reveal |
+| [site-santioni-spirits](site-santioni-spirits.md) | site | experience | after an age check the wheel advances an ink comic in one fixed stage until a closing collection card | Flat graphic / poster · 1 · One stage · Scroll-linked formation + Ambient life |
+| [site-why-zero](site-why-zero.md) | site | experience | you draw a zero with the pointer to open a pastel world where a green glass hand reaches for a human one | Soft photographic + glossy 3D hand · 3 · gated virtual-scroll sequence · gesture (draw, tap, hold) |
+| [site-no-mercy-michel](site-no-mercy-michel.md) | site | experience | one click-fighting arm-wrestling game is the whole site: nickname, versus, rounds, taunting result, leaderboard | Glossy toy 3D on flat colour · 2–3 · gated state machine · rapid-click gesture |
 
 ## Coverage matrix (fill a cell with card ids; `—` is a gap)
 
 | Layout paradigm → | One stage | Canvas / map | Timeline / journey | Index + detail | Workbench | Spatial | Deck | Split-world | Editorial grid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| landing | gassier-talavera, noomo, mana | — | — | quynh-folio | — | — | — | — | casa-momo, pda-archi |
-| experience | altura-nueve, moutai-mesa, slosh | — | lando-norris, slosh, monet-100 | — | — | igloo | — | — | — |
+| landing | gassier-talavera, noomo, mana, premotio | — | — | quynh-folio | ethiack | — | laboiteaslides | — | casa-momo, pda-archi, chande-bootcamp |
+| experience | altura-nueve, moutai-mesa, slosh, santioni-spirits, why-zero, no-mercy-michel | — | lando-norris, slosh, monet-100 | — | — | igloo | — | — | opportunity-root |
 | app / dashboard | — | — | — | — | — | — | — | — | — |
 | flow / form | — | — | — | — | — | — | — | — | — |
 | component | — | — | — | — | — | — | — | — | — |

@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 PATH_RE = re.compile(r"(?:\(|`)((?:references|scripts|assets)/[^)`\s]+)")
 REQUIRED_SECTIONS = ("non-negotiable", "workflow")
+# siblings that ship their own tooling (shoot.mjs, polyhaven.py) and version on their own
+INDEPENDENT_SKILLS = {"awwwards-3d"}
 CORE_SKILLS = {"awwwards-taste", "awwwards-visuals", "awwwards-ux", "awwwards-motion", "awwwards-webgl", "awwwards-components", "awwwards-audit"}
 SKILL_NEEDLES = {
     "awwwards-taste": ["design.md", "chrome", "tokens", "Quality gate"],
@@ -208,7 +210,7 @@ def main() -> int:
                     errors.append(f"{n}: core suite skill version {info['versions'][n]} < 1.3.0")
             except Exception:
                 errors.append(f"{n}: unparsable version {info['versions'][n]}")
-    extras = {n: v for n, v in info["versions"].items() if n not in CORE_SKILLS}
+    extras = {n: v for n, v in info["versions"].items() if n not in CORE_SKILLS and n not in INDEPENDENT_SKILLS}
     if extras:
         warnings.append(f"sibling skills present with independent versions: {extras}")
     skill_names = {s.name for s in skills}
@@ -228,6 +230,40 @@ def main() -> int:
             json.loads(ex.read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001
             errors.append(f"tokens.example.json invalid: {exc}")
+
+    # reference library: INDEX.md is what `gate.py deal` reads, so it has to match the cards on disk
+    lib = SKILLS / "awwwards-taste" / "references" / "library"
+    index = lib / "INDEX.md"
+    if index.is_file():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("awwwards_gate", SKILLS / "awwwards-taste" / "scripts" / "gate.py")
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        cards = gate.library_cards()
+        ids = [c["id"] for c in cards]
+        for dup in sorted({i for i in ids if ids.count(i) > 1}):
+            errors.append(f"library INDEX: card {dup} listed twice")
+        on_disk = {p.stem for p in lib.glob("*.md") if p.stem.split("-")[0] in ("site", "own", "reg")}
+        for missing in sorted(on_disk - set(ids)):
+            errors.append(f"library: {missing}.md has no row in INDEX.md (the deal cannot deal it)")
+        for c in cards:
+            if not (lib / c["file"]).is_file():
+                errors.append(f"library INDEX: {c['id']} links {c['file']}, which does not exist")
+            if len([a for a in c["axes"].split("·") if a.strip()]) < 4:
+                warnings.append(f"library INDEX: {c['id']} axes should read `style · realism · layout · motion` (the deal compares the third)")
+            elif c["layout"] not in {k for k, _ in gate.PARADIGMS}:
+                warnings.append(f"library INDEX: {c['id']} layout {c['layout']!r} is not one of the nine paradigms; the deal will treat it as its own")
+        matrix = index.read_text(encoding="utf-8").split("## Coverage matrix", 1)[-1].split("\n## ", 1)[0]
+        listed = {i.removeprefix("site-").removeprefix("own-") for i in ids}
+        for line in matrix.splitlines():
+            if line.startswith("|") and not line.startswith("| ---") and "Layout paradigm" not in line:
+                for cell in line.strip("|").split("|")[1:]:
+                    for ref in (x.strip() for x in cell.split(",")):
+                        if ref and ref != "—" and ref not in listed:
+                            errors.append(f"library INDEX: coverage matrix names {ref!r}, which is not a card")
+        for c in cards:
+            if c["id"].removeprefix("site-").removeprefix("own-") not in matrix and c["kind"] != "reg":
+                warnings.append(f"library INDEX: {c['id']} is not in the coverage matrix")
 
     result = {"ok": not errors, "skills": len(skills), "versions": info["versions"], "eval_count": sum(len(v) for v in info["evals"].values()), "evals": info["evals"], "trigger_coverage": info["trigger_coverage"], "errors": errors, "warnings": warnings}
     if args.json:
