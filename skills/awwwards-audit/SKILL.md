@@ -4,7 +4,7 @@ description: "Critique, score, and plan improvements for modern websites at Awww
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.3.0"
+  version: "1.4.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

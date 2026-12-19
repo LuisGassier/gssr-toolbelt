@@ -4,7 +4,7 @@ description: "Image-first visual direction pipeline for Awwwards-level websites:
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.3.0"
+  version: "1.4.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

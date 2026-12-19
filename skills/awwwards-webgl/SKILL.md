@@ -4,7 +4,7 @@ description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL ex
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.0"
+  version: "1.5.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

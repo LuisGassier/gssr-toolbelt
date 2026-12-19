@@ -4,7 +4,7 @@ description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI compo
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.3.0"
+  version: "1.4.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

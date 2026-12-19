@@ -4,7 +4,7 @@ description: "Obtain or build the 3D models, materials and lighting that make a 
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.2.0"
+  version: "1.3.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

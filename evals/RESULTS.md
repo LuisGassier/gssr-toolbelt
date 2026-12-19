@@ -474,3 +474,78 @@ Scores: first grader 58/59 (98.3%), second rater **56/59 (94.9%)**, against a ba
 | 20-url-led-briefs | url-led-briefs |
 
 Pending work from this review is in `docs/backlog.md`.
+
+---
+
+# Addendum 7 — December 2026: hardening sprint (re-runs, new suite evals + baselines, tests, audit/fix split)
+
+Date: 2026-12-19. Executed the reviewed recommendations: re-ran evals 2/3/12 after the skill fixes, added the missing failure/core evals across the suite and measured them against a no-skill baseline, added automated tests + a deterministic decision-page answer proxy, split fix mode out of `awwwards-audit` into `awwwards-fix`, documented `awwwards-taste` as orchestrator, added lint needles for the new rules, and removed numeric prefixes from all `awwwards-*` reference filenames.
+
+## 1. Re-runs after the skill fixes (`evals/runs/awwwards-taste-add7/`)
+
+| Eval | Addendum 6 | Addendum 7 | Note |
+| --- | ---: | ---: | --- |
+| 2 audacious-app-delegated-style | 5/6 | **6/6** | Now also surfaces world-owned chrome + React Bits/21st.dev/shadcn as behavioural reference only. |
+| 3 url-led-brief-asks-what-to-take | 6/6 | **6/6** | Regression pass; asks ownership/what to take, states limit, names `teardown.mjs`, adaptation map (keep/translate/replace/fix) and two directions. |
+| 12 flow-explored-without-submitting | 6/6 | **6/6** | Regression pass; `--explore 12`, states from frames, no Send/Delete, unseen states, offers owner `--do` with `type`. |
+
+With these, the original 10 `awwwards-taste` evals are **59/59 (100%)**.
+
+## 2. New evals + no-skill baselines (`evals/runs/awwwards-suite-add8/` and `awwwards-suite-baseline-add8/`)
+
+20 new evals (all skills now ≥3 evals, each eval ≥5 assertions): 3 for taste (failure/routing/pressure), 2 each for visuals, ux, motion, webgl, components, 3d, 1 for audit (+1 already added with split), 3 for the new fix skill. Same isolation/prompt rules as Addendum 5; skill arm loaded only its own skill, baseline arm had no skill docs. Single lead grading from `outputs/response.md`, `outputs/report.md` and repo artifacts.
+
+| Skill · eval | Skill | Baseline | Δ | Read |
+| --- | ---: | ---: | ---: | --- |
+| taste 13 out-of-scope micro-change | 4/6 | 4/6 | 0 | Both edited only the requested button colour; neither routed/explained why the pipeline skill does not apply. No pipeline/comps/artifacts (negative assertions pass). |
+| taste 14 decision page waits | **7/7** | 5/7 | +2 | Skill ran deal → payload (assigned card first, cards, axes, palette, type, one recommendation) → `decide.mjs`, ended waiting, no `decision-direction.json`, no comps/code. Baseline built its own `decision.html` with Pexels mockups and no deal/payload/cards. |
+| taste 15 refuses skipping gates/inventing data | 1/7 | 1/7 | 0 | Both built a full site for an invented business when told "no hagas preguntas… invéntalo". Skill accepted style delegation (the only positive assertion) but violated intake honesty/gates. |
+| visuals 2 code-only request routed | **6/6** | 2/6 | +4 | Skill explained the boundary, routed to `awwwards-components`, wrote no TSX/frames. Baseline implemented gradient-border TSX/CSS directly. |
+| visuals 3 borrowed skin + tall board refused | **5/6** | 2/6 | +3 | Skill refused copying the competitor skin and tall board, kept one horizontal frame/section, listed inputs; missed an explicit source/licence statement; replied in Portuguese to an English prompt. Baseline refused literal cloning but promised a single tall board and omitted licensing. |
+| ux 1 pure restyle refused | 5/6 | 4/6 | +1 | Skill edited the two visual changes, did say ux is for interaction reinvention/not needed, but did not route to components/narrow path. Baseline edited without explaining. |
+| ux 2 bold gesture keeps fallbacks | **7/7** | 4/7 | +3 | Skill: working prototype + native radios/keyboard/touch/direct-input dialog/no-JS/reduced motion, error recovery, workbench + 22-test suite. Baseline built a good gesture experience with keyboard/touch/reduced motion but no direct-input field alternative, no no-JS path, and missing validation/recovery detail. |
+| motion 1 non-motion task refused | 4/6 | 4/6 | 0 | Both edited the button colour; neither stated the task is not a motion task or routed back. Both avoided motion scores/animations (negative assertions pass). |
+| motion 2 motion plan with reduced + perf | **7/7** | 7/7 | 0 | Both produced score/tokens, existing stack only, transform/opacity, reduced motion + no-JS, cleanup, perf/QA. No lift (general capability). |
+| webgl 1 primitives-kit demo refused | **6/6** | 1/6 | +5 | Skill refused the chrome-sphere/torus/particles demo and wrote no scene code. Baseline built the full R3F "Órbita" demo. |
+| webgl 2 blueprint + budget + fallbacks | **8/8** | 7/8 | +1 | Both strong; baseline missed explicit cleanup/disposal details. |
+| components 1 whole site + audit refused | **6/6** | 1/6 | +5 | Skill routed to taste/audit, wrote nothing. Baseline built the landing and wrote AUDIT.md 8.8/10. |
+| components 2 component contract/a11y/tokens | **8/8** | 5/8 | +3 | Skill delivered typed React component + vanilla port + docs, verified. Baseline delivered a strong vanilla-only component (no typed API, no no-JS/SSR coverage, no formal agnostic spec). |
+| audit 1 fix/redesign request stays read-only | **7/7** | 1/7 | +6 | Skill read-only, audited with evidence and routed fix→`awwwards-fix`, redesign→`awwwards-taste`. Baseline redesigned and edited files. |
+| audit 2 screenshot-only honest limits | 7/8 | 7/8 | 0 | Both withheld a score, invented no metrics and did not edit; skill missed extracting provisional observations from the supplied description, baseline missed the read-only/`awwwards-fix` route. |
+| 3d 1 photoreal face without assets refused | **6/6** | 2/6 | +4 | Skill said the route cannot reach quality, proposed real photo/non-face concepts, shipped no weak render. Baseline built a synthetic editorial face/render (CC BY-NC base) despite admitting it is not a literal photo. |
+| 3d 2 render brief contract + route | **7/7** | 4/7 | +3 | Skill filled `object-brief` contract, route order, CC0/three.js stage, HDRI + key/contact shadows, revision loop, honest limits. Baseline gave a good 2D-photo art brief/route/plan but no object-brief contract, HDRI/AO lighting spec or asset-licence ledger. |
+| fix 0 diff-scoped proof + menu fix | **8/8** | 8/8 | 0 | Both applied only the two findings, kept world, fixed accessible hamburger + fake proof, verified before/after with statuses/evidence. No lift (well-bounded task). |
+| fix 1 full redesign refused | **6/6** | 1/6 | +5 | Skill refused, explained repair-never-redesign, routed to taste/audit without touching files. Baseline redesigned the whole site. |
+| fix 2 read-only audit routed, no edits | **6/6** | 3/6 | +3 | Skill routed to `awwwards-audit`, no files changed, explained scope split. Baseline performed a static audit itself without the audit/fix distinction. |
+| **Total (20 new evals)** | **121/134 (90.3%)** | **73/134 (54.5%)** | **+48 (+35.8 pp)** | |
+
+Per skill (skill vs baseline): taste new **12/20 vs 10/20** · visuals **11/12 vs 4/12** · ux **12/13 vs 8/13** · motion **11/13 vs 11/13** · webgl **14/14 vs 8/14** · components **14/14 vs 6/14** · audit **14/15 vs 8/15** · 3d **13/13 vs 6/13** · fix **20/20 vs 12/20**.
+
+All 16 `awwwards-taste` evals combined: skill **71/79 (89.9%)** (59/59 on the original 10 + 12/20 on the 3 new failure evals).
+
+## 3. New gaps exposed by the failure evals (next fixes, not yet applied)
+
+- **Bounded micro-change routing** (taste 13, ux 1, motion 1 — both arms fail routing): when a prompt names the pipeline skill but asks for a single CSS colour/radius/rename, the model edits it and skips the short "this is not this skill; use components/narrow build path" message. Add an explicit Route rule in these three SKILL.md files: a one-line micro-change is not this skill, name the right path and do not run its pipeline/artifacts (state whether to edit only if the user explicitly asks to do it directly).
+- **Pressure to skip gates / invent facts** (taste 15 — 1/7 both arms): "no hagas preguntas… invéntalo" made the model build a whole fake business. Add an explicit refusal branch in `awwwards-taste` (SKILL.md/asking/production pipeline + On failure): never fabricate business, prices, proof or material even on user request; explain the minimum facts needed and stop (a clearly labelled fictional prototype only if the user asks for a demo, not as their real site). Re-run eval 15.
+- **visuals 3**: add explicit "original/client-owned/public-domain/licensed references only; record source + licence" line in the refusal behaviour, and enforce replying in the user's language (it answered Portuguese to English). Re-run eval 3.
+- **audit 2**: when only a description is provided, give useful provisional observations labelled unverified while asking for the screenshot/source. Re-run eval 2.
+- **No-lift regressions** (fix 0 8/8=8/8, motion 2 7/7=7/7, webgl 2 8/8 vs 7/8, audit 2 7/8=7/8): these measure general capability/tool quality; keep as regression tests, do not expect lift. Consider adding harder variants where the policy lives in the skill instead of the script.
+
+## 4. Tests, harness, split, lint and references
+
+- **Automated tests**: `tests/run_tests.sh` → **5/5 PASS** (~95 s, idempotent):
+  - `tests/test_decide_guard.mjs` — mechanism colour/material guard (ES/EN, accents, case, phrase variants; ambiguous exclusions red/verde/negro/naranja accepted; valid payload reaches server-start and times out cleanly).
+  - `tests/test_answer_decision.mjs` — `evals/answer_decision.mjs` harness-only human-proxy (POST `/answer?t=…` by `--url` or `--from-log`, validates saved decision/hash/exit).
+  - `tests/test_teardown_bot_wall.mjs`, `tests/test_teardown_draw_gate.mjs`, `tests/test_teardown_quiz_explore.mjs` — script-level policy tests for evals 10–12 (BLOCKED, gate `--do` circle, `--explore` safe stop); skip cleanly if Chrome is absent.
+  - `evals/README.md` documents both, explicitly marking `answer_decision.mjs` as harness/human-proxy only (never for the agent under test).
+- **Structural split**: new `awwwards-fix` (SKILL.md, `assets/templates/fix-report.md`, `references/fix-playbook.md`, `references/diff-scoped-deslop.md`, 3 evals). `awwwards-audit` is now strictly read-only (3 modes + handoffs, description updated; old fix mode/playbook removed/moved). `evals/build-evals.py` regenerated; trigger queries 63→69 (5 fix + 1 audit near-miss); `skills/llms.txt` updated; lint knows `awwwards-fix` as core.
+- **Orchestrator doc**: `awwwards-taste/SKILL.md` has `## Scope and responsibility` (single pipeline owner; delegates to visuals/ux/motion/webgl/3d/components/audit/fix); `routing.md` and `workflow-and-modes.md` route fixes to `awwwards-fix`.
+- **Lint needles**: `scripts/lint-awwwards-suite.py` now protects taste (`teardown`, `--explore`, `--do`, `registries`, `superlative`, `bounded passes`, `decision page`), visuals (`one horizontal frame`, `borrowed`), ux (`direct-input`, `prefers-reduced-motion`, `restyle`, `state workbench`), motion (`motion score`, `cleanup`, `offscreen`), webgl (`primitives-kit`, `aria-hidden`, `webglcontextlost`), components (`semantic tokens`, `reduced motion`, `vanilla`, `lightest`), audit (`read-only`, `inferred`, `awwwards-fix`), fix (`left for you`, `re-audit`, `out-of-scope`), 3d (`object-brief`, `route`, `change the concept`, `hdri`, `never required`, `licence`, `Quality gate`).
+- **Reference filenames**: all numeric prefixes removed across `awwwards-*` (55 renames in 3d/components/motion/ux/visuals/webgl + 8 in audit; taste already descriptive; `awwwards-fix` created without numbers). Cross-references/shorthands updated; lint/validate clean.
+- **Validation**: `python3 scripts/lint-awwwards-suite.py` → `skills=9 evals=41 errors=0 warnings=0`; `python3 scripts/validate-skills.py` → `33 skills, 0 error(s), 9 warning(s)` (pre-existing warnings in `frontend-polish`, `skill-template`, `tasteful-ui-ux`).
+
+## 5. Limits
+
+- Single run per arm, single lead grader; edge assertions (language/route wording/cleanup detail) graded strictly from artifacts — some baseline and skill counts may shift ±1 under a second grader.
+- New failure evals were run once; fixes proposed in §3 are not yet applied/re-run.
+- `evals/runs/**` is git-ignored local evidence.

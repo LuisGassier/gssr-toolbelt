@@ -4,7 +4,7 @@ description: "Creative director and orchestrator for building or redesigning awa
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "3.1.0"
+  version: "3.2.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
