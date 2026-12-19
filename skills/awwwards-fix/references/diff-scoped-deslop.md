@@ -92,7 +92,7 @@ requested scope is really "redesign everything", stop and route to `awwwards-tas
   accessibility fixes keep functionality (drag plus buttons, animation plus reduced variant).
 - **Use what exists:** prefer native → accessible primitive → hand-rolled with full contract.
   Don't rip out a working component for a library swap.
-- **Stress/adversarial checks:** use `awwwards-ux/references/10-state-workbench-and-stress.md`
+- **Stress/adversarial checks:** use `awwwards-ux/references/state-workbench-and-stress.md`
   for cue-gated break tests, state workbench URL hooks and `Scenario / Observed / Owner` tables
   when that skill is installed. "Everything survived" is a valid report; a predicted failure is
   a lead, not a finding.

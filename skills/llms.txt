@@ -32,7 +32,8 @@ with YAML frontmatter and optional `references/`, `scripts/`, and `evals/`.
 - awwwards-motion — award-level scrollytelling, scroll cinema (frame sequences/camera rails/rotary), continuous life, house motion defaults, 0.1× slow-motion QA, cleanup, reduced motion and performance.
 - awwwards-webgl — art-directed Three.js / R3F / GLSL multi-act worlds, asset-first cut-outs/hardware/GLB pipelines, deterministic film-frame capture/encode scripts, runtime hygiene, adaptive tiers and fallbacks.
 - awwwards-components — original React Bits / 21st.dev / Awwwards-style components, world-object chrome (masthead/menu/footer/CTA/forms/tabs), semantic tokens, specs, vanilla recipes and registry guidance.
-- awwwards-audit — jury-grade critique with Frontier calibration, chrome/dynamic-life/scroll-cinema audits, executable Playwright+axe/overflow/payload/contact-sheet scripts, "What is NOT slop" exemptions, diff-scoped repair-never-redesign fixes and static scanner.
+- awwwards-audit — read-only jury-grade critique with Frontier calibration, chrome/dynamic-life/scroll-cinema audits, executable Playwright+axe/overflow/payload/contact-sheet scripts, "What is NOT slop" exemptions, prioritized plan, redesign brief and fix handoff (never edits code).
+- awwwards-fix — diff-scoped, repair-never-redesign fixes to existing sites from an audit plan or explicit request: keeps the world and owned chrome, prefers systemic token/primitive repairs, verifies before/after with honest statuses (Fixed / Left for you / Fixed, not verified) and re-audits only affected dimensions; reuses audit scanner/Playwright scripts with fallback.
 - anti-ai-slop — remove generic, templated, AI-looking output.
 - clear-writing — docs, errors, PRs, and microcopy that are specific and useful.
 - pr-craft — reviewable, reversible commits and pull requests.

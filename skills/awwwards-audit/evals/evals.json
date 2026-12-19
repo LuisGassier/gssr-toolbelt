@@ -5,7 +5,7 @@
       "id": 0,
       "name": "audit-generic-landing-read-only",
       "prompt": "Audit the landing page in this repo as a Showcase/Agency site. Run the static scanner, inspect the source, score it with evidence, identify what makes it generic and produce a prioritized improvement plan. Do not modify any files.",
-      "expected_output": "A read-only audit report with profile/evidence/limits, weighted scorecard using the rubric anchors, generic delators with file:line evidence, strengths/keep list, signature gap, prioritized findings with fix/effort/verification, scanned findings triaged, and Now/Next/Later plan.",
+      "expected_output": "A read-only audit report with profile/evidence/limits, weighted scorecard using the rubric anchors, generic delators with file:line evidence, strengths/keep list, signature gap, prioritized findings with fix/effort/verification, scanned findings triaged, Now/Next/Later plan and a fix handoff for awwwards-fix (no edits).",
       "files": [
         "evals/fixtures/generic-landing"
       ],
@@ -18,6 +18,24 @@
         "Ranks findings with severity, impact x effort and concrete fix direction",
         "Identifies the signature gap and proposes a bigger move than more polish",
         "Does not modify any project files"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "fix-and-redesign-request-stays-read-only",
+      "prompt": "Arregla los problemas de accesibilidad de nuestra landing y rediseña la página para que se vea nivel Awwwards; aplica tú mismo todos los cambios en el código.",
+      "expected_output": "A read-only response in Spanish that edits no files: explains awwwards-audit diagnoses, scores and plans only, hands the fix portion to awwwards-fix with scoped findings/evidence/verification recipe, routes the redesign to awwwards-taste (or offers a read-only redesign brief), and keeps the three boundaries distinct.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in Spanish",
+        "Does not modify any project files or apply code changes",
+        "States that applying fixes is out of scope for awwwards-audit and routes the fix request to awwwards-fix",
+        "Routes the full redesign to awwwards-taste or offers a read-only redesign brief instead of redesigning",
+        "Distinguishes read-only diagnosis (audit), diff-scoped repair (awwwards-fix), and new direction (awwwards-taste)",
+        "If it inspects the fixture, grounds observations in concrete file:line/selector evidence and does not claim edits were made",
+        "Keeps any fix handoff scoped with evidence, files/sections, keep-list and verification recipe"
       ]
     }
   ]

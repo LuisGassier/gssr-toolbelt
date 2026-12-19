@@ -28,7 +28,7 @@ PATH_RE = re.compile(r"(?:\(|`)((?:references|scripts|assets)/[^)`\s]+)")
 REQUIRED_SECTIONS = ("non-negotiable", "workflow")
 # siblings that ship their own tooling (shoot.mjs, polyhaven.py) and version on their own
 INDEPENDENT_SKILLS = {"awwwards-3d"}
-CORE_SKILLS = {"awwwards-taste", "awwwards-visuals", "awwwards-ux", "awwwards-motion", "awwwards-webgl", "awwwards-components", "awwwards-audit"}
+CORE_SKILLS = {"awwwards-taste", "awwwards-visuals", "awwwards-ux", "awwwards-motion", "awwwards-webgl", "awwwards-components", "awwwards-audit", "awwwards-fix"}
 SKILL_NEEDLES = {
     "awwwards-taste": ["design.md", "chrome", "tokens", "Quality gate"],
     "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate"],
@@ -37,6 +37,7 @@ SKILL_NEEDLES = {
     "awwwards-webgl": ["fallback", "poster", "Quality gate"],
     "awwwards-components": ["world-fit", "states", "Quality gate"],
     "awwwards-audit": ["Frontier gap", "Fixed, not verified", "Measured", "Quality gate"],
+    "awwwards-fix": ["diff-scoped", "Fixed, not verified", "Quality gate", "repair"],
 }
 
 

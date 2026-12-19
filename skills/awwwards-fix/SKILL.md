@@ -131,7 +131,7 @@ before editing; if it is really a redesign request, route out.
   own lint/typecheck/tests/build and manual browser/screenshot checks; do not copy or invent
   missing scripts. State the missing tool and mark affected items `Fixed, not verified`.
 - **State and stress checks:** for custom controls, use the state workbench and adversarial
-  stress matrix in `awwwards-ux/references/10-state-workbench-and-stress.md` when available.
+  stress matrix in `awwwards-ux/references/state-workbench-and-stress.md` when available.
   Never gate correctness on `transitionend`.
 
 ## On failure

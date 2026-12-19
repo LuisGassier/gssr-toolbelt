@@ -253,8 +253,8 @@ specimens are state demonstrations, not production accessibility contracts.
 - Motion uses `--motion-*` tokens; reduced-motion substitution is designed, not omitted. Keep
   `transition` behind `prefers-reduced-motion: no-preference` or override it in `reduce`.
 - Full component-side rules, API→token mapping, states table and checklist:
-  `../awwwards-components/references/12-design-system-artifacts-and-token-consumption.md`
-  (suite path `skills/awwwards-components/references/12-design-system-artifacts-and-token-consumption.md`).
+  `../awwwards-components/references/design-system-artifacts-and-token-consumption.md`
+  (suite path `skills/awwwards-components/references/design-system-artifacts-and-token-consumption.md`).
 
 ## 9. Pitfalls
 
@@ -279,4 +279,4 @@ specimens are state demonstrations, not production accessibility contracts.
 - `assets/templates/design-md.md` — world/build contract written before code.
 - `references/design-md-and-teardown.md` — design.md protocol and live teardown.
 - `references/visual-lock.md` — Style Anchor, composition variety, decision ledger.
-- `../awwwards-components/references/12-design-system-artifacts-and-token-consumption.md` — component consumption guide.
+- `../awwwards-components/references/design-system-artifacts-and-token-consumption.md` — component consumption guide.

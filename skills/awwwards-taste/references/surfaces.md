@@ -58,7 +58,7 @@ Use registries to *see how a pattern really behaves*, not to assemble the produc
 - Reproduce the *mechanism* in the project's tokens and world. A registry component that ships
   unchanged is a stock component inside a committed world: a lapse. If one is installed on purpose
   (a proven primitive), record its source and licence in design.md.
-- Full commands and caveats: `awwwards-components` `references/08-registry-guide.md`.
+- Full commands and caveats: `awwwards-components` `references/registry-guide.md`.
 
 ## The state strip (the journey of an app)
 

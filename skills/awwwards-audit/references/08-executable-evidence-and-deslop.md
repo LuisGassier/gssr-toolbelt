@@ -117,7 +117,7 @@ skill (`awwwards-fix/references/diff-scoped-deslop.md`) when installed. In the a
 - **Variant review (one axis):** when comparing directions, vary one axis at a time, name the
   axis, disclose judged width, list `Right when / Costs`, no favourite until reasons are written;
   judge on the same viewport and content. Use `awwwards-visuals` for section frames.
-- **Stress/adversarial checks:** use `awwwards-ux/references/10-state-workbench-and-stress.md`
+- **Stress/adversarial checks:** use `awwwards-ux/references/state-workbench-and-stress.md`
   for cue-gated break tests, state workbench URL hooks and `Scenario / Observed / Owner` tables.
   "Everything survived" is a valid report; a predicted failure is a lead, not a finding.
 - **Use what exists:** prefer native → accessible primitive → hand-rolled with full contract.

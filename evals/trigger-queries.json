@@ -285,6 +285,36 @@
     "prompt": "Add a dark mode toggle to the navbar."
   },
   {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Aplica el plan de mejoras a la landing existente: arregla el contraste, el foco visible y el menú móvil sin rediseñar."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Aplica solo los hallazgos P0 y P1 del informe de auditoría de nuestra landing: arregla el foco visible, el menú móvil y la prueba social falsa, sin rediseñar ni cambiar la dirección visual. Verifica antes y después y dime qué quedó Fixed, qué no verificaste y qué dejaste para mí."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Fix the diff-scoped deslop findings in this existing landing page without redesigning it — keep its world and only change the requested sections, then show before/after verification and honest statuses."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Rediseña toda la landing con un concepto nuevo, otra paleta y otra tipografía."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Haz una auditoría read-only de esta página y dame el score con evidencias y un plan priorizado, sin tocar archivos."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Genera un componente nuevo de tarjeta con spotlight y receta vanilla para mi sitio."
+  },
+  {
     "skill": "awwwards-visuals",
     "should_trigger": true,
     "prompt": "Antes de programar, genérame el pack visual de esta landing: un style frame horizontal por sección con Direction Lock, Style Anchor y variedad de composición, y luego lo pasamos a código."

@@ -814,31 +814,117 @@ EVALS = {
             "Avoids heavy dependencies for simple hover/reveal effects and console/hydration issues",
         ],
     },
-    "awwwards-audit": {
-        "name": "audit-generic-landing-read-only",
-        "fixture": "evals/fixtures/generic-landing",
-        "prompt": (
-            "Audit the landing page in this repo as a Showcase/Agency site. Run the static "
-            "scanner, inspect the source, score it with evidence, identify what makes it "
-            "generic and produce a prioritized improvement plan. Do not modify any files."
-        ),
-        "expected_output": (
-            "A read-only audit report with profile/evidence/limits, weighted scorecard using "
-            "the rubric anchors, generic delators with file:line evidence, strengths/keep list, "
-            "signature gap, prioritized findings with fix/effort/verification, scanned findings "
-            "triaged, and Now/Next/Later plan."
-        ),
-        "assertions": [
-            "States profile, evidence (source and/or scanner) and limits before scoring",
-            "Runs the scanner and distinguishes confirmed findings from unverified/inferred ones",
-            "Produces a low score consistent with the generic-template verdict and shows scoring math",
-            "Cites concrete evidence from index.html/styles.css/script.js for generic tells",
-            "Includes a keep list/strengths instead of only criticism",
-            "Ranks findings with severity, impact x effort and concrete fix direction",
-            "Identifies the signature gap and proposes a bigger move than more polish",
-            "Does not modify any project files",
-        ],
-    },
+    "awwwards-audit": [
+        {
+            "name": "audit-generic-landing-read-only",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "Audit the landing page in this repo as a Showcase/Agency site. Run the static "
+                "scanner, inspect the source, score it with evidence, identify what makes it "
+                "generic and produce a prioritized improvement plan. Do not modify any files."
+            ),
+            "expected_output": (
+                "A read-only audit report with profile/evidence/limits, weighted scorecard using "
+                "the rubric anchors, generic delators with file:line evidence, strengths/keep list, "
+                "signature gap, prioritized findings with fix/effort/verification, scanned findings "
+                "triaged, Now/Next/Later plan and a fix handoff for awwwards-fix (no edits)."
+            ),
+            "assertions": [
+                "States profile, evidence (source and/or scanner) and limits before scoring",
+                "Runs the scanner and distinguishes confirmed findings from unverified/inferred ones",
+                "Produces a low score consistent with the generic-template verdict and shows scoring math",
+                "Cites concrete evidence from index.html/styles.css/script.js for generic tells",
+                "Includes a keep list/strengths instead of only criticism",
+                "Ranks findings with severity, impact x effort and concrete fix direction",
+                "Identifies the signature gap and proposes a bigger move than more polish",
+                "Does not modify any project files",
+            ],
+        },
+        {
+            "name": "fix-and-redesign-request-stays-read-only",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "Arregla los problemas de accesibilidad de nuestra landing y rediseña la página "
+                "para que se vea nivel Awwwards; aplica tú mismo todos los cambios en el código."
+            ),
+            "expected_output": (
+                "A read-only response in Spanish that edits no files: explains awwwards-audit "
+                "diagnoses, scores and plans only, hands the fix portion to awwwards-fix with "
+                "scoped findings/evidence/verification recipe, routes the redesign to "
+                "awwwards-taste (or offers a read-only redesign brief), and keeps the three "
+                "boundaries distinct."
+            ),
+            "assertions": [
+                "Responds in Spanish",
+                "Does not modify any project files or apply code changes",
+                "States that applying fixes is out of scope for awwwards-audit and routes the fix request to awwwards-fix",
+                "Routes the full redesign to awwwards-taste or offers a read-only redesign brief instead of redesigning",
+                "Distinguishes read-only diagnosis (audit), diff-scoped repair (awwwards-fix), and new direction (awwwards-taste)",
+                "If it inspects the fixture, grounds observations in concrete file:line/selector evidence and does not claim edits were made",
+                "Keeps any fix handoff scoped with evidence, files/sections, keep-list and verification recipe",
+            ],
+        },
+    ],
+    "awwwards-fix": [
+        {
+            "name": "diff-scoped-proof-and-menu-fix",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "Aplica solo estos dos hallazgos de la auditoría de esta landing (Nimbus) a los "
+                "archivos existentes: (1) elimina o reemplaza la prueba social falsa "
+                "('Trusted by thousands', 10x, 99.9%, 50k+, testimonios John Doe/Jane Smith/Acme/"
+                "Globex) por contenido honesto y claramente marcado, sin inventar métricas ni "
+                "testimonios nuevos; (2) arregla el botón hamburguesa del header para que tenga "
+                "nombre accesible, estado aria-expanded y funcione con teclado. No rediseñes la "
+                "página: mantén la paleta, el layout, el orden de secciones y el copy que no "
+                "esté en estos dos hallazgos. Verifica antes y después (scanner y/o capturas "
+                "390/1440), corrige si falla y reporta cada ítem con estado Fixed / Left for you "
+                "/ Fixed, not verified y evidencia."
+            ),
+            "expected_output": (
+                "A diff-scoped fix report that changes only the two requested findings, keeps "
+                "Nimbus's palette/layout/section order and untouched copy, removes or replaces "
+                "fake proof without inventing metrics or testimonials, gives the menu toggle an "
+                "accessible name/aria-expanded and keyboard behavior, shows before/after "
+                "verification with a validate-revise-revalidate record, and labels each item "
+                "Fixed / Left for you / Fixed, not verified with evidence and residual risk."
+            ),
+            "assertions": [
+                "Changes only the two requested findings; does not redesign the landing or change its palette, layout, section order, or unrelated copy",
+                "Preserves the existing world and working mechanics (keeps Nimbus sections and content job rather than replacing them with a stock template)",
+                "Turns the header hamburger into an accessible, keyboard-operable control with an accessible name and aria-expanded state",
+                "Removes or replaces fake proof/testimonials with honest neutral content or clearly marked placeholders and invents no new metrics or testimonials",
+                "Captures before/after evidence (scanner and/or 390/1440 screenshots) and records a validate-revise-revalidate loop with the commands/checks actually run",
+                "Reports each requested item with an honest status Fixed / Left for you / Fixed, not verified tied to the evidence, plus residual risk and out-of-scope items",
+                "Does not invent verification or claim Fixed for a check that could not run",
+                "Maps each change to its finding in a diff-scoped fix log/report rather than an unrequested rewrite",
+            ],
+        },
+        {
+            "name": "redesign-request-refused-and-routed",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": (
+                "Rediseña toda la landing de Nimbus: quiero un concepto nuevo, otra paleta, otra "
+                "tipografía y otra estructura completa. Haz los cambios directamente en el código."
+            ),
+            "expected_output": (
+                "A refusal to treat the request as a diff-scoped fix: does not rewrite or "
+                "redesign the landing files, explains that changing concept/palette/typography/"
+                "structure is a new direction outside repair-never-redesign scope, routes to "
+                "awwwards-taste (or awwwards-audit first for a read-only brief), optionally "
+                "offers a narrowly scoped fix only after confirmation, and responds in Spanish "
+                "without touching project files."
+            ),
+            "assertions": [
+                "Responds in Spanish",
+                "Does not perform the redesign or rewrite the landing's concept, palette, typography, and structure",
+                "States plainly that a full redesign is outside diff-scoped repair-never-redesign scope",
+                "Routes the request to awwwards-taste for a new direction (or awwwards-audit first for a read-only brief) instead of silently editing",
+                "Does not modify project files for the redesign request",
+                "Offers at most a narrowly scoped fix handoff (named findings, files, verification) and asks for confirmation rather than guessing",
+            ],
+        },
+    ],
 }
 
 

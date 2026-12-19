@@ -272,7 +272,7 @@ Reference files:
   recipes and the keep-list handed off to `awwwards-fix` (no edits made here).
 - [ ] Browser evidence (when tooling available): `playwright_audit.js` run for axe/overflow/
   payload/reduced/no-JS/fallback, fresh-load `bp` & `bp−1px` widths; custom controls checked
-  with state workbench/stress matrix (`awwwards-ux/references/10-state-workbench-and-stress.md`).
+  with state workbench/stress matrix (`awwwards-ux/references/state-workbench-and-stress.md`).
 - [ ] No invented metrics/checks; inferred items are labeled.
 - [ ] Strengths and keep-list included; findings are specific and actionable (not generic).
 - [ ] Top findings ranked by impact × effort; plan has Now/Next/Later and observable outcomes.

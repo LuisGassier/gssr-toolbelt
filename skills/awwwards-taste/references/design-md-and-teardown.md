@@ -108,7 +108,7 @@ the fastest tell of a template. Design them as **objects from the world**, not a
 
 For each chrome element write: default refused → world object → why it survives swap/logo test
 → mobile + keyboard behaviour. Pass the crop test: a 16:9 crop of the masthead and footer could
-sit in a brand poster. See `awwwards-components/references/11-chrome-craft-nav-footer.md` for
+sit in a brand poster. See `awwwards-components/references/chrome-craft-nav-footer.md` for
 full patterns and tests.
 
 ## 4. Dynamic worlds — alive everywhere, not just in the hero

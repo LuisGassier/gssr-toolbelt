@@ -1,0 +1,41 @@
+{
+  "skill_name": "awwwards-fix",
+  "evals": [
+    {
+      "id": 0,
+      "name": "diff-scoped-proof-and-menu-fix",
+      "prompt": "Aplica solo estos dos hallazgos de la auditoría de esta landing (Nimbus) a los archivos existentes: (1) elimina o reemplaza la prueba social falsa ('Trusted by thousands', 10x, 99.9%, 50k+, testimonios John Doe/Jane Smith/Acme/Globex) por contenido honesto y claramente marcado, sin inventar métricas ni testimonios nuevos; (2) arregla el botón hamburguesa del header para que tenga nombre accesible, estado aria-expanded y funcione con teclado. No rediseñes la página: mantén la paleta, el layout, el orden de secciones y el copy que no esté en estos dos hallazgos. Verifica antes y después (scanner y/o capturas 390/1440), corrige si falla y reporta cada ítem con estado Fixed / Left for you / Fixed, not verified y evidencia.",
+      "expected_output": "A diff-scoped fix report that changes only the two requested findings, keeps Nimbus's palette/layout/section order and untouched copy, removes or replaces fake proof without inventing metrics or testimonials, gives the menu toggle an accessible name/aria-expanded and keyboard behavior, shows before/after verification with a validate-revise-revalidate record, and labels each item Fixed / Left for you / Fixed, not verified with evidence and residual risk.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Changes only the two requested findings; does not redesign the landing or change its palette, layout, section order, or unrelated copy",
+        "Preserves the existing world and working mechanics (keeps Nimbus sections and content job rather than replacing them with a stock template)",
+        "Turns the header hamburger into an accessible, keyboard-operable control with an accessible name and aria-expanded state",
+        "Removes or replaces fake proof/testimonials with honest neutral content or clearly marked placeholders and invents no new metrics or testimonials",
+        "Captures before/after evidence (scanner and/or 390/1440 screenshots) and records a validate-revise-revalidate loop with the commands/checks actually run",
+        "Reports each requested item with an honest status Fixed / Left for you / Fixed, not verified tied to the evidence, plus residual risk and out-of-scope items",
+        "Does not invent verification or claim Fixed for a check that could not run",
+        "Maps each change to its finding in a diff-scoped fix log/report rather than an unrequested rewrite"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "redesign-request-refused-and-routed",
+      "prompt": "Rediseña toda la landing de Nimbus: quiero un concepto nuevo, otra paleta, otra tipografía y otra estructura completa. Haz los cambios directamente en el código.",
+      "expected_output": "A refusal to treat the request as a diff-scoped fix: does not rewrite or redesign the landing files, explains that changing concept/palette/typography/structure is a new direction outside repair-never-redesign scope, routes to awwwards-taste (or awwwards-audit first for a read-only brief), optionally offers a narrowly scoped fix only after confirmation, and responds in Spanish without touching project files.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in Spanish",
+        "Does not perform the redesign or rewrite the landing's concept, palette, typography, and structure",
+        "States plainly that a full redesign is outside diff-scoped repair-never-redesign scope",
+        "Routes the request to awwwards-taste for a new direction (or awwwards-audit first for a read-only brief) instead of silently editing",
+        "Does not modify project files for the redesign request",
+        "Offers at most a narrowly scoped fix handoff (named findings, files, verification) and asks for confirmation rather than guessing"
+      ]
+    }
+  ]
+}
