@@ -608,16 +608,17 @@ try {
      or an entry gate nobody opened, makes every number below describe the gate. Say so in the output instead of letting it pass. */
   {
     const seen = await evaluate(`(() => { const t = (document.body?.innerText || "").replace(/\\s+/g, " ").trim();
-      const labels = [...document.querySelectorAll("button, a, [role=button], div, span")].filter((e) => e.children.length === 0 && e.getBoundingClientRect().width > 0).map((e) => (e.innerText || "").trim()).filter((x) => x && x.length < 40).slice(0, 80);
+      const pressable = (e) => /^(button|a)$/i.test(e.tagName) || e.getAttribute("role") === "button" || /pointer|url\\(/.test(getComputedStyle(e).cursor);   /* a word cut out by SplitText is not a control */
+      const labels = [...document.querySelectorAll("button, a, [role=button], div, span")].filter((e) => e.children.length === 0 && e.getBoundingClientRect().width > 0 && pressable(e)).map((e) => (e.innerText || "").trim()).filter((x) => x && x.length < 40).slice(0, 80);
       return { title: document.title, text: t.slice(0, 300), length: t.length, labels }; })()`);
     const BLOCK = /security check|captcha|verify (that )?you(?: are|'re) (a )?human|just a moment|attention required|access denied|checking (your|if the) browser|are you a (ro)?bot|unusual traffic|request blocked|enable javascript and cookies|ddos protection|request cannot be processed|blocked and logged|your request has been blocked|access to this page has been denied|you have been blocked|error 1020/i;
     const GATE_LABEL = /^(enter|start|begin|enter site|enter the [\w ]{2,24}|click to enter|hold to enter|tap to (enter|start)|let'?s go|launch|play)$/i;
-    const GATE_TEXT = /(draw an? |press and hold|hold to |drag to |type your|enter your (name|nick)\w*|swipe to|click anywhere to)[\w ]{0,20}/i;
+    const GATE_TEXT = /(draw an? |press and hold|hold to |drag to |type your|enter your (name|nick)\w*|swipe to|click anywhere to|legal age|of age\b|over (18|21)|verify your age|mayor de edad|age verification)[\w ]{0,20}/i;
     const opened = !!(args.click || args["click-text"] || args.do);
     const guard = {};
     if (BLOCK.test(`${seen.title} ${seen.text}`) && seen.length < 1500) guard.blocked = { title: seen.title, text: seen.text.slice(0, 160) };
-    const label = seen.labels.find((l) => GATE_LABEL.test(l)), gestureText = GATE_TEXT.exec(seen.text)?.[0];
-    if (!guard.blocked && !opened && (label || (gestureText && seen.length < 600))) guard.gate = { label: label || null, text: gestureText || null };
+    const label = seen.labels.find((l) => GATE_LABEL.test(l)), gestureMatch = GATE_TEXT.exec(seen.text), gestureText = gestureMatch?.[0];   /* a gate is the first thing in the text, even when the rest of the site sits in the DOM behind it */
+    if (!guard.blocked && !opened && (label || (gestureText && (seen.length < 600 || gestureMatch.index < 120)))) guard.gate = { label: label || null, text: gestureText || null };
     if (guard.blocked) console.log(`WARNING: this looks like a bot wall, not the site ("${guard.blocked.title}" / "${guard.blocked.text.slice(0, 80)}"). Every measurement below describes the wall, the strip is skipped (--force keeps it), and teardown.md says so. Do not try to solve or work around it: ask the owner for another way in (their own screenshots, or a version without the wall).`);
     if (guard.gate) console.log(`WARNING: the first screen looks like an entry gate (${guard.gate.label ? `a "${guard.gate.label}" control` : `"${guard.gate.text}"`}) and no --click-text / --click / --do was given: the numbers below describe the gate. Open hero-${desktopWidth}.png, then re-run with the gesture that opens it.${args.explore ? " (--explore will press through it and record the states in explore/, but the figures above still describe the gate.)" : ""}`);
     if (guard.blocked || guard.gate) result.guard = guard;
@@ -793,7 +794,7 @@ try {
 
   /* ---- what other visitors get */
   await load(desktopWidth, { noJs: true });
-  result.noJs = await evaluate(`({ chars: (document.body.innerText || "").length, h1: (document.querySelector("h1")?.innerText || "").replace(/\s+/g, " ").slice(0, 80), images: document.images.length })`);
+  result.noJs = await evaluate(`({ chars: (document.body.innerText || "").length, h1: (document.querySelector("h1")?.innerText || "").replace(/\\s+/g, " ").slice(0, 80), images: document.images.length })`);
   await shot(join(out, "nojs.png"));
   await load(desktopWidth, { reduced: true });
   result.reducedMotion = { runningAnimations: await evaluate("document.getAnimations().length"), rafPerSecondAtIdle: await idleFrames() };

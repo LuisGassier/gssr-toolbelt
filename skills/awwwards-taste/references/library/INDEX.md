@@ -31,16 +31,20 @@ complement, then propose a card.
 | [site-pouyaos](site-pouyaos.md) | site | app | a portfolio that is a fake desktop OS: icons, windows, start menu and terminal are the navigation | Desktop OS, dark glass · 2 · Workbench · windows that open, stack and take focus |
 | [site-ap-transit](site-ap-transit.md) | site | app | the whole product is one live dark subway map with floating glass chips and one route sheet | Dark map + saturated route colours · 2 · Canvas / map · pan, zoom and sheets over the map |
 | [site-design-quiz](site-design-quiz.md) | site | flow | a ten-question quiz on one stage: every answer is a full-screen verdict, then the reason arrives as a taped note | Collage / playful graphic · 1–2 · One stage · state machine of full-screen verdicts |
+| [site-content-architecture](site-content-architecture.md) | site | landing | a hard vertical seam splits plain copy from a generative type vortex; scrolling turns the vortex into the argument (a counter, a repo, ASCII proof) | Mono + dithered ASCII over cream and black · 2 · Split-world · scroll morphs one half into the next section |
+| [site-artemii-lebedev](site-artemii-lebedev.md) | site | landing | a portfolio opens as a split screen, a preview window beside a mono project index, then the selected film takes the whole stage as the wheel steps the list | One 11px mono voice over full-bleed film · 3 · Split-world · a virtual scroll steps a list and swaps a film |
+| [site-click-wave-swap](site-click-wave-swap.md) | site | component | clicking a two-value field sends a wave through it; the title turns into the field's symbols as it passes and the palette swaps | Binary glyph field in red, blue and black · 1 · One stage · click wave plus palette swap |
+| [site-m2-mobile-nav](site-m2-mobile-nav.md) | site | component | the phone menu is a numbered full-screen page with a gold call button in the header and a booking sheet one tap away | Dark luxury with one copper-gold accent · 2 · One stage · overlay menu and bottom sheet |
 
 ## Coverage matrix (fill a cell with card ids; `—` is a gap)
 
 | Layout paradigm → | One stage | Canvas / map | Timeline / journey | Index + detail | Workbench | Spatial | Deck | Split-world | Editorial grid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| landing | gassier-talavera, noomo, mana, premotio | — | — | quynh-folio | ethiack | — | laboiteaslides | — | casa-momo, pda-archi, chande-bootcamp |
+| landing | gassier-talavera, noomo, mana, premotio | — | — | quynh-folio | ethiack | — | laboiteaslides | content-architecture, artemii-lebedev | casa-momo, pda-archi, chande-bootcamp |
 | experience | altura-nueve, moutai-mesa, slosh, santioni-spirits, why-zero, no-mercy-michel | — | lando-norris, slosh, monet-100 | — | — | igloo | — | — | opportunity-root |
 | app / dashboard | — | ap-transit | — | — | pouyaos | — | — | — | — |
 | flow / form | design-quiz | — | — | — | — | — | — | — | — |
-| component | — | — | — | — | — | — | — | — | — |
+| component | click-wave-swap, m2-mobile-nav | — | — | — | — | — | — | — | — |
 
 ## Wanted next (in the order they unblock the most)
 
