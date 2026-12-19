@@ -1,5 +1,28 @@
 # The Awwwards Audit Rubric
 
+## Contents
+
+- 1. Scoring mechanics
+- 2. Site profiles and weights
+- 3. Verdict bands
+- 4. Dimension anchors (all 13)
+  - Art direction & identity — "Is there a specific, ownable visual idea, and does it hold?"
+  - Typography — "Does the type feel designed rather than defaulted?"
+  - Color & surface — "Is color used with intent and encoded as a system?"
+  - Layout & composition — "Is there a compositional idea beyond stacked sections?"
+  - Motion & choreography — "Is motion a system with purpose that degrades safely?"
+  - Scroll & storytelling — "Does scrolling advance meaning, or just exist?"
+  - WebGL / 3D & media craft — "If 3D/canvas/video/imagery is used, is it crafted and does it serve the concept?"
+  - Interaction & UX originality — "Are interactions meaningful, learnable and original, not a novelty tax?"
+  - Usability & accessibility — "Can a broad range of people understand and operate this quickly?"
+  - Performance — "Does the experience arrive fast and stay responsive, especially on mobile?"
+  - Responsive & mobile — "Is each breakpoint designed, not just squeezed?"
+  - Content & copy — "Is the writing specific, honest and part of the design?"
+  - Conversion & clarity — "Within seconds, is it clear what this is, who it's for, and what to do next?"
+- 5. Standards baseline (2026)
+- 6. Award references (context, not score)
+- 7. Scoring discipline
+
 Evidence-based scoring for modern / award-level websites. Inspired by Awwwards' published
 criteria and weights (Design 40 · Usability 30 · Creativity 20 · Content 10, 0–10 per juror),
 extended with explicit accessibility, performance, responsive and conversion dimensions that

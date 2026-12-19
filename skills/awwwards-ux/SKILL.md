@@ -1,6 +1,6 @@
 ---
 name: awwwards-ux
-description: "Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters, and data displays with bold original interaction models that keep the job-to-be-done and accessibility, and write explicit chrome UX contracts for world-object mastheads, mobile programme overlays, fused/colophon footers, scroll-synced tabs/carousels, ticket forms and crank actions. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, footer or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive, or Awwwards-level without breaking usability."
+description: "Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters and data displays with bold original interaction models that keep the job-to-be-done and accessibility, and write explicit chrome UX contracts for world-object mastheads, mobile programme overlays, fused/colophon footers, scroll-synced tabs/carousels, ticket forms and crank actions. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, footer or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive or Awwwards-level without breaking usability. Do NOT use for scoring an existing site (use awwwards-audit), full-site art direction (use awwwards-taste), or writing the component code and motion (use awwwards-components or awwwards-motion)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -21,6 +21,17 @@ deck. Pricing can become a configurator with a live estimate.
 
 Your job: notice the default pattern, find the bold mechanism that fits the brand and the job,
 and specify it so it is **more memorable and no less usable**.
+
+## Route
+
+- **Use this skill** when a page or screen works but its interaction model feels conventional:
+  forms, inputs, selectors, pricing, booking/checkout, onboarding, navigation, filters, data
+  displays and chrome UX contracts — or to redesign/review one specific flow before building.
+- **Do NOT use for:** site-wide scoring (`awwwards-audit`), whole-site direction and comps
+  (`awwwards-taste`), page-level scroll choreography (`awwwards-motion`), WebGL scenes
+  (`awwwards-webgl`), static 3D renders (`awwwards-3d`), or purely visual styling of existing
+  controls without a flow or spec (`awwwards-components`). Hand the finished interaction spec
+  to `awwwards-components` to build.
 
 ## Non-negotiables
 
@@ -183,6 +194,16 @@ Load the reference for the surface you are reinventing:
   interaction depends on choreography or 3D.
 - If siblings are unavailable, handle the interaction build yourself with the guidance here
   and state which integration steps remain.
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| Flow/job or required data is unclear | Ask in one message for the missing facts; never invent fields, prices, legal steps or proof. |
+| A bold concept breaks usability, keyboard or AT access | Ship the calmer L1/default interaction that preserves the job; record what was rejected and why. |
+| A custom widget cannot be made accessible in scope | Provide a native/direct-input fallback reachable by keyboard and touch, and document the limit. |
+| No browser to verify states | State which states were verified by reasoning only and include the state-workbench test steps. |
+| The request is only a visual restyle | Say the interaction model does not need reinvention; hand back to `awwwards-components`/build rather than forcing an L2/L3 concept. |
 
 ## Deliverables
 

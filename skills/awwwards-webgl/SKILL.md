@@ -1,6 +1,6 @@
 ---
 name: awwwards-webgl
-description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: dynamic multi-act 3D systems, shader hero backgrounds, asset-first engraving/cut-out worlds, custom hardware geometry, GLB/HDRI pipelines, real-time scroll camera rails, scroll-cinema frame sequences baked from your own 3D scene, rotary scenes, image/video displacement, curved galleries, kinetic 3D type, fluid/ink and GPU particles, shader transitions and post-processing — with strict performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, a living 3D-heavy landing page, or when WebGL is meant to be the protagonist of a site."
+description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: dynamic multi-act 3D systems, shader hero backgrounds, asset-first engraving/cut-out worlds, custom hardware geometry, GLB/HDRI pipelines, real-time scroll camera rails, scroll-cinema frame sequences baked from your own 3D scene, rotary scenes, image/video displacement, curved galleries, kinetic 3D type, fluid/ink and GPU particles, shader transitions and post-processing — with strict performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, a living 3D-heavy landing page, or when WebGL is meant to be the protagonist of a site. Do NOT use for static 3D models and renders (use awwwards-3d), site scoring (use awwwards-audit), or plain scroll/page motion without 3D (use awwwards-motion)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -18,6 +18,16 @@ deliberately (accent, scene, or protagonist), write or direct original shaders a
 to the visual direction, compose them with real DOM typography and content, and ship them
 with performance budgets, fallbacks, and accessibility that survive real devices and slow
 networks.
+
+## Route
+
+- **Use this skill** when a site needs a real-time WebGL, Three.js, R3F or GLSL hero, scene,
+  shader effect, 3D gallery, scroll-driven 3D or GPU visual as an authored experience.
+- **Do NOT use for:** static 3D models, materials, lighting or product stills (`awwwards-3d`),
+  page-level scroll wiring and DOM motion without WebGL (`awwwards-motion`), site scoring
+  (`awwwards-audit`), whole-site art direction and comps (`awwwards-taste`), or a single DOM
+  component with no 3D scene (`awwwards-components`). If a poster, photograph or CSS
+  composition carries the message equally well, say so and propose that lighter route.
 
 ## Non-negotiables
 
@@ -57,6 +67,25 @@ networks.
   show the fallback, log nothing noisy to production console.
 - **Original code/assets.** Write your own shader/scene code; use assets with clear licenses;
   no copied signature scenes from demos.
+
+## Input and output contract
+
+Fill `assets/templates/scene-blueprint.md` (includes a worked example) before writing scene
+code.
+
+```text
+Input  { brand_world: string, message: string, role: "none"|"accent"|"scene"|"protagonist",
+         page_context: string, stack?: string, devices?: string[],
+         budget?: { initial_kb?: number, mobile?: string, dpr?: number }, fallback?: string[] }
+Output { blueprint: { concept, hero_still, palette_material, composition_dom, interaction,
+                      tempo_camera, budget, fallback },
+         files: string[], poster: string, budget_report: object, a11y: object,
+         verification: { measured: string[], unverified: string[] },
+         integration_notes: string }
+```
+
+Missing fields: ask only for what changes the role, budget or fallback; otherwise state the
+assumption in one line and continue.
 
 ## Workflow
 
@@ -175,10 +204,20 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 - If siblings are unavailable, deliver integration notes (scroll progress hookup, DOM overlay
   structure, reduced-motion branch).
 
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| The brief does not justify WebGL or has no ownable concept | Say so and propose the lighter route (CSS/type/photography/poster); never build a generic demo scene. |
+| Three.js/WebGL unavailable, blocked or context lost | Show the real-scene poster and semantic DOM content; show `no-webgl` state cleanly, diagnose in the report, retry only on explicit user action. |
+| Budget exceeded after adaptive tiers | Drop to poster/static plate on the affected devices, report measured numbers and exactly what was cut. |
+| FPS/device/field CWV cannot be verified | Label it unverified; report only what was measured (local/lab) and never call lab numbers field p75. |
+| Asset missing, unlicensed or too heavy | Use a licensed/generated or CSS equivalent, record the swap and the licence. |
+
 ## Deliverables
 
 1. **Scene blueprint / brief**: role, concept, hero frame, palette/material, composition,
-   interaction, budget, fallback (compact for small effects).
+   interaction, budget, fallback (template + example: `assets/templates/scene-blueprint.md`).
 2. **Code**: scene/shader component(s), GLSL, necessary shader chunks, stage/fallback
    components; lazy-loading boundary; cleanup.
 3. **Static fallback asset** (or CSS/poster composition) and how it is shown.

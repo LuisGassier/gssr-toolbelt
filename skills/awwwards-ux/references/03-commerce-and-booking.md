@@ -1,5 +1,13 @@
 # 03 · Commerce & Booking
 
+## Contents
+
+- 3.0 Where boldness belongs — and where it doesn't
+- 3.1 Pricing, plan comparison & billing toggles
+- 3.2 Checkout, payment & cart
+- 3.3 Booking, scheduling, reservations, tickets & seat maps
+- 3.4 Product detail & configure
+
 Field guide for pricing, checkout, cart, booking, tickets, and product detail/configuration. Companion
 to `00-reinvention-framework.md`, `02-selection-and-pickers.md` (date/time/swatches),
 `06-feedback-states-and-copy.md` (errors, holds, confirmations) and `07-accessibility-contracts.md`.

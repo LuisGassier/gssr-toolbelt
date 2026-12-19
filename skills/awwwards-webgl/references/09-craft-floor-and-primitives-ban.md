@@ -1,5 +1,17 @@
 # Craft Floor and the Primitives Ban
 
+## Contents
+
+- 1. The primitives-kit ban
+  - Three.js demo smell test
+- 2. Asset-first or shader-first decision (before coding)
+- 3. World-fit and art-direction proof before coding
+- 4. Craft floor for scenes
+- 5. Scene review rubric (0–2 each; reject < 10/14)
+  - Fresh-eyes reviewer questions
+- 6. When WebGL should NOT be protagonist
+- 7. Frontier alternatives to the "orb / blobs" rut
+
 Read this **before** choosing a blueprint in `08-scene-blueprints.md`. Blueprints are starting
 concepts, not permission to assemble a Three.js demo. A protagonist scene built from stock
 geometry fails the same way every time: it looks like a tutorial with a nicer font. Frontier-level

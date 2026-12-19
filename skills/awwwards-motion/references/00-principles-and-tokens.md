@@ -1,5 +1,15 @@
 # Motion Principles and Tokens
 
+## Contents
+
+- 1. Purpose gate (every animation must pass)
+- 2. Choreography principles
+- 3. Motion tokens
+- 4. Choosing scrubbed vs timed
+- 5. Reduced motion is a design mode (not deletion)
+- 6. Performance and feel
+- 7. Motion reviewing questions
+
 Motion on award-level sites is direction, not decoration. It tells the visitor where things
 came from, what is the same thing, what changed, where they are in a story, and how the site
 *feels* (calm, precise, playful, cinematic). Before choosing GSAP, Motion, or CSS, decide what

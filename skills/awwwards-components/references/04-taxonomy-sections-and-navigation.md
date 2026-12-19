@@ -1,5 +1,17 @@
 # Sections, Navigation, Commerce, AI, Forms, Data, Loaders & Galleries (E–M)
 
+## Contents
+
+- 4.1 Navigation & wayfinding — Family E (17)
+- 4.2 Landing sections & page blocks — Family G (26)
+- 4.3 Ecommerce & pricing — Family H (12)
+- 4.4 AI-native interface — Family I (18)
+- 4.5 Inputs, forms & overlays — Family J (27)
+- 4.6 Data display & dashboards — Family K (16)
+- 4.7 Loaders, motion primitives & utilities — Family L (20)
+- 4.8 Galleries & media — Family M (12)
+- Cross-family rules (sections & complex widgets)
+
 This file maps the remaining 148 patterns. Rows are **component-scope** unless flagged.
 Handoff flags: `[TASTE]` direction/beat/typography ownership (`awwwards-taste`), `[UX]`
 interaction model, states, microcopy, IA (`awwwards-ux`), `[MOTION]` scroll timelines &

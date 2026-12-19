@@ -145,11 +145,11 @@ function fatal(message) {
 function parseNumber(value, flag, { min = 0, max = Number.MAX_SAFE_INTEGER, integer = false } = {}) {
   const s = String(value).trim();
   if (s === '' || !(integer ? /^\d+$/.test(s) : /^\d+(\.\d+)?$/.test(s))) {
-    fatal(`${flag} expects ${integer ? 'an integer' : 'a number'}, got "${value}"`);
+    fatal(`${flag} expects ${integer ? 'an integer' : 'a number'}, got "${value}"\nHINT: pass ${flag} as ${integer ? 'an integer' : 'a positive number'} in ${min}..${max}, e.g. ${flag} ${integer ? Math.max(1, min) : min}.`);
   }
   const n = Number(s);
   if (!Number.isFinite(n) || n < min || n > max) {
-    fatal(`${flag} value ${value} out of range (${min}..${max})`);
+    fatal(`${flag} value ${value} out of range (${min}..${max})\nHINT: pass ${flag} within ${min}..${max}.`);
   }
   return n;
 }
@@ -199,18 +199,18 @@ function parseArgs(argv) {
       const idx = arg.indexOf('=');
       const name = arg.slice(0, idx);
       const value = arg.slice(idx + 1);
-      if (!valueFlags.has(name)) fatal(`Unknown or non-value flag "${name}"`);
+      if (!valueFlags.has(name)) fatal(`Unknown or non-value flag "${name}"\nHINT: run node cwv_lab_probe.js --help for supported flags and options.`);
       argv.splice(i, 1, name, value);
       i--;
       continue;
     }
     if (boolFlags.has(arg)) continue;
     if (valueFlags.has(arg)) {
-      if (i + 1 >= argv.length) fatal(`${arg} requires a value`);
+      if (i + 1 >= argv.length) fatal(`${arg} requires a value\nHINT: provide a value after ${arg} (e.g. ${arg} <value>); see --help.`);
       i++;
       continue;
     }
-    fatal(`Unknown argument "${arg}" (try --help)`);
+    fatal(`Unknown argument "${arg}" (try --help)\nHINT: run node cwv_lab_probe.js --help for supported flags and options.`);
   }
 
   for (let i = 0; i < argv.length; i++) {
@@ -228,7 +228,7 @@ function parseArgs(argv) {
         break;
       case '--network': {
         const v = String(next()).toLowerCase();
-        if (!['slow4g', 'none'].includes(v)) fatal(`--network expects "slow4g" or "none", got "${v}"`);
+        if (!['slow4g', 'none'].includes(v)) fatal(`--network expects "slow4g" or "none", got "${v}"\nHINT: pass --network slow4g or --network none.`);
         opts.network = v;
         break;
       }
@@ -286,7 +286,9 @@ function loadPlaywright() {
   }
   fatal(
     'Cannot resolve Playwright ("playwright" or "playwright-core"). Run from a directory that has it, ' +
-    'or set NODE_PATH=/path/to/node_modules. Example: NODE_PATH=/path/to/research/node_modules node ' +
+    'or set NODE_PATH=/path/to/node_modules.\n' +
+    'HINT: install with `npm i playwright` (or `npm i -D playwright`), ensure Chrome is installed, or set ' +
+    'NODE_PATH=/path/to/node_modules. Example: NODE_PATH=/path/to/research/node_modules node ' +
     `${TOOL} --url http://127.0.0.1:4178/index.html`
   );
 }
@@ -810,22 +812,26 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) { process.stdout.write(HELP); return 0; }
   if (opts.version) { process.stdout.write(`${TOOL} ${VERSION}\n`); return 0; }
-  if (!opts.url) fatal('Missing required --url <url> (try --help)');
+  if (!opts.url) fatal('Missing required --url <url> (try --help)\nHINT: pass a page URL, e.g. --url http://127.0.0.1:4178/index.html (http://, https:// or file://).');
   let parsed;
-  try { parsed = new URL(opts.url); } catch { fatal(`Invalid --url "${opts.url}"`); }
+  try { parsed = new URL(opts.url); } catch { fatal(`Invalid --url "${opts.url}"\nHINT: pass a valid URL such as --url http://127.0.0.1:4178/index.html or --url https://example.com/.`); }
   if (!['http:', 'https:', 'file:'].includes(parsed.protocol)) {
-    fatal(`--url must be http://, https:// or file://, got "${parsed.protocol}"`);
+    fatal(`--url must be http://, https:// or file://, got "${parsed.protocol}"\nHINT: pass a URL starting with http://, https:// or file://, e.g. --url http://127.0.0.1:4178/index.html.`);
   }
   opts.slug = opts.slug || slugFromUrl(opts.url);
 
   let pw;
   try { pw = loadPlaywright(); } catch (err) {
     if (err.fatal) throw err;
-    fatal(`Playwright failed to load: ${err.message}`);
+    fatal(`Playwright failed to load: ${err.message}\nHINT: install with \`npm i playwright\`, ensure Chrome is available, or set NODE_PATH=/path/to/node_modules.`);
   }
   const { chromium } = pw;
 
-  fs.mkdirSync(opts.out, { recursive: true });
+  try {
+    fs.mkdirSync(opts.out, { recursive: true });
+  } catch (err) {
+    fatal(`Cannot create output directory ${opts.out}: ${err.message}\nHINT: check --out points to a writable path whose parent directories can be created (default: ./cwv-output).`);
+  }
   const jsonPath = path.join(opts.out, 'cwv-report.json');
   const mdPath = path.join(opts.out, 'cwv-report.md');
 
@@ -837,7 +843,7 @@ async function main() {
       args: ['--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'],
     });
   } catch (err) {
-    fatal(`Could not launch Chrome (channel "${opts.channel}"): ${err.message}`);
+    fatal(`Could not launch Chrome (channel "${opts.channel}"): ${err.message}\nHINT: install Google Chrome, run \`npx playwright install chromium\`, or pass --channel chromium to use Playwright's bundled Chromium.`);
   }
 
   const results = {};
@@ -856,7 +862,7 @@ async function main() {
         }
       }
       if (!runs.length) {
-        throw new Error(`All ${mode} runs failed for ${opts.url}: ${lastError ? lastError.message : 'unknown error'}`);
+        throw new Error(`All ${mode} runs failed for ${opts.url}: ${lastError ? lastError.message : 'unknown error'}\nHINT: check --url is reachable, increase --timeout/--settle, or run with --headed to inspect the page.`);
       }
       results[mode] = aggregateMode(mode, runs, opts);
     }
@@ -894,8 +900,12 @@ async function main() {
     ],
   };
 
-  fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2) + '\n');
-  fs.writeFileSync(mdPath, buildMarkdown(report) + '\n');
+  try {
+    fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2) + '\n');
+    fs.writeFileSync(mdPath, buildMarkdown(report) + '\n');
+  } catch (err) {
+    fatal(`Cannot write reports in ${opts.out}: ${err.message}\nHINT: check --out is writable and has free space, or pass another --out directory.`);
+  }
 
   // Concise stdout summary.
   process.stdout.write(`\n${TOOL} — ${opts.slug} (LAB, not field)\n`);
@@ -917,9 +927,14 @@ main()
   .then((code) => { process.exitCode = code; })
   .catch((err) => {
     if (err && err.fatal) {
-      process.stderr.write(`FATAL: ${err.message}\n`);
+      process.stderr.write(`ERROR: ${err.message}\n`);
     } else {
-      process.stderr.write(`FATAL: ${err && err.stack ? err.stack : err}\n`);
+      const msg = (err && err.message) || String(err);
+      process.stderr.write(`ERROR: ${msg}\n`);
+      if (err && err.stack) process.stderr.write(`${err.stack}\n`);
+      if (!/HINT:/.test(msg)) {
+        process.stderr.write('HINT: run `node cwv_lab_probe.js --help` for supported options, check the URL is reachable, and confirm Playwright/Chrome are installed.\n');
+      }
     }
     process.exitCode = 2;
   });

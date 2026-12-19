@@ -1,5 +1,24 @@
 # The Style Atlas: art-direction families for award-level sites
 
+## Contents
+
+- A · Poster-collage editorial / cinematic
+- B · Terminal / dark-tech HUD
+- C · Pastel 3D dreamscape / spatial stage
+- D · Swiss spec-system / kinetic typography
+- E · Cinematic product editorial / quiet luxury
+- F · Paper-and-serif long-form journalism
+- G · Toy-box 3D playground
+- H · Apple-clean motion product
+- I · Lo-fi sci-fi narrative OS
+- J · Neo-brutalist / raw editorial *(extrapolated)*
+- K · Retro-future / Y2K chrome *(extrapolated)*
+- L · Organic / tactile earth *(extrapolated)*
+- M · Minimal luxury atelier *(extrapolated)*
+- How to blend without collage
+- How to invent a new style family
+- Quick selection matrix
+
 > **v1.1 caution:** families below are vocabulary, not worlds. Do **not** pick a family by
 > default or assemble a collage of them: run `10-world-building-and-frontier-territories.md`
 > first, then use the atlas to name a host/guest trait. The visual habits in several observed

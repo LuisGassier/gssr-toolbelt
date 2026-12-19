@@ -1,5 +1,24 @@
 # Fix Playbook
 
+## Contents
+
+- 0. Decide: patch, restructure, or redesign
+- 1. Art direction & identity
+- 2. Typography
+- 3. Color & surface
+- 4. Layout & composition
+- 5. Motion & choreography
+- 6. Scroll & storytelling
+- 7. WebGL / 3D & media
+- 8. Interaction & UX
+- 9. Usability & accessibility (WCAG 2.2 AA blockers first)
+- 10. Performance
+- 11. Responsive & mobile
+- 12. Content & copy
+- 13. Conversion & clarity
+- 14. Verification recipes by fix type
+- 15. Fix-mode reporting
+
 Use in **fix mode** (explicit request) or as the "fix direction" column of findings. Prefer
 systemic fixes (tokens, shared primitives, root config) over per-section patches when a
 problem repeats. Every fix keeps the site's concept and working mechanics; if the cure would

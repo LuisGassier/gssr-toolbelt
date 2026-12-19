@@ -1,5 +1,21 @@
 # Reduced Motion and Accessibility
 
+## Contents
+
+- 1. Substitution matrix per pattern
+- 2. Implementation per stack
+  - CSS
+  - Motion (`motion/react`)
+  - GSAP
+  - Live change events
+- 3. Content visibility and no-JS
+- 4. WCAG 2.2 criteria that motion work touches
+- 5. Keyboard and focus with sticky, pins and overlays
+- 6. Scroll-jacking cautions
+- 7. Screen reader semantics for motion patterns
+- 8. Testing checklist
+- 9. Opt-in animation pattern
+
 Reduced motion is a **designed mode**, not a global off switch, and accessibility is part of the
 same choreography: if the motion only works when nothing moves, it was never a designed
 experience. Every pattern in this skill has an authored normal state, a reduced-motion

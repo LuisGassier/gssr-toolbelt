@@ -39,6 +39,7 @@ for (let i = 2; i < process.argv.length; i++) {
 }
 if (!args.out || (!args.url && !args.dir)) {
   console.error("usage: shoot.mjs (--url U | --dir D [--page P]) --out F [--width 1440] [--height 900] [--scroll Y] [--wait-ready] [--settle 1200]");
+  console.error("HINT: pass --out <file> and either --url <URL> or --dir <dir>");
   process.exit(2);
 }
 const width = Number(args.width ?? 1440), height = Number(args.height ?? 900);
@@ -51,7 +52,7 @@ const chrome = [
   "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
 ].find((p) => p && existsSync(p));
-if (!chrome) { console.error("Chrome not found; set CHROME_PATH"); process.exit(2); }
+if (!chrome) { console.error("Chrome not found; set CHROME_PATH\nHINT: set CHROME_PATH to a Chrome/Chromium binary or install Google Chrome"); process.exit(2); }
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ttf": "font/ttf", ".hdr": "application/octet-stream", ".gltf": "model/gltf+json", ".glb": "model/gltf-binary", ".bin": "application/octet-stream" };
 let server, url = args.url;
@@ -360,7 +361,13 @@ try {
   if (removed.size) console.log(`removed from the page: ${[...removed].join(", ")}`);
   ws.close();
 } catch (error) {
-  console.error(String(error.message ?? error));
+  const message = String(error.message ?? error);
+  console.error(message);
+  console.error(/Chrome did not start|devtools socket failed/i.test(message)
+    ? "HINT: set CHROME_PATH to a working Chrome/Chromium binary or install Google Chrome"
+    : /timed out|got no answer/i.test(message)
+      ? "HINT: retry with a higher --timeout (e.g. --timeout 180000) or check the URL loads"
+      : "HINT: check the URL/--dir is reachable, then rerun (use --wait-for or a higher --settle for slow pages)");
   code = 1;
 } finally {
   proc.kill();

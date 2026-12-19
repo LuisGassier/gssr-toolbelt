@@ -128,9 +128,9 @@ function fatal(message) {
 
 function parseIntOpt(value, flag, { min = 0, max = 600000 } = {}) {
   const s = String(value).trim();
-  if (!/^\d+$/.test(s)) fatal(`${flag} expects an integer, got "${value}"`);
+  if (!/^\d+$/.test(s)) fatal(`${flag} expects an integer, got "${value}"\nHINT: pass ${flag} as an integer between ${min} and ${max}.`);
   const n = Number(s);
-  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})`);
+  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})\nHINT: pass ${flag} as an integer between ${min} and ${max}.`);
   return n;
 }
 
@@ -177,7 +177,7 @@ function parseArgs(argv) {
       const idx = arg.indexOf('=');
       const name = arg.slice(0, idx);
       const value = arg.slice(idx + 1);
-      if (!valueFlags.has(name)) fatal(`Unknown or non-value flag "${name}" (try --help)`);
+      if (!valueFlags.has(name)) fatal(`Unknown or non-value flag "${name}" (try --help)\nHINT: run node ax_tree_probe.js --help for supported flags and options.`);
       args.splice(i, 1, name, value);
       i--;
     }
@@ -186,11 +186,11 @@ function parseArgs(argv) {
     const arg = args[i];
     if (boolFlags.has(arg)) continue;
     if (valueFlags.has(arg)) {
-      if (i + 1 >= args.length) fatal(`${arg} requires a value`);
+      if (i + 1 >= args.length) fatal(`${arg} requires a value\nHINT: provide a value after ${arg} (e.g. ${arg} <value>); see --help.`);
       i++;
       continue;
     }
-    fatal(`Unknown argument "${arg}" (try --help)`);
+    fatal(`Unknown argument "${arg}" (try --help)\nHINT: run node ax_tree_probe.js --help for supported flags and options.`);
   }
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -201,7 +201,7 @@ function parseArgs(argv) {
       case '--slug': opts.slug = next(); break;
       case '--viewport': {
         const v = String(next()).toLowerCase();
-        if (!['desktop', 'mobile', 'both'].includes(v)) fatal(`--viewport expects desktop|mobile|both, got "${v}"`);
+        if (!['desktop', 'mobile', 'both'].includes(v)) fatal(`--viewport expects desktop|mobile|both, got "${v}"\nHINT: pass --viewport desktop, mobile or both (default: both).`);
         opts.viewport = v;
         break;
       }
@@ -213,7 +213,7 @@ function parseArgs(argv) {
       case '--axe': opts.axe = path.resolve(next()); break;
       case '--axe-tags':
         opts.axeTags = String(next()).split(',').map((s) => s.trim()).filter(Boolean);
-        if (!opts.axeTags.length) fatal('--axe-tags requires at least one tag');
+        if (!opts.axeTags.length) fatal('--axe-tags requires at least one tag\nHINT: pass --axe-tags with comma-separated axe tags, e.g. --axe-tags wcag2a,wcag2aa.');
         break;
       case '--headed': opts.headed = true; break;
       case '--fail-on-issues': opts.failOnIssues = true; break;
@@ -242,7 +242,9 @@ function loadPlaywright() {
   }
   fatal(
     'Cannot resolve Playwright ("playwright" or "playwright-core"). Run from a directory that has it, ' +
-    'or set NODE_PATH=/path/to/node_modules.'
+    'or set NODE_PATH=/path/to/node_modules.\n' +
+    'HINT: install with `npm i playwright`, ensure Chrome is installed, run from a directory with ' +
+    'node_modules/playwright, or set NODE_PATH=/path/to/node_modules.'
   );
 }
 
@@ -1583,10 +1585,10 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) { process.stdout.write(HELP); return 0; }
   if (opts.version) { process.stdout.write(`${TOOL} ${VERSION}\n`); return 0; }
-  if (!opts.url) fatal('Missing required --url <url> (try --help)');
+  if (!opts.url) fatal('Missing required --url <url> (try --help)\nHINT: pass a page URL, e.g. --url http://127.0.0.1:4178/index.html (http://, https:// or file://).');
   let parsed;
-  try { parsed = new URL(opts.url); } catch { fatal(`Invalid --url "${opts.url}"`); }
-  if (!['http:', 'https:', 'file:'].includes(parsed.protocol)) fatal(`--url must be http://, https:// or file://, got "${parsed.protocol}"`);
+  try { parsed = new URL(opts.url); } catch { fatal(`Invalid --url "${opts.url}"\nHINT: pass a valid URL such as --url http://127.0.0.1:4178/index.html or --url https://example.com/.`); }
+  if (!['http:', 'https:', 'file:'].includes(parsed.protocol)) fatal(`--url must be http://, https:// or file://, got "${parsed.protocol}"\nHINT: pass a URL starting with http://, https:// or file://, e.g. --url http://127.0.0.1:4178/index.html.`);
   opts.slug = opts.slug || slugFromUrl(opts.url);
 
   let axeSource = null;
@@ -1594,15 +1596,19 @@ async function main() {
     try {
       axeSource = fs.readFileSync(opts.axe, 'utf8');
     } catch (err) {
-      fatal(`Cannot read --axe file "${opts.axe}": ${err.message}`);
+      fatal(`Cannot read --axe file "${opts.axe}": ${err.message}\nHINT: check the --axe path exists and points to axe-core's axe.min.js (e.g. node_modules/axe-core/axe.min.js).`);
     }
-    if (!/axe/i.test(axeSource.slice(0, 5000))) fatal(`--axe file "${opts.axe}" does not look like axe-core source`);
+    if (!/axe/i.test(axeSource.slice(0, 5000))) fatal(`--axe file "${opts.axe}" does not look like axe-core source\nHINT: pass --axe with axe-core's axe.min.js file (e.g. node_modules/axe-core/axe.min.js), not another script.`);
   }
 
   const pw = loadPlaywright();
   const { chromium } = pw;
 
-  fs.mkdirSync(opts.out, { recursive: true });
+  try {
+    fs.mkdirSync(opts.out, { recursive: true });
+  } catch (err) {
+    fatal(`Cannot create output directory ${opts.out}: ${err.message}\nHINT: check --out points to a writable path whose parent directories can be created (default: ./ax-output).`);
+  }
   const jsonPath = path.join(opts.out, 'ax-report.json');
   const mdPath = path.join(opts.out, 'ax-report.md');
 
@@ -1614,7 +1620,7 @@ async function main() {
       args: ['--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'],
     });
   } catch (err) {
-    fatal(`Could not launch Chrome (channel "${opts.channel}"): ${err.message}`);
+    fatal(`Could not launch Chrome (channel "${opts.channel}"): ${err.message}\nHINT: install Google Chrome, run \`npx playwright install chromium\`, or pass --channel chromium to use Playwright's bundled Chromium.`);
   }
 
   const viewports = opts.viewport === 'both' ? ['desktop', 'mobile'] : [opts.viewport];
@@ -1625,7 +1631,7 @@ async function main() {
       try {
         results[vpName] = await probeViewport(browser, opts, vpName, axeSource);
       } catch (err) {
-        throw new Error(`Viewport ${vpName} failed: ${err.message}`);
+        throw new Error(`Viewport ${vpName} failed: ${err.message}\nHINT: check --url is reachable (timeout ${opts.timeout} ms), try increasing --timeout/--settle, or run with --headed to inspect.`);
       }
     }
   } finally {
@@ -1658,8 +1664,12 @@ async function main() {
     },
     results,
   };
-  fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2) + '\n');
-  fs.writeFileSync(mdPath, buildMarkdown(report) + '\n');
+  try {
+    fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2) + '\n');
+    fs.writeFileSync(mdPath, buildMarkdown(report) + '\n');
+  } catch (err) {
+    fatal(`Cannot write reports in ${opts.out}: ${err.message}\nHINT: check --out is writable and has free space, or pass another --out directory.`);
+  }
 
   process.stdout.write(`\n${TOOL} — ${opts.slug} (automated AX tree, NOT a manual screen-reader test)\n`);
   let totalIssues = 0;
@@ -1682,9 +1692,14 @@ main()
   .then((code) => { process.exitCode = code; })
   .catch((err) => {
     if (err && err.fatal) {
-      process.stderr.write(`FATAL: ${err.message}\n`);
+      process.stderr.write(`ERROR: ${err.message}\n`);
     } else {
-      process.stderr.write(`FATAL: ${err && err.stack ? err.stack : err}\n`);
+      const msg = (err && err.message) || String(err);
+      process.stderr.write(`ERROR: ${msg}\n`);
+      if (err && err.stack) process.stderr.write(`${err.stack}\n`);
+      if (!/HINT:/.test(msg)) {
+        process.stderr.write('HINT: run `node ax_tree_probe.js --help` for supported options, check the URL is reachable, and confirm Playwright/Chrome are installed.\n');
+      }
     }
     process.exitCode = 2;
   });

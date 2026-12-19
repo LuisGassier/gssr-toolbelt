@@ -1,5 +1,18 @@
 # Signature Scene Blueprints
 
+## Contents
+
+- 1. Atmospheres — mesh gradient / aurora
+- 2. Liquid object hero — glass / chrome / raymarch orb
+- 3. Editorial distortion gallery
+- 4. Scroll story stage
+- 5. Kinetic type 3D
+- 6. Curved / draggable gallery
+- 7. Fluid / ink bloom
+- 8. Product stage / turntable
+- Optional variant — Orbital data / globe
+- Selection and restraint
+
 Pick **one** blueprint as the page's signature WebGL moment. Each spec gives concept/layout, DOM
 overlay, motion, palette/material, budget, implementation skeleton, fallback and recipe references.
 Adapt palette, type and material to the art-direction brief; never ship one unchanged. All blueprints

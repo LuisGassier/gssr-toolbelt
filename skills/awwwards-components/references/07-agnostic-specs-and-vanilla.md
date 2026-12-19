@@ -1,5 +1,20 @@
 # Stack-Agnostic Specs and Vanilla Recipes
 
+## Contents
+
+- 1. When an agnostic spec is required
+- 2. Spec anatomy (fill these six blocks)
+- 3. Vanilla recipes (copy-paste starting points, zero dependencies)
+  - 3.1 In-view reveal (IntersectionObserver, no JS = visible)
+  - 3.2 Magnetic button (pointer-fine only, rAF, resets)
+  - 3.3 Spotlight border card (CSS variables from one pointer listener)
+  - 3.4 Seamless CSS marquee (pause on hover, static reduced-motion)
+  - 3.5 Sticky stack cards (pure CSS, works everywhere)
+  - 3.6 Text scramble / decode (accessible, stops, reduced-motion safe)
+  - 3.7 3D tilt card (perspective + CSS vars, pointer-fine only)
+  - 3.8 Horizontal gallery the native way (baseline every JS version falls back to)
+- 4. Porting to other frameworks
+
 A component is not the React file. It is a **mechanism**: structure, states, timings, and
 rules that can be re-expressed in any stack. Deliver a portable spec so the interaction can
 survive a framework change, a Webflow embed, an Astro island, a Vue/Svelte app, or plain

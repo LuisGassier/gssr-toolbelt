@@ -1,5 +1,16 @@
 # Dynamic 3D Systems, Asset Pipelines and Scroll Cinema (v1.2)
 
+## Contents
+
+- 1. One world, many scenes — architecture choices
+- 2. Asset pipelines that avoid primitive-kit 3D
+  - A. Engraving cut-outs (asset-first, tiny bytes)
+  - B. Authored hardware from custom geometry
+  - C. Real 3D models / HDRI (when the brief justifies a GLB)
+- 3. Lighting, composition and dynamic life
+- 4. Scroll cinema — bake a deterministic 3D scene to frames
+- 5. Budgets, verification and anti-patterns
+
 A single sculpted hero with a gentle float is not a 3D site. Frontier work from the 2026
 teardown (Monet 100, Yogi Suria, Beyond Aero, Anime.js, MotionSites Academy + the MIT
 `Motionsites-AI/claude-skill` recipes; accessed 2026-12-17) keeps **one continuous world alive

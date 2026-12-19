@@ -1,5 +1,17 @@
 # Component Craft: Generating React Bits / 21st.dev / Awwwards-Grade Components
 
+## Contents
+
+- 1. What "premium component" actually means
+- 2. Technique ladder: lightest tool that achieves the idea
+- 3. Generation workflow
+- 4. API design rules (React / TypeScript)
+- 5. Code idioms by effect type
+- 6. Accessibility baseline (every generated component)
+- 7. Originality and ethics
+- 8. Self-critique rubric (quick score before delivery)
+- 9. Deliverable format
+
 This skill does not ship a fixed component library. It is a **generation system**: given a
 purpose, a brand direction, and a stack, it produces original, production-ready components —
 the kind of thing you would expect to find as a standout entry on React Bits, 21st.dev,

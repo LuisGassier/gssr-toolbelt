@@ -1,5 +1,15 @@
 # Static Scanner (`scripts/awwwards_scan.py`)
 
+## Contents
+
+- 1. CLI
+- 2. What it reads and skips
+- 3. Output shape
+- 4. Detector catalogue (71, grouped)
+- 5. Triage workflow (mandatory)
+- 6. Test fixtures (for maintainers)
+- 7. Optional live probe (not part of the script)
+
 A dependency-free, read-only heuristic scanner (Python 3.9+, stdlib only) that scans a
 project's source text and emits prioritized static signals. It **never executes project
 code**, never follows symlinks, and never writes inside the scanned project unless you point

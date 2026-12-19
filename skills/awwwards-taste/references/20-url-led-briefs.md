@@ -1,5 +1,16 @@
 # Starting from a URL: "I want it like this"
 
+## Contents
+
+- 1. Ask what "like this" means (one message, with options)
+- 2. Take it apart
+- 3. The adaptation map
+- 4. Directions: how close to stay
+- 5. With an existing design.md
+- 6. Their own current site
+- 7. Feeding the library
+- 8. What goes wrong
+
 A person who arrives with a link is giving the strongest brief there is: a pinned reference. The job
 is to understand *how it works*, decide with them *what to take*, and rebuild that in **their**
 world, with their brand, content and assets. Not to clone a page.

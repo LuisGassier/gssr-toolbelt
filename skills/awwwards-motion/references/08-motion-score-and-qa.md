@@ -1,5 +1,20 @@
 # Motion Score, Tuning and QA
 
+## Contents
+
+- 1. How to write the motion score
+  - Example (compact rows)
+- 2. How to read the score (implementation order)
+- 3. Tuning cheat-sheet
+  - Durations
+  - Stagger and overlap
+  - Scrubs, springs, travel
+- 4. Choreography principles in practice
+- 5. Test matrix
+- 6. Sign-off checklist
+- 7. Common review critiques → fixes
+- 8. Motion handoff format
+
 The motion score is the contract between direction and implementation: one row per animated beat,
 decided before code, and the checklist you verify before sign-off. Template:
 `assets/templates/motion-score.md`. Tokens: `assets/recipes/tokens.ts` and

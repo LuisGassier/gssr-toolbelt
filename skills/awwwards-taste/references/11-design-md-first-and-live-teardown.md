@@ -1,5 +1,16 @@
 # design.md First, Then Build — Live Teardown, Chrome Craft and Dynamic Worlds
 
+## Contents
+
+- 1. Why design.md first
+  - Protocol
+  - Cold-read red flags in design.md
+- 2. Live teardown — steal mechanics, never skins
+  - Visual iteration loop (do not skip)
+- 3. Chrome is part of the world
+- 4. Dynamic worlds — alive everywhere, not just in the hero
+- 5. Frontier standard from the 2026 live-teardown study
+
 Version 1.2 adds the missing step that separated "nice demo" from frontier work: **write the
 whole design as a contract before production code, tear down live references for mechanics,
 and judge the rendered result against that contract in repeated passes.** The direction card is

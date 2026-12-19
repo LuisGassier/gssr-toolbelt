@@ -1,6 +1,6 @@
 ---
 name: awwwards-3d
-description: "Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web."
+description: "Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web. Do NOT use for real-time WebGL scenes or shaders (use awwwards-webgl), site auditing (use awwwards-audit), or full-site art direction (use awwwards-taste)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -18,6 +18,34 @@ are perfect primitives with sharp edges. Fix them in that order. A custom shader
 tool to reach for, not the first.
 
 Blender is never required.
+
+## Route
+
+- **Use this skill** when the work needs a 3D object, realistic material/light, product render,
+  still image or GLB/model for the web, or when a Three.js result looks flat, plastic, toy-like
+  or like a demo.
+- **Do NOT use for:** real-time WebGL scenes or shaders (`awwwards-webgl`), site scoring or
+  critique (`awwwards-audit`), whole-site art direction and comps (`awwwards-taste`), plain
+  HTML/CSS/JS components (`awwwards-components`), or section style frames (`awwwards-visuals`).
+  If a real photograph, screenshot or CSS/type composition can carry the image, take that
+  route instead of modelling.
+
+## Input and output contract
+
+Fill `assets/templates/object-brief.md` (includes a worked example) before modelling.
+
+```text
+Input  { brief: string, object: string, use: "hero"|"inline"|"still"|"glb",
+         aspect?: string, output_path: string, existing_assets?: string[],
+         constraints?: string[], budget?: { model_mb?: number, texture?: string } }
+Output { route: "real-image"|"cc0"|"code"|"image-to-3d"|"blender"|"change-concept",
+         assets: [{ file, source, licence }], files: string[],
+         checks: { opened: boolean, revisions: number, alt_text: string },
+         limits: string[], report: markdown }
+```
+
+Missing fields: ask only for what changes the route or the shot; otherwise state the
+assumption in one line and continue.
 
 ## 1. Choose the route per object
 
@@ -112,6 +140,16 @@ node scripts/shoot.mjs --url http://localhost:5173 --steps .awwwards/states.json
 - A still needs no runtime 3D: render once, ship the image. Use real-time only when the
   visitor changes what they see.
 - Posters for reduced motion and no-WebGL come from the same scene via `shoot.mjs`.
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| No route reaches the quality the shot needs | Say so plainly; offer "change the concept" or a real image/CSS alternative. Never ship a weak render quietly. |
+| Blender missing or not installed | Never required for this skill; use the code/CC0 route. Do not block on it. |
+| CC0 asset download or network unavailable | Use an existing user-owned asset or a code-built/CSS fallback; record what is missing and what changed. |
+| Headless Chrome unavailable or capture fails | Do not claim a capture exists; report the error, give the exact `shoot.mjs` command, or ask the user for a screenshot. |
+| Render still reads plastic/demo after two fixes | Switch the route or simplify the concept; report the revision history and honest limits. |
 
 ## Quality gate
 

@@ -1,5 +1,15 @@
 # Anti-Gimmick UX — Costume vs. Real Reinvention
 
+## Contents
+
+- 1. The gimmick vs. reinvention test
+  - Concrete anti-examples (all fail)
+- 2. World-derived interaction
+- 3. Content-first rule
+- 4. Accessibility is not a fig leaf
+- 5. Frontier UX bar (score 0–2 each; pass ≥ 9/12 and no 0)
+- 6. What genuinely content-derived interactions look like
+
 A bold interaction fails when the *aesthetic* does the work and the *mechanism* does not. The
 user sees a dark HUD "scope console" with chips, a range slider, and a live spec readout — but
 it is still a four-field contact form underneath. That is a **costume**: the visual props of a

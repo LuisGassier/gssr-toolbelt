@@ -1,6 +1,6 @@
 ---
 name: awwwards-motion
-description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, scroll cinema/frame-sequence film, rotary scroll scenes, velocity effects), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion (motion/react), CSS scroll-driven animations and View Transitions when each is the right tool. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive, or inaccessible."
+description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, scroll cinema/frame-sequence film, rotary scroll scenes, velocity effects), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion (motion/react), CSS scroll-driven animations and View Transitions when each is the right tool. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive or inaccessible. Do NOT use for site scoring (use awwwards-audit), whole-site visual direction (use awwwards-taste), or 3D scenes and shaders (use awwwards-webgl)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -16,6 +16,17 @@ Motion is direction. You decide what moves, why, when, and how it yields to the 
 not sprinkle entrances and call it alive: you storyboard a **motion score** per beat, choose the
 right tool (CSS, Motion, GSAP, View Transitions), orchestrate scroll as a narrative, and make
 the whole thing fast, interruptible, accessible, and clean on teardown.
+
+## Route
+
+- **Use this skill** for scroll choreography, scrollytelling, reveals/text motion, page or
+  preloader transitions, smooth scrolling and cursor micro-interactions on an existing or
+  planned page.
+- **Do NOT use for:** site scoring (`awwwards-audit`), whole-site concept, art direction or
+  comps (`awwwards-taste`), 3D/WebGL scenes and shaders (`awwwards-webgl`), static 3D models
+  and renders (`awwwards-3d`), a single component's styling without page motion
+  (`awwwards-components`), or interaction-model redesign of a whole flow (`awwwards-ux`). If
+  the project already has a motion stack, adapt to it instead of adding a second one.
 
 ## Non-negotiables
 
@@ -171,6 +182,16 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
   scrubs/marquees.
 - **Stagger:** tight 40ms (words/icons), line 80ms (headline lines/rows), block 110ms (cards).
 - **Travel:** 8–16px UI, 24–40px reveals, 100% for masked line rises, scale 0.96–1.04 hovers.
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| No browser/tooling to record scroll | Say it was not verified; give the exact QA steps/commands and mark behaviour as inferred. |
+| Reduced-motion or no-JS path breaks content | Treat as a blocker: restore visible content first, simplify or remove the effect, re-test. |
+| Performance budget exceeded or jank observed | Reduce work (fewer layers/pins/textures, pause offscreen) before hiding symptoms; report measured numbers. |
+| Library conflict or duplicate scroll owner | Keep one owner (the existing stack wins) and remove the second stack instead of patching around it. |
+| Scroll library unavailable or blocked | Fall back to native scroll + CSS scroll-driven enhancement; keep content visible without JS. |
 
 ## Deliverables
 

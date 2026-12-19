@@ -1,5 +1,13 @@
 # Roles, asking, design.md and token budget
 
+## Contents
+
+- 1. The seven roles
+- 2. Asking: never assume what the user can answer
+- 3. An existing design.md
+- 4. The decision page
+- 5. Token budget
+
 The workflow in `SKILL.md` is seven roles. A role is not a persona to act out: it is a **hand-off
 with an artifact**. Each one reads the previous artifact, asks the user only what is still
 missing, and leaves one short document or one recorded gate command.

@@ -84,9 +84,15 @@ SCHEMA = 5
 LIBRARY_INDEX = Path(__file__).resolve().parent.parent / "references" / "library" / "INDEX.md"
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\nHINT: run `{self.prog} --help` to see commands and options\n")
+
+
 def load() -> dict:
     if not STATE.exists():
-        raise SystemExit("no .awwwards/state.json here: run `gate.py init` in the project root")
+        raise SystemExit("no .awwwards/state.json here\nHINT: run `gate.py init` in the project root")
     return json.loads(STATE.read_text())
 
 
@@ -145,7 +151,7 @@ def stale(capture: str) -> str | None:
 
 def need_file(path: str) -> str:
     if not Path(path).is_file():
-        raise SystemExit(f"file not found: {path}")
+        raise SystemExit(f"file not found: {path}\nHINT: check the path exists (relative to the project root)")
     return path
 
 
@@ -216,14 +222,14 @@ def provenance(image: str) -> dict:
     """Origin of a capture, as written next to it by shoot.mjs for live pages."""
     sidecar = Path(f"{image}.json")
     if not sidecar.is_file():
-        raise SystemExit(f"{image} has no origin file: capture the live page with shoot.mjs --url (with --sheet for a journey)")
+        raise SystemExit(f"{image} has no origin file\nHINT: capture the live page with shoot.mjs --url (with --sheet for a journey)")
     data = json.loads(sidecar.read_text())
     url = urlparse(data.get("url", ""))
     host = (url.hostname or "").removeprefix("www.")
     if url.scheme not in ("http", "https") or "." not in host or host.startswith(("127.", "192.168.", "10.")) or host.endswith(".local"):
-        raise SystemExit(f"{image}: '{data.get('url')}' is not a live public site")
+        raise SystemExit(f"{image}: '{data.get('url')}' is not a live public site\nHINT: capture a public http(s) URL, not localhost or a local file")
     if data.get("sha256") != digest(image):
-        raise SystemExit(f"{image} changed after it was captured: capture it again")
+        raise SystemExit(f"{image} changed after it was captured\nHINT: capture it again with shoot.mjs --url …")
     return {**data, "host": host}
 
 
@@ -263,14 +269,14 @@ def study_problems(state: dict) -> list[str]:
 def record_study(state: dict, strip: str, mechanism: str) -> None:
     origin = provenance(need_file(strip))
     if origin["host"] == "awwwards.com":
-        raise SystemExit("study the awarded site itself, not its listing on awwwards.com")
+        raise SystemExit("study the awarded site itself, not its listing on awwwards.com\nHINT: capture the awarded site's own URL with shoot.mjs --sheet")
     if origin.get("frames", 1) < MIN_STUDY_FRAMES:
-        raise SystemExit(f"{strip} has {origin.get('frames', 1)} frame(s): record the scroll (--frames 16 --wheel auto --sheet)")
+        raise SystemExit(f"{strip} has {origin.get('frames', 1)} frame(s)\nHINT: record the scroll with `shoot.mjs --url <site> --frames 16 --wheel auto --sheet {strip}`")
     if len(mechanism.split()) < 8:
-        raise SystemExit("--mechanism: a full sentence on what the site does as you use it, not a style word")
+        raise SystemExit("--mechanism: a full sentence on what the site does as you use it, not a style word\nHINT: rerun with --mechanism \"…\" describing the interaction in one sentence")
     studies = [s for s in state.get("studies", []) if s["host"] != origin["host"]]
     if any(_too_close(mechanism, s["mechanism"]) for s in studies):
-        raise SystemExit("that mechanism repeats another study: choose a site that works differently")
+        raise SystemExit("that mechanism repeats another study\nHINT: choose a site that works differently, capture its scroll, and record it")
     studies.append({"host": origin["host"], "url": origin["url"], "captured": origin["captured"], "strip": strip,
                     "sha256": digest(strip), "mechanism": mechanism})
     state["studies"] = studies
@@ -434,11 +440,12 @@ def deal_check(state: dict, cards: list[str]) -> None:
         return
     dealt = [deal["assigned"], *deal["challengers"]]
     if deal["assigned"] not in cards:
-        raise SystemExit(f"the assigned card {deal['assigned']} is not one of the directions: fuse it with the product, it is the direction to build unless the user picks another "
-                         "(set `card` on the option)")
+        raise SystemExit(f"the assigned card {deal['assigned']} is not one of the directions\n"
+                         f"HINT: set `card` to {deal['assigned']} on one option and build that direction unless the user picks another")
     stray = [c for c in cards if c not in dealt and c != "pick"]
     if stray or cards.count("pick") > 1:
-        raise SystemExit(f"each direction names a dealt card ({', '.join(dealt)}); at most one may be your own, with card \"pick\" (not: {', '.join(stray) or 'two picks'})")
+        raise SystemExit(f"each direction names a dealt card ({', '.join(dealt)}); at most one may be your own, with card \"pick\" (not: {', '.join(stray) or 'two picks'})\n"
+                         "HINT: set each option's `card` to one of the dealt ids, or \"pick\" once")
 
 
 # What a person can ask of the next hand, in their words (Spanish or English) -> the terms that show it in a card.
@@ -499,10 +506,10 @@ def steer_weights(cards: list[dict], steer: str) -> tuple[dict[str, float], list
 def deal(state: dict, reroll: bool, steer: str) -> None:
     cards = library_cards()
     if len(cards) < 4:
-        raise SystemExit(f"the library lists {len(cards)} card(s); a deal needs at least 4 to be a choice (add cards: references/library/README.md)")
+        raise SystemExit(f"the library lists {len(cards)} card(s)\nHINT: a deal needs at least 4; add cards to references/library/INDEX.md (see references/library/README.md)")
     prev = state.get("deal")
     if reroll and not prev:
-        raise SystemExit("no hand to re-roll: run `gate.py deal` first")
+        raise SystemExit("no hand to re-roll\nHINT: run `gate.py deal` first")
     seed = prev["seed"] if reroll else secrets.token_hex(8)
     n = prev["round"] + 1 if reroll else 0
     history = list(prev["history"]) if reroll else []
@@ -582,14 +589,16 @@ def read_decision(kind: str) -> dict:
     """The answer a person gave on the decision page (decide.mjs writes it; nothing else should)."""
     path = HOME / f"decision-{kind}.json"
     if not path.is_file():
-        raise SystemExit(f"no {kind} decision: run `node scripts/decide.mjs --kind {kind} --payload …` and wait for the user's answer")
+        raise SystemExit(f"no {kind} decision\nHINT: run `node scripts/decide.mjs --kind {kind} --payload …` and wait for the user's answer")
     data = json.loads(path.read_text())
     if data.get("by") != "page" or data.get("kind") != kind or not data.get("options"):
-        raise SystemExit(f"{path} is not an answer from the decision page")
+        raise SystemExit(f"{path} is not an answer from the decision page\nHINT: rerun `decide.mjs --kind {kind}` and let the user answer on the page")
     if data.get("choice") == "reroll":
-        raise SystemExit(f"the user wants a new hand, not one of these. Their steer: {data.get('steer') or '(none)'}")
+        raise SystemExit(f"the user wants a new hand, not one of these. Their steer: {data.get('steer') or '(none)'}\n"
+                         "HINT: run `gate.py deal --reroll --steer \"…\"` with their steer")
     if data.get("choice") == "own" and len(str(data.get("own", "")).strip()) < 20:
-        raise SystemExit(f"{path} says the user proposed their own direction but holds no text for it")
+        raise SystemExit(f"{path} says the user proposed their own direction but holds no text for it\n"
+                         "HINT: rerun `decide.mjs --kind direction` and ask the user to write their direction on the page")
     return data
 
 
@@ -607,20 +616,22 @@ def pick_from_page(state: dict) -> None:
             else next((o for o in options if o.get("recommended")), options[0]) if delegated
             else next((o for o in options if o["id"] == data["choice"]), None))
     if not pick:
-        raise SystemExit(f"the answer names '{data['choice']}', which is not one of the options")
+        raise SystemExit(f"the answer names '{data['choice']}', which is not one of the options\n"
+                         "HINT: rerun `decide.mjs --kind direction` so the user picks one of the offered options")
     texts = [option_text(o) for o in options]
     if problems := deal_problems(state):
-        raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+        raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems) + "\nHINT: run `gate.py deal`, offer the directions, then rerun this command")
     deal_check(state, [o.get("card") for o in options])
     if len(options) < min_directions(state):
-        raise SystemExit(f"offer at least {min_directions(state)} directions")
+        raise SystemExit(f"offer at least {min_directions(state)} directions\nHINT: add more options to the decision page payload and rerun decide.mjs")
     if problems := study_problems(state):
-        raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+        raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems) + "\nHINT: fix the study problems above, then rerun this command")
     if studies_required(state):
         hosts = [s["host"] for s in state["studies"]]
         blind = [t for t in texts if not any(h in t.lower() for h in hosts)]
         if blind:
-            raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}): fill `from` in the option; missing in: {blind[0][:60]}")
+            raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}); missing in: {blind[0][:60]}\n"
+                             "HINT: fill `from` in every option with the studied host")
     quote = (f'proposed their own direction on the decision page: "{own}"' if own
              else f'left it to the model on the decision page: "{steer}"' if delegated else f'chose "{pick["label"]}" on the decision page'
              + (f' and asked: "{steer}"' if steer else ""))
@@ -645,10 +656,12 @@ def pick_from_page(state: dict) -> None:
 def approve_from_page(state: dict) -> None:
     data = read_decision("comp")
     if data["choice"] == "delegate":
-        raise SystemExit("approving a comp needs the user's click; a comp is not delegated")
+        raise SystemExit("approving a comp needs the user's click; a comp is not delegated\n"
+                         "HINT: ask the user to pick a comp on the decision page; do not delegate")
     comp = next((x for x in state["comps"] if x["id"] == data["choice"]), None)
     if not comp:
-        raise SystemExit(f"the answer names '{data['choice']}', which is not a registered comp")
+        raise SystemExit(f"the answer names '{data['choice']}', which is not a registered comp\n"
+                         "HINT: register the comp first or rerun decide.mjs with the registered comp ids")
     steer = (data.get("steer") or "").strip()
     quote = f'approved comp "{comp["id"]}" on the decision page' + (f' and asked: "{steer}"' if steer else "")
     state["approval"] = {"comp": comp["id"], "sha256": comp["sha256"], "by": "user", "quote": quote}
@@ -676,22 +689,24 @@ def next_step(state: dict) -> int:
 def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str], reopen: str | None = None) -> None:
     if round_name == "comps":
         if problems := comps_problems(state):
-            raise SystemExit("\n".join(problems))
+            raise SystemExit("\n".join(problems) + "\nHINT: fix the comp problems above; `gate.py next` shows the next step")
         entries = [(c["id"], c["file"]) for c in state["comps"]]
     else:
         if not build or len(refs) < MIN_REFERENCES:
-            raise SystemExit(f"{round_name} round needs --build and at least {MIN_REFERENCES} --ref captures of awarded sites")
+            raise SystemExit(f"{round_name} round needs --build and at least {MIN_REFERENCES} --ref captures of awarded sites\n"
+                             f"HINT: pass --build <capture> and at least {MIN_REFERENCES} --ref <capture> files")
         done = sum(1 for r in state["jury"] if r["round"] == round_name and r.get("ranking"))
         if done >= MAX_ROUNDS and not (reopen or "").strip():
-            raise SystemExit(f"{done} {round_name} rounds already. Tell the user; only with their words: --reopen \"…\"")
+            raise SystemExit(f"{done} {round_name} rounds already\n"
+                             "HINT: tell the user; only with their words rerun with --reopen \"…\"")
         need_file(build)
         if younger := stale(build):
-            raise SystemExit(f"the capture is older than {younger}: capture the build again")
+            raise SystemExit(f"the capture is older than {younger}\nHINT: capture the build again, then rerun jury-pack")
         if state.get("schema", 1) >= 4:  # references are live sites, and not the ones the build learned from
             studied = {s["host"] for s in state.get("studies", [])}
             for r in refs:
                 if (host := provenance(need_file(r))["host"]) in studied:
-                    raise SystemExit(f"{host} was studied for this build: judge against a site it did not learn from")
+                    raise SystemExit(f"{host} was studied for this build\nHINT: pass --ref captures of awarded sites this build did not study")
         entries = [("build", build)] + [(f"ref{i}", need_file(r)) for i, r in enumerate(refs, 1)]
     number = len(state["jury"]) + 1
     pack = HOME / "jury" / f"round-{number}"
@@ -722,12 +737,13 @@ def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str], 
 def jury_record(state: dict, round_name: str, verdict: str, reviewer: str) -> None:
     pending = [r for r in state["jury"] if r["round"] == round_name]
     if not pending:
-        raise SystemExit("run jury-pack first")
+        raise SystemExit("run jury-pack first\nHINT: run `gate.py jury-pack --round " + round_name + "` first")
     record = pending[-1]
     data = json.loads(Path(need_file(verdict)).read_text())
     ranking = data.get("ranking", [])
     if sorted(ranking) != sorted(record["key"]):
-        raise SystemExit(f"ranking must order exactly these letters, best first: {', '.join(sorted(record['key']))}")
+        raise SystemExit(f"ranking must order exactly these letters, best first: {', '.join(sorted(record['key']))}\n"
+                         "HINT: write --verdict JSON with a `ranking` list containing all letters, best first")
     record.update(ranking=ranking, reviewer=reviewer, tells=data.get("tells", {}))
     order = [record["key"][letter] for letter in ranking]
     if round_name != "comps":
@@ -747,7 +763,7 @@ def jury_record(state: dict, round_name: str, verdict: str, reviewer: str) -> No
 # ---------------------------------------------------------------- cli
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     i = sub.add_parser("init")
     i.add_argument("--mode", choices=["guided", "oneshot"], default="guided")
@@ -807,7 +823,7 @@ def main() -> int:
 
     if args.command == "init":
         if STATE.exists():
-            raise SystemExit(".awwwards/state.json already exists")
+            raise SystemExit(".awwwards/state.json already exists\nHINT: use the existing state, or remove .awwwards/state.json to start over")
         found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
         save({"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "deal_on": LIBRARY_INDEX.is_file(), "deal": None, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
               "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None})
@@ -822,60 +838,61 @@ def main() -> int:
     if args.command == "brief":
         value = args.value.strip()
         if not value or (value.startswith("[") and value.endswith("]")):
-            raise SystemExit(f"'{value}' is a placeholder, not an answer: ask the user for the {args.field}")
+            raise SystemExit(f"'{value}' is a placeholder, not an answer\nHINT: ask the user for the {args.field}, then rerun with --value \"…\"")
         if args.source == "delegated" and not args.quote.strip():
-            raise SystemExit("--from delegated needs --quote: the words in which the user left it to you")
+            raise SystemExit("--from delegated needs --quote\nHINT: add --quote \"<the user's words>\"")
         if args.field == "boldness":
             if value not in BOLDNESS:
-                raise SystemExit(f"boldness is one of: {', '.join(BOLDNESS)}")
+                raise SystemExit(f"boldness is one of: {', '.join(BOLDNESS)}\nHINT: pass --value with one of: {', '.join(BOLDNESS)}")
             state["boldness"] = value
         if args.field == "reference":
             link = urlparse(value)
             if link.scheme not in ("http", "https") or "." not in (link.hostname or "") or link.hostname.endswith(".local") or link.hostname.startswith(("127.", "192.168.", "10.")):
-                raise SystemExit("reference is a live public URL (https://…)")
+                raise SystemExit("reference is a live public URL (https://…)\nHINT: pass a public https:// URL, e.g. --value https://example.com")
             if args.source not in ("user", "repo"):
-                raise SystemExit("the reference comes from the user's words or the repo, not from you")
+                raise SystemExit("the reference comes from the user's words or the repo, not from you\nHINT: use --from user or --from repo")
         if args.field == "surface" and value not in SURFACES:
-            raise SystemExit(f"surface is one of: {', '.join(SURFACES)}")
+            raise SystemExit(f"surface is one of: {', '.join(SURFACES)}\nHINT: pass --value with one of: {', '.join(SURFACES)}")
         if args.field == "designmd":
             if value not in DESIGNMD_CHOICES:
-                raise SystemExit(f"designmd is one of: {', '.join(DESIGNMD_CHOICES)}")
+                raise SystemExit(f"designmd is one of: {', '.join(DESIGNMD_CHOICES)}\nHINT: pass --value reuse or --value replace")
             if not state.get("designmd", {}).get("found"):
-                raise SystemExit("there is no design.md here: nothing to reuse or replace")
+                raise SystemExit("there is no design.md here: nothing to reuse or replace\nHINT: skip --field designmd when there is no design.md")
         if args.source == "direction":
             if args.field not in AXES:
-                raise SystemExit("--from direction only fits the art direction axes (style, realism, layout, motion)")
+                raise SystemExit("--from direction only fits the art direction axes (style, realism, layout, motion)\nHINT: use --from direction with --field style|realism|layout|motion")
             if not state.get("direction"):
-                raise SystemExit("--from direction needs a direction the user has picked (`gate.py direction --from-page`)")
+                raise SystemExit("--from direction needs a direction the user has picked\nHINT: have the user pick a direction, then run `gate.py direction --from-page`")
         state.setdefault("brief", {})[args.field] = {"value": value, "from": args.source, "quote": args.quote}
         save(state)
     elif args.command == "direction" and args.from_page:
         pick_from_page(state)
     elif args.command == "direction":
         if not args.pick or not args.quote:
-            raise SystemExit("--pick and --quote are required (or --from-page)")
+            raise SystemExit("--pick and --quote are required (or --from-page)\nHINT: pass --pick <option> --quote \"<user's words>\", or use --from-page")
         if problems := deal_problems(state):
-            raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+            raise SystemExit("BLOCKED: direction\n  - " + "\n  - ".join(problems) + "\nHINT: run `gate.py deal`, then offer directions each naming its dealt card")
         if state.get("deal") and state["deal"]["assigned"] not in " ".join(args.option):
-            raise SystemExit(f"name the assigned card {state['deal']['assigned']} in one of the options")
+            raise SystemExit(f"name the assigned card {state['deal']['assigned']} in one of the options\nHINT: include {state['deal']['assigned']} in one of the --option strings")
         if len(args.option) < min_directions(state):
-            raise SystemExit(f"offer at least {min_directions(state)} directions (--option each)")
+            raise SystemExit(f"offer at least {min_directions(state)} directions (--option each)\nHINT: add more --option entries")
         if not args.quote.strip():
-            raise SystemExit("--quote must carry the user's words")
+            raise SystemExit("--quote must carry the user's words\nHINT: pass the user's actual words in --quote")
         if problems := study_problems(state):
             print("BLOCKED: direction\n  - " + "\n  - ".join(problems))
+            print("HINT: fix the study problems above, then rerun this command")
             return 1
         if studies_required(state):
             hosts = [s["host"] for s in state["studies"]]
             blind = [o for o in args.option if not any(h in o.lower() for h in hosts)]
             if blind:
-                raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}); missing in: {blind[0]}")
+                raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}); missing in: {blind[0]}\nHINT: name one of these studied hosts in every --option: {', '.join(hosts)}")
         state["direction"] = {"offered": args.option, "pick": args.pick, "quote": args.quote}
         save(state)
     elif args.command == "study":
         if args.skip:
             if not args.quote.strip():
-                raise SystemExit("--skip needs --quote: only the user can waive the study")
+                raise SystemExit("--skip needs --quote: only the user can waive the study\nHINT: pass --quote \"<the user's words>\" or record a study instead")
             state["study_skip"] = {"reason": args.skip, "quote": args.quote}
         else:
             record_study(state, args.strip or "", args.mechanism.strip())
@@ -899,7 +916,7 @@ def main() -> int:
     elif args.command == "evidence":
         need_file(args.file)
         if younger := stale(args.file):
-            raise SystemExit(f"the capture is older than {younger}: capture it again")
+            raise SystemExit(f"the capture is older than {younger}\nHINT: capture the evidence again, then rerun `gate.py evidence --name {args.name} --file {args.file}`")
         state.setdefault("evidence", {})[args.name] = {"file": args.file, "sha256": digest(args.file), "code_sha": code_hash()}
         save(state)
     elif args.command == "jury-record":
@@ -908,12 +925,12 @@ def main() -> int:
         approve_from_page(state)
     elif args.command == "approve":
         if not args.comp or not args.by or not args.quote:
-            raise SystemExit("--comp, --by and --quote are required (or --from-page)")
+            raise SystemExit("--comp, --by and --quote are required (or --from-page)\nHINT: pass --comp <id> --by user --quote \"<user's words>\", or use --from-page")
         comp = next((x for x in state["comps"] if x["id"] == args.comp), None)
         if not comp:
-            raise SystemExit(f"unknown comp '{args.comp}'")
+            raise SystemExit(f"unknown comp '{args.comp}'\nHINT: use one of the registered comp ids from `gate.py status`")
         if not args.quote.strip():
-            raise SystemExit("--quote must carry the user's words")
+            raise SystemExit("--quote must carry the user's words\nHINT: pass the user's actual words in --quote")
         state["approval"] = {"comp": comp["id"], "sha256": comp["sha256"], "by": args.by, "quote": args.quote}
         save(state)
         print(f"comp '{comp['id']}' approved")
@@ -924,7 +941,7 @@ def main() -> int:
             print("BLOCKED: the deal needs the brief first\n  - " + "\n  - ".join(problems))
             return 1
         if reference(state) or inherits(state):
-            raise SystemExit("no deal: the direction is already pinned (a reference URL or a reused design.md)")
+            raise SystemExit("no deal: the direction is already pinned (a reference URL or a reused design.md)\nHINT: skip `gate.py deal`; continue with the pinned direction")
         deal(state, args.reroll, args.steer.strip())
     elif args.command == "next":
         return next_step(state)

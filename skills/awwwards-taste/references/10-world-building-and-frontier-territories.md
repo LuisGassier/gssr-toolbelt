@@ -1,5 +1,14 @@
 # World-Building and Frontier Territories
 
+## Contents
+
+- 1. Name the rut first
+- 2. Seven concrete visual systems (≥3 material families)
+- 3. Three complete directions, not three palettes
+- 4. Comps before code (mandatory on Explore / redesign)
+- 5. Frontier territories bank (starter worlds, not costumes)
+- 6. How the world flows into the rest of the build
+
 Style families in `01-style-atlas.md` are useful vocabulary, but **family ≠ world**. "Dark-tech
 HUD" or "Swiss kinetic" is a costume any generator can put on. A world is a concrete cultural
 place with its own material, typography, artifacts, rituals, rules and refusals. Build worlds,

@@ -91,9 +91,9 @@ function fatal(message) {
 
 function parseIntOpt(value, flag, { min = 1, max = 600000 } = {}) {
   const s = String(value).trim();
-  if (!/^\d+$/.test(s)) fatal(`${flag} expects an integer, got "${value}"`);
+  if (!/^\d+$/.test(s)) fatal(`${flag} expects an integer, got "${value}"\nHINT: pass ${flag} as an integer between ${min} and ${max}.`);
   const n = Number(s);
-  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})`);
+  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})\nHINT: pass ${flag} as an integer between ${min} and ${max}.`);
   return n;
 }
 
@@ -120,7 +120,7 @@ function parseArgs(argv) {
       const idx = arg.indexOf('=');
       const name = arg.slice(0, idx);
       const value = arg.slice(idx + 1);
-      if (!valueFlags.has(name)) fatal(`Unknown or non-value flag "${name}" (try --help)`);
+      if (!valueFlags.has(name)) fatal(`Unknown or non-value flag "${name}" (try --help)\nHINT: run node psi_field_probe.js --help for supported flags and options.`);
       args.splice(i, 1, name, value);
       i--;
     }
@@ -129,11 +129,11 @@ function parseArgs(argv) {
     const arg = args[i];
     if (boolFlags.has(arg)) continue;
     if (valueFlags.has(arg)) {
-      if (i + 1 >= args.length) fatal(`${arg} requires a value`);
+      if (i + 1 >= args.length) fatal(`${arg} requires a value\nHINT: provide a value after ${arg} (e.g. ${arg} <value>); see --help.`);
       i++;
       continue;
     }
-    fatal(`Unknown argument "${arg}" (try --help)`);
+    fatal(`Unknown argument "${arg}" (try --help)\nHINT: run node psi_field_probe.js --help for supported flags and options.`);
   }
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -143,7 +143,7 @@ function parseArgs(argv) {
       case '--key': opts.key = next(); break;
       case '--strategy': {
         const v = String(next()).toLowerCase();
-        if (!['mobile', 'desktop'].includes(v)) fatal(`--strategy expects mobile or desktop, got "${v}"`);
+        if (!['mobile', 'desktop'].includes(v)) fatal(`--strategy expects mobile or desktop, got "${v}"\nHINT: pass --strategy mobile or --strategy desktop (default: mobile).`);
         opts.strategy = v;
         break;
       }
@@ -406,7 +406,8 @@ async function probe(opts) {
       report.field.reason = 'non-public-url';
       report.field.message =
         'FIELD UNAVAILABLE — URL is local/private (or not publicly reachable). ' +
-        'CrUX field data requires a publicly deployed URL with real-user traffic. This is not a site defect.';
+        'CrUX field data requires a publicly deployed URL with real-user traffic. This is not a site defect. ' +
+        'HINT: pass a public https:// URL with real-user traffic, or add --force to call the API anyway and record its response.';
       return report;
     }
 
@@ -428,7 +429,8 @@ async function probe(opts) {
       report.field.reason = 'network-error';
       report.field.message =
         `FIELD UNAVAILABLE — PageSpeed Insights request failed (${err.message}). ` +
-        'No field numbers were retrieved; absence is not a site defect (check network/timeout/quota).';
+        'No field numbers were retrieved; absence is not a site defect (check network/timeout/quota). ' +
+        'HINT: check network connectivity and retry, increase --timeout, or pass --key <PSI_API_KEY> / set PSI_API_KEY if quota-limited.';
       return report;
     }
 
@@ -443,8 +445,12 @@ async function probe(opts) {
       report.field.reason = res.status === 429 ? 'quota-or-rate-limit' : 'api-error';
       report.field.message =
         `FIELD UNAVAILABLE — PageSpeed Insights API returned HTTP ${res.status}: ${apiMessage.replace(/\.+$/, '')}. ` +
-        'This is an API/quota/URL-reachability issue, not proof of a site defect. Field data needs a public URL with traffic.' +
-        (res.status === 429 ? ' Try again later or pass --key <PSI_API_KEY>.' : '');
+        'This is an API/quota/URL-reachability issue, not proof of a site defect. Field data needs a public URL with traffic. ' +
+        (res.status === 429
+          ? 'HINT: retry later or pass --key <PSI_API_KEY> (or set PSI_API_KEY / GOOGLE_API_KEY) to raise quota.'
+          : res.status === 400 || res.status === 404
+            ? 'HINT: check --url is a public http(s) URL reachable without login; pass --key <PSI_API_KEY> if the API is quota-limited.'
+            : 'HINT: check network connectivity and that --url is publicly reachable, then retry or pass --key <PSI_API_KEY>.');
       return report;
     }
     data = res.json;
@@ -469,7 +475,8 @@ async function probe(opts) {
     report.field.reason = 'no-field-data';
     report.field.message =
       'FIELD UNAVAILABLE — the API returned no loadingExperience metrics for this URL (no CrUX field data). ' +
-      'CrUX requires a publicly deployed URL with sufficient real-user traffic; not a site defect.';
+      'CrUX requires a publicly deployed URL with sufficient real-user traffic; not a site defect. ' +
+      'HINT: verify --url is public and has real-user traffic, or use the lab fallback below (cwv_lab_probe.js for local URLs).';
     report.field.experience = field.experience;
   }
   report.originField = extractOriginField(data);
@@ -617,17 +624,17 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) { process.stdout.write(HELP); return 0; }
   if (opts.version) { process.stdout.write(`${TOOL} ${VERSION}\n`); return 0; }
-  if (!opts.url) fatal('Missing required --url <url> (try --help)');
+  if (!opts.url) fatal('Missing required --url <url> (try --help)\nHINT: pass a public http(s) URL, e.g. --url https://example.com/ (local URLs can be probed with --force or cwv_lab_probe.js).');
   let parsed;
-  try { parsed = new URL(opts.url); } catch { fatal(`Invalid --url "${opts.url}"`); }
-  if (!['http:', 'https:'].includes(parsed.protocol)) fatal(`--url must be http:// or https://, got "${parsed.protocol}"`);
+  try { parsed = new URL(opts.url); } catch { fatal(`Invalid --url "${opts.url}"\nHINT: pass a valid URL such as --url https://example.com/.`); }
+  if (!['http:', 'https:'].includes(parsed.protocol)) fatal(`--url must be http:// or https://, got "${parsed.protocol}"\nHINT: pass a public http:// or https:// URL, e.g. --url https://example.com/.`);
   opts.parsed = parsed;
   opts.slug = slugFromUrl(opts.url);
   if (opts.fixture) {
     try {
       opts.fixtureData = JSON.parse(fs.readFileSync(opts.fixture, 'utf8'));
     } catch (err) {
-      fatal(`Cannot read/parse --fixture "${opts.fixture}": ${err.message}`);
+      fatal(`Cannot read/parse --fixture "${opts.fixture}": ${err.message}\nHINT: check the --fixture path exists and contains a saved PageSpeed Insights JSON response.`);
     }
   }
 
@@ -639,7 +646,7 @@ async function main() {
       fs.writeFileSync(path.join(opts.out, 'psi-field-report.json'), JSON.stringify(report, null, 2) + '\n');
       fs.writeFileSync(path.join(opts.out, 'psi-field-report.md'), buildFieldMarkdown(report) + '\n');
     } catch (err) {
-      fatal(`Cannot write output to ${opts.out}: ${err.message}`);
+      fatal(`Cannot write output to ${opts.out}: ${err.message}\nHINT: check --out points to a writable path whose parent directories can be created and has free space.`);
     }
   }
 
@@ -653,9 +660,14 @@ main()
   .then((code) => { process.exitCode = code; })
   .catch((err) => {
     if (err && err.fatal) {
-      process.stderr.write(`FATAL: ${err.message}\n`);
+      process.stderr.write(`ERROR: ${err.message}\n`);
     } else {
-      process.stderr.write(`FATAL: ${err && err.stack ? err.stack : err}\n`);
+      const msg = (err && err.message) || String(err);
+      process.stderr.write(`ERROR: ${msg}\n`);
+      if (err && err.stack) process.stderr.write(`${err.stack}\n`);
+      if (!/HINT:/.test(msg)) {
+        process.stderr.write('HINT: run `node psi_field_probe.js --help` for supported options, check --url is a public URL, and pass --key <PSI_API_KEY> if quota-limited.\n');
+      }
     }
     process.exitCode = 2;
   });

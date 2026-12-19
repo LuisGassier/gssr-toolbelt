@@ -1,5 +1,18 @@
 # Copy, Content, and Microcopy
 
+## Contents
+
+- 0. Banned AI-era copy tics (v1.1, read first)
+- 1. Voice before words
+- 2. Specificity is the whole game
+- 3. Headlines
+- 4. Section copy
+- 5. Microcopy for bold UX
+- 6. Content modeling and placeholder discipline
+- 7. Editorial devices
+- 8. Tone calibration by style family
+- 9. Copy QA checklist
+
 Award juries read. A visually spectacular site with "We craft digital experiences that elevate
 brands" loses to a quieter site that says something specific in an unmistakable voice. Copy is
 half of art direction: it determines line lengths, headline shapes, rhythm, and whether the

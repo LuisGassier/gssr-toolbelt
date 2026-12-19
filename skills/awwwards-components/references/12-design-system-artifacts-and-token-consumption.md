@@ -1,5 +1,17 @@
 # Design System Artifacts and Token Consumption — Component Side (v1.2)
 
+## Contents
+
+- 1. What each component owes the system
+- 2. Consuming tokens with CSS variables
+- 3. Small API → token roles
+- 4. States table (every component fills the relevant rows)
+- 5. Computed contrast and preview expectations
+- 6. Document the component in `system.md`
+- 7. Token manifest quick reference (self-contained)
+- 8. Validation checklist (component delivery)
+- 9. Pitfalls
+
 A bespoke component is only *in the system* when it consumes the project's semantic tokens,
 declares its states, and is recorded in the persistent design system (`system.md`). This is
 the component-side companion to the `awwwards-taste` persistent-system + computed-tokens

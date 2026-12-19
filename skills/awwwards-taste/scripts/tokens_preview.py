@@ -1762,8 +1762,14 @@ def analyze_css_usage(css_text: str, defined_vars: Sequence[str]) -> Dict[str, A
 # --------------------------------------------------------------------------------------
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\nHINT: run `{self.prog} --help` to see valid options\n")
+
+
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
+    parser = Parser(
         prog=TOOL_NAME,
         description="Validate design tokens, compute WCAG contrast, and emit tokens.css + a zero-JS preview.html.",
         epilog=(
@@ -1785,11 +1791,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     if not tokens_path.is_file():
         print("error: tokens file not found: %s" % tokens_path, file=sys.stderr)
+        print("HINT: pass --tokens <path/to/tokens.json> or check the file exists", file=sys.stderr)
         return 2
     try:
         raw_text = tokens_path.read_text(encoding="utf-8-sig")
     except OSError as exc:
         print("error: cannot read tokens file %s: %s" % (tokens_path, exc), file=sys.stderr)
+        print("HINT: check the tokens file permissions and path", file=sys.stderr)
         return 2
 
     tracker = DuplicateKeyTracker()
@@ -1797,9 +1805,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         doc = json.loads(raw_text, object_pairs_hook=tracker.hook)
     except json.JSONDecodeError as exc:
         print("error: invalid JSON in %s: %s (line %d, column %d)" % (tokens_path, exc.msg, exc.lineno, exc.colno), file=sys.stderr)
+        print("HINT: fix the JSON syntax at line %d, column %d and rerun" % (exc.lineno, exc.colno), file=sys.stderr)
         return 2
     if not isinstance(doc, dict):
         print("error: tokens root must be a JSON object, got %s" % type_name(doc), file=sys.stderr)
+        print("HINT: wrap the tokens in a top-level JSON object", file=sys.stderr)
         return 2
 
     css_text: Optional[str] = None
@@ -1807,11 +1817,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         css_path = Path(args.css)
         if not css_path.is_file():
             print("error: CSS file not found: %s" % css_path, file=sys.stderr)
+            print("HINT: pass --css <path/to/styles.css> or drop --css", file=sys.stderr)
             return 2
         try:
             css_text = css_path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             print("error: cannot read CSS file %s: %s" % (css_path, exc), file=sys.stderr)
+            print("HINT: check the CSS file permissions and path", file=sys.stderr)
             return 2
 
     compiler = TokenCompiler(doc, tracker.keys)
@@ -1868,6 +1880,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         (out_dir / "tokens-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     except OSError as exc:
         print("error: cannot write output to %s: %s" % (out_dir, exc), file=sys.stderr)
+        print("HINT: pass a writable --out directory (for example a path inside the project)", file=sys.stderr)
         return 2
 
     # Human-readable summary -----------------------------------------------------------
@@ -1950,6 +1963,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("result: FAILED (%d error(s)) — exit 0 because --no-fail" % len(compiler.errors))
         return 0
     print("result: FAILED (%d error(s))" % len(compiler.errors))
+    print(
+        "HINT: fix the errors listed above in %s, then rerun (or pass --no-fail to write artifacts anyway)" % tokens_path,
+        file=sys.stderr,
+    )
     return 1
 
 

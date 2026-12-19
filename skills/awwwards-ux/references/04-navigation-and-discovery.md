@@ -1,5 +1,11 @@
 # 04 · Navigation & Discovery
 
+## Contents
+
+- 4.1 Search, command palette, filters & faceted navigation
+- 4.2 Navigation (desktop, mobile, sidebar) & footer
+- 4.3 Product discovery: catalog, cards, grid/list/map/spatial, galleries, before/after
+
 Field guide for finding things: search, command palettes, filters and facets; desktop/mobile
 navigation, sidebars and footers; catalog browsing, cards, maps, spatial canvases, galleries and
 before/after. Companion to `00-reinvention-framework.md` and `07-accessibility-contracts.md`.

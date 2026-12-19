@@ -1,5 +1,18 @@
 # Backgrounds, Shaders & Generative Atmosphere Taxonomy (Family D — 34 patterns)
 
+## Contents
+
+- Ground rules
+- 3A. Gradient, light & marker fields (cheap, brand-safe)
+- 3B. Particles, sky & 3D objects
+- 3C. Grids, cells, contours & glyph fields
+- 3D. Fluids, lines, refraction & texture (GPU-heavy craft)
+- Choosing the technique (build vs hand off)
+- Readability & compositing rules (non-negotiable)
+- When it elevates vs. when it's cliché
+- Designer-knob conventions and defaults (per instance)
+- Pre-ship checklist (backgrounds)
+
 A background has one job: make the foreground feel inevitable. It earns its GPU cost only
 when it carries the brand's material (paper, night glow, chrome, ink, silk, grid) — never
 because "a shader would be cool". In the corpus, backgrounds + shaders are the largest visual

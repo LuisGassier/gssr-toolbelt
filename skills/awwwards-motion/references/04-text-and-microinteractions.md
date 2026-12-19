@@ -1,5 +1,22 @@
 # Text Motion and Micro-Interactions
 
+## Contents
+
+- 1. Split-line reveal (GSAP SplitText 3.13+)
+- 2. Masked word rise (Motion, no SplitText)
+- 3. Scroll word highlight (statement)
+- 4. Scramble / decode on view
+- 5. Kinetic marquee and CSS infinite marquee
+- 6. Counter / odometer on view
+- 7. Magnetic button
+- 8. Labelled cursor follower
+- 9. Hover media preview list
+- 10. Tilt + spotlight card
+- 11. Accordion done right (`grid-template-rows: 0fr → 1fr`)
+- 12. Drawer / modal with AnimatePresence + focus trap
+- 13. Copy feedback micro-interaction
+- 14. Micro-interaction pitfalls and fixes
+
 Text motion and pointer micro-interactions are the site's handshake: crisp, intentional, never in
 the way of reading or clicking. Rules for every pattern here:
 

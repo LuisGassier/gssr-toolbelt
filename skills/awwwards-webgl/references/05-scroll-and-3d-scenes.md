@@ -1,5 +1,15 @@
 # Scroll and 3D Scenes: Timelines, Type, DOM Sync, Products, Terrain
 
+## Contents
+
+- 1. Scroll-driven camera / scene timeline (GSAP ScrollTrigger)
+- 2. Kinetic 3D type
+- 3. Media planes and DOM overlays
+- 4. DOM sync: Drei View vs ScrollControls vs single Canvas + DOM
+- 5. Product stage / turntable
+- 6. Scroll noise displacement: terrain, waves, ribbons
+- 7. Common pitfalls across scroll scenes
+
 Scroll-driven 3D fails when scene and DOM run on two timelines that drift apart, or when scroll
 hijacking turns a three-second story into a five-screen hostage situation. Use **one scroll driver**,
 write progress to refs, derive camera/scene/DOM state from that single number, and keep native scroll.

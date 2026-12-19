@@ -1,5 +1,16 @@
 # Transitions and Preloader
 
+## Contents
+
+- 1. Preloader choreography
+- 2. Curtain / overlay page transitions (Next.js App Router)
+- 3. Shared-element transitions with React 19.3 `<ViewTransition>`
+- 4. Motion `AnimatePresence` exits and focus management
+- 5. Route-change scroll, focus and announcement
+- 6. Next.js App Router notes
+- 7. Interruption and exit timing
+- 8. Common mistakes → fixes
+
 A preloader and a page transition are the same craft: make waiting feel designed, keep the user in
 control, hand off with overlap, and never leave focus or scroll where it shouldn't be. Both are
 **one signature beat** — if the site already has hero choreography, keep the route transition to a

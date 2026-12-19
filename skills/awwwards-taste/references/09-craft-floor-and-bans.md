@@ -1,5 +1,20 @@
 # Craft Floor and Bans (v1.1)
 
+## Contents
+
+- 1. Hard bans (reject and rewrite)
+  - Copy, chrome and typography costume
+  - Visual and structural costume
+- 2. Defaults that need earning (not bans, but not free)
+- 3. Craft floor (verify on the built result)
+  - Typography
+  - Layout, surface, browser details
+  - Motion and scroll (for showcase pages)
+  - 3D / WebGL (if present)
+  - Copy
+  - Technical
+- 4. Verification loop (do not skip)
+
 Read this **after the direction/world is settled and immediately before any UI edit**. The
 committed world overrides defaults below, never a line marked **BAN**. The floor checks are
 run on the **rendered result**, not on intentions or code alone.

@@ -1,5 +1,16 @@
 # Production pipeline — gated, not self-declared
 
+## Contents
+
+- Two modes
+- Phase 0 — Producibility (before any comp)
+- Phase 1 — Comps (no production code yet)
+- Phase 2 — Hero first, to the comp
+- Phase 3 — The rest of the page
+- Phase 4 — Verify and ship
+- What a strong first viewport does
+- Limits of the gates
+
 Quality comes from stopping at the right places. `scripts/gate.py` keeps the state on disk and
 refuses to open a phase whose evidence is missing. Run it from the project root; `gate.py next`
 prints the first unmet requirement so you do not have to read the state to know what is left.

@@ -1,5 +1,18 @@
 # Persistent System and Computed Tokens (v1.2)
 
+## Contents
+
+- 1. Three layers, one source of truth
+- 2. Contrast is computed, never claimed
+- 3. Workflow
+- 4. Token manifest schema (flat, DTCG-inspired — not full DTCG)
+- 5. Using `scripts/tokens_preview.py`
+- 6. CSS consumption check (`--css`)
+- 7. Ratified decisions, page overrides and audits
+- 8. Components consume tokens
+- 9. Pitfalls
+- 10. Files in this kit
+
 `design.md` locks the world before code; this guide adds the layer that keeps that world alive
 across sessions: a persisted `system.md` with a decision ledger and page overrides, plus a
 machine `tokens.json` that compiles to `tokens.css`, a zero-JS `preview.html` and a

@@ -1,5 +1,15 @@
 # Scroll Composition and Chapter Handoffs
 
+## Contents
+
+- 1. The vertical-only page failure
+- 2. Scroll composition map
+- 3. Chapter handoff contracts
+- 4. Direction budget and sequencing
+- 5. Implementation notes (GSAP ScrollTrigger + Lenis)
+- 6. Verification: record the scroll, not just the sections
+- 7. Page-level example blueprints
+
 Individual recipes make sections move; **composition** makes a page feel directed. This file
 governs the whole scroll script of a full page: which axes are used, where the page changes
 space, and how one act hands off to the next. Template:

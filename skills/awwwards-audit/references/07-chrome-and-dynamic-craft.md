@@ -1,5 +1,16 @@
 # Auditing Chrome, Dynamic Life, Scroll Cinema and Craft Evidence (v1.2)
 
+## Contents
+
+- 1. design.md / ratified-spec check
+- 2. Chrome audit (record as evidence)
+- 3. Dynamic-life test (is the world alive beyond the hero?)
+- 4. Scroll-cinema / "video-like" mechanics — verify, don't guess
+- 5. Evidence loop and capture discipline (adapted from viewport-audit practice)
+- 6. Tiered implementation check ("use what exists")
+- 7. Frontier gap line additions for chrome + dynamic world
+- 8. Anti-generic chrome report checklist
+
 Use this alongside `06-frontier-calibration.md`. It closes the gaps that let an audit call a
 page "8/10" while a human jury says "the nav and footer look generic, the 3D is only a
 background, and it doesn't feel alive past the hero."

@@ -29,7 +29,7 @@ TEXTURE_MAPS = {"Diffuse": "color", "nor_gl": "normal", "arm": "arm"}
 
 def fetch(url: str) -> bytes:
     if urllib.parse.urlparse(url).scheme != "https":
-        raise SystemExit(f"refusing non-https URL: {url}")
+        raise SystemExit(f"refusing non-https URL: {url}\nHINT: use an https:// Poly Haven URL")
     request = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(request, timeout=120) as response:
         return response.read()
@@ -43,7 +43,7 @@ def safe_target(root: Path, relative: str) -> Path:
     """Model manifests carry relative paths chosen by the server: keep them inside root."""
     target = (root / relative).resolve()
     if root.resolve() not in target.parents:
-        raise SystemExit(f"refusing path outside output directory: {relative}")
+        raise SystemExit(f"refusing path outside output directory: {relative}\nHINT: run `get` again with --out set to the asset directory you intend")
     return target
 
 
@@ -64,7 +64,7 @@ def search(kind: str, words: list[str], limit: int) -> None:
     for _, asset_id, categories in sorted(hits, reverse=True)[:limit]:
         print(f"{asset_id:40s} {', '.join(categories)}")
     if not hits:
-        print("no matches; try fewer or broader words", file=sys.stderr)
+        print("no matches\nHINT: try fewer or broader words (or list ids without --limit)", file=sys.stderr)
 
 
 def get(kind: str, asset_id: str, out: Path, res: str) -> None:
@@ -93,7 +93,7 @@ def get(kind: str, asset_id: str, out: Path, res: str) -> None:
             target = safe_target(root, relative)
             written.append((str(target), save(extra["url"], target)))
     if not written:
-        raise SystemExit("nothing downloaded")
+        raise SystemExit(f"nothing downloaded for {asset_id}\nHINT: run `python3 polyhaven.py search {kind} <words>` to find an available asset or try another --res (1k|2k|4k)")
 
     ledger = out / "LICENSES.json"
     records = json.loads(ledger.read_text()) if ledger.exists() else {}
@@ -111,8 +111,14 @@ def get(kind: str, asset_id: str, out: Path, res: str) -> None:
     print(f"total {total / 1_048_576:.1f} MB · CC0 · recorded in {ledger}")
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\nHINT: run `{self.prog} --help` to see valid options\n")
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     s = sub.add_parser("search")
     s.add_argument("kind", choices=KINDS)
@@ -125,12 +131,20 @@ def main() -> None:
     g.add_argument("--res", default="1k", choices=["1k", "2k", "4k"])
     args = parser.parse_args()
     if args.command == "search":
-        search(args.kind, args.words, args.limit)
+        try:
+            search(args.kind, args.words, args.limit)
+        except (urllib.error.HTTPError, urllib.error.URLError) as error:
+            raise SystemExit(f"Poly Haven request failed ({error})\nHINT: check the network connection and retry `python3 polyhaven.py search {args.kind} …`")
     else:
         try:
             get(args.kind, args.asset_id, args.out, args.res)
         except (KeyError, urllib.error.HTTPError) as error:
-            raise SystemExit(f"{args.kind} '{args.asset_id}' at {args.res} is not available ({error})")
+            raise SystemExit(
+                f"{args.kind} '{args.asset_id}' at {args.res} is not available ({error})\n"
+                f"HINT: run `python3 polyhaven.py search {args.kind} <words>` to list available ids, or try another --res (1k|2k|4k)"
+            )
+        except urllib.error.URLError as error:
+            raise SystemExit(f"Poly Haven request failed ({error})\nHINT: check the network connection and retry")
 
 
 if __name__ == "__main__":

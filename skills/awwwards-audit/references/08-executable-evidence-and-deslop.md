@@ -1,5 +1,15 @@
 # Executable Evidence, Exemptions and Diff-Scoped Deslop (v1.3)
 
+## Contents
+
+- 1. Bundled scripts (audit path)
+  - What the browser script measures
+- 2. Evidence discipline (from viewport-audit practice)
+- 3. "What is NOT slop" — exemption filter (owned decisions)
+- 4. Diff-scoped deslop & repair-never-redesign
+- 5. Reviewing a change or variant
+- 6. Audit checklist additions (v1.3)
+
 Reference skills beat prose with **runnable evidence and explicit statuses**. This file covers
 how to run the bundled audit scripts, record what was actually verified, treat documented
 decisions as owned, and clean slop without turning a fix pass into a redesign.

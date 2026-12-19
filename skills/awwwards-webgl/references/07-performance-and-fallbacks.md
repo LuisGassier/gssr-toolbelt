@@ -1,5 +1,16 @@
 # Performance, Fallbacks, Accessibility and Robustness
 
+## Contents
+
+- 1. Budgets (set before coding)
+- 2. Lazy loading and lifecycle layers
+- 3. Measured bundle sizes (December 2026) and what they mean
+- 4. Textures, geometry, draw calls
+- 5. Mobile and low-power heuristics
+- 6. Context loss, disposal, StrictMode, resize
+- 7. LCP, SEO, accessibility and reduced motion
+- 8. Preflight checklist
+
 Performance is a design constraint set before tuning, not a cleanup pass. State the budget in the
 brief; build the poster first; add the canvas only when the static composition already looks finished;
 then make every mode — high, low, reduced-motion, no-WebGL, error — feel intentional.

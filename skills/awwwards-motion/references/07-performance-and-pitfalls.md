@@ -1,5 +1,19 @@
 # Performance and Pitfalls
 
+## Contents
+
+- 1. Budgets (set these in the motion score)
+- 2. Compositor properties and paint cost
+- 3. Layout thrash, listeners and measurement
+- 4. Single rAF ownership
+- 5. Frame budgets, INP and long tasks
+- 6. Cleanup matrix
+- 7. StrictMode double-mount and SSR/hydration
+- 8. Media and sequence budgets
+- 9. Mobile pin risks
+- 10. Measuring
+- 11. Pitfalls → fixes
+
 Performance is a design constraint set before tuning, not a cleanup pass. An award-level site
 that drops frames on a mid-range phone is a broken site. Budget the expensive parts (pins,
 canvas sequences, video, WebGL, blur) before building, build the static composition first, and

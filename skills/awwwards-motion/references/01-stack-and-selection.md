@@ -1,5 +1,20 @@
 # Stack, Versions and Selection
 
+## Contents
+
+- 1. Verified versions (December 2026)
+  - GSAP 3.15.1 (all plugins free)
+  - Lenis 1.3.31
+  - Motion 15.0.3 (`motion/react`)
+  - CSS scroll-driven animations
+  - View Transitions (browser + React 19.3 + Next 16.5)
+  - Scroll snap, observers, container queries
+- 2. Decision matrix — job → tool
+- 3. Detect the existing stack first
+- 4. Pitfalls that bite immediately
+- 5. Stack selection checklist
+- 6. Starter recipe map (`assets/recipes/`)
+
 Pick **one scroll engine** and **one animation vocabulary** before writing any motion. Everything
 below was verified against npm, official docs and published packages on **2026-12-17**; treat the
 versions as a pin set, not a suggestion to chase `latest` mid-build.

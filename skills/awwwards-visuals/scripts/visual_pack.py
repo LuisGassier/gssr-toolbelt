@@ -1086,11 +1086,13 @@ def run(args) -> int:
     manifest_path = Path(args.manifest)
     if not manifest_path.is_file():
         print(f"error: manifest not found: {manifest_path}", file=sys.stderr)
+        print("HINT: pass --manifest <path/to/visual-pack.json> or check the file exists", file=sys.stderr)
         return 2
     try:
         manifest_path = manifest_path.resolve()
     except OSError as exc:
         print(f"error: cannot resolve manifest path: {exc}", file=sys.stderr)
+        print("HINT: check the manifest path and permissions", file=sys.stderr)
         return 2
     pack_dir = manifest_path.parent
     out_dir = Path(args.out) if args.out else pack_dir / "visual-pack-out"
@@ -1098,6 +1100,7 @@ def run(args) -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         print(f"error: cannot create output directory {out_dir}: {exc}", file=sys.stderr)
+        print("HINT: pass a writable --out directory or check permissions", file=sys.stderr)
         return 2
 
     errors = []
@@ -1111,6 +1114,7 @@ def run(args) -> int:
         manifest = read_manifest(manifest_path)
     except IOError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        print("HINT: check the manifest file permissions and path", file=sys.stderr)
         return 2
     except json.JSONDecodeError as exc:
         manifest_error = f"[manifest_json] invalid JSON: {exc}"
@@ -1208,6 +1212,7 @@ def run(args) -> int:
         write_markdown(report, report_md_path)
     except OSError as exc:
         print(f"error: cannot write report: {exc}", file=sys.stderr)
+        print("HINT: pass a writable --out directory or check permissions", file=sys.stderr)
         return 2
 
     print(f"visual_pack: {title}")
@@ -1231,12 +1236,19 @@ def run(args) -> int:
         print(f"  legibility 50%: {legibility_meta['sheet']}")
 
     if errors or (args.strict and warnings):
+        print("HINT: fix the errors listed above (or drop --strict if only warnings), then rerun", file=sys.stderr)
         return 1
     return 0
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\nHINT: run `{self.prog} --help` to see valid options\n")
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(
+    parser = Parser(
         description="Validate an awwwards-visuals section pack and build review sheets/reports.",
         epilog="Exit codes: 0 valid · 1 validation errors (or warnings with --strict) · 2 usage/IO error.",
     )
@@ -1259,6 +1271,7 @@ def main() -> int:
 
     if args.cols < 1 or args.cols > 6:
         print("error: --cols must be between 1 and 6", file=sys.stderr)
+        print("HINT: pass --cols with a number from 1 to 6", file=sys.stderr)
         return 2
     return run(args)
 

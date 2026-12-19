@@ -1,5 +1,15 @@
 # Registry Guide — shadcn CLI, React Bits, 21st.dev & Adjacent Ecosystems
 
+## Contents
+
+- 1. The distribution layer: shadcn CLI & registry items
+- 2. React Bits (reactbits.dev)
+- 3. 21st.dev
+- 4. Adjacent ecosystems — install cheat sheet
+- 5. Decision matrix — build vs. install vs. compose
+- 6. Adaptation workflow — from registry item to brand-owned component
+- 7. Attribution examples (short, honest)
+
 Verified against live sources on **2026-12-17**. Default remains: **generate an original
 component** that fits the direction. Use this guide only when installing or adapting an
 existing registry item is genuinely the better call (proven a11y, budget, team familiarity, a

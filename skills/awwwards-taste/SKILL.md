@@ -1,6 +1,6 @@
 ---
 name: awwwards-taste
-description: "Creative director and orchestrator for building or redesigning award-level interfaces: landing pages, brand experiences, apps, dashboards, flows and component sets. Works as seven hand-offs (strategist, concept director, art director, production designer, interaction and motion director, system engineer, builder and critic). Asks the user for whatever is missing instead of assuming it, checks for an existing design.md and asks whether to reuse or replace it, lets the user choose directions and comps on a decision page, checks that every image can actually be produced, and builds to the approved comp with accessibility and performance gates enforced by a script. Use when asked to create a whole site or app that should feel memorable, to redesign one, to propose a visual direction or 'qué estilo me queda', to do it in one shot, or when the quality bar is 'Awwwards-level' rather than a single component or effect."
+description: "Creative director and orchestrator for building or redesigning award-level interfaces: landing pages, brand experiences, apps, dashboards, flows and component sets. Works as seven hand-offs (strategist to builder-critic). Asks the user for whatever is missing instead of assuming it, checks for an existing design.md and asks whether to reuse or replace it, lets the user choose directions and comps on a decision page, checks that every image can actually be produced, and builds to the approved comp with accessibility and performance gates enforced by a script. Use when asked to create a whole site or app that should feel memorable, to redesign one, to propose a visual direction or 'qué estilo me queda', or when the quality bar is 'Awwwards-level' rather than a single component or effect. Do NOT use for scoring an existing site (use awwwards-audit), one component (use awwwards-components), or section style frames only (use awwwards-visuals)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -83,6 +83,10 @@ together. Surfaces change what role 5 produces and what the jury sees (ref 18):
 ### 0. Route
 
 - Whole site, app, tool, landing, redesign, a direction question → this workflow.
+- **Do NOT use for:** scoring an existing site (`awwwards-audit`), one component
+  (`awwwards-components`), one flow's interaction spec (`awwwards-ux`), motion/scroll only
+  (`awwwards-motion`), a WebGL/shader scene only (`awwwards-webgl`), 3D models/renders
+  (`awwwards-3d`), or section style frames only (`awwwards-visuals`).
 - Critique or score something existing → `awwwards-audit`.
 - One flow or form at interaction level → `awwwards-ux`. Scroll and motion → `awwwards-motion`.
   Shaders and real-time scenes → `awwwards-webgl`. Models, materials, renders → `awwwards-3d`.
@@ -226,6 +230,17 @@ Load a reference at the step that uses it, not all of them.
 Scripts: `scripts/gate.py` (state, gates, `next`), `scripts/decide.mjs` (decision page),
 `scripts/teardown.mjs` (measure a live page: type, colour, hover, cursor, motion, libraries, network),
 `scripts/tokens_preview.py` (token ledger). Template: `assets/templates/adaptation-map.md`.
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| No web/search access for the study step | Say so and stop; only the user can waive it (`gate.py study --skip … --quote …`). |
+| A direction's comp image cannot be produced | Drop that option and offer the nearest producible one (step 4); never fake an image. |
+| User rejects the dealt hand or all options | Re-read the steer and deal a new hand; never average options or silently substitute a card. |
+| Jury rejects a round | Iterate within `MAX_ROUNDS`; after that ask the user for direction (`--reopen`) and report the failure plainly. |
+| A gate refuses (`check build`/`check ship` not `OPEN`) | Return to the step named by `gate.py next`, fix it and re-check; never declare done with a closed gate. |
+| Runtime/tool missing (Node, browser, Playwright) | State the missing dependency and the exact install command; use static/HTML fallback where allowed and mark what stayed unverified. |
 
 ## Deliverables
 

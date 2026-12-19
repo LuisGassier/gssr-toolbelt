@@ -1,5 +1,19 @@
 # Quality Gates
 
+## Contents
+
+- Gate 0 — Craft floor and world (v1.1, run before Gate 1)
+- Gate 1 — Concept and specificity ("would this fit ten other brands?")
+- Gate 2 — Visual craft
+- Gate 3 — UX and interaction
+- Gate 4 — Motion and scroll
+- Gate 5 — WebGL / 3D / heavy media (if used)
+- Gate 6 — Performance and resilience
+- Gate 7 — Accessibility (WCAG 2.2 AA baseline)
+- Gate 8 — Responsive and mobile
+- Gate 9 — Handoff and integrity
+- Scoring the gates
+
 Run these gates before declaring a page, section, or redesign finished. A failed gate is a
 finding with a fix, not a note for later. Gates are ordered by what kills award-level work
 fastest.

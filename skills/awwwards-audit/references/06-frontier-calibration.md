@@ -1,5 +1,22 @@
 # Frontier Calibration — Why Audits Over-Score and How to Stop
 
+## Contents
+
+- 1. Why audits over-score
+- 2. Calibration protocol (run before scoring)
+- 3. Cap: pattern collage / AI-era derivative
+- 4. Dimension-specific frontier tests
+  - Art direction & identity — world / singularity test
+  - Motion & choreography — evidence and purpose
+  - Scroll & storytelling — mechanics and meaning
+  - WebGL / 3D & media craft — primitive-kit smell test
+  - Interaction & UX originality — gimmick vs content-derived
+  - Typography — costume combo test
+  - Content & copy — AI tics test
+- 5. AI-era slop tell checklist (cite evidence; avoid false positives)
+- 6. Score calibration example — "dark-tech HUD agency case (anonymized)"
+- 7. Reporting rule — the Frontier gap line
+
 This file exists because a polished, pattern-rich landing can pass every item on the rubric checklist and still land far below Awwwards level. A checklist measures *coverage*; a jury measures *invention, world-building and craft at the frontier*. When the two disagree, the frontier wins. Apply this file **before** finalizing any art-direction, motion, scroll, WebGL, typography or content score, and before writing the verdict.
 
 ## 1. Why audits over-score

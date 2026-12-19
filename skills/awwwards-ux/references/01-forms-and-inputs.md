@@ -1,5 +1,12 @@
 # 01 · Forms & Inputs
 
+## Contents
+
+- 1.1 Contact, lead capture, waitlist & newsletter
+- 1.2 Text inputs & validation (email, name, message, password, OTP, phone)
+- 1.3 File, media upload & avatar
+- 1.4 Onboarding, signup, login, KYC & progressive profiling
+
 Field guide for reinventing forms without losing the job. Companion to `00-reinvention-framework.md`
 (tactics, ambition ladder, boldness budget) and `07-accessibility-contracts.md` (native-first
 control contracts, keyboard maps, announcements). Fill `assets/templates/interaction-spec.md` before

@@ -1,5 +1,17 @@
 # Generation Prompts — Reusable Briefs for Component Work
 
+## Contents
+
+- 1. Text effect prompt
+- 2. Interactive element / card prompt
+- 3. Background / atmosphere prompt
+- 4. Hero / section block prompt
+- 5. Navigation / overlay prompt
+- 6. WebGL shader component prompt
+- 7. Registry adaptation audit prompt
+- 8. Stack-agnostic port prompt
+- 9. Premium polish pass — critique & upgrade prompt
+
 Compact, copy-ready briefs for the most common requests. They are **shorter cousins** of the
 canonical full brief in `assets/templates/component-prompt.md` — use that file when the
 component is a flagship/critical deliverable, and these when you need a focused, repeatable

@@ -1,5 +1,15 @@
 # The UX Reinvention Framework
 
+## Contents
+
+- 1. The non-negotiables
+- 2. The reinvention tactics (the "how" behind every pattern)
+- 3. The ambition ladder
+- 4. Choosing where to be bold (fit matrix)
+- 5. Workflow: teardown → concepts → spec → build → test
+- 6. Content → pattern heuristics (quick map)
+- 7. Anti-patterns of "fake bold"
+
 Most "redesigns" change colors, fonts, and spacing while keeping the same interaction skeleton:
 a form stays four labeled boxes and a button; pricing stays three cards and a toggle; a catalog
 stays a grid of cards with a filter sidebar. That is **reskinning**, and users (and juries) feel

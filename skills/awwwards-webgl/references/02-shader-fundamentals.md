@@ -1,5 +1,20 @@
 # Shader Fundamentals for Creative Developers
 
+## Contents
+
+- 1. The pipeline in one screen
+- 2. Uniforms, varyings, attributes
+- 3. Coordinates, UVs and aspect correction
+- 4. Smoothstep, remap and masks
+- 5. Hash, value noise and fbm
+- 6. Domain warping
+- 7. Pointer smoothing, time and delta
+- 8. Precision: use `highp`
+- 9. Colour pipeline, grain and dither placement
+- 10. Minimal fullscreen shader skeleton (plain GLSL)
+- 11. Minimal R3F `shaderMaterial` + `extend` skeleton
+- 12. Shader debugging checklist
+
 A shader is a small program run per vertex or per pixel. You need coordinate discipline, a handful of
 reusable formulas and a colour pipeline you never second-guess — not graphics theory. This is the
 shared vocabulary for every other reference.

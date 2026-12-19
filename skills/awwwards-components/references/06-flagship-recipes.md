@@ -1,5 +1,19 @@
 # Flagship Recipes — 10 Build-Ready Original Components
 
+## Contents
+
+- 1. SplitLinesReveal — masked line rise
+- 2. ScrambleText — decode-on-view
+- 3. MagneticButton — pointer-aware CTA
+- 4. SpotlightCard — pointer-lit surface + hairline ring
+- 5. TiltCard — 3D tilt with glare (pointer-fine only)
+- 6. InfiniteMarquee — seamless loop with pause & static fallback
+- 7. CardStack — draggable, keyboard-accessible card deck
+- 8. SlidingTabs — measured pill indicator + APG keyboard
+- 9. ImageDistortionCard — GPU ripple with CSS/image fallback
+- 10. DockNav — magnifying accessible navigation
+  - Recipe selection notes
+
 Ten self-contained, original recipes covering the most requested signature components. Stack
 assumptions: **React 19**, TypeScript strict, `'use client'` where hooks are used, Tailwind CSS
 v4 for layout/spacing utilities, `motion/react` only in recipe 1 (all others are zero-dependency

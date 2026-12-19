@@ -1,5 +1,18 @@
 # Chrome Craft — Mastheads, Menus, Footers, Buttons, Tabs and Forms (v1.2)
 
+## Contents
+
+- 1. Why chrome defaults read as AI/template
+- 2. World-object patterns by chrome
+- 3. Implementation contracts
+  - Masthead
+  - Mobile menu overlay
+  - Footer
+  - Tabs and carousels synced to scroll
+  - Buttons, links, forms
+- 4. Tests (run before delivery)
+- 5. Microcopy for chrome
+
 Chrome is the recurring furniture of the site: masthead, section navigation, mobile menu,
 footer, primary/secondary actions, tabs, cards and form stationery. It is on screen for the
 whole visit and is the fastest generic tell. These components must be **designed as objects

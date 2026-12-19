@@ -1,5 +1,14 @@
 # Visual Lock, Section Variety and Image-First Comps (v1.2)
 
+## Contents
+
+- 1. One frame per section, not one hero mood board
+- 2. Direction Lock + Style Anchor (reuse in every prompt)
+- 3. Composition Variety Check (falsifiable, not vibes)
+- 4. Five-axis extraction from an approved frame
+- 5. Self-tests before locking visuals
+- 6. Actionable exclusions (what not to copy from external skill packs)
+
 Distilled for this suite from the 2026 review of `imagegen-skills`, `interface-design`,
 `jakubkrehel/skills`, `ui-ux-pro-max-skill` and `taste-skill-classics` (all MIT; see
 `research-linked-skills.md` in the research notes). Use this when exploring comps with image

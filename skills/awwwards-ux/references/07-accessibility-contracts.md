@@ -1,5 +1,17 @@
 # 07 · Accessibility Contracts
 
+## Contents
+
+- 7.1 WCAG 2.2 criteria that bite non-standard UX
+- 7.2 APG patterns and when native is right
+- 7.3 Keyboard maps
+- 7.4 Direct-input and non-drag fallbacks
+- 7.5 Screen reader announcement rules
+- 7.6 Drag, touch, motion and low-power
+- 7.7 Testing script (run before delivery)
+- 7.8 Common failures in "creative" controls — and fixes
+- 7.9 Sign-off checklist (per interaction spec)
+
 A practical contract for non-standard UX: what every custom control, gesture, animation and flow must
 guarantee before it ships. Companion to `00-reinvention-framework.md` and the state/copy guidance in
 `06-feedback-states-and-copy.md`. Use this as the accessibility section of

@@ -42,8 +42,9 @@ try:
     from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 except ImportError:  # pragma: no cover
     sys.stderr.write(
-        "Error: Pillow is required (python3 -m pip install Pillow). "
-        "This script uses Pillow only, no other third-party packages.\n"
+        "ERROR: Pillow is required but not installed.\n"
+        "HINT: install it with `python3 -m pip install Pillow` "
+        "(this script uses Pillow only, no other third-party packages).\n"
     )
     sys.exit(2)
 
@@ -163,8 +164,19 @@ def fit_label(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, m
     return (text[:lo].rstrip() + ell) if lo > 0 else ell
 
 
+class HintArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(
+            2,
+            f"{self.prog}: ERROR: {message}\n"
+            f"HINT: run `python3 {self.prog} --help` for usage and examples "
+            f"(required: --dir <folder> --out <sheet.jpg|.png|.webp>).\n",
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    p = HintArgumentParser(
         prog="contact_sheet.py",
         description="Build a labeled contact sheet from a directory of images (Pillow only).",
         epilog=HELP_EPILOG,
@@ -203,51 +215,91 @@ def main(argv: list[str] | None = None) -> int:
         label_bg = parse_hex_color(args.label_bg, "--label-bg")
         label_fg = parse_hex_color(args.label_fg, "--label-fg")
     except ValueError as exc:
-        sys.stderr.write(f"Error: {exc}\n")
+        sys.stderr.write(
+            f"ERROR: {exc}\n"
+            "HINT: pass 3- or 6-digit hex colors for --bg, --label-bg and --label-fg "
+            "(e.g. --bg '#e6e1d8').\n"
+        )
         return 2
     if args.cols < 1 or args.cols > 20:
-        sys.stderr.write("Error: --cols must be between 1 and 20\n")
+        sys.stderr.write(
+            "ERROR: --cols must be between 1 and 20\n"
+            "HINT: pass --cols with a value from 1 to 20 (default: 4), e.g. --cols 4.\n"
+        )
         return 2
     if args.width < 40 or args.width > 4000:
-        sys.stderr.write("Error: --width must be between 40 and 4000\n")
+        sys.stderr.write(
+            "ERROR: --width must be between 40 and 4000\n"
+            "HINT: pass --width in pixels from 40 to 4000 (default: 360), e.g. --width 360.\n"
+        )
         return 2
     if args.max_height is not None and args.max_height < 40:
-        sys.stderr.write("Error: --max-height must be at least 40 px\n")
+        sys.stderr.write(
+            "ERROR: --max-height must be at least 40 px\n"
+            "HINT: pass --max-height 40 or greater, or omit it to keep original aspect ratios.\n"
+        )
         return 2
 
     folder = Path(args.dir).expanduser()
     if not folder.exists():
-        sys.stderr.write(f"Error: source directory not found: {folder}\n")
+        sys.stderr.write(
+            f"ERROR: source directory not found: {folder}\n"
+            "HINT: check the --dir path exists and contains PNG/JPG/WEBP images "
+            "(e.g. --dir audit/screenshots).\n"
+        )
         return 2
     if not folder.is_dir():
-        sys.stderr.write(f"Error: --dir is not a directory: {folder}\n")
+        sys.stderr.write(
+            f"ERROR: --dir is not a directory: {folder}\n"
+            "HINT: pass a directory (not a file) to --dir, e.g. --dir audit/screenshots.\n"
+        )
         return 2
 
     patterns = [s.strip() for s in args.pattern.split(",") if s.strip()]
     if not patterns and args.files is None:
-        sys.stderr.write("Error: --pattern is empty and no --files were given\n")
+        sys.stderr.write(
+            "ERROR: --pattern is empty and no --files were given\n"
+            "HINT: pass --pattern with comma-separated globs (e.g. --pattern '*.png') "
+            "or list files with --files a.png,b.png.\n"
+        )
         return 2
     explicit = None
     if args.files is not None:
         explicit = [s.strip() for s in args.files.split(",") if s.strip()]
         if not explicit:
-            sys.stderr.write("Error: --files was given but lists no filenames\n")
+            sys.stderr.write(
+                "ERROR: --files was given but lists no filenames\n"
+                "HINT: pass comma-separated filenames relative to --dir, "
+                "e.g. --files desktop-01.png,mobile-01.png.\n"
+            )
             return 2
 
     try:
         candidates = find_images(folder, patterns, explicit)
     except OSError as exc:
-        sys.stderr.write(f"Error: {exc}\n")
+        sys.stderr.write(
+            f"ERROR: {exc}\n"
+            "HINT: check that --dir is readable and points to a folder containing images, "
+            "then re-run with --dir <folder>.\n"
+        )
         return 2
 
     if not candidates:
-        sys.stderr.write(f"No images matched in {folder} (pattern: {', '.join(patterns)})\n")
+        sys.stderr.write(
+            f"ERROR: no images matched in {folder} (pattern: {', '.join(patterns)})\n"
+            "HINT: check --dir contents and --pattern globs (e.g. --pattern '*.png' or '*.jpg'); "
+            "use --files a.png,b.png to name images explicitly.\n"
+        )
         return 1
 
     out_path = Path(args.out).expanduser()
     ext = out_path.suffix.lower()
     if ext not in (".jpg", ".jpeg", ".png", ".webp"):
-        sys.stderr.write(f"Error: --out extension must be .jpg, .jpeg, .png or .webp (got {out_path.suffix!r})\n")
+        sys.stderr.write(
+            f"ERROR: --out extension must be .jpg, .jpeg, .png or .webp (got {out_path.suffix!r})\n"
+            "HINT: pass --out with a .jpg, .jpeg, .png or .webp extension, "
+            "e.g. --out shots/contact-desktop.jpg.\n"
+        )
         return 2
 
     # Load and prepare items (skip missing / unreadable gracefully).
@@ -298,7 +350,11 @@ def main(argv: list[str] | None = None) -> int:
         })
 
     if not items:
-        sys.stderr.write(f"No usable images found in {folder} (all candidates missing or unreadable)\n")
+        sys.stderr.write(
+            f"ERROR: no usable images found in {folder} (all candidates missing or unreadable)\n"
+            "HINT: check --dir, --pattern and --files point to readable PNG/JPG/WEBP/GIF images; "
+            "run without --files to auto-match by --pattern.\n"
+        )
         return 1
 
     labels_on = not args.no_labels
@@ -350,7 +406,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             sheet.save(out_path, "WEBP", quality=86, method=4)
     except OSError as exc:
-        sys.stderr.write(f"Error: could not write sheet {out_path}: {exc}\n")
+        sys.stderr.write(
+            f"ERROR: could not write sheet {out_path}: {exc}\n"
+            "HINT: check the --out parent directory is writable and the path is valid "
+            "(e.g. --out shots/contact-desktop.jpg).\n"
+        )
         return 2
 
     print(f"images: {len(items)} (skipped {len(skipped)})")
@@ -369,7 +429,11 @@ def main(argv: list[str] | None = None) -> int:
             leg_path = thumbs_dir / "legibility-50.jpg"
             leg.save(leg_path, "JPEG", quality=80, optimize=True)
         except OSError as exc:
-            sys.stderr.write(f"Error: could not write thumbnails to {thumbs_dir}: {exc}\n")
+            sys.stderr.write(
+                f"ERROR: could not write thumbnails to {thumbs_dir}: {exc}\n"
+                "HINT: check --thumbs-dir is writable and has free space, "
+                "or omit --thumbs-dir to keep only the contact sheet.\n"
+            )
             return 2
         print(f"thumbs: {len(items)} -> {thumbs_dir.resolve()}")
         print(f"legibility-50: {leg_path.resolve()} ({leg_w}x{leg_h})")
@@ -381,5 +445,8 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except KeyboardInterrupt:
-        sys.stderr.write("Interrupted\n")
+        sys.stderr.write(
+            "ERROR: interrupted\n"
+            "HINT: re-run the command; any outputs already written may be partial.\n"
+        )
         sys.exit(130)

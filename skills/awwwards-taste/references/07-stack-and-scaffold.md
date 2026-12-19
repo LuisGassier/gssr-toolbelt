@@ -1,5 +1,19 @@
 # Stack Detection and Scaffold
 
+## Contents
+
+- 1. Detect before you choose
+- 2. Greenfield defaults
+- 3. Project skeleton (Next App Router)
+  - `app/layout.tsx` essentials
+  - Token layer (`app/globals.css`)
+- 4. Fonts with `next/font`
+- 5. Client boundaries that avoid rework
+- 6. Content and media scaffolding
+- 7. Non-React and platform stacks
+- 8. Default budgets to declare in the direction card
+- 9. Setup verification
+
 The direction card names a stack; this file explains how to detect one and how to scaffold a
 greenfield project that is ready for award-level type, motion, UX and WebGL without
 over-engineering. Versions verified December 2026; always re-check the project's own

@@ -1,5 +1,20 @@
 # Workflow, Modes, and Orchestration
 
+## Contents
+
+- 1. Route the request first
+- 2. Intake: get only what unlocks a direction
+- 3. Startup modes (support all three; pick one deliberately)
+  - Mode A — Explore → Choose → Build (default for greenfield and open briefs)
+  - Mode B — Direct build (explicit "hazlo directo", tight deadline, or follow-up work)
+  - Mode C — Image-first (visual ambiguity is high, user asks for mockups, or brand world
+- 3b. The design.md gate (all modes)
+- 4. Stack detection and setup
+- 5. Engagement pipeline and artifacts
+- 6. How to compose with specialists
+- 7. Build order that avoids rework
+- 8. Failure recovery during a build
+
 This file is the operating manual for an award-level engagement: how to read the request,
 pick a startup mode, choose the right specialists, and produce artifacts that keep the build
 coherent.

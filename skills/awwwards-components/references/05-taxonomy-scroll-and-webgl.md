@@ -1,5 +1,16 @@
 # Scroll, Scrolltelling & WebGL Components (Families F, M-overlap, D/WebGL subset)
 
+## Contents
+
+- 0. Ownership & handoff matrix
+- 1. Scroll & scrollytelling patterns — Family F (16)
+  - Scroll implementation notes (all patterns)
+- 2. Gallery & media patterns — Family M overlap summary
+- 3. WebGL / shader patterns — Family D subset (16)
+  - Scroll-driven WebGL (the bridge)
+  - WebGL component contract (copy into every generated shader component)
+  - Fallback / perf quick table
+
 Scroll and WebGL are where showcase pages spend their "wow" budget, and where mediocre builds
 lose performance, accessibility and scroll control. This reference tells you what to build
 inside `awwwards-components` vs. what to hand to `awwwards-motion` (scroll choreography) or

@@ -1,5 +1,15 @@
 # Text Effects Taxonomy (Family A — 34 patterns)
 
+## Contents
+
+- Ground rules before choosing a pattern
+- 1A. Reveal & mask — "content arrives" (A1, A2, A21, A24, A25, A28, A31, A33)
+- 1B. Decode, signal & craft — "text as data" (A3, A8, A16, A17, A26, A27, A30, A32)
+- 1C. Numbers, counts & ticking (A7, A34)
+- 1D. Kinetic &amp; ambient — "type that performs" (A4, A5, A6, A9, A10, A11, A12, A13, A14, A15, A18, A19, A20, A29)
+- 1E. Scroll-linked type (A22, A23)
+- Choosing one (quick guide)
+
 Text is the highest-leverage surface in showcase UI: one well-timed headline effect reads as
 "art direction", five stacked together read as a template. Pick **one** effect per view,
 let the rest of the type be still, and keep the real string in the DOM.

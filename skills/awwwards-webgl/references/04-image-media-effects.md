@@ -1,5 +1,15 @@
 # Image and Media Effects
 
+## Contents
+
+- 1. Hover displacement + RGB shift (image plane)
+- 2. Image reveal / shader wipe
+- 3. Curved plane gallery / infinite draggable slider
+- 4. Kinetic image trail following cursor (FBO ping-pong)
+- 5. Video texture plane with distortion
+- 6. Scroll image sequence / canvas
+- Shared preflight
+
 Image effects are the cheapest way to make an editorial or portfolio site feel custom: one textured
 plane, one pointer axis, one pixel shader. They fail cheaply too — fighting legibility, hijacking
 scroll, or running as six canvases. Keep **one Canvas** per media region (or one shared Canvas with

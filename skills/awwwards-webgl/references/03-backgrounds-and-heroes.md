@@ -1,5 +1,15 @@
 # Backgrounds and Heroes: Atmosphere, Flow, Particles, Fluid and Orbs
 
+## Contents
+
+- 1. Shader hero background — mesh gradient / aurora
+- 2. Silk / liquid metal flow
+- 3. Pointer glow / light source (focus layer)
+- 4. Grid / dot field
+- 5. GPU particle field
+- 6. Fake fluid / ink bloom (single pass)
+- 7. Raymarched orb / glass orb (and dot-globe variant)
+
 Hero surfaces succeed when they read as a **material or atmosphere tied to the brand** — ink, silk,
 heat haze, dust, glass — not as "a shader". Each pattern below gives the concept, when it is earned
 versus cliché, the minimal math, a short code sketch, cost tier, fallbacks and pitfalls. Keep motion

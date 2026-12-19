@@ -1,5 +1,15 @@
 # 02 · Selection & Pickers
 
+## Contents
+
+- 2.1 When a picker beats typing — and when it doesn't
+- 2.2 The accessible custom-control contract
+- 2.3 Selection: exposing options instead of hiding them
+- 2.4 Date, time & range pickers
+- 2.5 Colour, material & size pickers
+- 2.6 Verification codes & numeric entry
+- 2.7 Cross-cutting pitfalls
+
 Field guide for choosing values: dropdowns, radios, multi-select, tags, rating, quantity, and the
 date / time / range / colour / size family. Companion to `00-reinvention-framework.md` and
 `07-accessibility-contracts.md`. Every custom control in this file is an *enhancement over a native

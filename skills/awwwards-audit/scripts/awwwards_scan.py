@@ -1921,8 +1921,19 @@ class Scanner:
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
+class HintArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(
+            2,
+            f"{self.prog}: ERROR: {message}\n"
+            f"HINT: run `python3 {self.prog} --help` for usage and supported options "
+            f"(expected: python3 {self.prog} <project_dir> [--json FILE] [--md FILE]).\n",
+        )
+
+
 def parse_args(argv=None):
-    p = argparse.ArgumentParser(
+    p = HintArgumentParser(
         prog="awwwards_scan.py",
         description="Dependency-free static heuristic scanner for award-level web projects (audit lead generator).")
     p.add_argument("project_dir", help="Project directory to scan")
@@ -1943,14 +1954,23 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     if not os.path.isdir(args.project_dir):
-        sys.stderr.write("error: project directory not found: %s\n" % args.project_dir)
+        sys.stderr.write(
+            "ERROR: project directory not found or not a directory: %s\n"
+            "HINT: pass an existing project directory as the positional argument, e.g. "
+            "python3 awwwards_scan.py ./my-project\n" % args.project_dir
+        )
         return 2
     try:
         scanner = Scanner(args.project_dir, max_file_kb=args.max_file_kb, min_severity=args.min_severity, profile=args.profile)
         scanner.run()
         report = scanner.build_report()
     except Exception as e:  # pragma: no cover - fatal guard
-        sys.stderr.write("error: scan failed: %s: %s\n" % (type(e).__name__, e))
+        sys.stderr.write(
+            "ERROR: scan failed: %s: %s\n"
+            "HINT: check the project directory is readable and not a broken symlink; "
+            "if it is very large, retry with --max-file-kb 128 and report the traceback if it persists.\n"
+            % (type(e).__name__, e)
+        )
         return 2
     # severity filter
     min_rank = SEVERITY_RANK[args.min_severity]
@@ -1976,7 +1996,11 @@ def main(argv=None):
             with open(args.md_out, "w", encoding="utf-8") as fh:
                 fh.write(md)
     except OSError as e:
-        sys.stderr.write("error: cannot write output: %s\n" % e)
+        sys.stderr.write(
+            "ERROR: cannot write output: %s\n"
+            "HINT: check the --json / --md parent directories exist and are writable, "
+            "or pass --json - to print JSON to stdout instead.\n" % e
+        )
         return 2
 
     if args.json_out != "-":

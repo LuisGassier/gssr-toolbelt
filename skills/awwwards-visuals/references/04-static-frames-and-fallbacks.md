@@ -1,5 +1,15 @@
 # Static Style Frames and Fallbacks
 
+## Contents
+
+- 1. Rules
+- 2. Folder layout
+- 3. Minimal frame starter (copy and fill)
+- 4. Screenshotting and re-rendering
+- 5. Fallback ladder
+- 6. Message when generation is unavailable
+- 7. Do not import
+
 Use this when image generation is unavailable — no tool, no credentials, rate limit — after two
 failed regenerations for a frame, or when the user asks for a code-first preview. Static style
 frames keep the same visual-direction contract; only the medium changes.

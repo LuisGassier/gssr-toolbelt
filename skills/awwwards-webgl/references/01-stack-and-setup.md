@@ -1,5 +1,19 @@
 # Stack, Versions and Setup
 
+## Contents
+
+- 1. Verified version matrix (December 2026)
+- 2. Pin set and install
+- 3. WebGL vs WebGPU decision
+- 4. Choose the smallest stack that carries the idea
+- 5. Next.js App Router host pattern
+- 6. R3F v9 basics you actually use
+- 7. Drei helper map (import only what you use)
+- 8. ShaderMaterial authoring: Drei `shaderMaterial` vs plain
+- 9. Colour pipeline rules
+- 10. OGL / vanilla: when and what changes
+- 11. Setup checklist
+
 Pin a boring stack, then spend the budget on art direction. Everything below was verified against
 npm, official docs and published packages in **December 2026**. If the project already has a working
 stack, adapt rather than upgrade mid-build.

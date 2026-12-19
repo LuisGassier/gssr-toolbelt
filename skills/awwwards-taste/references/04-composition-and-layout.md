@@ -1,5 +1,18 @@
 # Composition, Layout, and Page Architecture
 
+## Contents
+
+- 1. Establish a compositional stance
+- 2. Grid and spacing fundamentals
+- 3. Page as narrative: the beat sheet
+- 4. Section archetypes (use with intent)
+  - Heroes (pick one, not a blend of all)
+  - Body sections
+- 5. Art direction in the details
+- 6. Responsive art direction (not scaling)
+- 7. Composition anti-patterns
+- 8. Layout QA checklist
+
 Layout is not a container for content. On award-level sites, **composition carries the idea**:
 the grid, rhythm, scale contrasts, and section sequencing are part of the concept. A site with
 beautiful type and color but a template layout still reads as generic.

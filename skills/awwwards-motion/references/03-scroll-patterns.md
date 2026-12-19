@@ -1,5 +1,23 @@
 # Scroll Patterns
 
+## Contents
+
+- 1. Preloader handoff
+- 2. Pinned story scrub
+- 3. Sticky stacked cards
+- 4. Pinned horizontal gallery
+- 5. Parallax layers
+- 6. Clip-path / mask media reveal
+- 7. Image sequence on `<canvas>`
+- 8. Scroll-driven video
+- 9. Scroll velocity → skew / scale
+- 10. Scroll-linked word highlight
+- 11. Nav hide/reveal + reading progress
+- 12. Footer reveal
+- 13. Sticky scrollytelling steps
+- 14. Scroll expand media
+- 15. Pattern selection and budgets
+
 Scroll patterns are where award-level sites earn their keep — and where naive sites fall apart.
 Each pattern lists purpose/fit, trigger and range, choreography, a compact sketch, the mobile +
 reduced-motion substitution, and the performance trap. Read `assets/recipes/tokens.ts` and

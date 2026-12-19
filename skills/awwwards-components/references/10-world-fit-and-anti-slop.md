@@ -1,5 +1,15 @@
 # World Fit and Anti-Slop: Components That Belong to a Brand, Not a Trend Kit
 
+## Contents
+
+- 1. Components inherit a world
+- 2. AI-era component tics to refuse by default
+- 3. World-fit tests (run before coding)
+- 4. No primitive demos in component showcases
+- 5. Craft floor (verify rendered result, not just code)
+- 6. Compact rubric (0–2 each)
+- 7. Briefs, prompts, and contracts
+
 A component is not a decorative object dropped into a page. It is one sentence spoken in a
 brand's own language. The failure mode after this skill's first real-world test: a "dark-tech
 HUD agency" landing made of currently fashionable motifs — eyebrow labels, huge caps + serif

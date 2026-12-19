@@ -34,16 +34,26 @@ for (let i = 2; i < process.argv.length; i++) {
 const kind = args.kind;
 if (!["direction", "comp"].includes(kind) || typeof args.payload !== "string") {
   console.error("usage: decide.mjs --kind direction|comp --payload file.json [--out file] [--timeout 540] [--no-open]");
+  console.error("HINT: pass --kind direction|comp and --payload <path/to/payload.json>");
   process.exit(2);
 }
 let payload;
-try { payload = JSON.parse(await readFile(args.payload, "utf8")); } catch (e) { console.error(`payload unreadable: ${e.message}`); process.exit(2); }
+try { payload = JSON.parse(await readFile(args.payload, "utf8")); } catch (e) {
+  console.error(`payload unreadable: ${e.message}`);
+  console.error(`HINT: check --payload path (${args.payload}) exists and contains valid JSON`);
+  process.exit(2);
+}
 const options = payload.options;
 if (!Array.isArray(options) || options.length < 2 || options.some((o) => !o.id || !o.label || !o.thesis)) {
   console.error("payload.options: at least 2 options, each with id, label and thesis");
+  console.error("HINT: add at least 2 options to payload.options, each with id, label and thesis");
   process.exit(2);
 }
-if (new Set(options.map((o) => o.id)).size !== options.length) { console.error("option ids must be unique"); process.exit(2); }
+if (new Set(options.map((o) => o.id)).size !== options.length) {
+  console.error("option ids must be unique");
+  console.error("HINT: give every option in payload.options a distinct id");
+  process.exit(2);
+}
 const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const swatch = (c) => (typeof c === "string" ? { hex: c } : c);
 if (kind === "direction") {
@@ -51,9 +61,14 @@ if (kind === "direction") {
     const pal = Array.isArray(o.palette) ? o.palette.map(swatch) : [];
     if (pal.length < 3 || pal.length > 5 || pal.some((c) => !c || !HEX.test(String(c.hex ?? "")))) {
       console.error(`option "${o.id}": a direction needs a palette of 3 to 5 colours, each "#hex" or {"hex":"#…","role":"…"} (a world with no colour is not a direction yet)`);
+      console.error(`HINT: set option "${o.id}".palette to 3-5 hex colours, e.g. ["#1b1a17","#e8c26a","#f3f1ec"]`);
       process.exit(2);
     }
-    if (!String(o.type ?? "").trim()) { console.error(`option "${o.id}": add a "type" line (the display and text faces, in words)`); process.exit(2); }
+    if (!String(o.type ?? "").trim()) {
+      console.error(`option "${o.id}": add a "type" line (the display and text faces, in words)`);
+      console.error(`HINT: set option "${o.id}".type, e.g. "Display serif + a mono for labels"`);
+      process.exit(2);
+    }
   }
 }
 const root = resolve(".");

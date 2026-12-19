@@ -1,5 +1,19 @@
 # Mechanism Bank: 57 reusable page and interaction mechanics from award-winning sites
 
+## Contents
+
+- A · Hero & entry
+- B · Navigation & persistent chrome
+- C · Scroll & storytelling
+- D · Typography & motion
+- E · WebGL & media
+- F · Sections & pacing
+- G · UX & micro-interaction
+- H · Sound, cursor & loading
+- Combining rules (how not to build a mechanic museum)
+- Mechanics that aged badly or need strong reasons
+- QA hooks for every chosen mechanic
+
 > **v1.1 caution:** a mechanic is not a direction. Do **not** assemble a museum of these
 > mechanisms into a dark-tech/editorial collage — that is exactly how AI-era templates are
 > born. Use the bank only after a world is locked (`10-world-building-and-frontier-territories.md`),

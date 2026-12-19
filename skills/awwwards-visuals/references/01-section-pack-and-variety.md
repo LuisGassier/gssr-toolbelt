@@ -1,5 +1,22 @@
 # Section Pack and Composition Variety
 
+## Contents
+
+- 1. Hard output rule — one horizontal frame per section
+- 2. Frame plan fields
+- 3. Closed menus (pick one per frame)
+  - Composition Anchor (6)
+  - Background Mode (5)
+  - CTA Variation (5)
+  - Scale / density
+  - Second-read moment (1–2 per pack)
+  - Motion-implied cue (0–2, optional)
+- 4. Composition Variety Check (falsifiable)
+  - Worked pass (6 frames)
+  - Worked fail (reject and re-plan)
+- 5. Common failure modes
+- 6. Do not import
+
 ## 1. Hard output rule — one horizontal frame per section
 
 - A section pack contains **one horizontal frame per section**: hero, every major act, the

@@ -104,16 +104,20 @@ DEPENDENCIES
   Node 18+, Playwright with Chrome. If Playwright lives elsewhere, run from that directory or set NODE_PATH.
 `;
 
-function fatal(message) {
-  const err = new Error(message);
+function fatal(message, hint) {
+  const err = new Error(hint ? `${message}\nHINT: ${hint}` : message);
   err.fatal = true;
   throw err;
 }
 
 function parsePositiveInt(value, flag, { min = 1, max = 100000, allowZero = false } = {}) {
-  if (!/^\d+$/.test(String(value).trim())) fatal(`${flag} expects an integer, got "${value}"`);
+  if (!/^\d+$/.test(String(value).trim())) {
+    fatal(`${flag} expects an integer, got "${value}"`, `pass ${flag} as an integer in the allowed range`);
+  }
   const n = Number(value);
-  if (n > max || n < (allowZero ? 0 : min)) fatal(`${flag} out of range (${allowZero ? 0 : min}..${max}): ${value}`);
+  if (n > max || n < (allowZero ? 0 : min)) {
+    fatal(`${flag} out of range (${allowZero ? 0 : min}..${max}): ${value}`, `pass ${flag} as an integer from ${allowZero ? 0 : min} to ${max}`);
+  }
   return n;
 }
 
@@ -151,17 +155,17 @@ function parseArgs(argv) {
       arg = arg.slice(0, eq);
     }
     if (boolFlags.has(arg)) {
-      if (inline !== null) fatal(`${arg} does not take a value`);
+      if (inline !== null) fatal(`${arg} does not take a value`, `pass ${arg} without a value or use --help`);
       if (arg === '--help' || arg === '-h') opts.help = true;
       else if (arg === '--version') opts.version = true;
       else if (arg === '--headed') opts.headed = true;
       continue;
     }
-    if (!valueFlags.has(arg)) fatal(`Unknown argument: ${arg}\nRun with --help for usage.`);
+    if (!valueFlags.has(arg)) fatal(`Unknown argument: ${arg}`, 'run with --help to see valid options');
     let value;
     if (inline !== null) value = inline;
     else {
-      if (i + 1 >= argv.length) fatal(`Missing value for ${arg}`);
+      if (i + 1 >= argv.length) fatal(`Missing value for ${arg}`, `pass a value after ${arg}, e.g. ${arg}=<value>`);
       value = argv[++i];
     }
     switch (arg) {
@@ -177,20 +181,20 @@ function parseArgs(argv) {
       case '--settle': opts.settle = parsePositiveInt(value, '--settle', { min: 0, max: 10000, allowZero: true }); break;
       case '--dpr': {
         const n = Number(value);
-        if (!Number.isFinite(n) || n < 0.5 || n > 4) fatal(`--dpr must be a number 0.5..4, got "${value}"`);
+        if (!Number.isFinite(n) || n < 0.5 || n > 4) fatal(`--dpr must be a number 0.5..4, got "${value}"`, 'pass --dpr as a number between 0.5 and 4');
         opts.dpr = n;
         break;
       }
       case '--timeout': opts.timeout = parsePositiveInt(value, '--timeout', { min: 1, max: 600000 }); break;
       case '--channel': opts.channel = value; break;
-      default: fatal(`Unhandled flag ${arg}`);
+      default: fatal(`Unhandled flag ${arg}`, 'run with --help to see valid options');
     }
   }
   if (opts.help || opts.version) return opts;
-  if (!opts.url) fatal('--url <url> is required.\nRun with --help for usage.');
-  if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")`);
+  if (!opts.url) fatal('--url <url> is required.', 'pass --url <http(s)://… or file://…> exposing window.__renderFilmFrame');
+  if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")`, 'pass a full URL starting with http://, https:// or file://');
   if (!opts.prefix || /[\\/]/.test(opts.prefix) || opts.prefix === '.' || opts.prefix === '..') {
-    fatal(`--prefix must be a plain filename prefix without path separators (got "${opts.prefix}")`);
+    fatal(`--prefix must be a plain filename prefix without path separators (got "${opts.prefix}")`, 'use a plain name like --prefix frame (no slashes)');
   }
   if (opts.readyVar && /^(none|false|off)$/i.test(opts.readyVar)) opts.readyVar = '';
   return opts;
@@ -208,7 +212,8 @@ function loadPlaywright() {
     fatal(
       'Cannot load "playwright". Install it (npm i playwright) and ensure Chrome is installed, ' +
       'run from a directory that has node_modules/playwright, or set NODE_PATH to that node_modules directory.\n' +
-      `Original error: ${first.message}`
+      `Original error: ${first.message}`,
+      'run `npm i playwright` in the project or set NODE_PATH to a node_modules directory containing playwright'
     );
   }
 }
@@ -231,6 +236,7 @@ async function main() {
   } catch (err) {
     if (err && err.fatal) {
       console.error(`Error: ${err.message}`);
+      if (!String(err.message).includes('HINT:')) console.error('HINT: run with --help to see valid usage and options');
       process.exit(2);
     }
     throw err;
@@ -243,6 +249,7 @@ async function main() {
     fs.mkdirSync(cfg.out, { recursive: true });
   } catch (err) {
     console.error(`Fatal: cannot create output directory ${cfg.out}: ${err.message}`);
+    console.error('HINT: pass --out to a writable directory or check permissions');
     process.exit(2);
   }
 
@@ -279,10 +286,12 @@ async function main() {
     try {
       browser = await chromium.launch({ channel: cfg.channel, headless: !cfg.headed });
     } catch (err) {
-      const hint = cfg.channel === 'chrome'
-        ? ' Install Google Chrome or pass --channel chromium if Playwright\'s bundled Chromium is installed.'
-        : '';
-      fatal(`Could not launch browser with channel "${cfg.channel}".${hint}\n${err.message}`);
+      fatal(
+        `Could not launch browser with channel "${cfg.channel}": ${err.message}`,
+        cfg.channel === 'chrome'
+          ? 'install Google Chrome or pass --channel chromium if Playwright\'s bundled Chromium is installed'
+          : `install the "${cfg.channel}" browser or pass --channel chrome`
+      );
     }
 
     const context = await browser.newContext({
@@ -316,13 +325,19 @@ async function main() {
       try {
         await page.waitForFunction((name) => Boolean(window[name]), cfg.readyVar, { timeout: cfg.timeout });
       } catch (_) {
-        fatal(`Timed out after ${cfg.timeout} ms waiting for window.${cfg.readyVar} to become truthy at ${cfg.url}`);
+        fatal(
+          `Timed out after ${cfg.timeout} ms waiting for window.${cfg.readyVar} to become truthy at ${cfg.url}`,
+          `set window.${cfg.readyVar} when the scene is ready, pick another --ready-var, raise --timeout, or pass --ready-var none to skip waiting`
+        );
       }
     }
 
     const hasHook = await page.evaluate(() => typeof window.__renderFilmFrame === 'function');
     if (!hasHook) {
-      fatal(`Page does not expose window.__renderFilmFrame(i, total) as a function: ${cfg.url}`);
+      fatal(
+        `Page does not expose window.__renderFilmFrame(i, total) as a function: ${cfg.url}`,
+        'define window.__renderFilmFrame(i, total) on the page (see --help for the page contract)'
+      );
     }
 
     // Determine screenshot clip (viewport or element box, clamped to the viewport).
@@ -330,7 +345,10 @@ async function main() {
     if (cfg.selector) {
       const box = await page.locator(cfg.selector).first().boundingBox();
       if (!box || box.width < 1 || box.height < 1) {
-        fatal(`--selector "${cfg.selector}" matched no visible element with a bounding box`);
+        fatal(
+          `--selector "${cfg.selector}" matched no visible element with a bounding box`,
+          'check --selector matches a visible element in the page DOM, or omit --selector to capture the viewport'
+        );
       }
       const x = Math.max(0, Math.min(cfg.width - 1, Math.floor(box.x)));
       const y = Math.max(0, Math.min(cfg.height - 1, Math.floor(box.y)));
@@ -365,7 +383,10 @@ async function main() {
           fs.copyFileSync(abs, cfg.poster);
           manifest.poster = cfg.poster;
         } catch (err) {
-          fatal(`Frame 0 was captured but copying it to --poster ${cfg.poster} failed: ${err.message}`);
+          fatal(
+            `Frame 0 was captured but copying it to --poster ${cfg.poster} failed: ${err.message}`,
+            'pass --poster to a writable path or check directory permissions'
+          );
         }
       }
       console.log(`  frame ${String(i + 1).padStart(String(cfg.frames).length)}/${cfg.frames} -> ${file} (${(buf.length / 1024).toFixed(0)} KB)`);
@@ -376,6 +397,9 @@ async function main() {
     exitCode = 2;
     manifest.fatal = String((err && err.message) || err);
     console.error(`Fatal: ${manifest.fatal}`);
+    if (!manifest.fatal.includes('HINT:')) {
+      console.error('HINT: check the page URL loads, exposes window.__renderFilmFrame, and Chrome/Playwright are installed');
+    }
   } finally {
     if (browser) await browser.close().catch(() => {});
   }
@@ -386,6 +410,7 @@ async function main() {
     fs.writeFileSync(jsonPath, JSON.stringify(manifest, null, 2));
   } catch (err) {
     console.error(`Fatal: could not write ${jsonPath}: ${err.message}`);
+    console.error('HINT: pass --out to a writable directory or check permissions and free space');
     process.exit(2);
   }
 
@@ -405,6 +430,8 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(`Fatal: ${(err && err.stack) || err}`);
+  const message = (err && err.stack) || String(err);
+  console.error(`Fatal: ${message}`);
+  if (!String(message).includes('HINT:')) console.error('HINT: check the arguments and environment, then rerun with --help');
   process.exit(2);
 });

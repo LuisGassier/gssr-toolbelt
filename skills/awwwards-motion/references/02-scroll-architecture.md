@@ -1,5 +1,21 @@
 # Scroll Architecture and Setup
 
+## Contents
+
+- 1. Choose the scroll owner
+- 2. Canonical Lenis + GSAP integration
+  - Vanilla
+  - React / Next.js provider (mount once in the root layout)
+  - ScrollSmoother alternative (only if chosen instead of Lenis)
+- 3. `useGSAP`: scope, dependencies, `contextSafe`
+- 4. `gsap.matchMedia()` for desktop, mobile and reduced motion
+- 5. Pinning rules
+- 6. Refresh triggers and measurement
+- 7. Anchors, hash navigation, scroll restoration
+- 8. Mobile and nested scrollers
+- 9. CSS scroll-driven setup (progressive enhancement)
+- 10. Architecture checklist
+
 Smooth scroll and scroll-linked motion share one requirement: **one clock, one owner, one cleanup
 path**. Get this layer right and every pattern in `03`–`05` behaves; get it wrong and pins drift,
 anchors stutter, and route changes leak triggers. Reference implementation:

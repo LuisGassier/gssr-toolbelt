@@ -1,5 +1,14 @@
 # Scroll Cinema, Rotary Choreography and Continuous Life (v1.2)
 
+## Contents
+
+- 1. Pick one heavy mechanic
+- 2. Mapping scroll to film
+- 3. Frame-sequence runtime (DOM side)
+- 4. Rotary scroll choreography
+- 5. Continuous life — the dynamic-life map
+- 6. Verification — record the film, test the seams
+
 A showcase page must feel alive **between** the hero and the footer. This file adds the v1.2
 recipes: how to make scroll feel like film (frame sequences, real-time camera rails, rotary
 carousels), how to keep every act dynamic without making noise, and how to verify it with frame

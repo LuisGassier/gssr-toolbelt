@@ -1,6 +1,6 @@
 ---
 name: awwwards-components
-description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components on demand — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, and especially anti-generic chrome (mastheads/nav rails, mobile programme overlays, playbill/fused footers, ticket CTAs, tabs/drawers, form stationery) — with production code, a small typed API, polished states, semantic design tokens (tokens.json/CSS vars, computed contrast preview), accessibility, reduced motion, plus a stack-agnostic spec and vanilla recipe. Use when asked to build, invent, or beautify a specific component, section, navigation, footer, menu, CTA or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits registry items to a brand, or when a non-React stack needs the same effect. This is a component generation system, not a fixed library."
+description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, and especially anti-generic chrome (mastheads/nav rails, mobile overlays, fused footers, ticket CTAs, tabs/drawers, form stationery) — with production code, a small typed API, design tokens (computed contrast preview), accessibility, reduced motion, and a stack-agnostic spec plus vanilla recipe. Use when asked to build, invent or beautify a specific component, section, navigation, footer, menu, CTA or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits items to a brand, or when a non-React stack needs the same effect. Do NOT use for auditing an existing page (use awwwards-audit), whole-site direction or comps (use awwwards-taste), or page-wide scroll choreography and 3D scenes (use awwwards-motion or awwwards-webgl)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -21,6 +21,16 @@ you deliver the same component as a stack-agnostic spec plus a runnable vanilla 
 
 This is a generation system with a pattern atlas, recipes, prompts, and registry guidance —
 not a fixed library to paste from.
+
+## Route
+
+- **Use this skill** for one concrete UI component, section block, navigation, footer, menu,
+  CTA, form treatment or interactive element in a given brand direction and stack.
+- **Do NOT use for:** auditing or scoring an existing page (`awwwards-audit`), whole-site
+  concept, directions or comps (`awwwards-taste`), page-wide scroll choreography
+  (`awwwards-motion`), WebGL scenes or shaders (`awwwards-webgl`), 3D models/renders
+  (`awwwards-3d`), or interaction-model redesign of a whole flow (`awwwards-ux`). If the ask
+  is a full page or site, hand off to `awwwards-taste` instead of stacking components.
 
 ## Non-negotiables
 
@@ -133,6 +143,16 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 | World fit & anti-slop | Components inherit a world; AI-era tics to refuse; world-fit tests; craft floor; 0–2 rubric; brief contract | `references/10-world-fit-and-anti-slop.md` |
 | Chrome craft | World-object nav/masthead/menu/footer/CTA/tabs/form patterns; anti-generic defaults; a11y/state contracts; swap/crop/keyboard tests | `references/11-chrome-craft-nav-footer.md` |
 | Design-system artifacts & token consumption | Semantic tokens via CSS variables, `tokens.json`/`tokens.css`, zero-JS computed-contrast preview, component specs in `system.md`, unused/undefined token checks | `references/12-design-system-artifacts-and-token-consumption.md` · `assets/templates/tokens.example.json` |
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| No direction tokens or world supplied | State minimal defensible assumptions in one line (or derive a micro-world from the brief), label them, and proceed; ask only if the whole brief is missing. |
+| Browser or screenshot unavailable | Deliver code + static reasoning and state that visual/state verification was not performed. |
+| The effect cannot be made accessible in the chosen stack | Fall back to the lightest tier (CSS or a static state) and record what was dropped; never ship motion-only or hover-only access. |
+| Registry item is unlicensed or unsuitable | Do not paste it; generate an original implementation or use a licensed dependency and note the licence. |
+| A required dependency would bloat the bundle | Prefer zero-dependency CSS/React or a local helper; state the trade-off. |
 
 ## Using external registries (optional, never default)
 

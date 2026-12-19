@@ -1,5 +1,12 @@
 # 06 · Feedback States & Copy
 
+## Contents
+
+- 6.1 System states: loading, empty, error, success, progress, notifications, consent
+- 6.2 Microcopy playbook for bold interactions
+- 6.3 Announcement guidance (`aria-live`, `role="status"`, focus)
+- 6.4 Consent, outage and recovery copy
+
 Field guide for the moments between actions — loading, empty, error, success, progress, notifications,
 permission and consent — plus a microcopy playbook for bold, non-standard controls. Companion to
 `00-reinvention-framework.md` and `07-accessibility-contracts.md` (WCAG 4.1.3, 3.3.1–3.3.4, 2.2.2).

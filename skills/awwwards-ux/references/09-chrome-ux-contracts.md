@@ -1,5 +1,14 @@
 # Chrome UX Contracts — Navigation, Menus, Footers, Tabs, Carousels and Forms (v1.2)
 
+## Contents
+
+- 1. Masthead / top rail
+- 2. Mobile programme overlay
+- 3. Footer / curtain call
+- 4. Scroll-synced tabs / carousels
+- 5. Form stationery
+- 6. Chrome state test matrix
+
 When chrome is redesigned as world objects (playbill tabs, ticket CTA, programme overlay,
 crank footer, ticket form, scroll-synced carousel), usability is preserved through explicit
 contracts. The novelty lives in the object and its states; the underlying semantics stay

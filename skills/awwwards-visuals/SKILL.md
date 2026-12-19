@@ -1,6 +1,6 @@
 ---
 name: awwwards-visuals
-description: "Image-first visual direction pipeline for Awwwards-level websites: lock a Direction Lock and reusable Style Anchor, plan a section pack (one horizontal style frame per section, 6–8 frames) with a falsifiable Composition Variety Check, write copy-paste section prompts, review every render at 50% legibility, regenerate failed frames fresh (never crop), and extract layout, type, palette, objects and motion into design.md or code. Use when asked for style frames, mockups, visual direction, creative concepts or image-first comps; one-frame-per-section or visual section packs; prompt packs for section visuals; an art-direction review or re-generating inconsistent comps; an image-first or image-to-code handoff; or static HTML/CSS style frames when image generation is unavailable."
+description: "Image-first visual direction pipeline for Awwwards-level websites: lock a Direction Lock and reusable Style Anchor, plan a section pack (one horizontal style frame per section, 6–8 frames) with a falsifiable Composition Variety Check, write copy-paste section prompts, review every render at 50% legibility, regenerate failed frames fresh (never crop), and extract layout, type, palette, objects and motion into design.md or code. Use when asked for style frames, mockups, visual direction, creative concepts or image-first comps; one-frame-per-section or visual section packs; prompt packs for section visuals; an art-direction review or re-generating inconsistent comps; an image-first or image-to-code handoff; or static HTML/CSS style frames when image generation is unavailable. Do NOT use for site scoring (use awwwards-audit), production code or one component (use awwwards-components), or whole-site concept choice and comps (use awwwards-taste)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -62,10 +62,11 @@ images that do not exist is a failure.
 
 - Style frames, mockups, visual direction, creative concepts, section pack, prompt pack,
   image-first or image-to-code, re-generating or reviewing comps → run this workflow.
-- **Do not take over:** pure code writing without visual direction → hand back to the build
-  workflow; site scoring/audit with rubric → use an audit skill if available; single UI component
-  or motion implementation → use the relevant specialist. You may still review a supplied pack
-  (`references/03-review-regenerate-and-image-to-code.md`) or chase one failed frame.
+- **Do NOT use for:** site scoring or critique (`awwwards-audit`), production code or one
+  component (`awwwards-components`), whole-site concept choice and comps (`awwwards-taste`),
+  page-level scroll/motion implementation (`awwwards-motion`), WebGL scenes
+  (`awwwards-webgl`), or static 3D renders (`awwwards-3d`). You may still review a supplied
+  pack (`references/03-review-regenerate-and-image-to-code.md`) or chase one failed frame.
 - If the environment has no image tool, or credentials are missing, say so plainly and use
   `references/04-static-frames-and-fallbacks.md`. Do not stall waiting for a tool that is not
   there.
@@ -209,6 +210,16 @@ missing, output not writable). Warnings are prefixed with their rule key, e.g.
 rendered may be `planned` (no file needed); `rendered` and `approved` require a readable image.
 A static frame without a screenshot is `fallback-html` and is reported as missing visual
 evidence, not hidden.
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| No image generation tool or credentials | Switch to static HTML/CSS frames (`references/04-static-frames-and-fallbacks.md`) and say so plainly; do not stall waiting for a tool. |
+| A frame fails the 50% legibility check twice | Switch that frame to a static frame or simplify its pick; never crop or slice from another frame or the hero. |
+| Asset or font licence is unclear | Replace it with original/licensed material and record source; do not use it. |
+| Manifest validation fails | Fix the manifest or frames named by `scripts/visual_pack.py` and rerun until it reports 0 errors; never hand off failing evidence. |
+| Copy is missing | Use short `SAMPLE` placeholder content labelled `placeholder: true`; never invent proof, metrics, logos or testimonials. |
 
 ## Deliverables
 

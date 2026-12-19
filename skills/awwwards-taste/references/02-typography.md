@@ -1,5 +1,16 @@
 # Typography Direction
 
+## Contents
+
+- 1. Decide the typographic voice before choosing files
+- 2. Pairing formulas that read as art-directed
+- 3. Fluid scale and spacing
+- 4. Expressive treatments (choose with restraint)
+- 5. Hierarchy system
+- 6. Type sourcing (open-source starting points)
+- 7. Loading and rendering performance
+- 8. Typography QA
+
 On award-level sites, typography is not a vector for "readability" alone. It is the loudest
 brand signal on the page. Two sites can share the same grid, palette, and motion budget and
 feel completely different because one treats type as a system and the other treats it as

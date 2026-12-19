@@ -46,6 +46,7 @@ except ImportError:  # pragma: no cover
     sys.stderr.write(
         "Error: Pillow is required (python3 -m pip install Pillow). "
         "This script uses Python stdlib + Pillow only.\n"
+        "HINT: install Pillow with `python3 -m pip install Pillow` and rerun.\n"
     )
     sys.exit(2)
 
@@ -203,11 +204,17 @@ def encode_avif(src: Path, dst: Path, w: int, h: int, fit: str, quality: int,
             rgb = resize_fit(flatten_rgb(im, bg), w, h, fit, bg)
         rgb.save(dst, "AVIF", quality=quality)
         return
-    raise RuntimeError("AVIF encoder unavailable")
+    raise RuntimeError("AVIF encoder unavailable\nHINT: install ffmpeg with libsvtav1 or rerun with --format webp")
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\nHINT: run `{self.prog} --help` to see valid options\n")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    p = Parser(
         prog=TOOL,
         description="Encode scroll-cinema frames to WebP/AVIF, write film-poster.webp and film-budget.json.",
         epilog=HELP_EPILOG,
@@ -240,28 +247,35 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.width < 16 or args.width > 8000 or args.height < 16 or args.height > 8000:
         sys.stderr.write("Error: --width/--height must be between 16 and 8000 px\n")
+        sys.stderr.write("HINT: pass --width and --height between 16 and 8000 (default 1120x700)\n")
         return 2
     if not 0 <= args.quality <= 100:
         sys.stderr.write("Error: --quality must be 0..100\n")
+        sys.stderr.write("HINT: pass --quality between 0 and 100 (default 56)\n")
         return 2
     if not 0 <= args.poster_quality <= 100:
         sys.stderr.write("Error: --poster-quality must be 0..100\n")
+        sys.stderr.write("HINT: pass --poster-quality between 0 and 100 (default 80)\n")
         return 2
     if not 0 <= args.method <= 6:
         sys.stderr.write("Error: --method must be 0..6\n")
+        sys.stderr.write("HINT: pass --method between 0 and 6 (default 6)\n")
         return 2
     if not (args.max_total_kb > 0):
         sys.stderr.write("Error: --max-total-kb must be > 0\n")
+        sys.stderr.write("HINT: pass --max-total-kb greater than 0 (default 2400)\n")
         return 2
     try:
         bg = parse_hex_color(args.bg, "--bg")
     except ValueError as exc:
         sys.stderr.write(f"Error: {exc}\n")
+        sys.stderr.write("HINT: pass --bg as a hex colour like #000000\n")
         return 2
 
     in_dir = Path(args.in_dir).expanduser()
     if not in_dir.exists() or not in_dir.is_dir():
         sys.stderr.write(f"Error: input directory not found: {in_dir}\n")
+        sys.stderr.write("HINT: pass --in <directory with captured frames> or check the path exists\n")
         return 2
     out_dir = Path(args.out_dir).expanduser() if args.out_dir else in_dir / "encoded"
 
@@ -270,12 +284,14 @@ def main(argv: list[str] | None = None) -> int:
         patterns = [s.strip() for s in args.pattern.split(",") if s.strip()]
         if not patterns:
             sys.stderr.write("Error: --pattern is empty\n")
+            sys.stderr.write("HINT: pass --pattern as comma-separated globs like '*.png', or omit --pattern\n")
             return 2
 
     try:
         frames = find_frames(in_dir, patterns)
     except OSError as exc:
         sys.stderr.write(f"Error: cannot list {in_dir}: {exc}\n")
+        sys.stderr.write("HINT: check permissions on the input directory and rerun\n")
         return 2
     if not frames:
         sys.stderr.write(
@@ -283,6 +299,7 @@ def main(argv: list[str] | None = None) -> int:
             + (f" matching {', '.join(patterns)}" if patterns else "")
             + "\n"
         )
+        sys.stderr.write("HINT: add PNG/JPG frames to the directory or adjust/omit --pattern\n")
         return 2
 
     avif_mode = None
@@ -294,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
                 "Error: --format avif requested but no AVIF encoder is available: ffmpeg with "
                 "libsvtav1 was not found and Pillow was not built with AVIF support. "
                 "Install ffmpeg with libsvtav1 or use --format webp.\n"
+                "HINT: install ffmpeg with libsvtav1, or rerun with --format webp\n"
             )
             return 2
 
@@ -301,6 +319,7 @@ def main(argv: list[str] | None = None) -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         sys.stderr.write(f"Error: cannot create output directory {out_dir}: {exc}\n")
+        sys.stderr.write("HINT: pass a writable --out directory or check permissions\n")
         return 2
 
     ext = ".webp" if args.fmt == "webp" else ".avif"
@@ -334,6 +353,7 @@ def main(argv: list[str] | None = None) -> int:
                 poster_bytes = poster_path.stat().st_size
         except (UnidentifiedImageError, OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             sys.stderr.write(f"Error: failed to encode {src}: {exc}\n")
+            sys.stderr.write("HINT: check the source frame is a valid PNG/JPG and the output directory is writable\n")
             return 2
 
     count = len(encoded)
@@ -376,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
         budget_path.write_text(json.dumps(budget, indent=2) + "\n", encoding="utf-8")
     except OSError as exc:
         sys.stderr.write(f"Error: cannot write {budget_path}: {exc}\n")
+        sys.stderr.write("HINT: check the output directory is writable and has free space\n")
         return 2
 
     enc_note = f"{args.fmt} q{args.quality}" if args.fmt == "webp" else f"avif (q{args.quality} via {avif_mode})"
@@ -389,6 +410,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.write(
             f"Warning: total {total_kb:.1f} KB exceeds --max-total-kb {args.max_total_kb:g} KB "
             f"by {total_kb - args.max_total_kb:.1f} KB (reduce --quality, --width/--height, or frame count).\n"
+            "HINT: lower --quality or --width/--height, use fewer frames, or raise --max-total-kb\n"
         )
         return 1
     return 0

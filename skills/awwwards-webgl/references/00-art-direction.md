@@ -1,5 +1,14 @@
 # WebGL Art Direction: Protagonist, Not Demo Reel
 
+## Contents
+
+- 1. Decide the role (before choosing an effect)
+- 2. What makes WebGL feel award-level (and not like a tutorial)
+- 3. Signature scene blueprints
+- 4. WebGL + DOM layout patterns
+- 5. Cliches and failures to avoid (unless knowingly subverted)
+- 6. Art-direction brief for a scene (fill before coding)
+
 Most "3D websites" fail the same way: a spinning torus, a particle blob, or a chrome sphere
 dropped on a dark page with a generic grotesk headline, no relationship to the brand, no
 composition, no fallback. WebGL becomes a screensaver. Award-level WebGL is **art-directed**:

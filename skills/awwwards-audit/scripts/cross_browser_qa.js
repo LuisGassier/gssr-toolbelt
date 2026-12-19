@@ -150,27 +150,27 @@ function firstLine(err) {
 
 function parseViewport(text, flag) {
   const m = /^(\d{2,5})x(\d{2,5})$/i.exec(String(text).trim());
-  if (!m) fatal(`${flag} expects WxH (e.g. 1440x900), got "${text}"`);
+  if (!m) fatal(`${flag} expects WxH (e.g. 1440x900), got "${text}"\nHINT: pass ${flag} as WxH in pixels, e.g. --desktop 1440x900.`);
   const width = Number(m[1]);
   const height = Number(m[2]);
   if (width < 200 || height < 200 || width > 6000 || height > 6000) {
-    fatal(`${flag} viewport out of range (200..6000): "${text}"`);
+    fatal(`${flag} viewport out of range (200..6000): "${text}"\nHINT: pass ${flag} between 200x200 and 6000x6000, e.g. --desktop 1440x900.`);
   }
   return { width, height };
 }
 
 function parseSingleInt(value, flag, { min = 0, max = 10000 } = {}) {
   const s = String(value).trim();
-  if (!/^\d+$/.test(s)) fatal(`${flag} expects one integer, got "${value}"`);
+  if (!/^\d+$/.test(s)) fatal(`${flag} expects one integer, got "${value}"\nHINT: pass ${flag} as a single integer between ${min} and ${max}.`);
   const n = Number(s);
-  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})`);
+  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})\nHINT: pass ${flag} as a single integer between ${min} and ${max}.`);
   return n;
 }
 
 function parseMs(value, flag, allowZero = false) {
-  if (!/^\d+$/.test(String(value).trim())) fatal(`${flag} expects milliseconds (integer), got "${value}"`);
+  if (!/^\d+$/.test(String(value).trim())) fatal(`${flag} expects milliseconds (integer), got "${value}"\nHINT: pass ${flag} as integer milliseconds in ${allowZero ? '0' : '1'}..600000, e.g. --timeout 45000.`);
   const n = Number(value);
-  if (n > 600000 || (!allowZero && n < 1)) fatal(`${flag} out of range: ${value}`);
+  if (n > 600000 || (!allowZero && n < 1)) fatal(`${flag} out of range: ${value}\nHINT: pass ${flag} as integer milliseconds in ${allowZero ? '0' : '1'}..600000.`);
   return n;
 }
 
@@ -180,10 +180,10 @@ function parseFloatList(text, flag) {
     const s = part.trim();
     if (!s) continue;
     const n = Number(s);
-    if (!Number.isFinite(n) || n < 0 || n > 1) fatal(`${flag} expects fractions in 0..1, got "${part}"`);
+    if (!Number.isFinite(n) || n < 0 || n > 1) fatal(`${flag} expects fractions in 0..1, got "${part}"\nHINT: pass ${flag} as comma-separated fractions in 0..1, e.g. --scroll-fractions 0.25,0.5,0.75.`);
     out.push(n);
   }
-  if (!out.length) fatal(`${flag} must list at least one fraction (e.g. 0.5)`);
+  if (!out.length) fatal(`${flag} must list at least one fraction (e.g. 0.5)\nHINT: pass ${flag} with at least one fraction in 0..1, e.g. --scroll-fractions 0.5.`);
   return out;
 }
 
@@ -197,10 +197,10 @@ function parseBrowsers(text) {
       continue;
     }
     if (s === 'chrome') s = 'chromium';
-    if (!ENGINE_NAMES.includes(s)) fatal(`--browsers: unknown engine "${raw}" (use chromium, firefox, webkit, or all)`);
+    if (!ENGINE_NAMES.includes(s)) fatal(`--browsers: unknown engine "${raw}" (use chromium, firefox, webkit, or all)\nHINT: pass --browsers as comma-separated engines from chromium, firefox, webkit (or all), e.g. --browsers webkit,firefox.`);
     if (!out.includes(s)) out.push(s);
   }
-  if (!out.length) fatal('--browsers must list at least one of chromium, firefox, webkit');
+  if (!out.length) fatal('--browsers must list at least one of chromium, firefox, webkit\nHINT: pass --browsers with at least one engine, e.g. --browsers chromium,webkit.');
   return out;
 }
 
@@ -222,9 +222,9 @@ function parseWidths(text, defaultHeight) {
       w = Number(s);
       h = defaultHeight;
     } else {
-      fatal(`--widths expects comma-separated widths as W or WxH (e.g. 360,768,1024 or 360x800), got "${part}"`);
+      fatal(`--widths expects comma-separated widths as W or WxH (e.g. 360,768,1024 or 360x800), got "${part}"\nHINT: pass --widths as comma-separated widths like 360,768,1024 or 360x800, or "none".`);
     }
-    if (w < 200 || w > 6000 || h < 200 || h > 6000) fatal(`--widths viewport out of range (200..6000): "${part}"`);
+    if (w < 200 || w > 6000 || h < 200 || h > 6000) fatal(`--widths viewport out of range (200..6000): "${part}"\nHINT: pass --widths values between 200 and 6000 px, e.g. --widths 360,768,1024.`);
     const key = `${w}x${h}`;
     if (!seen.has(key)) {
       seen.add(key);
@@ -240,7 +240,7 @@ function parseSelectorList(text, flag) {
     const s = part.trim();
     if (s && !out.includes(s)) out.push(s);
   }
-  if (!out.length) fatal(`${flag} must list at least one CSS selector (e.g. "#archivo,#encargo")`);
+  if (!out.length) fatal(`${flag} must list at least one CSS selector (e.g. "#archivo,#encargo")\nHINT: pass ${flag} as comma-separated CSS selectors, e.g. --scroll-selectors "#archivo,#encargo".`);
   return out;
 }
 
@@ -289,7 +289,7 @@ function parseArgs(argv) {
       arg = arg.slice(0, eq);
     }
     if (boolFlags.has(arg)) {
-      if (inline !== null) fatal(`${arg} does not take a value`);
+      if (inline !== null) fatal(`${arg} does not take a value\nHINT: pass ${arg} as a plain flag without "=value" (see --help).`);
       if (arg === '--help' || arg === '-h') opts.help = true;
       else if (arg === '--version') opts.version = true;
       else if (arg === '--headed') opts.headed = true;
@@ -298,11 +298,11 @@ function parseArgs(argv) {
       else if (arg === '--fail-on-error') opts.failOnError = true;
       continue;
     }
-    if (!valueFlags.has(arg)) fatal(`Unknown argument: ${arg}\nRun with --help for usage.`);
+    if (!valueFlags.has(arg)) fatal(`Unknown argument: ${arg}\nHINT: run node cross_browser_qa.js --help for supported options and examples.`);
     let value;
     if (inline !== null) value = inline;
     else {
-      if (i + 1 >= argv.length) fatal(`Missing value for ${arg}`);
+      if (i + 1 >= argv.length) fatal(`Missing value for ${arg}\nHINT: provide a value after ${arg} (e.g. ${arg} <value>); see --help.`);
       value = argv[++i];
     }
     switch (arg) {
@@ -328,13 +328,13 @@ function parseArgs(argv) {
       case '--scroll-wait': opts.scrollWait = parseMs(value, '--scroll-wait', true); break;
       case '--settle': opts.settle = parseMs(value, '--settle', true); break;
       case '--timeout': opts.timeout = parseMs(value, '--timeout'); break;
-      default: fatal(`Unhandled flag ${arg}`);
+      default: fatal(`Unhandled flag ${arg}\nHINT: run node cross_browser_qa.js --help for supported options.`);
     }
   }
   if (opts.help || opts.version) return opts;
-  if (!opts.url) fatal('--url <url> is required.\nRun with --help for usage.');
-  if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")`);
-  if (!opts.axeTags.length) fatal('--axe-tags must list at least one axe tag');
+  if (!opts.url) fatal('--url <url> is required.\nHINT: pass a target URL, e.g. --url http://127.0.0.1:4178/index.html (http://, https:// or file://).');
+  if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")\nHINT: pass a public http(s):// URL or a file:// path, e.g. --url https://example.com/.`);
+  if (!opts.axeTags.length) fatal('--axe-tags must list at least one axe tag\nHINT: pass --axe-tags with at least one tag, e.g. --axe-tags wcag2a,wcag2aa.');
   if (opts.steps !== null && !opts.fractionsExplicit) {
     opts.scrollFractions = Array.from({ length: opts.steps }, (_, i) => Math.round(((i + 1) / (opts.steps + 1)) * 10000) / 10000);
   }
@@ -386,6 +386,7 @@ function loadPlaywright() {
       'Cannot load "playwright". Install it (npm i playwright) and the engines you need ' +
       '(npx playwright install chromium firefox webkit), run from a directory that has ' +
       'node_modules/playwright, or set NODE_PATH to that node_modules directory.\n' +
+      'HINT: run `npm i playwright && npx playwright install chromium firefox webkit` (or set NODE_PATH=/path/to/node_modules), then re-run.\n' +
       `Original error: ${first.message}`
     );
   }
@@ -1556,7 +1557,7 @@ async function main() {
     try {
       axeSource = fs.readFileSync(cfg.axe, 'utf8');
     } catch (err) {
-      fatal(`--axe file could not be read: ${cfg.axe}\n${firstLine(err)}`);
+      fatal(`--axe file could not be read: ${cfg.axe}\nHINT: check the --axe path exists and points to axe-core's axe.min.js (e.g. node_modules/axe-core/axe.min.js).\n${firstLine(err)}`);
     }
   }
 
@@ -1566,7 +1567,7 @@ async function main() {
   try {
     fs.mkdirSync(path.join(cfg.out, 'screenshots'), { recursive: true });
   } catch (err) {
-    fatal(`Cannot create output directory ${cfg.out}: ${firstLine(err)}`);
+    fatal(`Cannot create output directory ${cfg.out}: ${firstLine(err)}\nHINT: check --out points to a writable path whose parent directories can be created (default: ./cross-browser-output).`);
   }
 
   // Viewports: desktop + optional mobile emulation.
@@ -1657,7 +1658,7 @@ async function main() {
     fs.writeFileSync(path.join(cfg.out, 'cross-browser-report.json'), JSON.stringify(report, null, 2) + '\n');
     fs.writeFileSync(path.join(cfg.out, 'cross-browser-report.md'), buildMarkdown(report));
   } catch (err) {
-    fatal(`Cannot write reports into ${cfg.out}: ${firstLine(err)}`);
+    fatal(`Cannot write reports into ${cfg.out}: ${firstLine(err)}\nHINT: check --out is writable and has free space; use --out <dir> to choose another output directory.`);
   }
 
   // Console summary
@@ -1671,7 +1672,11 @@ async function main() {
   process.stdout.write(`  Totals: ${totals.pass} pass, ${totals.warn} warn, ${totals.fail} fail${probeFailures ? `, ${probeFailures} width probe fail(s)` : ''}\n`);
 
   if (!anyLaunched) {
-    process.stderr.write('\nNo browser engine could be launched. Install engines with: npx playwright install chromium firefox webkit\n');
+    const launchErr = engines.filter(e => !e.launched && e.error).map(e => `${e.name}: ${String(e.error).split(' | ')[0]}`).join('; ');
+    process.stderr.write(
+      `\nERROR: no browser engine could be launched${launchErr ? ` (${launchErr})` : ''}.\n` +
+      'HINT: install engines with `npx playwright install chromium firefox webkit`, or pass --browsers with an installed engine (and --channel bundled to use Playwright\'s Chromium).\n'
+    );
     return 2;
   }
   if (cfg.failOnError && failed) return 1;
@@ -1681,6 +1686,10 @@ async function main() {
 main().then((code) => {
   process.exitCode = code;
 }).catch((err) => {
-  process.stderr.write(`\nError: ${err && err.message ? err.message : String(err)}\n`);
+  const message = err && err.message ? err.message : String(err);
+  process.stderr.write(`\nERROR: ${message}\n`);
+  if (!/HINT:/.test(message)) {
+    process.stderr.write('HINT: run `node cross_browser_qa.js --help` for supported options, check the URL is reachable, and confirm Playwright engines are installed.\n');
+  }
   process.exitCode = 2;
 });

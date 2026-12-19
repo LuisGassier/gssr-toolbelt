@@ -1,5 +1,12 @@
 # Blind jury
 
+## Contents
+
+- Preparing the round (builder)
+- Judge journeys and states, not covers
+- Reviewer prompt (give verbatim)
+- Using the verdict (builder)
+
 The builder cannot score its own work: it remembers the intention and sees that. The jury is a
 reviewer that has only the pictures.
 

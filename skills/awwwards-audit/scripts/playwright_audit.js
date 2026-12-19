@@ -122,11 +122,11 @@ function fatal(message) {
 
 function parseViewport(text, flag) {
   const m = /^(\d{2,5})x(\d{2,5})$/i.exec(String(text).trim());
-  if (!m) fatal(`${flag} expects WxH (e.g. 1440x900), got "${text}"`);
+  if (!m) fatal(`${flag} expects WxH (e.g. 1440x900), got "${text}"\nHINT: pass ${flag} as WxH in pixels, e.g. --desktop 1440x900.`);
   const width = Number(m[1]);
   const height = Number(m[2]);
   if (width < 200 || height < 200 || width > 6000 || height > 6000) {
-    fatal(`${flag} viewport out of range (200..6000): "${text}"`);
+    fatal(`${flag} viewport out of range (200..6000): "${text}"\nHINT: pass ${flag} between 200x200 and 6000x6000, e.g. --desktop 1440x900.`);
   }
   return { width, height };
 }
@@ -138,9 +138,9 @@ function parseIntList(text, flag, { min = 1, max = 10000 } = {}) {
   for (const part of raw.split(',')) {
     const s = part.trim();
     if (!s) continue;
-    if (!/^\d+$/.test(s)) fatal(`${flag} expects comma-separated integers, got "${part}"`);
+    if (!/^\d+$/.test(s)) fatal(`${flag} expects comma-separated integers, got "${part}"\nHINT: pass ${flag} as comma-separated integers (e.g. 360,768,1024) or "none" to skip.`);
     const n = Number(s);
-    if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})`);
+    if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})\nHINT: each ${flag} value must be between ${min} and ${max}.`);
     out.push(n);
   }
   return out;
@@ -148,9 +148,9 @@ function parseIntList(text, flag, { min = 1, max = 10000 } = {}) {
 
 function parseSingleInt(value, flag, { min = 0, max = 10000 } = {}) {
   const s = String(value).trim();
-  if (!/^\d+$/.test(s)) fatal(`${flag} expects one integer, got "${value}"`);
+  if (!/^\d+$/.test(s)) fatal(`${flag} expects one integer, got "${value}"\nHINT: pass ${flag} as a single integer between ${min} and ${max}.`);
   const n = Number(s);
-  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})`);
+  if (n < min || n > max) fatal(`${flag} value ${n} out of range (${min}..${max})\nHINT: pass ${flag} as a single integer between ${min} and ${max}.`);
   return n;
 }
 
@@ -160,7 +160,7 @@ function parseFloatList(text, flag) {
     const s = part.trim();
     if (!s) continue;
     const n = Number(s);
-    if (!Number.isFinite(n) || n < 0 || n > 1) fatal(`${flag} expects fractions in 0..1, got "${part}"`);
+    if (!Number.isFinite(n) || n < 0 || n > 1) fatal(`${flag} expects fractions in 0..1, got "${part}"\nHINT: pass ${flag} as comma-separated fractions in 0..1, e.g. --axe-fractions 0.25,0.5,0.75,1.`);
     out.push(n);
   }
   return out;
@@ -211,7 +211,7 @@ function parseArgs(argv) {
       arg = arg.slice(0, eq);
     }
     if (boolFlags.has(arg)) {
-      if (inline !== null) fatal(`${arg} does not take a value`);
+      if (inline !== null) fatal(`${arg} does not take a value\nHINT: pass ${arg} as a plain flag without "=value" (see --help).`);
       if (arg === '--help' || arg === '-h') opts.help = true;
       else if (arg === '--version') opts.version = true;
       else if (arg === '--headed') opts.headed = true;
@@ -220,11 +220,11 @@ function parseArgs(argv) {
       else if (arg === '--fail-on-axe') opts.failOnAxe = true;
       continue;
     }
-    if (!valueFlags.has(arg)) fatal(`Unknown argument: ${arg}\nRun with --help for usage.`);
+    if (!valueFlags.has(arg)) fatal(`Unknown argument: ${arg}\nHINT: run node playwright_audit.js --help for supported options and examples.`);
     let value;
     if (inline !== null) value = inline;
     else {
-      if (i + 1 >= argv.length) fatal(`Missing value for ${arg}`);
+      if (i + 1 >= argv.length) fatal(`Missing value for ${arg}\nHINT: provide a value after ${arg} (e.g. ${arg} <value>); see --help.`);
       value = argv[++i];
     }
     switch (arg) {
@@ -247,13 +247,13 @@ function parseArgs(argv) {
       case '--scroll-wait': opts.scrollWait = parseMs(value, '--scroll-wait'); break;
       case '--state-wait': opts.stateWait = parseMs(value, '--state-wait'); break;
       case '--block-pattern': opts.blockPattern = value; break;
-      default: fatal(`Unhandled flag ${arg}`);
+      default: fatal(`Unhandled flag ${arg}\nHINT: run node playwright_audit.js --help for supported options.`);
     }
   }
   if (opts.help || opts.version) return opts;
-  if (!opts.url) fatal('--url <url> is required.\nRun with --help for usage.');
-  if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")`);
-  if (!opts.axeTags.length) fatal('--axe-tags must list at least one axe tag');
+  if (!opts.url) fatal('--url <url> is required.\nHINT: pass a target URL, e.g. --url http://127.0.0.1:4178/index.html (http://, https:// or file://).');
+  if (!/^(https?|file):\/\//i.test(opts.url)) fatal(`--url must start with http://, https:// or file:// (got "${opts.url}")\nHINT: pass a public http(s):// URL or a file:// path, e.g. --url https://example.com/.`);
+  if (!opts.axeTags.length) fatal('--axe-tags must list at least one axe tag\nHINT: pass --axe-tags with at least one tag, e.g. --axe-tags wcag2a,wcag2aa.');
 
   // Breakpoints auto-add bp and bp-1px to the overflow matrix.
   const widthSet = new Set(opts.widths);
@@ -266,9 +266,9 @@ function parseArgs(argv) {
 }
 
 function parseMs(value, flag, allowZero = false) {
-  if (!/^\d+$/.test(String(value).trim())) fatal(`${flag} expects milliseconds (integer), got "${value}"`);
+  if (!/^\d+$/.test(String(value).trim())) fatal(`${flag} expects milliseconds (integer), got "${value}"\nHINT: pass ${flag} as integer milliseconds in ${allowZero ? '0' : '1'}..600000, e.g. --timeout 30000.`);
   const n = Number(value);
-  if (n > 600000 || (!allowZero && n < 1)) fatal(`${flag} out of range: ${value}`);
+  if (n > 600000 || (!allowZero && n < 1)) fatal(`${flag} out of range: ${value}\nHINT: pass ${flag} as integer milliseconds in ${allowZero ? '0' : '1'}..600000.`);
   return n;
 }
 
@@ -304,6 +304,7 @@ function loadPlaywright() {
     fatal(
       'Cannot load "playwright". Install it (npm i playwright) and ensure Chrome is installed, ' +
       'run from a directory that has node_modules/playwright, or set NODE_PATH to that node_modules directory.\n' +
+      'HINT: run `npm i playwright && npx playwright install chromium` (or set NODE_PATH=/path/to/node_modules), then re-run.\n' +
       `Original error: ${first.message}`
     );
   }
@@ -1130,7 +1131,7 @@ async function main() {
     cfg = parseArgs(process.argv.slice(2));
   } catch (err) {
     if (err && err.fatal) {
-      console.error(`Error: ${err.message}`);
+      console.error(`ERROR: ${err.message}`);
       process.exit(2);
     }
     throw err;
@@ -1144,11 +1145,11 @@ async function main() {
     try {
       axeSource = fs.readFileSync(cfg.axe, 'utf8');
     } catch (err) {
-      console.error(`Fatal: cannot read axe source at ${cfg.axe}: ${err.message}`);
+      console.error(`ERROR: cannot read axe source at ${cfg.axe}: ${err.message}\nHINT: check the --axe path exists and points to axe-core's axe.min.js (e.g. node_modules/axe-core/axe.min.js).`);
       process.exit(2);
     }
     if (!axeSource.includes('axe')) {
-      console.error(`Fatal: ${cfg.axe} does not look like axe-core source (missing "axe").`);
+      console.error(`ERROR: ${cfg.axe} does not look like axe-core source (missing "axe").\nHINT: pass --axe with axe-core's axe.min.js file (e.g. node_modules/axe-core/axe.min.js), not a different script.`);
       process.exit(2);
     }
   }
@@ -1157,7 +1158,7 @@ async function main() {
   try {
     fs.mkdirSync(path.join(cfg.out, 'screenshots'), { recursive: true });
   } catch (err) {
-    console.error(`Fatal: cannot create output directory ${cfg.out}: ${err.message}`);
+    console.error(`ERROR: cannot create output directory ${cfg.out}: ${err.message}\nHINT: check --out points to a writable path whose parent directories can be created (default: ./audit-output).`);
     process.exit(2);
   }
 
@@ -1172,8 +1173,8 @@ async function main() {
       browser = await chromium.launch({ channel: cfg.channel, headless: !cfg.headed });
     } catch (err) {
       const hint = cfg.channel === 'chrome'
-        ? ' Install Google Chrome or pass --channel chromium if Playwright\'s bundled Chromium is installed.'
-        : '';
+        ? ' HINT: install Google Chrome, run `npx playwright install chromium`, or pass --channel chromium if Playwright\'s bundled Chromium is installed.'
+        : ' HINT: run `npx playwright install chromium` or pass --channel chrome / chromium to use an installed browser.';
       fatal(`Could not launch browser with channel "${cfg.channel}".${hint}\n${err.message}`);
     }
 
@@ -1181,7 +1182,7 @@ async function main() {
     try {
       desktop = await captureDesktop(browser, cfg, axeSource, cfg.out, shots);
     } catch (err) {
-      fatal(`Desktop pass failed for ${cfg.url}: ${(err && err.message) || err}`);
+      fatal(`Desktop pass failed for ${cfg.url}: ${(err && err.message) || err}\nHINT: check the URL is reachable, increase --timeout/--settle, or try --no-mobile --no-states for a minimal run.`);
     }
 
     let mobile = null;
@@ -1276,7 +1277,11 @@ async function main() {
     };
   } catch (err) {
     if (browser) await browser.close().catch(() => {});
-    console.error(`Fatal: ${(err && err.message) || err}`);
+    const msg = (err && err.message) || String(err);
+    console.error(`ERROR: ${msg}`);
+    if (!/HINT:/.test(msg)) {
+      console.error('HINT: check the URL is reachable and Playwright/Chrome are installed (npx playwright install chromium); run with --help to verify options.');
+    }
     process.exit(2);
   }
 
@@ -1304,12 +1309,16 @@ async function main() {
       process.exit(1);
     }
   } catch (err) {
-    console.error(`Fatal: could not write reports in ${cfg.out}: ${err.message}`);
+    console.error(`ERROR: could not write reports in ${cfg.out}: ${err.message}\nHINT: check --out is writable and has free space; use --out <dir> to choose another output directory.`);
     process.exit(2);
   }
 }
 
 main().catch((err) => {
-  console.error(`Fatal: ${(err && err.stack) || err}`);
+  const msg = (err && err.stack) || String(err);
+  console.error(`ERROR: unexpected failure: ${msg}`);
+  if (!/HINT:/.test(msg)) {
+    console.error('HINT: re-run with --help to verify options, check the target URL is reachable, and confirm Playwright/Chrome are installed.');
+  }
   process.exit(2);
 });

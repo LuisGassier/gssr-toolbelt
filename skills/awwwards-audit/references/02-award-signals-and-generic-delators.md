@@ -1,5 +1,13 @@
 # Award Signals and Generic Tells
 
+## Contents
+
+- 1. Award-level signals (look for these)
+- 2. Generic / template tells (evidence-based)
+- 3. The "signature gap" analysis
+- 4. Calibrating severity (avoid false positives and harshness)
+- 5. AI-era Awwwards clichés (2024–2026)
+
 Use these lists to name *why* a site feels award-level or generic. They are diagnostic aids,
 not a style rulebook: every signal needs concrete evidence in the site, and none of these is
 a defect by itself (restraint, dark mode, a serif face, or minimal motion can all be

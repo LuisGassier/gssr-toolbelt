@@ -1,5 +1,18 @@
 # Evidence, Modes, and Operating Discipline
 
+## Contents
+
+- 1. Evidence labels (use them in reports)
+- 2. Evidence collection checklist
+  - Visual (always)
+  - Runtime (deep audits with browser tools)
+  - Source (deep audits with code)
+- 3. Mode A — Quick critique (screenshots only, ~15 min)
+- 4. Mode B — Deep audit (code + runtime + screenshots)
+- 5. Mode C — Redesign brief (when no direction or score is low)
+- 6. Mode D — Fix mode (explicit request only)
+- 7. Common evidence failures
+
 An audit is only as good as its evidence. This file defines what to capture, how to label
 claims, and how the four modes (quick, deep, redesign brief, fix) differ.
 

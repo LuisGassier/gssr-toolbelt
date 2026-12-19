@@ -1,5 +1,13 @@
 # 05 · Content & Data Display
 
+## Contents
+
+- 5.1 Data display: cards/bento, tables, dashboards, stats, timelines, comparison
+- 5.2 Testimonials, social proof, case studies & logo walls
+- 5.3 FAQ, documentation & help
+- 5.4 Content: hero, editorial storytelling, scrollytelling chapters, blog index
+- 5.5 Settings, preferences, notifications, consent & locale/currency
+
 Field guide for presenting information: dashboards, tables, stats, timelines, comparison; proof and
 testimonials; FAQ, docs and help; hero, editorial and blog content; settings, notifications, consent
 and locale. Companion to `00-reinvention-framework.md`, `06-feedback-states-and-copy.md` (states,

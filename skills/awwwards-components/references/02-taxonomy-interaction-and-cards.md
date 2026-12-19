@@ -1,5 +1,21 @@
 # Interaction & Surface Taxonomy (Family B — 28 interactions, Family C — 24 cards)
 
+## Contents
+
+- Ground rules
+- 2A. Buttons & micro-interactions (Family B — 28)
+  - Pointer, light & border
+  - Tactile controls
+  - State feedback & morphs
+- 2B. Cards & containers (Family C — 24)
+  - Pointer-lit surfaces
+  - Layout, stacks & morphs
+  - Content cards & row
+- Pointer mechanics — the shared engine
+- Spring & timing tokens (share across components)
+- API design for interactive components
+- Pitfalls (seen in the wild)
+
 Interactive components are felt before they are seen: a 14px magnet pull, a spotlight that
 lags the pointer by one frame, a spring that overshoots once. The pattern list is long but the
 mechanics are shared — master the pointer/spring notes below and every row is a variation.

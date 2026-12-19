@@ -1,5 +1,15 @@
 # Report Templates and Scoring Math
 
+## Contents
+
+- 1. Quick critique output (short form)
+- 2. Deep audit output
+- 3. Finding format and priority
+- 4. Weighted score worked example
+- 5. Redesign brief output
+- 6. Fix-mode log (only when fixes were requested)
+- 7. Presentation rules
+
 The full fill-in template lives in `assets/templates/audit-report.md`. Use it for deep audits.
 Quick critiques use the compact shape below; redesign briefs use the brief template here or
 the `redesign_brief_template` in the rubric. Write deliverables in the user's language.

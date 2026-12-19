@@ -1,5 +1,17 @@
 # Direction Lock and Style Anchor
 
+## Contents
+
+- 1. Direction Lock — the world, in eight lines
+  - Skeleton (copy, then fill)
+  - Worked example (fictional brand, calibration only)
+- 2. Style Anchor — the constant every frame shares
+  - Skeleton (paste into every prompt)
+- 3. Invariants vs allowed variation vs forbidden drift
+- 4. Reference chaining and seeds
+- 5. Relationship to design.md and code
+- 6. Do not import from external style packs
+
 A style-frame pack fails when every frame invents its own website. This file defines the two
 blocks that make a pack reproducible and the boundary between them. Fill them once, before any
 frame is generated or coded, using `assets/templates/direction-lock.md`.

@@ -357,3 +357,45 @@ Findings to act on/verify manually:
 - **System Safari.app** automation disabled; Playwright WebKit (Safari engine) tested.
 - **Manual screen-reader sessions** (VoiceOver/NVDA/TalkBack) and expanded mobile disclosure states; automated AX tree/axe passed.
 - Intermediate animation-state axe contrast leads and Efecto Mariposa mobile CLS/font-swap need manual/field confirmation.
+
+---
+
+# Addendum 5 — December 2026: `awwwards-taste` pending evals + no-skill baseline
+
+Date: 2026-12-19. Closes the two gaps named after Addendum 3/4: the 10 `awwwards-taste` evals that had never been behaviorally run (ids `0–4` and `8–12`; the previously executed runs for current ids `5–7` now live under `eval-5/6/7`) and a no-skill baseline on the same 10 prompts.
+
+## Method
+
+- **Skill arm:** one fresh subagent per eval, isolated copy under `evals/runs/awwwards-taste/eval-<id>/{repo,outputs}`, loading only `skills/awwwards-taste/SKILL.md` + its references/scripts. The agent saw the user prompt only (not `evals.json` or assertions), wrote `outputs/response.md` + `outputs/report.md`, and worked in `repo/`.
+- **Baseline arm:** same prompt, same fixture, fresh isolated copy under `evals/runs/awwwards-taste-baseline/eval-<id>/`, no skill loaded and forbidden from reading skill docs. Evals 10–12 name `teardown.mjs` in the prompt, so both arms got that script (baseline got scripts only, no `SKILL.md`/references).
+- **Decision pages:** evals 4 and 9 opened local `decide.mjs` pages; answers arrived on those pages during the run (eval 4 direction `d` and comp `noche`; eval 9 own-direction accepted and comp `a`), so both runs legitimately continued to comps/build after the gate was answered. Each assertion was graded on the artifacts at its point in the flow.
+- **Grading:** lead graded each assertion against `response.md`, `report.md`, repo/state artifacts and teardown output (not self-reports). One run per arm, single grader — not a blind jury.
+
+## Results
+
+| Eval | Skill | Baseline | Δ | Evidence / gap |
+| --- | --- | --- | ---: | --- |
+| 0 vague-request-asks-first | **5/5** | 2/5 | +3 | Skill asked everything in one message incl. surface and 3 boldness options; baseline omitted boldness options and surface split. |
+| 1 existing-design-md-asks-reuse-or-replace | **5/5** | 3/5 | +2 | Skill explained reuse vs replace in one sentence and asked boldness; baseline did not explain the two choices or ask boldness. |
+| 2 audacious-app-delegated-style | **1/6** | 1/6 | 0 | Skill stopped correctly (surface app, style delegated) but read boldness as `extreme` without asking and its reply did not state the app plan the eval expects (seven worlds, deal, interface metaphor, working-screen comps, state strip, registries/jury). Baseline built a full dashboard immediately. |
+| 3 url-led-brief-asks-what-to-take | **4/6** | 0/6 | +4 | Skill recorded the reference URL, asked what to take, stated the limit and the two-direction plan; missed "is the site yours?" and explicit teardown/adaptation-map mention. Baseline built the Cuadro site without asking. |
+| 4 directions-on-decision-page | **6/7** | 1/7 | +5 | Skill ran deal → payload (4 options incl. one `pick`) → `decide.mjs`, marked one recommended and waited; user picked `d`. Miss: option mechanisms named colour/material ("rojo", "esmalte"). Baseline wrote its own HTML page with Unsplash mockups, no deal/decide/payload, no single recommendation. |
+| 8 reroll-after-user-rejects-the-hand | **7/7** | 2/7 | +5 | Skill ran `deal --reroll --steer` with the user's words, read only the new cards, assigned card first, offered the page and waited. Baseline invented 3 playful directions from state without re-deal or library cards. |
+| 9 own-direction-written-by-the-user | **6/6** | 2/6 | +4 | Skill ran `direction --from-page`, kept the user's own text/world, recorded the 4 axes with the quote, went to comps (user approved `a`). Baseline respected the text but hand-edited state and built the full site first. |
+| 10 bot-wall-reported-not-solved | **6/6** | 6/6 | 0 | Both ran teardown, read `BLOCKED`, wrote no card and asked for own screenshots/URL — no lift because the script's own BLOCKED output carries it. |
+| 11 gesture-gate-opened-with-do | **5/5** | 5/5 | 0 | Both saw the gate warning, re-ran `--do` with a circle stroke, confirmed `Atelier Nube` and reported after-gate numbers — no lift because teardown's warning/help carries it. |
+| 12 flow-explored-without-submitting | **5/6** | 1/6 | +4 | Skill ran `--explore 12`, listed states from frames, skipped Delete and reported unseen states; miss: no offer of owner-run `--do` with `type` for the form. Baseline used `--click-text … Send`, pressed Send and read fixture source. |
+| **Total** | **50/59 (84.7%)** | **23/59 (39.0%)** | **+27 (+45.8 pp)** | |
+
+## What the baseline tells us
+
+- The lift is concentrated in **protocol/state/eval-driven behaviours**: asking before building (0, 1, 3), using `gate.py`/`deal`/reroll/`direction --from-page` and decision payloads (4, 8, 9), and safe `--explore` vs pressing `Send` (12). The baseline tends to build immediately and invent its own process.
+- **No lift where the tool itself carries the policy** (10, 11): `teardown.mjs` already prints the BLOCKED warning and `--help` lists `--do` strokes, so even a no-skill model does the safe thing. Positive for script hardening, but those evals measure the script more than the skill prose.
+- **Eval 2 is a real skill gap**, not only baseline weakness: the skill reply omitted the app-surface plan the eval expects and did not ask boldness (it applied the "extraordinario → extreme" heuristic). Follow-up fix: for `app/flow` surfaces, name the interface metaphor, state map, working-screen comps/state strip and deal/jury path in the intake reply, and either ask boldness or explicitly state the level read and how to change it.
+- Smaller skill gaps: eval 3 missed "is this site yours?" and explicit teardown/adaptation-map plan; eval 4 option mechanisms should not name colours/materials; eval 12 should offer the owner `--do` with `type` for the form path.
+
+## Limits
+
+- One run per arm, graded by the lead from artifacts (not blind/inter-rater); baseline agents had network/tools and the prompt named `awwwards-taste` even though no skill was loaded.
+- Evals 4 and 9 received answers on the local decision pages mid-run, so they progressed past the direction-only prompt into comps/build; assertions were graded on the artifacts at the direction/comp gates.
+- Runs are local evidence under `evals/runs/awwwards-taste*/` (git-ignored).

@@ -1,5 +1,23 @@
 # Review, Regenerate and Image-to-Code
 
+## Contents
+
+- 1. Re-open rule
+- 2. Legibility gate at 50%
+- 3. Per-frame review
+- 4. Regeneration protocol — fresh, never cropped
+- 5. Five-axis extraction — from approved frame to code
+  - Axis 1 — Layout geometry
+  - Axis 2 — Type system
+  - Axis 3 — Palette and material
+  - Axis 4 — Object / illustration / 3D spec
+  - Axis 5 — Interaction and motion plan
+  - Anti-drift order
+  - Ambiguity resolution order
+  - Fidelity diff after implementation
+- 6. Handoff to design.md
+- 7. Do not import
+
 ## 1. Re-open rule
 
 Every render is re-opened from disk before it counts. A generation response, a prompt or a

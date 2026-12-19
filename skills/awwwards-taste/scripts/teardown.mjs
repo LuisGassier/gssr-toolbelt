@@ -61,6 +61,7 @@ for (let i = 2; i < process.argv.length; i++) {
 }
 if (!args.url && !args.dir) {
   console.error("usage: teardown.mjs (--url U | --dir D [--page P]) [--out DIR] [--widths 1440,390] [--hover 6] [--settle 2500] [--no-strip] [--keep-banners] [--click-text A,B] [--click x,y] [--wait-for SEL] [--remove SEL] [--deep]");
+  console.error("HINT: pass --url https://… or --dir <build dir> [--page index.html]");
   process.exit(2);
 }
 const widths = String(args.widths ?? "1440,390").split(",").map(Number).filter(Boolean);
@@ -76,7 +77,7 @@ const chrome = [
   "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
 ].find((p) => p && existsSync(p));
-if (!chrome) { console.error("Chrome not found; set CHROME_PATH"); process.exit(2); }
+if (!chrome) { console.error("Chrome not found; set CHROME_PATH\nHINT: set CHROME_PATH to a Chrome/Chromium binary or install Google Chrome"); process.exit(2); }
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ttf": "font/ttf", ".hdr": "application/octet-stream", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json" };
 let server, url = args.url;
@@ -91,7 +92,14 @@ if (args.dir) {
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   url = `http://127.0.0.1:${server.address().port}/${args.page ?? "index.html"}`;
 }
-const host = new URL(url).hostname.replace(/^www\./, "") || "local";
+const host = (() => {
+  try { return new URL(url).hostname.replace(/^www\./, "") || "local"; }
+  catch {
+    console.error(`invalid --url: ${url}`);
+    console.error("HINT: pass a full URL like https://example.com, or use --dir <build dir>");
+    process.exit(1);
+  }
+})();
 const out = resolve(typeof args.out === "string" ? args.out : join(".awwwards", "refs", host.replace(/[^a-z0-9.-]/gi, "-")));
 await mkdir(join(out, "hover"), { recursive: true });
 await mkdir(join(out, "keyboard"), { recursive: true });
@@ -890,7 +898,13 @@ try {
   console.log(`\nteardown of ${host} written to ${out}\n  teardown.md   a draft library card: read it first\n  teardown.json everything measured\n  hero-*.png, nojs.png, hover/*, strip.png`);
   ws.close();
 } catch (error) {
-  console.error(String(error.message ?? error));
+  const message = String(error.message ?? error);
+  console.error(message);
+  console.error(/Chrome did not start|devtools socket failed/i.test(message)
+    ? "HINT: set CHROME_PATH to a working Chrome/Chromium binary or install Google Chrome"
+    : /timed out|got no answer/i.test(message)
+      ? "HINT: retry with a higher --timeout (e.g. --timeout 180000) or check the URL loads"
+      : "HINT: check the URL/--dir is reachable, then rerun (use --wait-for or a higher --settle for slow pages)");
   code = 1;
 } finally {
   proc.kill(); server?.close();

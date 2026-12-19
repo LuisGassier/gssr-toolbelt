@@ -1,5 +1,16 @@
 # Materials and Post-Processing
 
+## Contents
+
+- 1. Glass and transmission
+- 2. Iridescence and thin-film accents
+- 3. Environment + Lightformer (procedural studio)
+- 4. Instancing
+- 5. EffectComposer setup and verified defaults
+- 6. Effect-by-effect: taste, cost, values
+- 7. Mobile tiers and adaptive DPR
+- 8. Checklist
+
 Materials and post effects are where "premium" is won or lost. One art-directed glass object with
 explicit strip lights looks expensive; five glass torus knots with default HDRI and heavy bloom look
 like a demo. Pick **one material story** (glass, chrome, satin ceramic, silk, ink, paper, halftone)

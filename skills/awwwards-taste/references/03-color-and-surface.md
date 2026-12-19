@@ -1,5 +1,15 @@
 # Color, Light, and Surface
 
+## Contents
+
+- 1. Build a color thesis
+- 2. Starter palettes (tokens, not laws)
+- 3. Contrast and discipline
+- 4. Gradients: when they are craft and when they are slop
+- 5. Surface language: pick a material story
+- 6. Implementation: tokens end-to-end
+- 7. Color QA checklist
+
 Color is where generic sites betray themselves first: default blue, purple gradient on white
 cards, random neon accents, gray text that fails contrast. Award-level color direction is
 **small, intentional, and named**: a disciplined neutral field, one chromatic idea, and

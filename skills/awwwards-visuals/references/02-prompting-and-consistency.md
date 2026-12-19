@@ -1,5 +1,16 @@
 # Prompting and Consistency
 
+## Contents
+
+- 1. Prompt anatomy (nine parts)
+- 2. Dials (six maximum, 1–10)
+- 3. Style Anchor and reference chaining in practice
+- 4. Content honesty inside prompts
+- 5. Negative line and banned/allowed table
+- 6. Consistency failure modes and repairs
+- 7. Sequential generation protocol
+- 8. Do not import
+
 ## 1. Prompt anatomy (nine parts)
 
 Assemble every section prompt from these parts, in this order. Parts 1–4 are identical for every

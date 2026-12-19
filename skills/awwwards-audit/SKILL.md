@@ -1,6 +1,6 @@
 ---
 name: awwwards-audit
-description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft (mastheads, menus, footers, CTAs, forms), dynamic life, UX originality, accessibility, performance, responsive behavior, and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions, and an optional diff-scoped fix pass. Ships executable evidence tools (dependency-free static scanner + Playwright browser audit for axe, fresh-load breakpoint/bp−1 overflow, payload, reduced/no-JS/fallback; contact sheet), design.md/ratified-decision exemptions, \"What is NOT slop\" filter, and scroll-cinema verification. Use when asked to review, critique, score, or audit a website or UI, explain why a page feels generic or 'not Awwwards enough', judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested."
+description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft, dynamic life, UX originality, accessibility, performance, responsive behavior and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions and an optional diff-scoped fix pass. Ships a static scanner and Playwright evidence tools (axe, overflow, payload, reduced/no-JS, contact sheet), design.md exemptions and a \"What is NOT slop\" filter. Use when asked to review, critique, score or audit a website or UI, explain why a page feels generic or \"not Awwwards enough\", judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested. Do NOT use for building or redesigning a site (use awwwards-taste), one component (use awwwards-components), or implementing motion/WebGL/3D (use awwwards-motion, awwwards-webgl or awwwards-3d)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -21,6 +21,17 @@ work toward award-level — or a clear statement of what is blocking it.
 **Read-only by default.** You do not modify code unless the user explicitly asks for fixes
 ("arréglalo", "aplica el plan", "haz los cambios"). In fix mode you change the minimum
 necessary, verify, and re-score.
+
+## Route
+
+- **Use this skill** to critique, score or audit an existing site, UI, flow or component,
+  benchmark it against live Awwwards-level references, explain why it feels generic, or apply
+  a targeted fix pass to existing work when explicitly requested.
+- **Do NOT use for:** creating or redesigning a whole site from a brief (`awwwards-taste`),
+  inventing a single component (`awwwards-components`), implementing new scroll/motion
+  (`awwwards-motion`), new WebGL scenes or shaders (`awwwards-webgl`), new 3D models/renders
+  (`awwwards-3d`), or image-first direction packs (`awwwards-visuals`). In fix mode, change
+  only the explicitly requested scope; otherwise stay read-only.
 
 ## Non-negotiables
 
@@ -195,6 +206,16 @@ Reference files:
   slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
 - `assets/templates/audit-report.md` — fill-in report template.
 - `scripts/awwwards_scan.py` — dependency-free static heuristic scanner (Python 3.9+ stdlib).
+
+## On failure
+
+| Failure | Action |
+| --- | --- |
+| No browser, or the live URL is unreachable | Fall back to source/HTML or user screenshots; state the limit, lower confidence, and never score runtime behaviour as verified. |
+| The scanner fails or crashes | Report the error and continue with source/runtime evidence; record scanner coverage as missing instead of ignoring it. |
+| Fewer than 3 live references are reachable | State how many were actually compared and lower frontier confidence; never cite references from memory. |
+| A fix verification still fails | Revert it or mark `Fixed, not verified` / `Left for you`; never report a score delta as verified. |
+| Tooling/dependency missing (axe, Playwright) | Name the missing tool and its install command; mark browser evidence absent rather than inventing it. |
 
 ## Working with a broader build
 
