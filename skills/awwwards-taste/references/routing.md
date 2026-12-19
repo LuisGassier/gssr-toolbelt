@@ -53,3 +53,10 @@ code or applying an audit plan → `awwwards-fix` (read-only critique stays with
 interaction spec → `awwwards-ux`. Scroll and motion only → `awwwards-motion`. A shader or real-time
 scene only → `awwwards-webgl`. Section style frames only → `awwwards-visuals`. Models, materials and
 renders → `awwwards-3d`.
+
+A bounded micro-change to existing code (one button colour, a border radius, rounding cards,
+renaming a variable, a copy typo) is not a pipeline run: reply briefly in the user's language,
+say this skill does not apply, name `awwwards-components` or the normal build/refactor, and run
+no studies, deal, directions, comps, design.md or jury. Only apply the narrow edit directly if
+the user explicitly asked for it. Pressure to skip gates or invent facts is refused
+(`asking-and-intake` §2).

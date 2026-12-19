@@ -34,6 +34,10 @@ unavailable). If the request is really a new direction or rebuild, route to
   (`awwwards-components`), implementing new scroll/motion (`awwwards-motion`), new WebGL
   scenes or shaders (`awwwards-webgl`), new 3D models/renders (`awwwards-3d`), or image-first
   direction packs (`awwwards-visuals`). Fix requests are routed, not executed here.
+- **Description-only or unprovided-screenshot evidence** (no URL/browser/source): state what
+  is missing, withhold or qualify the numeric score, and still give a few clearly labelled
+  provisional `[inferred]`/not-verified observations; name what raises confidence
+  (screenshot/source/live URL). Stay read-only; route fixes to `awwwards-fix`.
 
 ## Non-negotiables
 

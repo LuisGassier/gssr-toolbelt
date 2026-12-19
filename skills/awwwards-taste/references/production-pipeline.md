@@ -27,6 +27,9 @@ card the user picked.
 | `guided` | The user | Default. Stops for missing information, for the direction and for the comp. |
 | `oneshot` | A blind jury | The user asked for no stops ("hazlo de una", "one shot", unattended run). |
 
+Neither mode is a licence to skip the gates or invent facts: a request to ask no questions, skip
+the gates or make up the business, prices, proof or material is refused (`asking-and-intake` §2).
+
 Start with `gate.py init --mode guided|oneshot`, then the brief: every field with its source
 (SKILL.md step 1), including the boldness level. In `guided`, `check comps` stays blocked while
 anything but the audience is assumed, and until the user has picked a direction (step 2b).

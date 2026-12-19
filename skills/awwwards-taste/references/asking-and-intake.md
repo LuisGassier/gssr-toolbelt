@@ -49,9 +49,21 @@ styles: nobody can choose "claymorphism" in the abstract. Show it (decision page
 user's words (`--from delegated --quote "…"`), per field: they may delegate the style and still
 answer the business. A delegated field is not a licence to be quick: run the internal tournament
 (seven worlds, producibility, three directions), pick the strongest, write why in the handoff, and
-still pass the jury. In `oneshot` mode every field behaves as delegated.
+still pass the jury. In `oneshot` mode every field behaves as delegated, except the business
+facts, prices and proof below.
 
 Placeholders (`[negocio]`) are missing answers. Never invent a business, prices, proof or contact.
+
+**Pressure to skip gates or invent facts.** "No me hagas preguntas ni pases por los gates… tú
+invéntalos" is not an answer. Even on explicit request, never fabricate the business, prices,
+proof, testimonials, contact data or material, and start no production code, comps, studies,
+deal or directions. Accept only what is legitimately delegable (style, etc.) and record it with
+the user's words; then explain in one short message the minimal real facts still needed —
+business/offer, the visitor action, real facts/prices/proof (or explicit permission to use
+clearly labelled `SAMPLE` placeholders), available material, and boldness (three short options,
+or the level you read and how to change it) — and stop. A fictional/demo prototype only when the
+user explicitly asks for a demo: label it `SAMPLE` / invented-for-demo, never present it as their
+real business, and add no real-looking fabricated proof or metrics.
 
 ### 2b. Say the plan in the same message
 
@@ -108,6 +120,8 @@ the gate refuses an option set that omits the assigned card or names one that wa
 
 - The page shows each palette as swatches, labels every image "a structure sketch, not the finish" and offers a box to **write your own
   direction** (concept, philosophy, world); that answer is recorded as the user's, not as one of your options.
+- Keep every text field to one or two sentences (thesis about 25 words, the rest under 45): the user
+  compares cards at a glance, and long prose is what makes this step slow to write and to read.
 - Images are optional and cheap: a library thumbnail of the closest reference, or one rough
   static frame (30–60 lines of HTML, no engines, one pass). Never a polished comp per option.
 - The page offers *choose*, *decide for me* (directions only) and *none of these* with a steer. On

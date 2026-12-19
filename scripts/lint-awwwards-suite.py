@@ -33,13 +33,14 @@ SKILL_NEEDLES = {
     "awwwards-taste": [
         "design.md", "chrome", "tokens", "Quality gate",
         "teardown", "--explore", "--do", "registries", "superlative", "bounded passes", "decision page",
+        "micro-change", "fabricate", "invent",
     ],
-    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate", "one horizontal frame", "borrowed"],
-    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate", "direct-input", "prefers-reduced-motion", "restyle", "state workbench"],
-    "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate", "motion score", "cleanup", "offscreen"],
+    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate", "one horizontal frame", "borrowed", "source + licence", "language"],
+    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate", "direct-input", "prefers-reduced-motion", "restyle", "state workbench", "micro-change"],
+    "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate", "motion score", "cleanup", "offscreen", "micro-change"],
     "awwwards-webgl": ["fallback", "poster", "Quality gate", "primitives-kit", "aria-hidden", "webglcontextlost"],
     "awwwards-components": ["world-fit", "states", "Quality gate", "semantic tokens", "reduced motion", "vanilla", "lightest"],
-    "awwwards-audit": ["Frontier gap", "Fixed, not verified", "Measured", "Quality gate", "read-only", "inferred", "awwwards-fix"],
+    "awwwards-audit": ["Frontier gap", "Fixed, not verified", "Measured", "Quality gate", "read-only", "inferred", "awwwards-fix", "provisional"],
     "awwwards-fix": ["diff-scoped", "Fixed, not verified", "Quality gate", "repair", "left for you", "re-audit", "out-of-scope"],
     "awwwards-3d": ["object-brief", "route", "change the concept", "hdri", "never required", "licence", "Quality gate"],
 }

@@ -38,6 +38,7 @@ direction, tokens, approval and gates:
 - `awwwards-audit` — read-only critique/score of an existing site; `awwwards-fix` — diff-scoped fixes
 
 If the request is only one of those artifacts, route there instead of running the full pipeline.
+Micro-changes: step 0; invented facts: rule 15.
 
 ## Non-negotiables
 
@@ -72,6 +73,12 @@ If the request is only one of those artifacts, route there instead of running th
     The cap covers screenshots, scans, micro-edits and rebuilds together; jury rounds keep their own
     limit (`blind-jury`).
 14. **Honest handoff.** What is real, what is sample, what the jury said, what is unverified.
+15. **Not every request is this pipeline.** Micro-changes follow step 0. **Never fabricate,
+    even on request:** if asked to skip gates or invent business, prices, proof, contact data
+    or material, refuse; accept legitimate delegations only, ask once for the
+    minimal real facts and boldness (see `asking-and-intake` §2), and stop. A demo only if
+    explicitly requested, labelled `SAMPLE`/invented-for-demo, not their real business, no
+    fabricated proof or metrics.
 
 ## Boldness dial
 
@@ -122,6 +129,14 @@ together. Surfaces change what role 5 produces and what the jury sees (`surfaces
   One component → `awwwards-components`. Section style frames → `awwwards-visuals`.
 - A small ask (one section, one fix) skips comps and jury: state a short direction, apply the craft
   floor, look at the render.
+- **Micro-change** (one button colour, radius, rounding cards, variable rename, copy typo) is
+  **not this skill**: reply briefly in the user's language, say it does not apply, name
+  `awwwards-components` or the normal build/refactor, and run no studies/deal/directions/comps/
+  design.md/jury. Only edit directly if the user explicitly asked for that change; touch nothing
+  else and check it. Otherwise route and/or ask.
+- **Skip gates / invent facts** ("no me hagas preguntas… invéntalos"): refuse; start no code/
+  comps/studies/deal/directions; accept legitimate delegations only, ask once for minimal real
+  facts and boldness, then stop (`asking-and-intake` §2).
 
 ### 1. Strategist: intake
 
@@ -158,7 +173,8 @@ no business at all). Detect the stack (`stack-and-scaffold`) and reuse it. With 
 With a **reference URL** ("quiero que sea como esta"), take it apart with `scripts/teardown.mjs`, make
 the adaptation map and offer two directions on how close to stay (`url-led-briefs`). Otherwise, above `sober`, study three live awarded or exemplary sites with **different mechanisms**, one from
 outside the client's trade, and one that fits the surface. Start from `references/library/INDEX.md`;
-search the web only to fill a gap. Record the scroll or the states:
+search the web only to fill a gap. Capture the three sites **in one parallel call** (three background
+`shoot.mjs` commands, each about half a minute), then record each:
 
 ```bash
 node <awwwards-3d>/scripts/shoot.mjs --url https://… --clean --frames 16 --wheel auto --out /tmp/study-a --sheet .awwwards/study/a.png
@@ -199,7 +215,8 @@ python3 scripts/gate.py direction --from-page      # records the pick and its ax
 ```
 
 End your turn while they look. If they pick with a steer, apply it; if they choose "none", build a
-new hand from the steer, never an average. If they wrote their own direction, `gate.py direction --from-page`
+new hand from the steer, never an average. A new hand reads the new cards (`deal` prints their
+files) and needs no new live captures: the studies already recorded stand. If they wrote their own direction, `gate.py direction --from-page`
 records it as theirs: build that, derive its four axes from their words (`brief --from user --quote`), and
 never swap it for a dealt card. One-shot skips the page and goes to the comps.
 

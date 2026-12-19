@@ -50,6 +50,8 @@ with an eval that needs it.
 | Scroll effects, GSAP/Lenis, reveals, transitions, motion | Hand off to `awwwards-motion` |
 | Three.js / R3F / shaders / 3D hero / fluid / distortion | Hand off to `awwwards-webgl` |
 | One specific component (text effect, card, background, nav, hero block) | Hand off to `awwwards-components` |
+| A bounded micro-change (one button colour, a border radius, a rename, a copy typo) | Not this skill: reply briefly naming `awwwards-components` or the normal build/refactor; run no pipeline; apply only the requested edit directly if the user explicitly asked for it |
+| "No questions, skip the gates, invent the facts" | Refuse to fabricate or skip intake; accept only legitimate delegations, ask once for the minimal facts and boldness, then stop (`asking-and-intake` §2) |
 
 When several specialists are available, the orchestrator still owns: direction card, beat
 sheet, token contract, section assignments, and final gates. Specialists propose within the
@@ -71,7 +73,9 @@ design jargon:
 5. Constraints: stack, timeline, accessibility, brand rules, what must stay in a redesign.
 
 If the brief already answers these (or the user said "decide for me"), do not interrogate.
-State assumptions explicitly in the direction card and proceed.
+State assumptions explicitly in the direction card and proceed. Delegation never covers the
+business, prices or proof, and a request to invent them or skip the gates is refused
+(`asking-and-intake` §2).
 
 **Redesign intake add-on:** inspect the current site/code/screenshots before asking anything.
 List what works and must be kept (brand recognition, content, conversion paths, accessibility

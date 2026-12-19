@@ -27,6 +27,14 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   and renders (`awwwards-3d`), a single component's styling without page motion
   (`awwwards-components`), or interaction-model redesign of a whole flow (`awwwards-ux`). If
   the project already has a motion stack, adapt to it instead of adding a second one.
+- **A bounded micro-change to existing code is not this skill.** A variable rename, a button
+  colour, a border radius or a copy typo involves no motion or scroll work: reply briefly in
+  the user's language, say `awwwards-motion` does not apply, name the right narrow path
+  (`awwwards-components` or the normal build/refactor), and write no motion score, scroll map,
+  tool/stack recommendation, animation or scroll effect. Only make the requested edit directly
+  when the user explicitly asked for the change itself; if a named identifier does not exist,
+  say so and ask which one was meant instead of renaming by guesswork. Touch nothing else and
+  check what you touched (e.g. label contrast on a colour change). Otherwise route and/or ask.
 
 ## Non-negotiables
 

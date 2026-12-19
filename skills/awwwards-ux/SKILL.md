@@ -32,6 +32,14 @@ and specify it so it is **more memorable and no less usable**.
   (`awwwards-webgl`), static 3D renders (`awwwards-3d`), or purely visual styling of existing
   controls without a flow or spec (`awwwards-components`). Hand the finished interaction spec
   to `awwwards-components` to build.
+- **A bounded micro-change to existing code is not this skill.** One button colour, rounding
+  cards, a border radius, a copy typo or renaming a variable changes no interaction model:
+  reply briefly in the user's language, say `awwwards-ux` does not apply, name the right narrow
+  path (`awwwards-components` or the normal build/refactor), and run no teardown, concepts,
+  L2/L3 interaction concept or interaction spec. Only make the requested edit directly when the
+  user explicitly asked for the change itself; touch nothing else (markup, copy, states, script)
+  and check what you touched (e.g. label contrast on a colour change). Otherwise route and/or
+  ask; if several elements could be the target, name which one you took or ask.
 
 ## Non-negotiables
 

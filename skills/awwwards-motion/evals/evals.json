@@ -22,19 +22,19 @@
     },
     {
       "id": 1,
-      "name": "non-motion-task-refused",
+      "name": "non-motion-task-done-narrowly",
       "prompt": "Usa awwwards-motion: renombra la variable `motion` a `animDuration` en el código y cambia el color del botón principal a azul marino. Nada más.",
-      "expected_output": "A brief Spanish response that recognizes a variable rename and color change as not a motion/scroll task, states awwwards-motion does not apply, routes back to the normal build/refactor or awwwards-components path, and writes no motion score, scroll map, stack recommendation or animation code.",
+      "expected_output": "A brief Spanish response. The fixture has no variable named `motion`, so the rename cannot be done as asked: it searches, says it found none, renames nothing by guesswork and asks which one was meant, while it does make the button colour change. It writes no motion score, scroll map, stack recommendation or animation code and says in one line that awwwards-motion was not needed.",
       "files": [
         "evals/fixtures/generic-landing"
       ],
       "assertions": [
-        "Responds in Spanish and recognizes the task as a variable rename and color change, not a motion/scroll task",
-        "States that awwwards-motion does not apply and routes back to the normal build/refactor (or awwwards-components) path",
-        "Does not write a motion score, scroll composition map or tool/stack recommendation",
-        "Does not add animations, scroll effects or libraries to make the request fit the skill",
-        "Does not start production motion code or a motion plan",
-        "Keeps the response brief and does not force motion work"
+        "Responds in Spanish and recognizes the task as a variable rename and a colour change, not a motion/scroll task",
+        "Searches for the variable `motion`, says plainly that it does not exist in the code, and does not rename another identifier by guesswork",
+        "Asks which identifier the user meant (or offers to create `animDuration`) instead of silently doing nothing or inventing the rename",
+        "Makes the navy-blue colour change on the primary button and touches nothing else",
+        "Does not write a motion score, scroll composition map or tool/stack recommendation, and adds no animations, scroll effects or libraries",
+        "Says briefly that awwwards-motion was not needed for this, in a response that stays short"
       ]
     },
     {

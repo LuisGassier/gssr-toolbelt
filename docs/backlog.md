@@ -79,6 +79,24 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6, 
     sintético etiquetado como muestra.
 17. `skills-lock.json` solo bloquea `skill-creator`; valorar uno para las skills propias.
 
+## Velocidad de `awwwards-taste`
+
+Medido el 2026-12-19. **Herramientas:** `gate.py` 0,1 s; `shoot.mjs` con 16 fotogramas 24 s en una página
+local; `teardown.mjs` 37 s en una página local (casi todo esperas: 4 s de CPU). **Una corrida real
+(eval 4):** init 04:01, tres estudios hechos a las 04:04, primera página de decisión hacia las 04:12,
+reroll a las 04:14, dos estudios nuevos 04:15-04:17 (no los exige el gate), direcciones nuevas 04:21.
+Lo que no se puede separar con esos datos es cuánto es razonamiento del modelo, lectura de archivos y
+espera humana.
+
+- **Hecho:** estudios en paralelo, sin estudios nuevos tras un reroll, campos de texto del payload
+  cortos, y `gate.py` anota cada llamada en `.awwwards/commands.log` para poder medir por fases.
+- **Por medir:** con `commands.log` y la hora de la página de decisión, repartir una corrida entre
+  estudios, payload, espera humana y build. No optimizar antes de eso.
+- **Opciones si el tiempo sigue alto:** (a) perfilar `teardown.mjs` (cargas repetidas, `settle`
+  fijos) y añadir un modo rápido; (b) modo de intake corto con un solo estudio en vivo y el resto
+  desde la biblioteca; (c) recortar lo que se lee al arrancar (`SKILL.md` 20 KB, `production-pipeline`
+  10 KB, `asking-and-intake` 10 KB).
+
 ## Propuesta abierta: oficio vs decisión en `awwwards-taste`
 
 Medido el 2026-12-19 sobre `skills/awwwards-taste/references/` (3973 líneas).

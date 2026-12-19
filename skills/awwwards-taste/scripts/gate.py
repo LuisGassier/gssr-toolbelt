@@ -46,6 +46,7 @@ import re
 import secrets
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -821,13 +822,20 @@ def main() -> int:
     dl.add_argument("--steer", default="", help="the user's words about what the next hand should change")
     args = parser.parse_args()
 
+    if args.command != "init" and HOME.is_dir():       # one line per call, so a slow run can be timed phase by phase
+        try:
+            with (HOME / "commands.log").open("a", encoding="utf-8") as log:
+                log.write(f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')} gate.py {args.command}\n")
+        except OSError:
+            pass
+
     if args.command == "init":
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists\nHINT: use the existing state, or remove .awwwards/state.json to start over")
         found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
         save({"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "deal_on": LIBRARY_INDEX.is_file(), "deal": None, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
               "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None})
-        (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\n**/*ref-*\n")
+        (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\ncommands.log\n**/*ref-*\n")
         print(f"initialised ({args.mode}).")
         if found:
             print(f"{found} already exists: before anything else ask the user whether to reuse it or replace it with a new one")
