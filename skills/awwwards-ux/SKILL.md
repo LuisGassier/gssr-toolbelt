@@ -4,7 +4,7 @@ description: "Reinvent interaction design for award-level websites: replace defa
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.0"
+  version: "1.4.1"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

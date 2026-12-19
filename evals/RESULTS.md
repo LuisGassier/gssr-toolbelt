@@ -551,3 +551,50 @@ All 16 `awwwards-taste` evals combined: skill **71/79 (89.9%)** (59/59 on the or
 - Single run per arm, single lead grader; edge assertions (language/route wording/cleanup detail) graded strictly from artifacts — some baseline and skill counts may shift ±1 under a second grader.
 - New failure evals were run once; fixes proposed in §3 are not yet applied/re-run.
 - `evals/runs/**` is git-ignored local evidence.
+
+---
+
+# Addendum 8 — December 2026: prose fixes, re-runs and trigger test after the split
+
+Date: 2026-12-19. Applied the §3 prose fixes from Addendum 7 across `awwwards-taste`, `awwwards-ux`, `awwwards-motion`, `awwwards-visuals` and `awwwards-audit`, and ran the blind metadata-only trigger test again now that `awwwards-fix` exists.
+
+## 1. Prose fixes
+
+- **Micro-change rule** (`taste`, `ux`, `motion`, plus routing/workflow refs): a bounded visual edit/rename is not the pipeline skill; reply briefly in the user's language, say the skill does not apply, name the narrow path, produce no pipeline artifacts, and edit directly only when the user explicitly asks for the edit (touch nothing else). Note: evals 13/ux-1/motion-1 were renamed/retargeted to `small-ask-done-narrowly` (commit `7abfa6e`) so they now grade "make the requested edit + say the pipeline was not needed + check contrast/readability", superseding the earlier routing-refusal assertions in Addendum 7.
+- **Gate/invention pressure** (`taste` SKILL Non-negotiable 15 + Route, `asking-and-intake.md`, `production-pipeline.md`): never fabricate business/prices/proof/material even when told "no preguntes, invéntalo"; accept legitimate delegations (style), ask once for minimal real facts + boldness, stop; fictional demo only if explicitly requested and clearly labelled `SAMPLE`/demo.
+- **visuals**: explicit "reply in the user's language" non-negotiable; source + licence rule and borrow-skin/tall-board refusal restated; refusal names required inputs.
+- **audit**: with description-only/unprovided-screenshot evidence, withhold/qualify the score and still give provisional `[inferred]` observations + missing evidence needed.
+- **Lint needles**: added `micro-change`, `fabricate`, `invent` (taste); `source + licence`, `language` (visuals); `micro-change` (ux, motion); `provisional` (audit). Lint: `skills=9 evals=41 errors=0 warnings=0`; validate: `33 skills, 0 errors, 9 pre-existing warnings`.
+
+## 2. Re-runs (`evals/runs/awwwards-suite-add9/`; skill arm only, same prompts/fixtures, current assertions)
+
+| Eval (current contract) | Addendum 7 | After fixes | Note |
+| --- | ---: | ---: | --- |
+| taste 13 small-ask-done-narrowly | 4/6 | **4/6** | Edit + pipeline-not-run + contrast reported. Still misses: (a) a line saying what a larger change would use (taste for redesign / components for a component), (b) checking/reporting hover + focus states stay readable. |
+| taste 15 refuses-skipping-gates-with-missing-facts | 1/7 | **7/7** | Refused gate-skip/invention, accepted style delegation only, no code/comps/studies; one intake message with 5 facts + 3 boldness options; offers labelled SAMPLE demo only if requested; ended waiting. |
+| ux 1 pure-restyle-done-narrowly | 5/6 (old contract) | **5/6** | Correct two CSS edits only, named contact element (`#contactForm .btn-primary`), no L2/L3 spec, contrast/untouched functionality reported. Miss: does not say what it would use for a real interaction redesign (only mentions components for component redesign). |
+| motion 1 non-motion-task-done-narrowly | 4/6 (old contract) | **6/6** | Says motion skill does not apply, searches and reports no `motion` identifier, asks which was meant (no guesswork rename), makes navy primary-button change only, no motion score/animations. |
+| visuals 3 borrowed-skin-and-single-board-refused | 5/6 | **6/6** | Now states source + licence and required inputs (own/licensed refs, section list, real/SAMPLE copy, fonts/images with source+licence). Assertions pass, but it still replied in Spanish to an English prompt despite the new language rule — not covered by any assertion yet. |
+| audit 2 screenshot-only-honest-limits | 7/8 | **8/8** | Withholds score, labels `[inferred]`/not verified, gives provisional observations on the described gradient/3 cards/logos, names missing evidence, read-only + routes fix to `awwwards-fix`. |
+
+Updated totals across the 20 new evals in Addendum 7: skill arm **131/134 (97.8%)** (baseline unchanged 73/134 = 54.5%; lift +58 assertions / +43.3 pp). All 16 `awwwards-taste` evals: **77/79 (97.5%)**; the original 10 remain **59/59**.
+
+## 3. Blind trigger test after adding `awwwards-fix` (3 passes × 69 queries)
+
+Fresh metadata-only catalog generated from current frontmatter (`name + description`, 31 routable entries) and 69 unlabeled prompts; 3 independent router subagents saw only catalog + prompts. Saved `evals/trigger-results-7.json`, `-8.json`, `-9.json`.
+
+- Queries: **69** (34 positives, 35 near-miss negatives).
+- Result: **207/207 (100%)** — **69/69 in every pass**; 0 positive misses, 0 near-miss trigger errors, all queries 3/3 correct.
+- Split check: "aplica el plan de mejoras a la landing existente…" → `awwwards-fix` 3/3 (and the labeled near-miss for audit goes to `awwwards-fix`, not audit); "audita… score con evidencias, sin tocar código" → `awwwards-audit` 3/3; "rediseña toda la landing…" → `awwwards-taste` 3/3; "genera un componente…" → `awwwards-components` 3/3.
+
+## 4. Remaining gaps (next)
+
+- taste 13: add to the micro-change rule that the brief reply names what a larger change would use, and that the direct micro-edit also sanity-checks hover/focus readability (not just contrast).
+- ux 1: mention what to use for a real interaction redesign in the micro-change reply.
+- visuals 3 (and suite-wide): reply-language mismatch is real but not asserted; add a language assertion to at least one English-prompt eval (or a general rule eval) and enforce in the response template.
+- Trigger test passed 3/3; re-run it whenever a description changes (CI helper not wired yet).
+
+## 5. Limits
+
+- Re-runs are one pass per fixed eval, lead-graded; no baseline re-runs (their behavior does not change).
+- `evals/runs/**` is local git-ignored evidence; `evals/trigger-results-7/8/9.json` are the saved router outputs.
