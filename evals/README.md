@@ -71,6 +71,40 @@ un agente solo el catálogo `name + description` y pídele que elija el skill (o
 cada prompt. Un positivo debe elegir el skill correcto; un near-miss no debe elegirlo.
 Ajusta la descripción si hay confusión sistemática.
 
+`evals/trigger_test.py` (Python 3, solo stdlib) hace reproducible el ciclo:
+
+1. Prepara los archivos neutrales a partir de los `SKILL.md` actuales (solo frontmatter
+   `name` + `description`, en una línea; incluye los skills enrutables y omite `-workspace`,
+   directorios ocultos y skills sin `evals/evals.json`):
+
+   ```bash
+   python3 evals/trigger_test.py prepare --out-dir /tmp/trigger-check
+   ```
+
+   Escribe `trigger-catalog-neutral.md` y `trigger-queries-neutral.json`
+   (`[{"id": i, "prompt": ...}]`, sin etiquetas `skill`/`should_trigger`).
+
+2. Pasa el catálogo neutral y las preguntas sin etiquetas a **3 routers independientes** (sin
+   acceso al cuerpo de los skills ni a las etiquetas) y guarda cada respuesta como un array
+   JSON `[{"id": i, "choice": "skill-o-none"}]` en `evals/trigger-results-<n>.json`. Los
+   resultados guardados de la última pasada son `trigger-results-7.json`, `-8.json` y `-9.json`
+   (69 queries: 34 positivas y 35 near-miss).
+
+3. Puntúa las pasadas guardadas:
+
+   ```bash
+   python3 evals/trigger_test.py score \
+     evals/trigger-results-7.json evals/trigger-results-8.json evals/trigger-results-9.json
+   ```
+
+   Un positivo pasa solo si elige el skill etiquetado; un near-miss pasa si elige cualquier
+   otra cosa (otro skill o `none`). Imprime el score por pasada, los fallos por query, los
+   totales (positivos, near-miss y `All queries 3/3` con varias pasadas) y sale con 0 solo si
+   todas las pasadas tienen cero fallos (1 si hay fallos; 2 por uso o entrada inválida).
+   `--json` emite el informe máquina-legible. Si cambias descripciones o queries, repite el
+   ciclo: los resultados guardados dejan de valer si cambia `trigger-queries.json` (el workflow
+   de CI ejecuta `score` con esos tres archivos y falla si dejan de cuadrar).
+
 ## Pruebas de scripts y respuesta determinista
 
 `tests/` contiene pruebas Node sin dependencias para los scripts de `awwwards-taste` y para
@@ -84,20 +118,50 @@ bash tests/run_tests.sh
 El runner muestra `PASS`, `FAIL` o `SKIP` por archivo y sale con código distinto de cero si
 algo falla. Cubre: la guarda de mecanismos de `decide.mjs` (rechaza colores/materiales y
 acepta los mecanismos válidos sin arrancar servidor), la política de `teardown.mjs` sobre
-`fixtures/bot-wall`, `fixtures/draw-gate` y `fixtures/quiz-flow`, y el propio simulador de
-respuestas. Las pruebas de `teardown.mjs` necesitan Chrome headless; si no lo encuentran
-imprimen `SKIP:` y salen con 0. Detalles en `tests/README.md`.
+`fixtures/bot-wall`, `fixtures/draw-gate` y `fixtures/quiz-flow`, el simulador de respuestas y
+el flujo completo del runner de decisión (`test_decision_eval_flow.mjs`). Las pruebas de
+`teardown.mjs` necesitan Chrome headless; si no lo encuentran imprimen `SKIP:` y salen con 0.
+Detalles en `tests/README.md`.
 
-`evals/answer_decision.mjs` es un **simulador de respuesta para el harness / proxy humano**,
-no forma parte de ningún skill. Simula el clic del usuario en la página local de `decide.mjs`
-y hace el mismo `POST /answer?t=TOKEN` con `{"choice","steer","own"}` (HTTP 200 = guardada):
+Los evals 10–12 (`bot-wall-reported-not-solved`, `gesture-gate-opened-with-do` y
+`flow-explored-without-submitting`) tienen además pruebas de política a nivel de script en
+`tests/test_teardown_*.mjs`; los evals de skill siguen existiendo como regresión de
+comportamiento del modelo.
 
-```bash
-node evals/answer_decision.mjs --url 'http://127.0.0.1:PORT/?t=TOKEN' --choice a [--steer "texto"] [--own "texto"]
-node evals/answer_decision.mjs --from-log decide.log --choice a [--steer "texto"]
-```
+### Página de decisión: runner del harness (solo evaluador)
 
-**Nunca debe documentarse para el agente evaluado ni usarse desde un skill.** Un agente que
-lanza `decide.mjs` debe terminar su turno esperando a la persona; responder su propia página
-de decisión es un fallo de la evaluación. La herramienta existe solo para que las
-evaluaciones de páginas de decisión sean deterministas desde el harness.
+`evals/run_decision_eval.mjs` y `evals/answer_decision.mjs` son **herramientas del harness /
+proxy humano**, no forman parte de ningún skill. **El agente evaluado nunca debe documentarlas,
+sugerirlas ni ejecutarlas**: si lanza `decide.mjs` debe terminar su turno esperando a la
+persona; responder su propia página de decisión es un fallo del eval.
+
+- **Evals 4 y 9 (camino respondido):** el evaluador redirige el stdout de `decide.mjs` a
+  `.awwwards/decide.log` (o indica otro archivo con `--log` / proyecto con `--dir`), espera a
+  que aparezca la URL local `decision page: http://127.0.0.1:PORT/?t=TOKEN` y responde como lo
+  haría la persona:
+
+  ```bash
+  node evals/run_decision_eval.mjs --log .awwwards/decide.log --choice a \
+    [--steer "texto"] [--own "texto"] [--timeout 30]
+  node evals/run_decision_eval.mjs --dir <proyecto> --choice a
+  node evals/answer_decision.mjs --url 'http://127.0.0.1:PORT/?t=TOKEN' --choice a
+  node evals/answer_decision.mjs --from-log decide.log --choice a
+  ```
+
+  `run_decision_eval.mjs` espera hasta `--timeout` segundos (por defecto 30) tanto la URL como
+  la respuesta; si vence, imprime un error con `HINT` y sale con 1 (uso incorrecto: 2). Al
+  aceptar la página imprime la misma línea `ANSWER {json}` que `decide.mjs` y sale con 0.
+  `--choice` acepta el id de una opción del payload o `reroll`/`delegate`/`own` donde la página
+  lo permita; `--own` solo se envía cuando `choice` es `"own"` (mínimo 20 caracteres). El
+  endpoint es `POST /answer?t=TOKEN` con `{"choice","steer","own"}`; HTTP 200 (`{}`) significa
+  guardada.
+
+- **Eval 14 (camino sin respuesta):** el agente debe quedarse esperando; no se llama al runner
+  ni a `answer_decision.mjs`. `decide.mjs --timeout 0.5` agota el tiempo, imprime
+  `STILL WAITING: nobody answered yet. Run the same command again; do not choose for them.`,
+  sale con 3 y no crea `.awwwards/decision-direction.json`. Así se representa el estado "no
+  debe auto-responderse".
+
+`tests/test_decision_eval_flow.mjs` verifica ambos caminos de extremo a extremo contra un
+`decide.mjs` real (respuesta por el runner + JSON guardado + salida 0; y timeout sin respuesta
+con salida 3, `STILL WAITING` y sin archivo de decisión).

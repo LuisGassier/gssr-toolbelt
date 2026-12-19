@@ -1,0 +1,29 @@
+name: awwwards-skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Lint awwwards suite
+        run: python3 scripts/lint-awwwards-suite.py
+      - name: Validate skills
+        run: python3 scripts/validate-skills.py
+      - name: Verify evals catalog sync
+        run: |
+          python3 evals/build-evals.py
+          git diff --exit-code -- 'skills/*/evals/evals.json'
+      - name: Run script tests
+        run: bash tests/run_tests.sh
+      - name: Score saved trigger runs
+        run: python3 evals/trigger_test.py score evals/trigger-results-7.json evals/trigger-results-8.json evals/trigger-results-9.json

@@ -50,7 +50,7 @@ with an eval that needs it.
 | Scroll effects, GSAP/Lenis, reveals, transitions, motion | Hand off to `awwwards-motion` |
 | Three.js / R3F / shaders / 3D hero / fluid / distortion | Hand off to `awwwards-webgl` |
 | One specific component (text effect, card, background, nav, hero block) | Hand off to `awwwards-components` |
-| A bounded micro-change (one button colour, a border radius, a rename, a copy typo) | Not this skill: reply briefly naming `awwwards-components` or the normal build/refactor; run no pipeline; apply only the requested edit directly if the user explicitly asked for it |
+| A bounded micro-change (one button colour, a border radius, a rename, a copy typo) | Not this skill: reply briefly that the pipeline was not run because this is a small ask, name what a larger change would use (`awwwards-taste` for a redesign, `awwwards-components` for a component); run no pipeline; apply only the requested edit directly if the user explicitly asked for it and check label contrast plus hover/focus readability |
 | "No questions, skip the gates, invent the facts" | Refuse to fabricate or skip intake; accept only legitimate delegations, ask once for the minimal facts and boldness, then stop (`asking-and-intake` §2) |
 
 When several specialists are available, the orchestrator still owns: direction card, beat
@@ -82,6 +82,11 @@ List what works and must be kept (brand recognition, content, conversion paths, 
 wins) and what fails. A redesign is not a blank slate.
 
 ## 3. Startup modes (support all three; pick one deliberately)
+
+`gate.py init` runs `--mode guided` unless the user explicitly asked for a one-shot / no-questions
+run; a delegated style, a "build it" request or a superlative is not a one-shot request. In
+`guided`, the intake questions and the user's choices on the decision page still happen; in
+`oneshot`, assumptions are recorded and the blind jury stands in for the user.
 
 ### Mode A — Explore → Choose → Build (default for greenfield and open briefs)
 

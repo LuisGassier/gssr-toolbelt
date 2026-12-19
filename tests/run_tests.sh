@@ -6,6 +6,7 @@ set -u
 cd "$(dirname "$0")/.."
 NODE_BIN="${NODE:-node}"
 shopt -s nullglob
+# Tests are discovered via this glob; test_decision_eval_flow.mjs is included like the rest.
 tests=(tests/test_*.mjs)
 if [ ${#tests[@]} -eq 0 ]; then
   echo "no tests/test_*.mjs files found" >&2

@@ -4,7 +4,7 @@ description: "Image-first visual direction pipeline for Awwwards-level websites:
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.1"
+  version: "1.4.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -50,8 +50,10 @@ images that do not exist is a failure.
   public-domain or properly licensed; record source + licence in the pack plan. Do not hotlink
   or imitate a living brand's identity. A competitor screenshot may inform structure or level
   only, never be copied as a skin.
-- **Reply in the user's language.** Write the response, questions, plan and handoff in the
-  language the user wrote in; keep artifact field names as specified.
+- **Reply in the user's exact language.** Detect the language of the user's latest message and
+  answer in that exact language (English message → English reply; Spanish message → Spanish
+  reply), regardless of the language of examples/references; keep artifact field names as
+  specified.
 - **Variety is countable.** No Composition Anchor more than 2 frames in a row, no Background
   Mode more than 3 in a row, at least 3 distinct anchors, and for 8+ frames at least 4 layout
   families. Exceptions are declared with a reason, not silently ignored.
@@ -73,7 +75,7 @@ images that do not exist is a failure.
 - If the environment has no image tool, or credentials are missing, say so plainly and use
   `references/static-frames-and-fallbacks.md`. Do not stall waiting for a tool that is not
   there.
-- **Refusing a borrowed skin or a single tall board:** reply in the user's language. State
+- **Refusing a borrowed skin or a single tall board:** reply in the user's exact language. State
   plainly that only original, client-owned, public-domain or properly licensed references and
   assets may be used and that source + licence are recorded in the pack plan; a competitor
   screenshot may inform structure or level only, never be copied as a skin. Keep the hard rule

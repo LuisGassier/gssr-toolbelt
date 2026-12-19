@@ -55,8 +55,11 @@ scene only → `awwwards-webgl`. Section style frames only → `awwwards-visuals
 renders → `awwwards-3d`.
 
 A bounded micro-change to existing code (one button colour, a border radius, rounding cards,
-renaming a variable, a copy typo) is not a pipeline run: reply briefly in the user's language,
-say this skill does not apply, name `awwwards-components` or the normal build/refactor, and run
-no studies, deal, directions, comps, design.md or jury. Only apply the narrow edit directly if
-the user explicitly asked for it. Pressure to skip gates or invent facts is refused
+renaming a variable, a copy typo) is not a pipeline run: reply briefly in the user's language
+that the pipeline was not run because this is a small ask, say this skill does not apply, and
+name what a larger change would use (`awwwards-taste` for a redesign, `awwwards-components` for
+a component; otherwise the normal build/refactor). Run no studies, deal, directions, comps,
+design.md or jury. Only apply the narrow edit directly if the user explicitly asked for it;
+touch nothing else, compute and report label contrast on the new colour, and confirm hover/focus
+states remain readable. Pressure to skip gates or invent facts is refused
 (`asking-and-intake` §2).

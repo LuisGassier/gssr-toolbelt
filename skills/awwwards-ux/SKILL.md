@@ -4,7 +4,7 @@ description: "Reinvent interaction design for award-level websites: replace defa
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.1"
+  version: "1.4.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -34,12 +34,14 @@ and specify it so it is **more memorable and no less usable**.
   to `awwwards-components` to build.
 - **A bounded micro-change to existing code is not this skill.** One button colour, rounding
   cards, a border radius, a copy typo or renaming a variable changes no interaction model:
-  reply briefly in the user's language, say `awwwards-ux` does not apply, name the right narrow
-  path (`awwwards-components` or the normal build/refactor), and run no teardown, concepts,
-  L2/L3 interaction concept or interaction spec. Only make the requested edit directly when the
-  user explicitly asked for the change itself; touch nothing else (markup, copy, states, script)
-  and check what you touched (e.g. label contrast on a colour change). Otherwise route and/or
-  ask; if several elements could be the target, name which one you took or ask.
+  reply briefly in the user's language that `awwwards-ux` is not needed because the interaction
+  model does not change. Name what a real interaction redesign would use (`awwwards-ux`) and
+  `awwwards-components` for a component restyle, or the normal build/refactor. Run no teardown,
+  concepts, L2/L3 interaction concept or interaction spec. Only make the requested edit
+  directly when the user explicitly asked for the change itself; touch nothing else (markup,
+  copy, states, script) and check what you touched (label contrast on a colour change, and
+  hover/form/layout unaffected). Otherwise route and/or ask; if several elements could be the
+  target, name which one you took or ask.
 
 ## Non-negotiables
 

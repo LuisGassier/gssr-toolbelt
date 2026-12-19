@@ -33,10 +33,10 @@ SKILL_NEEDLES = {
     "awwwards-taste": [
         "design.md", "chrome", "tokens", "Quality gate",
         "teardown", "--explore", "--do", "registries", "superlative", "bounded passes", "decision page",
-        "micro-change", "fabricate", "invent",
+        "micro-change", "fabricate", "invent", "larger change", "hover",
     ],
-    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate", "one horizontal frame", "borrowed", "source + licence", "language"],
-    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate", "direct-input", "prefers-reduced-motion", "restyle", "state workbench", "micro-change"],
+    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate", "one horizontal frame", "borrowed", "source + licence", "language", "exact language"],
+    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate", "direct-input", "prefers-reduced-motion", "restyle", "state workbench", "micro-change", "real interaction redesign"],
     "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate", "motion score", "cleanup", "offscreen", "micro-change"],
     "awwwards-webgl": ["fallback", "poster", "Quality gate", "primitives-kit", "aria-hidden", "webglcontextlost"],
     "awwwards-components": ["world-fit", "states", "Quality gate", "semantic tokens", "reduced motion", "vanilla", "lightest"],

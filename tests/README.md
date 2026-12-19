@@ -32,6 +32,17 @@ and kills its own headless Chrome profile.
   real `decide.mjs` (`--no-open --timeout 20 --out <tmp>`): answers via `--from-log` and
   `--url`, checks the printed `ANSWER {json}`, the saved `decision-<kind>.json` (choice,
   steer, payload hash, options) and exit 0, plus usage/non-local-URL rejections.
+- `test_decision_eval_flow.mjs` — end-to-end tests for `evals/run_decision_eval.mjs`
+  (eval-harness / human-proxy only) against a real `decide.mjs`:
+  - answered path (eval 4/9): spawns `decide.mjs --kind direction --no-open --timeout 20`
+    with a valid 3-option payload (palette/type), appends its stdout to a temp
+    `.awwwards/decide.log`, runs `run_decision_eval.mjs --log <log> --choice a --timeout 15`;
+    asserts exit 0, the `ANSWER {"choice":"a","steer":""}` line, saved
+    `decision-direction.json` (by page, kind, choice, steer, payload hash, 3 options, no
+    `own`) and `decide.mjs` exit 0;
+  - runner usage errors (exit 2 with `HINT`) and a missing-log timeout (exit 1 with `HINT`);
+  - eval 14 unanswered path: `decide.mjs --timeout 0.5` with no answer prints its decision
+    URL, exits 3 with `STILL WAITING`, prints no `ANSWER` and creates no decision file.
 - `test_teardown_bot_wall.mjs` — runs `teardown.mjs` on `evals/fixtures/bot-wall` into a
   temp `--out`: `teardown.md` has the `BLOCKED` / bot-wall warning and "do not turn this
   into a card"; no `strip.png` or strip run is produced.
