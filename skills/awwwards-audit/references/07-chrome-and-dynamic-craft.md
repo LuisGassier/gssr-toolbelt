@@ -97,8 +97,10 @@ and hero"). Frames/contact sheet/video remain mandatory for Motion/Scroll/WebGL 
   320, 360, 390, 768, 1024, 1440, 1920 and landscape phone 844×390 (optional 40px grid for
   high-stakes landing pages). Freeze clock/random inputs if the page animates so comparisons are
   fair.
-- **Statuses:** each fixed/verified item is `Fixed`, `Left for you` (needs human/asset/decision)
-  or `Fixed, not verified` (couldn't render/test). Never claim a fix you didn't re-render.
+- **Statuses:** in an `awwwards-fix` report each item is `Fixed`, `Left for you` (needs
+  human/asset/decision) or `Fixed, not verified` (couldn't render/test). Audit stays read-only
+  and re-verifies a `Fixed` claim with evidence before accepting it; never claim a fix you
+  didn't re-render.
 - **Certain vs lead:** without a browser, only call a finding certain when it is unambiguous
   from source/math (e.g. text width exceeds its container by >30%, broken ARIA relationship,
   missing label, 404 asset, literal placeholder); mark the rest as **leads to verify**, not

@@ -101,5 +101,5 @@ export function SplitLinesReveal({ children }: { children: React.ReactNode }) {
  *
  * Motion alternative (no SplitText): split by words manually and mask each word; words wrap
  * naturally, but line-height clipping needs padding compensation (masked-word rise in
- * references/04-text-and-microinteractions.md).
+ * references/text-and-microinteractions.md).
  */

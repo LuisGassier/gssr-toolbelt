@@ -74,6 +74,30 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6 y
     diga (fallo estricto del Addendum 7).
 16. `skills-lock.json` solo bloquea `skill-creator`; valorar uno para las skills propias.
 
+## Propuesta abierta: oficio vs decisión en `awwwards-taste`
+
+Medido el 2026-12-19 sobre `skills/awwwards-taste/references/` (3973 líneas).
+
+- **Decisión y proceso (~2180 líneas, se queda):** `asking-and-intake`, `url-led-briefs`, `art-axes`,
+  `surfaces`, `world-building`, `boldness-and-scrollytelling`, `production-pipeline`, `blind-jury`,
+  `design-md-and-teardown`, `computed-tokens`, `quality-gates`, `craft-floor`, `workflow-and-modes`,
+  `routing`.
+- **Oficio (~1790 líneas, el 45 %):** `typography` 188, `color-and-surface` 167,
+  `composition-and-layout` 190, `copy-and-content` 223, `style-atlas` 278, `mechanism-bank` 370,
+  `visual-lock` 122, `stack-and-scaffold` 256.
+- **No hay copia literal entre skills:** el mayor solapamiento de frases de 7 palabras es
+  `computed-tokens` con `awwwards-components/design-system-artifacts-and-token-consumption` (90
+  frases, 3 %). El solapamiento es de tema, no de texto. Tipografía, color, composición y copy solo
+  existen en `awwwards-taste`; ninguna hermana los tiene.
+- **Ningún eval ejercita el oficio:** de 20 informes de la rama con skill, `typography` aparece 1 vez,
+  `style-atlas` 1, y `color-and-surface`, `composition-and-layout`, `copy-and-content`,
+  `mechanism-bank`, `stack-and-scaffold` y `visual-lock` 0. Los evals paran en intake, dirección y
+  comps; no miden si el oficio funciona. No se puede concluir que sobre, solo que no está medido.
+- **Opciones:** (a) dejarlo; (b) mover el oficio a una skill nueva `awwwards-craft` que lean
+  `awwwards-taste`, `-components`, `-visuals` y `-fix`; (c) añadir una skill `awwwards` solo de
+  enrutado. Recomendada: (a) ahora, y (b) solo cuando existan evals de oficio que lo justifiquen. (c)
+  no, salvo que los triggers midan confusión entre skills.
+
 ## Decidido no adoptar
 
 - Distribución multiplataforma (carpetas por harness, build desde `SKILL.src.md`): otro problema y otro

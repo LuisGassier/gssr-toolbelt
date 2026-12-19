@@ -1,7 +1,7 @@
 # Section Prompt Scaffold
 
 > One prompt per frame. Copy parts 1–9 in order (see
-> `references/02-prompting-and-consistency.md`). Parts 1–4, 7 and 8 are identical in every
+> `references/prompting-and-consistency.md`). Parts 1–4, 7 and 8 are identical in every
 > prompt of the pack; only `X`, `N`, the frame pick, the content block and the save path change.
 > Fill the Direction Lock and Style Anchor blocks from `assets/templates/direction-lock.md` and
 > keep them verbatim.
@@ -91,7 +91,7 @@ the approved establishing frame — keep its palette, type, material and light.
 - **Full-bleed or oversized frames:** state which object fills the frame and where type sits
   ("headline sits in the lower-left third over paper field; figure bleeds off the right edge").
 - **Static frame fallback:** do not send the prompt; build the frame from
-  `references/04-static-frames-and-fallbacks.md` using the same frame pick and content block.
+  `references/static-frames-and-fallbacks.md` using the same frame pick and content block.
 - **Regeneration after a failed check:** keep the prompt identical except the failed check as
   the correction under OUTPUT + SAVE SPEC ("Previous attempt failed legibility at 50%: shorten
   headline to two lines and enlarge display size 20%"). Never add "crop from previous frame".

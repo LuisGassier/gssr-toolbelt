@@ -143,7 +143,7 @@ export function HorizontalGallery({ items }: { items: Work[] }) {
 }
 
 /* Notes
- * - If you use Lenis for smooth scrolling, keep its ticker integration (references/02-scroll-architecture.md);
+ * - If you use Lenis for smooth scrolling, keep its ticker integration (references/scroll-architecture.md);
  *   do NOT also create ScrollSmoother. ScrollTrigger + Lenis still use native scroll, so
  *   no scrollerProxy is needed.
  * - With ScrollSmoother instead of Lenis: wrap page in #smooth-wrapper > #smooth-content and

@@ -20,6 +20,25 @@ Taste is not "more effects". It is **specificity, composition, material, restrai
 unforgettable moment**, backed by accessibility, performance and content that respect the person
 using it.
 
+## Scope and responsibility
+
+This is the **orchestrator / pipeline skill** for a whole engagement: one responsibility — turn a
+brief into an approved direction and a built, verified site. The seven hand-offs are phases of
+that single pipeline, not separate capabilities, and `gate.py` keeps one state machine.
+
+Implementation-owned work belongs to the specialist siblings; this skill stays the single owner of
+direction, tokens, approval and gates:
+
+- `awwwards-visuals` — section style frames and image-first packs
+- `awwwards-ux` — interaction-model specs for a flow
+- `awwwards-motion` — scroll choreography, motion score, transitions
+- `awwwards-webgl` — real-time scenes and shaders
+- `awwwards-3d` — models, materials, lighting and renders
+- `awwwards-components` — one bespoke component
+- `awwwards-audit` — read-only critique/score of an existing site; `awwwards-fix` — diff-scoped fixes
+
+If the request is only one of those artifacts, route there instead of running the full pipeline.
+
 ## Non-negotiables
 
 1. **The gates run.** `scripts/gate.py init --mode guided|oneshot` first; `gate.py next` says what

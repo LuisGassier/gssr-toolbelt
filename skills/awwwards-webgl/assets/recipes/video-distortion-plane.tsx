@@ -267,7 +267,7 @@ export function VideoDistortionPlane({
  *  - iOS: muted + playsInline are mandatory for autoplay. Battery saver / Low Power
  *    Mode may still block autoplay silently; keep a poster visible underneath.
  *  - prefers-reduced-motion / saveData: show the poster, never autoplay.
- *  - Scroll-driven image sequence alternative (see 04-image-media-effects.md): preload ~24–48 WebP/AVIF frames
+ *  - Scroll-driven image sequence alternative (see image-media-effects.md): preload ~24–48 WebP/AVIF frames
  *    at 1280 px, map progress→frame index, draw with drawImage + cover math into a 2D
  *    canvas. Better for scrubbable "product spin" sequences than a non-seekable video,
  *    but watch the payload: 36 frames × 70 kB ≈ 2.5 MB. Decode lazily around the

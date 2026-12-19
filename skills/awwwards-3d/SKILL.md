@@ -55,7 +55,7 @@ Take the first route that can reach the quality the shot needs.
 | --- | --- | --- |
 | Real image | Products, people, places, software UI | A photograph or a real screenshot beats any model of it. Do not model what already exists as a picture. |
 | CC0 library | HDRIs, wood, fabric, stone, plaster, furniture, props | `scripts/polyhaven.py`, no key. Start here for every HDRI and material. |
-| Model in code | Man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/01-modeling-in-code.md`. |
+| Model in code | Man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/modeling-in-code.md`. |
 | Image-to-3D service | A specific organic object with a reference photo | Only if the user already has access; check its output licence. Inspect the mesh. |
 | Blender, if installed | Sculpting, UV work, baking | Optional. Check with `blender --version`; a PATH entry can point to a missing app. |
 | Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range | Without the asset these read as demo. Say so and offer a material you can execute. |
@@ -83,7 +83,7 @@ is running, declare each one with `gate.py asset`.
 
 Copy `assets/stage/stage.js` into the project (three ≥ 0.180). It provides image-based
 lighting from an HDRI, one shadowed key, ambient occlusion, supersampling, PBR folder loading
-and painted textures. Read `references/02-materials-and-light.md` before tuning it.
+and painted textures. Read `references/materials-and-light.md` before tuning it.
 
 ## 4. Look at it
 

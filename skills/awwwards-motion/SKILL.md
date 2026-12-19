@@ -40,13 +40,13 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
 - **Alive beyond the hero.** A showcase page must not be a 3D hero over static sections. Write a
   dynamic-life map for every act (idle ambient, scroll-linked, pointer, intentional click,
   fallback); ambient loops are slow and ignorable, pause offscreen/hidden, and cycle only when
-  the world calls for it. See `references/10-scroll-cinema-and-continuous-life.md`.
+  the world calls for it. See `references/scroll-cinema-and-continuous-life.md`.
 - **Compose the scroll at page level.** A full-page/signature/showcase page combines **at least
   3 distinct scroll mechanics** and at least one direction- or space-changing act (pinned
   horizontal pan, zoom-through/mask into the next chapter, scrubbed 3D camera journey, sticky
   stacked sheets, sideways/diagonal rail, typographic scale/morph transition). A vertical-only
   stack of sticky sections and fade reveals is not scrollytelling; see
-  `references/09-scroll-composition-and-handoffs.md`.
+  `references/scroll-composition-and-handoffs.md`.
 - **Content visible without motion.** No `opacity: 0` trap waiting for JS/scroll; the page
   reads with JS disabled, reduced motion, or a failed shader.
 - **Reduced motion is a designed mode.** `prefers-reduced-motion` is honored in CSS and JS
@@ -61,7 +61,7 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   loops destroyed on unmount/route change.
 - **Tokens, not improv.** Durations, easings, and stagger come from a shared motion token set
   (CSS + JS mirror). House defaults, frequency gate and 0.1× slow-motion QA live in
-  `references/11-house-motion-defaults-and-slow-motion-qa.md`.
+  `references/house-motion-defaults-and-slow-motion-qa.md`.
 - **Frequency gate + hygiene.** High-frequency UI (hover/menu/tabs/keystrokes) is instant or
   ≤150 ms with no long entrance; signature durations are reserved for low-frequency beats. No
   `transition: all`; `transitionend` never gates correctness; cancel/replace prior tweens;
@@ -84,7 +84,7 @@ campaign, or editorial work, fill
 scroll axis/direction, trigger/pin/scrub, what changes in space or state, handoff into the next
 chapter, focal motion, reduced-motion substitute, mobile behavior. Use only the mechanics the story
 needs (often one, executed well), and give an explicit handoff contract (zoom-through, wipe, overlap/sticky stack, shared-element carry, or cut) at every
-seam. Details and code in `references/09-scroll-composition-and-handoffs.md`.
+seam. Details and code in `references/scroll-composition-and-handoffs.md`.
 
 Then fill `assets/templates/motion-score.md` before coding: per beat — purpose, trigger and
 scroll range, element/property, from → to values, duration/stagger/scrub, easing token, focal
@@ -98,7 +98,7 @@ smooth-scroll stack. If greenfield, default to: **Motion** (`motion/react`) for 
 **GSAP + ScrollTrigger** (+ SplitText, Flip, `@gsap/react` `useGSAP`) for scroll choreography
 and complex timelines, **Lenis** for smooth scroll when the direction calls for it, **CSS
 scroll-driven animations** as progressive enhancement, and **View Transitions** (or Motion/
-GSAP curtains) for route transitions. See `references/01-stack-and-selection.md` for the
+GSAP curtains) for route transitions. See `references/stack-and-selection.md` for the
 decision matrix and verified versions/APIs.
 
 ### 4. Build the scroll architecture
@@ -106,7 +106,7 @@ decision matrix and verified versions/APIs.
 One smooth-scroll owner (Lenis **or** ScrollSmoother, never both), GSAP ticker integration,
 `useGSAP`/`gsap.context` cleanup, `matchMedia` for responsive/reduced branches,
 `invalidateOnRefresh` for responsive pins, refresh on font/image load and resize, and mobile
-simplifications. Details and code in `references/02-scroll-architecture.md`.
+simplifications. Details and code in `references/scroll-architecture.md`.
 
 ### 5. Implement patterns from the library
 
@@ -117,7 +117,7 @@ frames and keep the poster + all copy visible on mobile/reduced/no-JS (see refer
 
 ### 6. Verify and tune
 
-Run the QA checklist in `references/08-motion-score-and-qa.md`: fast scroll both directions,
+Run the QA checklist in `references/motion-score-and-qa.md`: fast scroll both directions,
 mid-pin reverse, resize, keyboard/focus, reduced motion, JS-off, mobile 390×844, CPU
 throttling if possible, console clean, route-change cleanup. Measure (frame drops, long tasks,
 bundle) when tooling is available; fix jank by reducing work, not by hiding symptoms.
@@ -136,27 +136,27 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 
 ## Pattern index
 
-- **Principles, tokens, reduced-motion rules & timings** → `references/00-principles-and-tokens.md`
+- **Principles, tokens, reduced-motion rules & timings** → `references/principles-and-tokens.md`
 - **Stack and engine selection (CSS/Motion/GSAP/Lenis/View Transitions)** →
-  `references/01-stack-and-selection.md`
-- **Scroll architecture & setup** → `references/02-scroll-architecture.md`
+  `references/stack-and-selection.md`
+- **Scroll architecture & setup** → `references/scroll-architecture.md`
 - **Scroll patterns** — preloader handoff, pinned story, sticky stack, horizontal pan,
   parallax, clip/mask reveals, image sequence, scroll video, velocity skew, scroll-linked text
-  highlight, nav hide/progress, footer reveal, narrative steps → `references/03-scroll-patterns.md`
+  highlight, nav hide/progress, footer reveal, narrative steps → `references/scroll-patterns.md`
 - **Text & micro-interactions** — split-line reveals, word highlight, scramble, counter,
   marquee, magnetic button, cursor follower/label, hover media preview, tilt, spotlight,
-  accordion, drawer/modal, copy feedback → `references/04-text-and-microinteractions.md`
+  accordion, drawer/modal, copy feedback → `references/text-and-microinteractions.md`
 - **Transitions & preloader** — load choreography, curtain, shared-element/View Transitions,
-  AnimatePresence exits, overlay focus handling → `references/05-transitions-and-preloader.md`
-- **Reduced motion & a11y** → `references/06-reduced-motion-and-a11y.md`
-- **Performance & pitfalls** → `references/07-performance-and-pitfalls.md`
-- **Score template, tuning & QA** → `references/08-motion-score-and-qa.md`
+  AnimatePresence exits, overlay focus handling → `references/transitions-and-preloader.md`
+- **Reduced motion & a11y** → `references/reduced-motion-and-a11y.md`
+- **Performance & pitfalls** → `references/performance-and-pitfalls.md`
+- **Score template, tuning & QA** → `references/motion-score-and-qa.md`
 - **Page-level scroll composition, chapter handoffs, direction budget & blueprints** →
-  `references/09-scroll-composition-and-handoffs.md`
+  `references/scroll-composition-and-handoffs.md`
 - **Scroll cinema (frame sequences, film scrub, camera rails), rotary scroll, continuous idle
-  life, dynamic-life map & slow-motion QA** → `references/10-scroll-cinema-and-continuous-life.md`
+  life, dynamic-life map & slow-motion QA** → `references/scroll-cinema-and-continuous-life.md`
 - **House motion defaults, frequency gate, 0.1× frame-step review, state/transition hygiene,
-  symptom→cause table** → `references/11-house-motion-defaults-and-slow-motion-qa.md`
+  symptom→cause table** → `references/house-motion-defaults-and-slow-motion-qa.md`
 - **Companion scripts:** `awwwards-audit/scripts/playwright_audit.js` captures scroll-frame
   evidence + overflow/payload; `awwwards-webgl/scripts/render_film_frames.js` +
   `encode_film_frames.py` bake/encode pre-rendered scroll-cinema frames with a budget check.

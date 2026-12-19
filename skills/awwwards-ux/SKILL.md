@@ -80,7 +80,7 @@ polished signature interaction beats five half-working gimmicks.
 
 ### 3. Diverge: three concepts per target flow
 
-Use a **different tactic** for each concept (see `references/00-reinvention-framework.md`):
+Use a **different tactic** for each concept (see `references/reinvention-framework.md`):
 exchange the control, the flow, the container, the metaphor, the medium, the choreography,
 compress/anticipate, add character, ritualize. Describe each concept by its **mechanic**, not
 adjectives — "one-question-at-a-time brief that builds a live summary document", not "a
@@ -90,7 +90,7 @@ mobile behavior, and conversion risk; recommend one.
 Aim at *original for this brand*, not novelty for its own sake. Pull tactics from the domain
 atlases below and adapt them; do not paste a pattern that contradicts the direction.
 
-**Anti-gimmick gate (before spec):** load `references/08-anti-gimmick-ux.md` and run its
+**Anti-gimmick gate (before spec):** load `references/anti-gimmick-ux.md` and run its
 gimmick-vs-reinvention test on every surviving concept. Strip the styling — is a different
 mechanism left, or just a techy skin over the default form? Is the metaphor derived from the
 brand's real world, not developer aesthetics? Does the content demand it? If it is a costume
@@ -109,7 +109,7 @@ analytics (when real), and acceptance criteria. No spec, no build for non-standa
 ### 4b. Chrome UX contracts (for nav, menu, footer, tabs, carousels, forms)
 
 When `design.md` / `awwwards-components` reimagines chrome as world objects, load
-`references/09-chrome-ux-contracts.md` and write the concrete contract before build: anchor
+`references/chrome-ux-contracts.md` and write the concrete contract before build: anchor
 landing offsets, hide-on-scroll exceptions, mobile overlay focus trap/return, footer
 crank/disclosure, scroll-synced tab↔progress wiring, hidden-panel semantics, form error/receipt
 scroll/focus behaviour. If a bold chrome idea cannot meet these contracts, simplify the
@@ -158,29 +158,29 @@ mechanism rather than dropping the usability rule.
 
 Load the reference for the surface you are reinventing:
 
-- `references/00-reinvention-framework.md` — tactics, ambition ladder, fit matrix, workflow,
+- `references/reinvention-framework.md` — tactics, ambition ladder, fit matrix, workflow,
   anti-patterns of fake boldness.
-- `references/01-forms-and-inputs.md` — contact/lead capture, waitlist, text/email/message
+- `references/forms-and-inputs.md` — contact/lead capture, waitlist, text/email/message
   inputs, validation, file/media upload, onboarding, login/signup.
-- `references/02-selection-and-pickers.md` — dropdowns, radios, multi-select, tags, rating,
+- `references/selection-and-pickers.md` — dropdowns, radios, multi-select, tags, rating,
   quantity, date/time, ranges, color, sizing, verification codes.
-- `references/03-commerce-and-booking.md` — pricing, plan comparison, cart, checkout, payment,
+- `references/commerce-and-booking.md` — pricing, plan comparison, cart, checkout, payment,
   booking, reservations, seat/ticket pickers, product configurators.
-- `references/04-navigation-and-discovery.md` — desktop/mobile navigation, footer, search,
+- `references/navigation-and-discovery.md` — desktop/mobile navigation, footer, search,
   command palette, filters, faceted navigation, catalog browsing, galleries.
-- `references/05-content-and-data-display.md` — cards/bento vs alternatives, tables,
+- `references/content-and-data-display.md` — cards/bento vs alternatives, tables,
   dashboards, stats, timelines, testimonials, logo walls, FAQ, case studies, hero/editorial
   scrollytelling, settings and preferences.
-- `references/06-feedback-states-and-copy.md` — loading, empty, error, success, progress,
+- `references/feedback-states-and-copy.md` — loading, empty, error, success, progress,
   notifications, consent, plus microcopy patterns for bold interactions.
-- `references/07-accessibility-contracts.md` — ARIA/APG mappings, keyboard maps, fallbacks,
+- `references/accessibility-contracts.md` — ARIA/APG mappings, keyboard maps, fallbacks,
   reduced motion, touch, testing, and when native is the right answer.
-- `references/08-anti-gimmick-ux.md` — costume vs. reinvention test, world-derived interaction,
+- `references/anti-gimmick-ux.md` — costume vs. reinvention test, world-derived interaction,
   content-first rule, frontier UX bar, and when to ship the calmer honest interaction.
-- `references/09-chrome-ux-contracts.md` — masthead active/anchor/hide rules, mobile programme
+- `references/chrome-ux-contracts.md` — masthead active/anchor/hide rules, mobile programme
   overlay focus trap, footer playbill crank/disclosure, scroll-synced tablists/carousels,
   ticket-form errors/receipts, and the chrome state test matrix.
-- `references/10-state-workbench-and-stress.md` — state workbench (`?__state=` dev route),
+- `references/state-workbench-and-stress.md` — state workbench (`?__state=` dev route),
   cue-gated adversarial stress harness, `Scenario / Observed / Owner` reporting, one-axis
   variant discipline (`Right when / Costs`), and UI/a11y edge cases (IME, chips, live regions,
   hit areas, toasts, reduced-motion JS gate).
@@ -229,7 +229,7 @@ Load the reference for the surface you are reinventing:
       `Right when / Costs`, disclosed widths, and the chosen decision is recorded in the ledger.
 - [ ] Mobile, reduced motion, and no-JS paths designed; targets and contrast pass.
 - [ ] Microcopy specific (labels, hints, errors with recovery, success, empty states).
-- [ ] Anti-gimmick gate passed (`references/08-anti-gimmick-ux.md`): strip test and content test
+- [ ] Anti-gimmick gate passed (`references/anti-gimmick-ux.md`): strip test and content test
       pass; interaction comes from the brand's real world, not a terminal/HUD/console costume;
       frontier UX bar met (≥ 9/12, no zero) — otherwise the calmer honest interaction shipped.
 - [ ] Chrome UX contracts met (if chrome is reimagined): anchors land below masthead, mobile

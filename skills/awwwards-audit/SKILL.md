@@ -1,6 +1,6 @@
 ---
 name: awwwards-audit
-description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft, dynamic life, UX originality, accessibility, performance, responsive behavior and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions and an optional diff-scoped fix pass. Ships a static scanner and Playwright evidence tools (axe, overflow, payload, reduced/no-JS, contact sheet), design.md exemptions and a \"What is NOT slop\" filter. Use when asked to review, critique, score or audit a website or UI, explain why a page feels generic or \"not Awwwards enough\", judge a redesign, or get a concrete plan of improvements; fix code only when explicitly requested. Do NOT use for building or redesigning a site (use awwwards-taste), one component (use awwwards-components), or implementing motion/WebGL/3D (use awwwards-motion, awwwards-webgl or awwwards-3d)."
+description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft, dynamic life, UX originality, accessibility, performance, responsive behavior and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions and a fix handoff brief. Ships a static scanner and Playwright evidence tools (axe, overflow, payload, reduced/no-JS, contact sheet), design.md exemptions and "What is NOT slop" filter. Read-only: no code edits. Use when asked to review, critique, score or audit a website or UI, explain why a page feels generic or "not Awwwards enough", judge a redesign, or get a concrete improvement plan. Do NOT use for applying fixes (use awwwards-fix), building or redesigning a site (use awwwards-taste), one component (use awwwards-components), or implementing motion/WebGL/3D (use awwwards-motion, awwwards-webgl or awwwards-3d)."
 license: MIT
 metadata:
   author: gssr-toolbelt
@@ -18,20 +18,22 @@ runtime signals), score what you actually observed against explicit anchors, sep
 already works from what weakens the site, and return a prioritized plan that would move the
 work toward award-level — or a clear statement of what is blocking it.
 
-**Read-only by default.** You do not modify code unless the user explicitly asks for fixes
-("arréglalo", "aplica el plan", "haz los cambios"). In fix mode you change the minimum
-necessary, verify, and re-score.
+**Strictly read-only.** You diagnose, score and plan; you never edit project files. If the
+user asks you to apply fixes ("arréglalo", "aplica el plan", "haz los cambios"), do not edit
+here: hand the scoped findings to `awwwards-fix` (or explain the handoff when that skill is
+unavailable). If the request is really a new direction or rebuild, route to
+`awwwards-taste`.
 
 ## Route
 
 - **Use this skill** to critique, score or audit an existing site, UI, flow or component,
-  benchmark it against live Awwwards-level references, explain why it feels generic, or apply
-  a targeted fix pass to existing work when explicitly requested.
-- **Do NOT use for:** creating or redesigning a whole site from a brief (`awwwards-taste`),
-  inventing a single component (`awwwards-components`), implementing new scroll/motion
-  (`awwwards-motion`), new WebGL scenes or shaders (`awwwards-webgl`), new 3D models/renders
-  (`awwwards-3d`), or image-first direction packs (`awwwards-visuals`). In fix mode, change
-  only the explicitly requested scope; otherwise stay read-only.
+  benchmark it against live Awwwards-level references, explain why it feels generic, or
+  produce a prioritized improvement plan or redesign brief. No code changes.
+- **Do NOT use for:** applying fixes to existing code (`awwwards-fix`), creating or
+  redesigning a whole site from a brief (`awwwards-taste`), inventing a single component
+  (`awwwards-components`), implementing new scroll/motion (`awwwards-motion`), new WebGL
+  scenes or shaders (`awwwards-webgl`), new 3D models/renders (`awwwards-3d`), or image-first
+  direction packs (`awwwards-visuals`). Fix requests are routed, not executed here.
 
 ## Non-negotiables
 
@@ -43,8 +45,8 @@ necessary, verify, and re-score.
 - **Judge fitness for purpose, not maximalism.** A restrained editorial site can outscore a
   loud 3D site; award-level means authored, coherent, usable, performant — not "more effects".
 - **Keep what works / exemption filter.** Always list strengths and a keep-list; never
-  recommend genericizing a distinctive choice just because it is unusual. Before findings or
-  fixes, write the **"What is NOT slop" / ratified decisions** list (see
+  recommend genericizing a distinctive choice just because it is unusual. Before findings,
+  write the **"What is NOT slop" / ratified decisions** list (see
   `references/08-executable-evidence-and-deslop.md`): motivated boldness, documented
   `design.md`/`system.md` ledger decisions, outside-diff code, system/linter-owned patterns and
   working conventional fallbacks are exempt unless they break a11y, usability or performance.
@@ -64,12 +66,11 @@ necessary, verify, and re-score.
    static scan, bundle/perf heuristics. Full scorecard, findings with evidence, action plan.
 3. **Redesign brief** — when art direction/identity is weak or the user asks for a new
    direction: audit + 2–3 genuinely distinct directions (name, thesis, palette/type/material,
-   motion concept, signature UX move, risk) + keep-list + recommendation. Do not write code
-   unless asked.
-4. **Fix mode (only on explicit request)** — take the findings plan, apply minimal changes in
-   priority order (P0 → P1), run available checks/screenshots, log what changed, verify and
-   re-score. Do not silently redesign or expand scope; if a fix needs a direction decision, ask
-   or present the smallest option.
+   motion concept, signature UX move, risk) + keep-list + recommendation. Do not write code.
+
+**Fix requests are not a mode here.** If the user asks to apply the plan or fix code, deliver
+the scoped fix handoff (see Step 5) and stop; the actual edits, before/after verification and
+statuses belong to `awwwards-fix`.
 
 ## Workflow
 
@@ -92,7 +93,7 @@ scoring from source/HTML only or ask for screenshots.
 - **Runtime/probing** (when browser tooling is available): scroll behavior, sticky/pinned
   states, loading/entrance behavior, console errors, network heaviness, fonts, detected libs,
   interactive states, reduced-motion emulation.
-- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/08-executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and mark each `Fixed / Left for you / Fixed, not verified`.
+- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/08-executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and list remaining manual checks with status placeholders `Fixed / Left for you / Fixed, not verified` for the fix handoff.
 - **Companion probes (v1.3.x):** `scripts/cross_browser_qa.js` (Chromium/Firefox/WebKit matrix + axe + screenshots), `scripts/cwv_lab_probe.js` (lab LCP/CLS/TBT medians — **never call lab numbers field p75**), `scripts/ax_tree_probe.js` (automated AX tree + Tab focus walk — not a manual screen-reader pass), `scripts/psi_field_probe.js` (field CrUX via PSI for a deployed public URL; `FIELD UNAVAILABLE` otherwise). Usage/exit codes: `scripts/README-QA-SCRIPTS.md`.
 - **Source**: inspect key files (layout, hero, CSS tokens, animation/WebGL setup, forms/nav)
   and/or run the static scanner:
@@ -147,17 +148,17 @@ opportunity) · dimension · evidence · why it matters · concrete fix directio
 Then produce a **Now / Next / Later** plan with observable expected outcomes. Include a
 **keep list**. If the site needs a new direction, add the redesign brief options.
 
-### Step 5 — Fix mode (only if requested)
+### Step 5 — Handoff (fixes or redesign)
 
-Apply P0/P1 fixes with minimal diffs, **diff-scoped and repair-never-redesign**: keep the
-world, content job and owned chrome; banned fake remedies include piling on effects/glow to
-hide weak hierarchy, swapping a distinctive choice for a stock skeleton, or deleting accessible
-fallbacks. Prefer systemic token/primitive fixes over section patches when an issue repeats.
-Use the tell → in-world replacement table (ref 08), exempt documented decisions, run the state
-workbench/stress checks for custom controls (`awwwards-ux/references/10-state-workbench-and-stress.md`),
-and pair accessibility/performance wins with visual changes. After changes: render/re-check
-with before/after evidence, re-run the scanner/browser audit, record statuses
-`Fixed / Left for you / Fixed, not verified`, and report the new score delta honestly.
+Audit never edits files. If the user explicitly asks to apply the plan or fix code, package a
+**fix handoff** for `awwwards-fix`: the scoped findings (P0 → P1), each with evidence
+(`file:line`, selector/screenshot region, measurement), concrete fix direction, affected
+files/sections, the keep-list and "What is NOT slop" exemptions, and the verification recipe
+(commands/checks). State plainly that `awwwards-fix` makes the edits, keeps the work
+diff-scoped and repair-never-redesign, verifies before/after and reports statuses
+`Fixed / Left for you / Fixed, not verified`; a later re-audit verifies only `Fixed` items
+with evidence. If the site needs a new direction, route to `awwwards-taste` with the redesign
+brief; never silently redesign or expand scope here.
 
 ## Rubric at a glance
 
@@ -181,9 +182,8 @@ Reference files:
   evidence checklist, how to write evidence-backed findings, limits/assumptions.
 - `references/02-award-signals-and-generic-delators.md` — award signals vs generic tells with
   examples and counter-examples (avoid false positives).
-- `references/03-fix-playbook.md` — concrete remedies by dimension (typography, color, layout,
-  motion, scroll, WebGL, UX, a11y, performance, copy), when to patch vs redesign.
-- `references/04-report-templates.md` — report shapes per mode and scoring math examples.
+- `references/04-report-templates.md` — report shapes per mode, scoring math examples and the
+  fix handoff shape (edits and fix logs live in `awwwards-fix`).
 - `references/05-static-scanner.md` — scanner usage, detectors, severities, false-positive
   caveats, exit codes.
 - `scripts/README-QA-SCRIPTS.md` — usage, dependencies, outputs, exit codes and security notes
@@ -197,13 +197,9 @@ Reference files:
   slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
 - `references/08-executable-evidence-and-deslop.md` — bundled `playwright_audit.js` /
   `contact_sheet.py` usage, evidence tiers/statuses, certain-vs-lead, **What is NOT slop**
-  exemption filter, diff-scoped deslop + repair-never-redesign, change-scoped/variant review,
-  audit checklist.
-- `references/05-static-scanner.md` is unchanged; `scripts/playwright_audit.js` +
-  `scripts/contact_sheet.py` are the browser/visual companions.
-  (swap/crop/state tests, generic delators, countable rhythm triggers), dynamic-life table,
-  scroll-cinema mechanism verification, fresh-load viewport evidence loop, certain-vs-lead,
-  slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
+  exemption filter, status/handoff tokens for `awwwards-fix`, change-scoped/variant review,
+  audit checklist. `scripts/playwright_audit.js` + `scripts/contact_sheet.py` are the
+  browser/visual companions.
 - `assets/templates/audit-report.md` — fill-in report template.
 - `scripts/awwwards_scan.py` — dependency-free static heuristic scanner (Python 3.9+ stdlib).
 
@@ -214,17 +210,21 @@ Reference files:
 | No browser, or the live URL is unreachable | Fall back to source/HTML or user screenshots; state the limit, lower confidence, and never score runtime behaviour as verified. |
 | The scanner fails or crashes | Report the error and continue with source/runtime evidence; record scanner coverage as missing instead of ignoring it. |
 | Fewer than 3 live references are reachable | State how many were actually compared and lower frontier confidence; never cite references from memory. |
-| A fix verification still fails | Revert it or mark `Fixed, not verified` / `Left for you`; never report a score delta as verified. |
+| User asks the audit to edit code | Stay read-only: deliver the scoped fix handoff to `awwwards-fix` (or a redesign brief to `awwwards-taste`) and state that no files were changed. |
+| A handed-off fix fails re-audit or still fails verification | Report the failure with evidence and return it to `awwwards-fix` as an open finding; do not fix it inline and never report a score delta as verified. |
 | Tooling/dependency missing (axe, Playwright) | Name the missing tool and its install command; mark browser evidence absent rather than inventing it. |
 
 ## Working with a broader build
 
-- If `awwwards-taste`, `awwwards-ux`, `awwwards-motion`, `awwwards-webgl`, or
-  `awwwards-components` are available, you may point fixes to their references (e.g. bold UX
-  model for a default form, scroll pattern for a generic page, shader blueprint for a weak
-  hero) — but this skill stays self-contained: the fix playbook covers the essentials.
-- In fix mode inside an active build, respect its direction card/tokens and do not override
-  them silently.
+- If `awwwards-fix`, `awwwards-taste`, `awwwards-ux`, `awwwards-motion`, `awwwards-webgl`,
+  or `awwwards-components` are available, you may point fix directions and handoffs to their
+  references (e.g. the `awwwards-fix` playbook for concrete remedies, a bold UX model for a
+  default form, a scroll pattern for a generic page, a shader blueprint for a weak hero) —
+  but this skill stays self-contained: findings always name the element, defect, consequence
+  and a concrete repair direction.
+- Audit never executes the edits; `awwwards-fix` owns implementation and respects an active
+  build's direction card/tokens without overriding them silently. A later re-audit verifies
+  fixes against evidence before accepting any score delta.
 
 ## Deliverables
 
@@ -234,7 +234,11 @@ Reference files:
   findings, Now/Next/Later plan, redesign directions when needed, limits.
 - **Scanner summary** if code was scanned (command, counts, verified top findings, dismissed
   false positives).
-- **Optional fix log** with verification and new score only if fixes were requested.
+- **Fix handoff** when the user asks for fixes: scoped findings with evidence, concrete fix
+  direction, affected files/sections, keep-list/exemptions and verification recipe for
+  `awwwards-fix`. No edits. The fix log with statuses `Fixed / Left for you / Fixed, not
+  verified` and the re-audit delta belong to `awwwards-fix`; audit only re-verifies later.
+- **Redesign brief** when a new direction is needed, for handoff to `awwwards-taste`.
 
 ## Quality gate for your own audit
 
@@ -247,8 +251,9 @@ Reference files:
   captures); countable rhythm triggers reported with motivated exceptions.
 - [ ] Dynamic-life table filled per act; scroll-cinema mechanism verified from network/DOM/
   frames with frame budget + lazy/fallback/mobile policy; no hero-only 3D halo.
-- [ ] Responsive findings confirmed on fresh loads at each breakpoint and `bp−1px`; statuses
-  Fixed / Left for you / Fixed, not verified; no-browser claims separated into certain vs lead.
+- [ ] Responsive findings confirmed on fresh loads at each breakpoint and `bp−1px`; no-browser
+  claims separated into certain vs lead; manual checks carry handoff status placeholders
+  Fixed / Left for you / Fixed, not verified.
 - [ ] **Video/frame-sequence evidence** used for Motion/Scroll/WebGL; stills-only scores
   labeled `[inferred]`/provisional and capped at 2. Key transitions reviewed at 0.1×/frame
   steps; frequency gate and `transitionend`-not-gating-correctness checked.
@@ -262,9 +267,9 @@ Reference files:
   "is this Awwwards level?" answered plainly.
 - [ ] No inflated scores: no Art 3 without an ownable world, no Art 4 without reference-level
   comparison; every dimension score has observed evidence and a reason it is not higher.
-- [ ] "What is NOT slop"/ratified decisions written before scoring/fixing; legitimate owned
-  choices exempted. In fix mode: diff-scoped tells/replacements, repair-never-redesign,
-  before/after evidence, statuses `Fixed / Left / Fixed, not verified`.
+- [ ] "What is NOT slop"/ratified decisions written before scoring; legitimate owned choices
+  exempted. Fix directions are specific, scoped and repair-never-redesign, with verification
+  recipes and the keep-list handed off to `awwwards-fix` (no edits made here).
 - [ ] Browser evidence (when tooling available): `playwright_audit.js` run for axe/overflow/
   payload/reduced/no-JS/fallback, fresh-load `bp` & `bp−1px` widths; custom controls checked
   with state workbench/stress matrix (`awwwards-ux/references/10-state-workbench-and-stress.md`).
@@ -273,4 +278,5 @@ Reference files:
 - [ ] Top findings ranked by impact × effort; plan has Now/Next/Later and observable outcomes.
 - [ ] Generic signals are evidence-based, not taste policing (restraint not punished).
 - [ ] Accessibility and performance scored even when visuals are impressive.
-- [ ] In fix mode: only requested scope changed, verification shown, new score justified.
+- [ ] Strictly read-only: no project files modified; fix requests routed to `awwwards-fix`
+  with scope, keep-list and verification recipe, redesign requests to `awwwards-taste`.

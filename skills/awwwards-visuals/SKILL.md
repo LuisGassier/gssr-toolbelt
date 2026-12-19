@@ -66,9 +66,9 @@ images that do not exist is a failure.
   component (`awwwards-components`), whole-site concept choice and comps (`awwwards-taste`),
   page-level scroll/motion implementation (`awwwards-motion`), WebGL scenes
   (`awwwards-webgl`), or static 3D renders (`awwwards-3d`). You may still review a supplied
-  pack (`references/03-review-regenerate-and-image-to-code.md`) or chase one failed frame.
+  pack (`references/review-regenerate-and-image-to-code.md`) or chase one failed frame.
 - If the environment has no image tool, or credentials are missing, say so plainly and use
-  `references/04-static-frames-and-fallbacks.md`. Do not stall waiting for a tool that is not
+  `references/static-frames-and-fallbacks.md`. Do not stall waiting for a tool that is not
   there.
 
 ### 1. Brief → Direction Lock + Style Anchor
@@ -79,7 +79,7 @@ only questions whose answers change the visual direction. If the user says "deci
 state assumptions and proceed.
 
 Fill `assets/templates/direction-lock.md` using the rules in
-`references/00-direction-lock-and-style-anchor.md`:
+`references/direction-lock-and-style-anchor.md`:
 
 ```text
 DIRECTION LOCK
@@ -106,7 +106,7 @@ frame would survive having another brand's name pasted on it, the lock is not sp
 Fill `assets/templates/section-pack-plan.md` and encode it in `visual-pack.json`
 (`assets/templates/visual-pack.example.json` shows the schema). Decide the frame count first
 (landing page 6 · full marketing site 8 · product/portfolio 6 · requested section count N → N),
-then assign each frame one pick per menu from `references/01-section-pack-and-variety.md`:
+then assign each frame one pick per menu from `references/section-pack-and-variety.md`:
 
 | Menu | Options (pick one per frame) |
 | --- | --- |
@@ -124,13 +124,13 @@ Also fix `grid_break: true` on at least one frame, aspect and size (hero 16:9 or
 ### 3. Prompts or static frames
 
 - **Image generation available:** copy `assets/templates/section-prompt.md` and assemble the
-  nine parts per `references/02-prompting-and-consistency.md` (role · hard output rule ·
+  nine parts per `references/prompting-and-consistency.md` (role · hard output rule ·
   Direction Lock + Style Anchor · six dials · frame pick · content block · craft rules ·
   negative line · output/save spec). Generate the establishing frame first, approve it, then
   attach it as the style reference and reuse the same seed (if supported) for every remaining
   frame. Generate sequentially in pack order: `Section X of N: <label>`.
 - **No image generation, or two failed attempts on a frame:** build static HTML/CSS frames per
-  `references/04-static-frames-and-fallbacks.md` — one 1440×900 file per section, same tokens
+  `references/static-frames-and-fallbacks.md` — one 1440×900 file per section, same tokens
   and frame picks, labels only as files and manifest `source: "static_frame"` — screenshot
   them, and inspect the PNGs exactly like generated frames.
 
@@ -141,7 +141,7 @@ Re-open every frame from disk at full size and on the 50% legibility sheet. Fill
 naming the failed check. Regenerate failures fresh (no crops) with the failed check written as
 the correction; simplify the content block first; after two attempts switch that frame to a
 static style frame or simplify the pick. Mirror decisions in the manifest `status` field. Full
-protocol: `references/03-review-regenerate-and-image-to-code.md`.
+protocol: `references/review-regenerate-and-image-to-code.md`.
 
 ### 5. Composition Variety Check
 
@@ -164,12 +164,12 @@ only rules 6–7):
 | 11 | Hero reflex split (split hero + split next frame) | reject | none |
 
 If a count fails, change composition in the plan and prompt — never just the copy. Worked pass
-and fail examples: `references/01-section-pack-and-variety.md`.
+and fail examples: `references/section-pack-and-variety.md`.
 
 ### 6. Five-axis extraction and handoff
 
 When the user wants code, hand off to `design.md` / build using the ordered extraction in
-`references/03-review-regenerate-and-image-to-code.md`: **1 layout geometry → 2 type system →
+`references/review-regenerate-and-image-to-code.md`: **1 layout geometry → 2 type system →
 3 palette & material → 4 object/illustration/3D spec → 5 interaction & motion plan**. Build
 layout + type with real copy first, then imagery, then motion. Compare the built section with
 the approved frame at 1440×900 on anchor geometry, type scale ratio, spacing generosity and
@@ -215,7 +215,7 @@ evidence, not hidden.
 
 | Failure | Action |
 | --- | --- |
-| No image generation tool or credentials | Switch to static HTML/CSS frames (`references/04-static-frames-and-fallbacks.md`) and say so plainly; do not stall waiting for a tool. |
+| No image generation tool or credentials | Switch to static HTML/CSS frames (`references/static-frames-and-fallbacks.md`) and say so plainly; do not stall waiting for a tool. |
 | A frame fails the 50% legibility check twice | Switch that frame to a static frame or simplify its pick; never crop or slice from another frame or the hero. |
 | Asset or font licence is unclear | Replace it with original/licensed material and record source; do not use it. |
 | Manifest validation fails | Fix the manifest or frames named by `scripts/visual_pack.py` and rerun until it reports 0 errors; never hand off failing evidence. |
@@ -265,11 +265,11 @@ evidence, not hidden.
 
 | File | Use for |
 | --- | --- |
-| `references/00-direction-lock-and-style-anchor.md` | Direction Lock fields, Style Anchor block, invariants vs allowed variation, reference chaining, what not to import |
-| `references/01-section-pack-and-variety.md` | Hard output rule, frame count, closed menus, variety thresholds, worked pass/fail, failure modes |
-| `references/02-prompting-and-consistency.md` | Nine-part prompt anatomy, six dials, content honesty, negative line, banned/allowed table, drift repairs |
-| `references/03-review-regenerate-and-image-to-code.md` | Re-open rule, 50% legibility gate, review checks, regeneration protocol, five-axis extraction, handoff |
-| `references/04-static-frames-and-fallbacks.md` | Static HTML/CSS style frames, screenshot commands, fallback ladder, honest messaging |
+| `references/direction-lock-and-style-anchor.md` | Direction Lock fields, Style Anchor block, invariants vs allowed variation, reference chaining, what not to import |
+| `references/section-pack-and-variety.md` | Hard output rule, frame count, closed menus, variety thresholds, worked pass/fail, failure modes |
+| `references/prompting-and-consistency.md` | Nine-part prompt anatomy, six dials, content honesty, negative line, banned/allowed table, drift repairs |
+| `references/review-regenerate-and-image-to-code.md` | Re-open rule, 50% legibility gate, review checks, regeneration protocol, five-axis extraction, handoff |
+| `references/static-frames-and-fallbacks.md` | Static HTML/CSS style frames, screenshot commands, fallback ladder, honest messaging |
 | `assets/templates/direction-lock.md` | Fill-in Direction Lock + Style Anchor + lineage + self-tests |
 | `assets/templates/section-pack-plan.md` | Fill-in frame plan, content blocks, variety tally, regeneration log |
 | `assets/templates/section-prompt.md` | Nine-part section prompt scaffold, variants, negative quick reference |

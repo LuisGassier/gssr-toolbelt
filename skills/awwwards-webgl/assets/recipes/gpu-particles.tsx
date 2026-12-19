@@ -5,7 +5,7 @@
  *
  * Particles live in a pseudo-curl flow field: three out-of-phase sine terms give a
  * divergence-light swirl (true curl noise = ∇ × vector potential, computed by
- * finite differences or analytic derivatives in a GPGPU pass; see 03-backgrounds-and-heroes.md).
+ * finite differences or analytic derivatives in a GPGPU pass; see backgrounds-and-heroes.md).
  * Because every particle is evaluated independently, there is no simulation
  * texture, no ping-pong FBO and no CPU loop: 14k points cost one draw call.
  *

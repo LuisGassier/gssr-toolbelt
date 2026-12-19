@@ -7,7 +7,7 @@
 - 3. Finding format and priority
 - 4. Weighted score worked example
 - 5. Redesign brief output
-- 6. Fix-mode log (only when fixes were requested)
+- 6. Fix handoff (edits belong to awwwards-fix)
 - 7. Presentation rules
 
 The full fill-in template lives in `assets/templates/audit-report.md`. Use it for deep audits.
@@ -161,17 +161,25 @@ one-fifth test)? Apply each and state the cap in the report.
   screen-reader smoke, 200% zoom; Lighthouse/PSI mobile ×3 and field data if available.
 ```
 
-## 6. Fix-mode log (only when fixes were requested)
+## 6. Fix handoff (edits belong to awwwards-fix)
+
+Audit is read-only; when fixes are requested, end with a handoff block that `awwwards-fix`
+can execute. The fix log itself (`Fixed` / `Left for you` / `Fixed, not verified`,
+before/after evidence, residual risk and re-audit delta) lives in `awwwards-fix` and its
+`assets/templates/fix-report.md`.
 
 ```markdown
-## Fix log
-| # | Finding (sev) | Change made (files/lines summary) | Verification performed | Residual risk / open |
-| --- | --- | --- | --- | --- |
-| 1 | … | … | [command + result / screenshot check / keyboard check] | … |
+## Fix handoff (for awwwards-fix)
+| # | Finding (sev) | Evidence (file:line / selector / measurement) | Fix direction | Files/sections | Verify with |
+| --- | --- | --- | --- | --- | --- |
+| 1 | … | … | … | … | [command/check + viewport/state] |
 
-**Re-audit:** score before X.X → after Y.Y · changed dimensions: [dimension: old → new, why].
-**Not touched / still open:** …
-**Commands run:** [exact commands + environment/versions if relevant].
+**Scope guard:** [in-scope findings] · **Out of scope / keep-list:** […]
+**Exemptions ("What is NOT slop" / ratified decisions):** […]
+**Expected statuses after the fixer's verification:** Fixed / Left for you / Fixed, not verified
+**Handoff note:** awwwards-fix makes the edits, keeps the work diff-scoped and
+repair-never-redesign, and reports evidence before/after; audit re-verifies later without
+editing.
 ```
 
 ## 7. Presentation rules

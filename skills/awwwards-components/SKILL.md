@@ -47,7 +47,7 @@ not a fixed library to paste from.
 - **Tokens, not hardcoded brand values.** Components consume **semantic tokens** (CSS variables/
   Tailwind theme tokens) and document their token roles/slots; never ad-hoc hex in component
   internals. When `tokens.json` exists, validate contrast with computed ratios and zero-JS
-  preview (see `references/12-design-system-artifacts-and-token-consumption.md`) — never claim
+  preview (see `references/design-system-artifacts-and-token-consumption.md`) — never claim
   an uncomputed contrast ratio.
 - **No dependency bloat or remote-asset traps.** Self-contained: local helpers, no remote
   images required, no unlisted packages, deterministic SSR-safe markup.
@@ -67,7 +67,7 @@ in one line — don't interrogate.
 ### 2. Lock the world-fit gate, then choose pattern + signature detail
 
 Before touching the taxonomy, run the world-fit gate in
-`references/10-world-fit-and-anti-slop.md`: state the **micro-world** (or inherit the locked
+`references/world-fit-and-anti-slop.md`: state the **micro-world** (or inherit the locked
 direction from `awwwards-taste`), its references, and an explicit **anti-reference/refusal
 list**. Reject the default library look (React Bits / 21st.dev / shadcn aesthetics) and the
 AI-era tics (eyebrow badges, gradient-clipped headings, glass pills, spotlight cards, magnetic
@@ -76,12 +76,12 @@ unless they are truly content-derived and custom-crafted. If the brief is generi
 micro-world from the brand's real audience and content; never dress the category costume.
 
 For chrome components (masthead, section nav, mobile menu, footer, CTA, tabs, form stationery),
-load `references/11-chrome-craft-nav-footer.md` and choose a **world-object pattern** explicitly:
+load `references/chrome-craft-nav-footer.md` and choose a **world-object pattern** explicitly:
 state the generic default refused, the world object/behaviour, why it survives the swap/crop
 tests, and its mobile + keyboard contract before choosing a taxonomy family.
 
-Then pick the family from the taxonomy (`references/01-taxonomy-text.md` through
-`references/05-taxonomy-scroll-and-webgl.md`) and the specific pattern(s) that fit.
+Then pick the family from the taxonomy (`references/taxonomy-text.md` through
+`references/taxonomy-scroll-and-webgl.md`) and the specific pattern(s) that fit.
 State the **one memorable behaviour** (e.g. "words decode from noise on in-view, settle with a
 left-to-right mask" or "a mechanical detent ticks as the index advances and snaps on rest").
 If the request names a famous component, invent an original translation into *this* brand's
@@ -90,7 +90,7 @@ stronger move before adding a component effect.
 
 ### 3. Pick the technique tier and fallback
 
-Use the ladder in `references/00-component-craft.md`: CSS only, Motion, GSAP, Canvas 2D/SVG,
+Use the ladder in `references/component-craft.md`: CSS only, Motion, GSAP, Canvas 2D/SVG,
 or WebGL. Decide the reduced-motion, touch, and no-JS behavior now. If WebGL is required, load
 `awwwards-webgl` if available; otherwise follow its fallback discipline (poster, lazy mount,
 DPR clamp, pause offscreen, error boundary).
@@ -132,17 +132,17 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 
 | Family | Examples | Reference |
 | --- | --- | --- |
-| Text effects | Split-line reveal, word/char stagger, scramble decode, masked marquee headline, odometer/counter, gradient shimmer, typewriter, text morph, variable hover | `references/01-taxonomy-text.md` |
-| Interaction & surfaces | Magnetic button, spotlight border card, 3D tilt card, glow button, cursor follower, dock magnify, gooey button, link hover preview, copy feedback, tabs, accordion | `references/02-taxonomy-interaction-and-cards.md` |
-| Backgrounds & atmosphere | Aurora/mesh gradient, grid glow, particle/star field, beams, dot/line shader, noise/grain, retro grid, vortex, ripple, animated border | `references/03-taxonomy-backgrounds.md` |
-| Sections & navigation | Hero variants, bento, feature rows, logo/marquee walls, testimonial walls, pricing/configurator, CTA bands, footers, navbars, command menus, fullscreen menu, preloader, timelines | `references/04-taxonomy-sections-and-navigation.md` |
-| Scroll & WebGL | Sticky stack, horizontal pan, parallax media, clip-path reveals, image sequence, scroll-linked galleries, curved gallery, image-trail cursor, shader hero, image distortion, 3D tilt/title, fluid/ink | `references/05-taxonomy-scroll-and-webgl.md` |
-| Flagship recipes | Build-ready guides + code for the most requested signature components | `references/06-flagship-recipes.md` |
-| Non-React / vanilla | Portable spec format + runnable HTML/CSS/JS recipes | `references/07-agnostic-specs-and-vanilla.md` |
-| Generation prompts | Compact copy-ready briefs per component family, registry adaptation, port and polish pass | `references/09-generation-prompts.md` |
-| World fit & anti-slop | Components inherit a world; AI-era tics to refuse; world-fit tests; craft floor; 0–2 rubric; brief contract | `references/10-world-fit-and-anti-slop.md` |
-| Chrome craft | World-object nav/masthead/menu/footer/CTA/tabs/form patterns; anti-generic defaults; a11y/state contracts; swap/crop/keyboard tests | `references/11-chrome-craft-nav-footer.md` |
-| Design-system artifacts & token consumption | Semantic tokens via CSS variables, `tokens.json`/`tokens.css`, zero-JS computed-contrast preview, component specs in `system.md`, unused/undefined token checks | `references/12-design-system-artifacts-and-token-consumption.md` · `assets/templates/tokens.example.json` |
+| Text effects | Split-line reveal, word/char stagger, scramble decode, masked marquee headline, odometer/counter, gradient shimmer, typewriter, text morph, variable hover | `references/taxonomy-text.md` |
+| Interaction & surfaces | Magnetic button, spotlight border card, 3D tilt card, glow button, cursor follower, dock magnify, gooey button, link hover preview, copy feedback, tabs, accordion | `references/taxonomy-interaction-and-cards.md` |
+| Backgrounds & atmosphere | Aurora/mesh gradient, grid glow, particle/star field, beams, dot/line shader, noise/grain, retro grid, vortex, ripple, animated border | `references/taxonomy-backgrounds.md` |
+| Sections & navigation | Hero variants, bento, feature rows, logo/marquee walls, testimonial walls, pricing/configurator, CTA bands, footers, navbars, command menus, fullscreen menu, preloader, timelines | `references/taxonomy-sections-and-navigation.md` |
+| Scroll & WebGL | Sticky stack, horizontal pan, parallax media, clip-path reveals, image sequence, scroll-linked galleries, curved gallery, image-trail cursor, shader hero, image distortion, 3D tilt/title, fluid/ink | `references/taxonomy-scroll-and-webgl.md` |
+| Flagship recipes | Build-ready guides + code for the most requested signature components | `references/flagship-recipes.md` |
+| Non-React / vanilla | Portable spec format + runnable HTML/CSS/JS recipes | `references/agnostic-specs-and-vanilla.md` |
+| Generation prompts | Compact copy-ready briefs per component family, registry adaptation, port and polish pass | `references/generation-prompts.md` |
+| World fit & anti-slop | Components inherit a world; AI-era tics to refuse; world-fit tests; craft floor; 0–2 rubric; brief contract | `references/world-fit-and-anti-slop.md` |
+| Chrome craft | World-object nav/masthead/menu/footer/CTA/tabs/form patterns; anti-generic defaults; a11y/state contracts; swap/crop/keyboard tests | `references/chrome-craft-nav-footer.md` |
+| Design-system artifacts & token consumption | Semantic tokens via CSS variables, `tokens.json`/`tokens.css`, zero-JS computed-contrast preview, component specs in `system.md`, unused/undefined token checks | `references/design-system-artifacts-and-token-consumption.md` · `assets/templates/tokens.example.json` |
 
 ## On failure
 
@@ -157,7 +157,7 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 ## Using external registries (optional, never default)
 
 If a registry component is genuinely the right starting point (budget, proven accessibility,
-team familiarity), read `references/08-registry-guide.md` for when to install vs generate,
+team familiarity), read `references/registry-guide.md` for when to install vs generate,
 exact shadcn/21st.dev/React Bits flows, registry JSON anatomy, license/attribution caveats,
 and how to adapt external code to the project's tokens without creating a visual collage.
 Default remains: **generate a bespoke component** that fits the direction.
@@ -174,7 +174,7 @@ Default remains: **generate a bespoke component** that fits the direction.
 
 ## Quality gate
 
-- [ ] World-fit gate passed (`references/10-world-fit-and-anti-slop.md`): micro-world stated,
+- [ ] World-fit gate passed (`references/world-fit-and-anti-slop.md`): micro-world stated,
       anti-references/refusals listed, logo-removal test passed, no library look / AI-era tics,
       not a restatement of the category stereotype; component is one idea from this world.
 - [ ] Rubric ≥ 10/12 with no 0 in world-fit, craft/states, or a11y/motion/perf; demo uses

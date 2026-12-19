@@ -16,7 +16,7 @@
 
 ## 2. Frame plan
 
-Fill one row per section. Menus and thresholds: `references/01-section-pack-and-variety.md`.
+Fill one row per section. Menus and thresholds: `references/section-pack-and-variety.md`.
 
 | # | id | label | job | anchor | background_mode | cta | scale | grid_break | second_read | aspect / size | status | source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

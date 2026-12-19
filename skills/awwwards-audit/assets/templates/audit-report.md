@@ -85,10 +85,14 @@ If the current direction cannot be rescued with craft fixes, offer 2–3 genuine
 redirections (name, thesis, palette/type/material, motion concept, signature UX move, risk)
 and a recommendation; include the **keep list** (brand assets, content, flows that work).
 
-## Optional fix log (only when fix mode was explicitly requested)
-| Finding | Change made (file:line summary) | Verification | Remaining risk |
-| --- | --- | --- | --- |
-| … | … | [render/check/measurement] | … |
+## Fix handoff (only if fixes were requested separately)
+Audit is read-only; hand off edits to `awwwards-fix`. List the in-scope findings, affected
+files/sections, keep-list/exemptions and verification recipe here; the fixer's before/after
+evidence, residual risk and statuses (`Fixed / Left for you / Fixed, not verified`) go in its
+fix report (`awwwards-fix/assets/templates/fix-report.md`).
+| # | Finding (sev) | Evidence | Fix direction | Files/sections | Verify with |
+| --- | --- | --- | --- | --- | --- |
+| … | … | … | … | … | [command/check + viewport/state] |
 
 ## Re-audit
 - Re-run scanner (if applicable) and re-check changed screens at 1440×900 and 390×844.

@@ -10,11 +10,11 @@
 - 3. Mode A — Quick critique (screenshots only, ~15 min)
 - 4. Mode B — Deep audit (code + runtime + screenshots)
 - 5. Mode C — Redesign brief (when no direction or score is low)
-- 6. Mode D — Fix mode (explicit request only)
+- 6. Mode D — Fix handoff (not run inline)
 - 7. Common evidence failures
 
 An audit is only as good as its evidence. This file defines what to capture, how to label
-claims, and how the four modes (quick, deep, redesign brief, fix) differ.
+claims, and how the four modes (quick, deep, redesign brief, fix handoff) differ.
 
 ## 1. Evidence labels (use them in reports)
 
@@ -125,23 +125,27 @@ When art direction ≤ 2, the verdict is Generic template, or the user asks for 
    `awwwards-motion` / `awwwards-webgl` / `awwwards-components` are available, mention they
    can execute the chosen direction; if absent, still deliver the brief self-contained.
 
-## 6. Mode D — Fix mode (explicit request only)
+## 6. Mode D — Fix handoff (not run inline)
 
-Start only when the user explicitly says to fix/apply. Agree scope first (typically top 3–5
-findings or quick wins). Never silently redesign.
+An audit is read-only: never edit project files as part of Mode D. When the user explicitly
+asks to fix/apply, stop at a handoff brief for `awwwards-fix` (or explain the handoff when
+that skill is unavailable). Never silently redesign.
 
-1. Read existing tokens/components/patterns; reuse them. Minimal diffs; no drive-by
-   refactors/formatting churn.
-2. One finding at a time; keep changes traceable (file:line). Preserve public APIs, URLs,
-   analytics events, CMS fields, tests.
-3. Accessibility fixes must not remove functionality (keep drag if you also add buttons; keep
-   animation if you add a reduced variant).
-4. If a fix needs a design decision (new font, new palette, new concept), present 2–3 options
-   and pause instead of guessing.
-5. Verify after each change: scanner on touched paths, type-check/build/tests if available,
-   screenshot/runtime check; record commands and results.
-6. Output: fix log (finding → change → verification → residual risk), what remains open, and
-   re-audit score delta. Do not inflate the new score.
+1. Agree scope first (typically top 3–5 findings or quick wins) and name what is out of
+   scope. If the ask is really a redesign, route to `awwwards-taste` with your redesign brief.
+2. Read existing tokens/components/patterns so the handoff reuses them. For each in-scope
+   finding give evidence (location + label), concrete repair direction, affected
+   files/sections, keep-list/exemptions and verification recipe (command/check).
+3. State the fixer's constraints: minimal diffs, no drive-by refactors/formatting churn;
+   preserve public APIs, URLs, analytics events, CMS fields, tests and accessible fallbacks.
+4. If a fix needs a design decision (new font, new palette, new concept), the handoff says the
+   fixer must present 2–3 options and pause instead of guessing.
+5. Expected verification: scanner on touched paths, type-check/build/tests if available,
+   screenshot/runtime check; record commands and results before/after.
+6. Output: handoff table (finding → evidence → fix direction → files/sections → verify with),
+   expected statuses `Fixed` / `Left for you` / `Fixed, not verified`. Do not claim edits were
+   made. `awwwards-fix` writes the fix log and residual risk; a later re-audit re-verifies
+   only `Fixed` items with evidence and recomputes affected dimensions honestly.
 
 ## 7. Common evidence failures
 

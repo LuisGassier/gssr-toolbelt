@@ -2,7 +2,7 @@
 
 Page-level scroll script: decide axes, space changes, and handoffs before coding. Fill together
 with `assets/templates/motion-score.md`. Reference:
-`references/09-scroll-composition-and-handoffs.md`.
+`references/scroll-composition-and-handoffs.md`.
 
 ```markdown
 # Scroll Composition — [Project / page] · Direction: [Name]

@@ -6,13 +6,13 @@
   - What the browser script measures
 - 2. Evidence discipline (from viewport-audit practice)
 - 3. "What is NOT slop" — exemption filter (owned decisions)
-- 4. Diff-scoped deslop & repair-never-redesign
+- 4. Fix handoff boundaries (edits belong to awwwards-fix)
 - 5. Reviewing a change or variant
 - 6. Audit checklist additions (v1.3)
 
 Reference skills beat prose with **runnable evidence and explicit statuses**. This file covers
 how to run the bundled audit scripts, record what was actually verified, treat documented
-decisions as owned, and clean slop without turning a fix pass into a redesign.
+decisions as owned, and hand off fixes without turning them into a redesign.
 
 ## 1. Bundled scripts (audit path)
 
@@ -41,8 +41,10 @@ verified** — never fabricate results.
   abort) fallback state.
 
 The script does **not** know product-specific interactions (menu, tabs, forms, dials). Those
-remain manual checks listed in `audit-report.md` / handoff — mark each **`Fixed / Left for you / Fixed, not verified`**
-(or `Fixed` / `Left for you` / `Fixed, not verified` individually) after you actually run it.
+remain manual checks listed in `audit-report.md` / handoff — the fix handoff carries the status
+placeholders **`Fixed / Left for you / Fixed, not verified`** (or `Fixed` / `Left for you` /
+`Fixed, not verified` individually), and `awwwards-fix` assigns them after actually running the
+check. Audit itself never edits code.
 
 ## 2. Evidence discipline (from viewport-audit practice)
 
@@ -55,9 +57,9 @@ remain manual checks listed in `audit-report.md` / handoff — mark each **`Fixe
 - **Certain vs lead without a browser:** only call a finding certain if it is unambiguous from
   source/math (e.g. text width exceeds its container by >30%, broken ARIA relationship, missing
   label, 404 asset, literal placeholder, misspelled token). Mark the rest as **leads to check**.
-- **Statuses after fixes:** `Fixed` (re-rendered/re-tested with evidence), `Left for you`
-  (needs human/asset/decision), `Fixed, not verified` (could not run the check). No third
-  status disguised as verified.
+- **Statuses after fixes (used by `awwwards-fix`, re-verified by audit):** `Fixed`
+  (re-rendered/re-tested with evidence), `Left for you` (needs human/asset/decision),
+  `Fixed, not verified` (could not run the check). No third status disguised as verified.
 - **Before/after evidence:** when fixing, capture the same viewport/state before and after;
   optionally outline fixed element in green and remaining issue in red in a copy (don't alter
   the real UI), and record `(viewport, state, selector, evidence file)`.
@@ -67,7 +69,7 @@ remain manual checks listed in `audit-report.md` / handoff — mark each **`Fixe
 
 ## 3. "What is NOT slop" — exemption filter (owned decisions)
 
-Before writing findings or deslop fixes, list what is **not** slop:
+Before writing findings or handing off deslop fixes, list what is **not** slop:
 
 1. **Motivated boldness** — a deliberate, world-derived move (e.g. ticket-stub CTA, rotary
    scroll wheel, vivid accent) that passes swap/crop/content tests.
@@ -84,27 +86,25 @@ genericise someone's owned chrome because a default template would do it differe
 decision conflicts with a hard contract (contrast, focus, keyboard, mobile overflow, CWV), record
 the conflict and fix the contract violation, not the world.
 
-## 4. Diff-scoped deslop & repair-never-redesign
+## 4. Fix handoff boundaries (edits belong to awwwards-fix)
 
-Use this in **fix mode** or a focused polish pass — not as an excuse for a redesign.
+Audit is read-only. Diff-scoped deslop and repair-never-redesign are executed by
+`awwwards-fix`, not here; detailed tell → in-world replacement rules live in the sibling
+skill (`awwwards-fix/references/diff-scoped-deslop.md`) when installed. In the audit report:
 
-1. **Squint / rendered first:** open the real page at desktop + mobile; note the focal point,
-   hierarchy, rhythm, colour roles. Flat hierarchy / no focal point / every section identical
-   can't be fixed by renaming classes.
-2. **Scan the diff only:** list candidate tells with exact before strings, and arrows to the
-   replacement in the same world, e.g.:
-   - `eyebrow <p>CAP. 02</p>` → act heading as playbill/section rule with real content;
-   - `border-radius: 999px; backdrop-filter: blur(...)` on content cards → world surface +
-     solid contrast-safe backplate;
-   - `transition: all .3s` → named transform/opacity properties with tokens;
-   - `onClick` on a bare `<div>` → semantic `<button>` with states (this is slop **and** a bug).
-3. **Exempt** the §3 list; if unsure, classify as decision, not slop.
-4. **Repair, never redesign:** keep the direction, content job, and owned chrome. Banned fake
-   remedies: adding more effects/glow/gradients to hide weak hierarchy, replacing a distinctive
-   choice with a stock skeleton, "cleaning" a signature word/typography, genericizing copy,
-   deleting working accessible fallbacks.
-5. **Output table:** `Tell (evidence) | Replacement (in-world) | Status (Fixed/Left/Not verified)
-   | Verification`. Note design.md/system.md updates if a decision changed.
+1. **Scope the handoff:** list in-scope findings with exact before strings/locations
+   (`file:line`, selector, screenshot), the in-world replacement direction, affected
+   files/sections and the keep-list/exemptions.
+2. **Exempt** the §3 list; if unsure, classify as a decision, not slop.
+3. **State the boundary:** fixes must be diff-scoped and repair-never-redesign — keep the
+   direction, content job and owned chrome. Banned fake remedies: adding more
+   effects/glow/gradients to hide weak hierarchy, replacing a distinctive choice with a stock
+   skeleton, "cleaning" a signature word/typography, genericizing copy, deleting working
+   accessible fallbacks.
+4. **Verification recipe:** give the check the fixer must run (scanner on touched paths,
+   before/after screenshots at 390/1440, keyboard/axe, reduced motion, tests/build) and the
+   expected statuses `Fixed` / `Left for you` / `Fixed, not verified`. Audit never assigns
+   `Fixed` from a prediction; a later re-audit verifies with before/after evidence.
 
 ## 5. Reviewing a change or variant
 
@@ -132,6 +132,7 @@ Use this in **fix mode** or a focused polish pass — not as an excuse for a red
 - [ ] Evidence tiers (`Measured`/`Derived`/`Inferred`) and certain-vs-lead labels used.
 - [ ] "What is NOT slop" / ratified decisions list written before scoring or fixing; legitimate
       owned choices exempted.
-- [ ] In fix mode: diff-scoped tell→replacement table, statuses recorded, before/after evidence
-      for Fixed items, no redesign disguised as polish.
+- [ ] Fix handoff (when fixes are requested): scoped findings, in-world replacement direction,
+      keep-list/exemptions, verification recipe and expected statuses Fixed / Left for you /
+      Fixed, not verified; no edits made by audit and no redesign disguised as polish.
 - [ ] Motion QA includes 0.1× frame review, frequency gate, content visible on reduced/no-JS.

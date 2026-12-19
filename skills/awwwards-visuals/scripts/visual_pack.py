@@ -59,7 +59,7 @@ DIRECTION_REQUIRED = (
 )
 HEX_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 
-# Composition variety vocabulary (references/01-section-pack-and-variety.md).
+# Composition variety vocabulary (references/section-pack-and-variety.md).
 FULL_BLEED_BG = {"full-bleed-image", "full-bleed-media", "full-bleed"}
 OVERSIZED_SCALE = {"giant", "statement", "oversized"}
 MINI_SCALE = {"mini", "dense", "small", "dense-small"}

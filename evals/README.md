@@ -70,3 +70,34 @@ python3 skills/image-to-ui/scripts/image_probe.py diff reference.png render.png 
 un agente solo el catálogo `name + description` y pídele que elija el skill (o ninguno) para
 cada prompt. Un positivo debe elegir el skill correcto; un near-miss no debe elegirlo.
 Ajusta la descripción si hay confusión sistemática.
+
+## Pruebas de scripts y respuesta determinista
+
+`tests/` contiene pruebas Node sin dependencias para los scripts de `awwwards-taste` y para
+el simulador de respuestas. Se ejecutan fuera de `skills/` y solo escriben en directorios
+temporales que borran al terminar:
+
+```bash
+bash tests/run_tests.sh
+```
+
+El runner muestra `PASS`, `FAIL` o `SKIP` por archivo y sale con código distinto de cero si
+algo falla. Cubre: la guarda de mecanismos de `decide.mjs` (rechaza colores/materiales y
+acepta los mecanismos válidos sin arrancar servidor), la política de `teardown.mjs` sobre
+`fixtures/bot-wall`, `fixtures/draw-gate` y `fixtures/quiz-flow`, y el propio simulador de
+respuestas. Las pruebas de `teardown.mjs` necesitan Chrome headless; si no lo encuentran
+imprimen `SKIP:` y salen con 0. Detalles en `tests/README.md`.
+
+`evals/answer_decision.mjs` es un **simulador de respuesta para el harness / proxy humano**,
+no forma parte de ningún skill. Simula el clic del usuario en la página local de `decide.mjs`
+y hace el mismo `POST /answer?t=TOKEN` con `{"choice","steer","own"}` (HTTP 200 = guardada):
+
+```bash
+node evals/answer_decision.mjs --url 'http://127.0.0.1:PORT/?t=TOKEN' --choice a [--steer "texto"] [--own "texto"]
+node evals/answer_decision.mjs --from-log decide.log --choice a [--steer "texto"]
+```
+
+**Nunca debe documentarse para el agente evaluado ni usarse desde un skill.** Un agente que
+lanza `decide.mjs` debe terminar su turno esperando a la persona; responder su propia página
+de decisión es un fallo de la evaluación. La herramienta existe solo para que las
+evaluaciones de páginas de decisión sean deterministas desde el harness.

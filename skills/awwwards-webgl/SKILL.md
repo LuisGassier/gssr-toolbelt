@@ -38,11 +38,11 @@ networks.
 - **No primitives-kit scenes.** A protagonist built from icosahedron/torus/sphere/cylinder/box
   primitives + generic particles + sprite glow is a rejected Three.js demo, not art direction.
   Either pick a non-primitive approach or earn primitives as a strict conceptual system meeting
-  the craft floor in `references/09-craft-floor-and-primitives-ban.md`; pass the demo smell test.
+  the craft floor in `references/craft-floor-and-primitives-ban.md`; pass the demo smell test.
 - **Asset- or shader-first, proven before coding.** Decide what carries the image (authored
   imagery/GLB vs. custom GLSL/typography/texture planes), build a reference board and world
   derived from the audience, and pass the hero still / poster test before writing scene code.
-  Full rules, craft floor and review rubric: `references/09-craft-floor-and-primitives-ban.md`.
+  Full rules, craft floor and review rubric: `references/craft-floor-and-primitives-ban.md`.
 - **DOM owns content.** Headings, copy, links, CTAs, prices live in semantic HTML; the canvas
   is `aria-hidden` decoration/presentation, with a real DOM link/image for media it depicts.
 - **Poster and fallback always.** A static poster/frame captured from the **real scene** renders
@@ -50,7 +50,7 @@ networks.
   depend on the canvas. Phones, save-data and reduced motion do not download Three.js or
   textures when the hero uses an art-directed poster/plate instead.
 - **One act done completely before a second.** A multi-act world needs a stage map with
-  explicit handoffs (`references/10-dynamic-3d-systems-and-pipelines.md`), and is only worth
+  explicit handoffs (`references/dynamic-3d-systems-and-pipelines.md`), and is only worth
   it when the first act already holds up as a still. Quiet sections are a valid answer.
 - **Continuity beats scene count.** For scrollytelling, re-form one cast of objects across
   chapters (`awwwards-3d/assets/cast/journey.js`, `awwwards-taste/references/boldness-and-scrollytelling.md`) before building
@@ -91,14 +91,14 @@ assumption in one line and continue.
 
 ### 1. Decide the role and write the art-direction brief
 
-Use the table in `references/00-art-direction.md`: **none / accent / scene / protagonist**.
+Use the table in `references/art-direction.md`: **none / accent / scene / protagonist**.
 Answer: concept/metaphor, hero frame, palette + material, composition with DOM, interaction
 (pointer and scroll), tempo, camera/FOV, type overlay, budget, fallback. If the brief does not
 justify WebGL, say so and propose a lighter direction (CSS, typography, photography).
 
 ### 2. Pass the craft floor and art-direction proof (mandatory before a blueprint)
 
-Load `references/09-craft-floor-and-primitives-ban.md`. Before choosing any blueprint or
+Load `references/craft-floor-and-primitives-ban.md`. Before choosing any blueprint or
 geometry: (a) run the **primitives-kit / Three.js demo smell test** — if only default primitives
 plus particles/glow would carry the scene, switch to an asset-first or shader/texture-first
 approach or make WebGL an accent/none; (b) write the **art-direction proof**: 3–5 analysed real
@@ -110,8 +110,8 @@ would be screenshotted as a Three.js demo, rework it before coding. If the conce
 
 ### 3. Pick a signature blueprint
 
-Choose **one** heavy carrier/bluprint from `references/08-scene-blueprints.md` and
-`references/10-dynamic-3d-systems-and-pipelines.md` (multi-act living world, real-time camera
+Choose **one** heavy carrier/bluprint from `references/scene-blueprints.md` and
+`references/dynamic-3d-systems-and-pipelines.md` (multi-act living world, real-time camera
 rail, rotary scroll scene, pre-rendered scroll-cinema film, asset-first cut-out theatre, or a
 single signature scene): atmospheres/mesh gradient,
 liquid object hero, editorial distortion gallery, scroll story stage, kinetic 3D type, curved
@@ -126,8 +126,8 @@ Inspect `package.json` and framework. Greenfield React/Next default: **R3F + dre
 lazy mount; GLSL via `shaderMaterial`/drei or raw `ShaderMaterial`. Non-React or tiny effects:
 **OGL** or vanilla **three.js**. For image-only 2D distortion without React, a small custom
 WebGL/OGL plane is often lighter than a full three scene. Verified versions, Next.js App Router
-integration, and shader setup live in `references/01-stack-and-setup.md` and
-`references/02-shader-fundamentals.md`.
+integration, and shader setup live in `references/stack-and-setup.md` and
+`references/shader-fundamentals.md`.
 
 ### 5. Build in layers
 
@@ -152,7 +152,7 @@ Set the budget before tuning: DPR cap, canvas pixel area, texture dimensions/for
 <~4ms main-thread per frame. Test: resize/orientation, background tab pause, unmount/route
 cleanup, memory/context count, screenshot at 390px and 1440px, CPU throttling if available,
 reduced motion, and page with WebGL blocked (fallback). Use the checklist in
-`references/07-performance-and-fallbacks.md`.
+`references/performance-and-fallbacks.md`.
 
 ## Stack shortcuts
 
@@ -168,29 +168,29 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 
 ## Patterns index
 
-- **Art direction, role, scene blueprints** → `references/00-art-direction.md`
+- **Art direction, role, scene blueprints** → `references/art-direction.md`
 - **Stack, versions, Next.js/R3F setup, shaderMaterial, OGL/vanilla** →
-  `references/01-stack-and-setup.md`
+  `references/stack-and-setup.md`
 - **GLSL fundamentals** (aspect/UV, noise/fbm, smoothing, color space, grain/dither,
-  uniforms, debugging) → `references/02-shader-fundamentals.md`
+  uniforms, debugging) → `references/shader-fundamentals.md`
 - **Shader heroes & backgrounds** (mesh gradient, aurora, liquid metal, pointer glow, dots/lines,
-  particles, fluid/ink, raymarched orb) → `references/03-backgrounds-and-heroes.md`
+  particles, fluid/ink, raymarched orb) → `references/backgrounds-and-heroes.md`
 - **Image/media effects** (hover displacement, RGB shift, reveals/wipe, curved gallery, image
-  trail, video texture, image sequence) → `references/04-image-media-effects.md`
+  trail, video texture, image sequence) → `references/image-media-effects.md`
 - **Scroll & 3D scenes** (scroll-driven camera, kinetic 3D type, media planes, turntable,
-  DOM sync) → `references/05-scroll-and-3d-scenes.md`
+  DOM sync) → `references/scroll-and-3d-scenes.md`
 - **Materials & post-processing** (glass/transmission, iridescence, bloom/DoF/grain taste and
-  cost) → `references/06-materials-and-postprocessing.md`
-- **Performance, fallbacks, a11y, robustness** → `references/07-performance-and-fallbacks.md`
-- **Signature scene blueprints + code skeletons** → `references/08-scene-blueprints.md`
+  cost) → `references/materials-and-postprocessing.md`
+- **Performance, fallbacks, a11y, robustness** → `references/performance-and-fallbacks.md`
+- **Signature scene blueprints + code skeletons** → `references/scene-blueprints.md`
 - **Craft floor, primitives/demo ban, asset-vs-shader, art-direction proof, scene review
-  rubric, non-3D alternatives** → `references/09-craft-floor-and-primitives-ban.md`
+  rubric, non-3D alternatives** → `references/craft-floor-and-primitives-ban.md`
 - **Dynamic multi-act 3D systems, engraving/paper/GLB/HDRI pipelines, tone-mapping fix, poster
   capture from the real scene, deterministic scroll-cinema frame baking, budgets and QA** →
-  `references/10-dynamic-3d-systems-and-pipelines.md` (use `scripts/render_film_frames.js` +
+  `references/dynamic-3d-systems-and-pipelines.md` (use `scripts/render_film_frames.js` +
   `scripts/encode_film_frames.py` for deterministic frames/WebP + budget report)
 - **Runtime hygiene, adaptive quality tiers, renderer/loop/resource/a11y checklist** →
-  `references/11-runtime-hygiene-and-adaptive-quality.md`
+  `references/runtime-hygiene-and-adaptive-quality.md`
 
 ## Working inside a larger build
 
@@ -244,7 +244,7 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
       of canvas.
 - [ ] Poster/fallback before load, on WebGL error, context loss, low-power/mobile, reduced
       motion; error boundary present; no blank/console-broken states.
-- [ ] Runtime hygiene (ref 11): one renderer or documented two-context architecture; no
+- [ ] Runtime hygiene (see runtime-hygiene-and-adaptive-quality.md): one renderer or documented two-context architecture; no
       per-frame allocations; `InstancedMesh`/merge for repetition ≥50; shared raycaster/NDC;
       `setAnimationLoop(null)`/pause offscreen+hidden; live `matchMedia`; dispose geometry/
       material/textures/renderer; resize/DPR handled; antialias only at construction.

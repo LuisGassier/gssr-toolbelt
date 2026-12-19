@@ -15,7 +15,7 @@
  * scroll or resize while visible, set frames={1} to stop per-frame getBoundingClientRect.
  *
  * Alternative for full-page 3D: Drei <ScrollControls> + <Scroll html> with a single
- * Canvas-owned scroll container (see 05-scroll-and-3d-scenes.md). View is better when 3D is
+ * Canvas-owned scroll container (see scroll-and-3d-scenes.md). View is better when 3D is
  * sprinkled into an existing editorial layout.
  */
 

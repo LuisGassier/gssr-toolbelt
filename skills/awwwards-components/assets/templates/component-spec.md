@@ -100,7 +100,7 @@ Condense the component to a portable spec any stack can implement:
 Include a short demo page snippet and realistic content (not lorem ipsum).
 
 ## QA checklist (★)
-- [ ] Passes the world-fit tests in `references/10-world-fit-and-anti-slop.md` (logo removal,
+- [ ] Passes the world-fit tests in `references/world-fit-and-anti-slop.md` (logo removal,
   no library look or AI-era tics, content-derived interaction, necessity).
 - [ ] Rendered result and all states inspected in a browser (or unverified risk stated).
 - [ ] Looks intentional in the target direction (not generic card + gradient).
