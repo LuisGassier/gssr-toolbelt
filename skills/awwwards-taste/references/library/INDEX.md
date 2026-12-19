@@ -28,6 +28,8 @@ complement, then propose a card.
 | [site-santioni-spirits](site-santioni-spirits.md) | site | experience | after an age check the wheel advances an ink comic in one fixed stage until a closing collection card | Flat graphic / poster · 1 · One stage · Scroll-linked formation + Ambient life |
 | [site-why-zero](site-why-zero.md) | site | experience | you draw a zero with the pointer to open a pastel world where a green glass hand reaches for a human one | Soft photographic + glossy 3D hand · 3 · gated virtual-scroll sequence · gesture (draw, tap, hold) |
 | [site-no-mercy-michel](site-no-mercy-michel.md) | site | experience | one click-fighting arm-wrestling game is the whole site: nickname, versus, rounds, taunting result, leaderboard | Glossy toy 3D on flat colour · 2–3 · gated state machine · rapid-click gesture |
+| [site-pouyaos](site-pouyaos.md) | site | app | a portfolio that is a fake desktop OS: icons, windows, start menu and terminal are the navigation | Desktop OS, dark glass · 2 · Workbench · windows that open, stack and take focus |
+| [site-ap-transit](site-ap-transit.md) | site | app | the whole product is one live dark subway map with floating glass chips and one route sheet | Dark map + saturated route colours · 2 · Canvas / map · pan, zoom and sheets over the map |
 
 ## Coverage matrix (fill a cell with card ids; `—` is a gap)
 
@@ -35,7 +37,7 @@ complement, then propose a card.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | landing | gassier-talavera, noomo, mana, premotio | — | — | quynh-folio | ethiack | — | laboiteaslides | — | casa-momo, pda-archi, chande-bootcamp |
 | experience | altura-nueve, moutai-mesa, slosh, santioni-spirits, why-zero, no-mercy-michel | — | lando-norris, slosh, monet-100 | — | — | igloo | — | — | opportunity-root |
-| app / dashboard | — | — | — | — | — | — | — | — | — |
+| app / dashboard | — | ap-transit | — | — | pouyaos | — | — | — | — |
 | flow / form | — | — | — | — | — | — | — | — | — |
 | component | — | — | — | — | — | — | — | — | — |
 

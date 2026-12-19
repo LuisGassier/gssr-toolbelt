@@ -97,7 +97,7 @@ for "draw a zero", `{"path":[[x,y],...]}`) and text (`{"type":"Luis","into":"inp
 `{"key":"Enter"}`). A bot wall (captcha) is not a gate: report it and stop, do not solve it.
 
 For an app there is no scroll to record; record its **states** instead. `--steps` takes a JSON list
-of actions (`hover`, `click`, `click_text`, `type`, `key`, `scroll`, `wait`, `shot`, each by CSS
+of actions (`hover`, `click`, `dblclick`, `click_text`, `dblclick_text`, `type`, `key`, `scroll`, `wait`, `shot`; targets are a CSS
 selector or visible label) and saves one frame after each:
 
 ```bash

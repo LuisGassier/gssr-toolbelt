@@ -262,19 +262,20 @@ try {
       e.scrollIntoView({ block: "center", inline: "center" }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     const label = (text) => evaluate(`(() => { const want = ${JSON.stringify(String(text).trim().toLowerCase())};
       const hit = [...document.querySelectorAll("button, a, [role=button], [role=tab], [role=menuitem], label, summary, div, span, p")]
-        .filter((e) => (e.innerText || "").trim().toLowerCase() === want && e.getBoundingClientRect().width > 0).pop();
+        .filter((e) => (e.innerText || "").replace(/\\s+/g, " ").trim().toLowerCase() === want && e.getBoundingClientRect().width > 0).pop();
       if (!hit) return null; hit.scrollIntoView({ block: "center" }); const r = hit.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
-    const click = async ([x, y]) => { await mouse("mouseMoved", { x, y }); await mouse("mousePressed", { x, y, button: "left", clickCount: 1 }); await mouse("mouseReleased", { x, y, button: "left", clickCount: 1 }); };
+    const click = async ([x, y], count = 1) => { await mouse("mouseMoved", { x, y }); for (let c = 1; c <= count; c++) { await mouse("mousePressed", { x, y, button: "left", clickCount: c }); await mouse("mouseReleased", { x, y, button: "left", clickCount: c }); await pause(60); } };
     const frames = [];
     for (const [n, step] of steps.entries()) {
       if (step.wait) { await pause(Number(step.wait)); continue; }
       let at = null, what = "";
-      if (step.hover || step.click || step.type) { what = step.hover ?? step.click ?? step.type; at = await where(what); }
-      else if (step.click_text) { what = step.click_text; at = await label(what); }
-      const targeted = step.hover || step.click || step.type || step.click_text;
+      if (step.hover || step.click || step.dblclick || step.type) { what = step.hover ?? step.click ?? step.dblclick ?? step.type; at = Array.isArray(what) ? what : await where(what); }   // a selector or [x, y]
+      else if (step.click_text || step.dblclick_text) { what = step.click_text ?? step.dblclick_text; at = await label(what); }
+      const targeted = step.hover || step.click || step.dblclick || step.type || step.click_text || step.dblclick_text;
       if (targeted && !at) console.log(`note: step ${n + 1}: nothing matches "${what}"`);
       if (at && step.hover) await mouse("mouseMoved", { x: at[0], y: at[1] });
       if (at && (step.click || step.click_text)) await click(at);
+      if (at && (step.dblclick || step.dblclick_text)) await click(at, 2);
       if (at && step.type) { await click(at); await call("Input.insertText", { text: String(step.text ?? "") }); }
       if (step.key) {
         const code = KEYS[step.key] ?? 0;

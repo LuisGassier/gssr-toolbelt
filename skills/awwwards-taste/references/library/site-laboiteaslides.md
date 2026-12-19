@@ -1,6 +1,6 @@
 # laboiteaslides.fr — scrolling turns the agency site into a deck of full-screen slides
 
-> **Draft.** Measured facts from `teardown.mjs --deep` (2026-12-18). Mechanism, journey and take / do-not-take are a first reading by OpenCode (DeepSeek V4.1 Flash) from the teardown and the filmstrip; the owner should review. Awwwards Site of the Day, 2026-11-23 (seen on awwwards.com).
+> **Draft.** Measured facts from `teardown.mjs --deep` (2026-12-18, re-run after the teardown scroll-reset fix; the journey was checked against `strip.png`). Mechanism, journey and take / do-not-take are a first reading by OpenCode (DeepSeek V4.1 Flash) from the teardown and the filmstrip; the owner should review. Awwwards Site of the Day, 2026-11-23 (seen on awwwards.com).
 
 - **id:** `site-laboiteaslides` · **kind:** site · **url:** https://laboiteaslides.fr/ · **captured:** 2026-12-18
 - **surface:** landing (a PowerPoint agency) · **axes:** Flat graphic / poster · realism 1–2 · Deck · Scroll-linked formation + Ambient life
@@ -19,7 +19,7 @@ Purple hero slide → white slide "QUAND ELLES SONT BIEN PRÉSENTÉES." → whit
 - Max container ~1195px · breakpoints 768px · section padding 28.0977px / 28.0977px; 0px / 0px; 68.4882px / 35.1222px; 17.5611px / 17.5611px; 540px / 0px · gaps 7.02444px, 14.0489px, 7.02444px 14.0489px, 49.171px, 0px 10.5367px, 28.0977px
 - Fixed/sticky: `header#HEADER` (fixed, 1440×105); `app-loader` (fixed, 1440×900); `canvas#SYNTHRA` (fixed, 1440×900); `h1._header__subtitle` (fixed, 571×294); `app-widgets` (fixed, 1440×900); `app-container.[STICKER-A1]` (sticky, 1139×900)
 - At 390px: menu button `button._button_1ifs8_61.@hover`; horizontal overflow no; `menu-390.png` captured
-- Scroll evidence measured with `--deep`: a full-viewport canvas/WebGL scene on screen while the page scrolls (low; 54.48% of pixels change per step, whether the scene responds is not proven) and a sticky stage (medium; 4 sticky elements ≥ 90% of the viewport). Files fetched while scrolling: 3 requests, 72 KB (Image 3).
+- Scroll evidence measured with `--deep` from the top of the page (2% → ~36% in 18 steps of a 40-viewport page; an earlier pass started at 66.5% and is superseded): a scrubbed video (high; a paused video changed time between scroll steps), a full-viewport canvas/WebGL scene on screen while the page scrolls (low; 43.03% of pixels change per step, whether the scene responds is not proven) and a sticky stage (medium; 4 sticky elements ≥ 90% of the viewport). Files fetched while scrolling: 0 requests.
 - Navigation: fixed header with logo, menu pill and quote pill; DOM also exposes slide-presentation controls (previous/next slide, fullscreen, "Diapositive") so the page behaves as a deck inside the browser. The five-page menu includes Accueil, Réalisations, Nous connaître, Notre méthode, Ressources, Contact and Offres d'emploi.
 
 ## Type, colour, material
