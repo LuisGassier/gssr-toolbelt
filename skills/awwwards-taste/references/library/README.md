@@ -9,7 +9,10 @@ winners" as the default input to role 2, so runs start from the same, curated ma
 0. **The deal.** `gate.py deal` reads the table in `INDEX.md` (one row per card: the link in the first
    cell, the axes written as `style · realism · layout · motion`) and assigns one card as the direction to
    build plus two challengers that organise the interface differently. It records a seed, a re-roll
-   (`--reroll`, with the user's steer) never repeats a dealt card, and it needs at least 4 cards. This is
+   (`--reroll`, with the user's steer) never repeats a dealt card, and the steer tilts the next draw: the deal reads the
+   user's words (playful, dark, minimal, handmade, technical, 3D… and "less of" them) against each card's own
+   description, so "more playful, less agency" favours game-like cards and disfavours editorial ones. It prints how it
+   read the steer, and says so when it recognised nothing; the tilt is a probability, so judge each card yourself, and it needs at least 4 cards. This is
    what keeps every run from converging on the category default, so the more varied the library, the
    better the deal. A reference URL or a reused design.md skips it.
 1. Role 2 studies the dealt cards that are live sites (and others to reach the number the gate asks for),

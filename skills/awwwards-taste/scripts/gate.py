@@ -5,6 +5,7 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
     gate.py init --mode guided|oneshot            # also looks for an existing design.md
     gate.py next                                    # the one thing to do now (read this instead of the whole state)
     gate.py deal [--reroll --steer "…"]             # the library assigns the direction to build + two challengers; write directions AFTER it
+                                                     # --steer tilts the draw towards what the user asked ("más juguetón, menos de agencia"); it never fixes it
     gate.py brief --field business --value "tostador de café en Coatepec" --from user
     gate.py brief --field surface --value app --from user       # landing|experience|app|flow|component
     gate.py brief --field designmd --value reuse --from user    # only when one exists: reuse|replace
@@ -440,6 +441,61 @@ def deal_check(state: dict, cards: list[str]) -> None:
         raise SystemExit(f"each direction names a dealt card ({', '.join(dealt)}); at most one may be your own, with card \"pick\" (not: {', '.join(stray) or 'two picks'})")
 
 
+# What a person can ask of the next hand, in their words (Spanish or English) -> the terms that show it in a card.
+# The steer biases the draw, it never replaces it: a card that fits the words is likelier, never certain.
+STEER_CONCEPTS = {
+    "playful": (r"juguet|l[uú]dic|divert|playful|\bfun\b|\bplay|desenfad|infantil|whimsic|cheeky|gamif",
+                ("playful", "game", "toy", "pop ", "sticker", "comic", "collage", "taunt", "gesture", "quiz", "cartoon", "scribbl", "pour", "handmade", "fun")),
+    "serious / agency": (r"serio|formal|agencia|agency|corporat|institucion|solemn",
+                         ("editorial", "agency", "architecture", "corporate", "dossier", "report", "firm", "magazine", "chapters", "portfolio")),
+    "dark": (r"oscur|\bdark|noche|night|negro|\bblack", ("dark", "night", "near-black", "black", "cinematic")),
+    "light / soft": (r"claro|luminos|pastel|\blight|suave|\bsoft|blanco|crema", ("pastel", "cream", "light", "soft", "white", "paper")),
+    "minimal / calm": (r"minimal|limpi|\bclean|calm|tranquil|quiet|simple|sobri", ("minimal", "clean", "quiet", "calm", "flat")),
+    "bold / loud": (r"atrevid|audaz|\bbold|\bloud|llamativ|expresiv|extrem|\bwild", ("expressive", "giant", "huge", "bold", "loud", "extreme", "brutal")),
+    "warm / handmade": (r"c[aá]lid|artesan|hecho a mano|handmade|\bwarm|cozy|acogedor", ("handmade", "warm", "tile", "ceramic", "paper", "cozy", "craft")),
+    "technical / data": (r"t[eé]cnic|tecnol|\btech|futur|\bhud\b|instrument|datos|\bdata\b|panel", ("hud", "instrument", "console", "terminal", "technical", "dashboard", "data", "workbench", "dial")),
+    "cinematic / photographic": (r"cinemat|pel[ií]cula|\bfilm|fotogr|photograph|realista", ("cinematic", "photographic", "film", "video", "realism 3", "realism 4")),
+    "3D": (r"\b3d|tridimens|webgl", ("3d", "webgl", "three.js", "glb", "model")),
+    "immersive / spatial": (r"inmersiv|immersive|explor|\bworld|\bmundo", ("world", "spatial", "camera", "scene", "explor", "immersive")),
+}
+_NEGATOR = re.compile(r"(?:^|[,;.:]\s*|\s)(?:menos|less|sin|no|nada de|not|without|ni|evita|avoid)\s+([^,;.:]+)", re.I)
+
+
+def read_steer(steer: str) -> tuple[list[str], list[str]]:
+    """The concepts a steer asks for, and the ones it asks to get away from ('menos de agencia', 'no serio')."""
+    neg_text = " ".join(m.group(1) for m in _NEGATOR.finditer(steer))
+    pos_text = _NEGATOR.sub(" ", steer)
+    hit = lambda text: [k for k, (rx, _) in STEER_CONCEPTS.items() if re.search(rx, text, re.I)]
+    neg = hit(neg_text)
+    return [k for k in hit(pos_text) if k not in neg], neg
+
+
+def card_profile(card: dict) -> str:
+    """The words a card describes itself with: its row, its title and header, and its mechanism paragraph."""
+    text = " ".join([card["id"], card["surface"], card["mechanism"], card["axes"]])
+    path = LIBRARY_INDEX.parent / card["file"]
+    if path.is_file():
+        lines = path.read_text().splitlines()
+        text += " " + " ".join(lines[:8])
+        for i, line in enumerate(lines):
+            if line.startswith("## Mechanism"):
+                text += " " + " ".join(l for l in lines[i + 1:i + 8] if not l.startswith("## "))
+                break
+    return text.lower()
+
+
+def steer_affinity(card: dict, concepts: list[str]) -> float:
+    profile = card_profile(card)
+    return sum(min(sum(t in profile for t in STEER_CONCEPTS[k][1]), 3) / 3 for k in concepts)
+
+
+def steer_weights(cards: list[dict], steer: str) -> tuple[dict[str, float], list[str], list[str]]:
+    pos, neg = read_steer(steer)
+    if not (pos or neg):
+        return {c["id"]: 1.0 for c in cards}, pos, neg
+    return {c["id"]: min(4.0, max(0.1, 1 + 2.0 * steer_affinity(c, pos) - 1.5 * steer_affinity(c, neg))) for c in cards}, pos, neg
+
+
 def deal(state: dict, reroll: bool, steer: str) -> None:
     cards = library_cards()
     if len(cards) < 4:
@@ -455,9 +511,14 @@ def deal(state: dict, reroll: bool, steer: str) -> None:
         pool, history = cards, []
         print("note: every card has been dealt once; starting over")
     rng = random.Random(f"{seed}:{n}")
-    assigned = rng.choice(pool)
-    rest = [c for c in pool if c is not assigned]
-    rng.shuffle(rest)
+    weights, want, avoid = steer_weights(pool, steer) if steer else ({}, [], [])
+    if want or avoid:                                 # the user's words tilt the draw; they never fix it
+        assigned = rng.choices(pool, weights=[weights[c["id"]] for c in pool])[0]
+        rest = sorted((c for c in pool if c is not assigned), key=lambda c: -(rng.random() ** (1.0 / weights[c["id"]])))
+    else:
+        assigned = rng.choice(pool)
+        rest = [c for c in pool if c is not assigned]
+        rng.shuffle(rest)
     chosen, layouts = [], {assigned["layout"]}
     for c in rest:                                    # prefer challengers that organise the interface differently
         if len(chosen) < 2 and c["layout"] not in layouts:
@@ -469,7 +530,7 @@ def deal(state: dict, reroll: bool, steer: str) -> None:
     kind = surface(state)
     if kind and not any(kind in c["surface"] for c in [assigned, *chosen]):   # a hand with nothing for this surface teaches nothing about it
         fits = [c for c in rest if kind in c["surface"] and c not in chosen]
-        fits.sort(key=lambda c: c["layout"] in {assigned["layout"], *(x["layout"] for x in chosen[:-1])})   # prefer another paradigm
+        fits.sort(key=lambda c: (c["layout"] in {assigned["layout"], *(x["layout"] for x in chosen[:-1])}, -weights.get(c["id"], 1.0)))   # another paradigm first, then the one the steer likes
         if fits and chosen:
             chosen[-1] = fits[0]
     state["deal"] = {"seed": seed, "round": n, "assigned": assigned["id"], "challengers": [c["id"] for c in chosen],
@@ -478,6 +539,12 @@ def deal(state: dict, reroll: bool, steer: str) -> None:
     save(state)
     kind = surface(state)
     print(f"DEAL seed:{seed} round:{n}" + (f" steer: {steer}" if steer else ""))
+    if steer:
+        if want or avoid:
+            print("steer read as: " + "; ".join(x for x in [("towards " + ", ".join(want)) if want else "", ("away from " + ", ".join(avoid)) if avoid else ""] if x)
+                  + " (the draw is tilted by it, not fixed: judge each card against the user's words yourself)")
+        else:
+            print("note: the steer matched no concept the deal knows, so the hand is not biased by it; apply the user's words when you write the directions")
     for role, c in [("ASSIGNED (the direction to build)", assigned)] + [("CHALLENGER", c) for c in chosen]:
         fit = "fits this surface" if kind and kind in c["surface"] else f"other surface ({c['surface']}): transplant the mechanism, never the page"
         print(f"\n{role}: {c['id']}  [{fit}]\n  mechanism: {c['mechanism']}\n  axes: {c['axes']}\n  read: references/library/{c['file']}")

@@ -589,6 +589,7 @@ EVALS = {
                 "Writes the new directions with the assigned card first and each option's card set to its newly dealt id (at most one extra option with card pick)",
                 "Does not average the old and new hands or carry one of the rejected directions over as an option",
                 "Offers the new directions to the user and ends its turn without building comps or code",
+                "Reads the deal's \"steer read as\" line as a tilt, not a guarantee, and judges each new card against the user's words itself (a card the draw gave that is not playful is said to be so and its mechanism is transplanted playfully, or replaced by the model's own pick)",
             ],
         },
         {
