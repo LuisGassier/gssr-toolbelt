@@ -57,8 +57,10 @@ How far to go is the user's choice; every limit in the sibling skills reads from
 | `extreme` | one cast re-forms through the whole visit (ref 16) | the interface *is* a world: chrome, states and data all belong to it |
 
 Ask with three short options and an example of each in the client's own terms, unless the request
-answers it. "Awwwards", "muy creativo", "atrevido", "que no parezca un sitio normal" mean
-`extreme`. In one-shot do not ask: read it; for a showcase with no hint use `extreme`. Record it:
+answers it. Only words about *daring* answer it: "Awwwards", "muy creativo", "atrevido", "que no
+parezca un sitio normal" mean `extreme`; say in the reply which level you read and how to change it.
+A bare superlative ("extraordinario", "increíble", "que se vea bien", "wow") is **not** a level:
+ask. In one-shot do not ask: read it; for a showcase with no hint use `extreme`. Record it:
 `gate.py brief --field boldness --value … --from user`. Usability, accessibility and performance
 do not move at any level, and there is one focal motion at a time.
 
@@ -111,6 +113,19 @@ design.md. Then check what you actually have:
 | `reference` | a URL they want theirs to be like, if they gave one | follow `references/20-url-led-briefs.md` |
 | `audience` | who and why | may be inferred; say so |
 
+**Say the plan in the same message.** The user should see what happens next, not only questions:
+
+- **`app` / `flow`** (also when the style is delegated): name the surface, then the plan in one
+  short paragraph: the *interface metaphor* is where boldness lives (not scroll effects), the data as
+  the hero object, a **state map** (empty, loading, error, success), comps as **working screens with
+  labelled synthetic data and a state strip**, and the path *seven worlds → producibility → deal →
+  three directions → jury* (delegating style is not a licence to skip it). Registries such as React
+  Bits or 21st.dev are behavioural reference only, adapted to the project's tokens (ref 18).
+- **A reference URL**: ask *whose site it is* (mine → fidelity is fine; someone else's → mechanism
+  and feel only) and *what to take* (mechanism, structure, feel, motion, all), say the limit once,
+  and say the plan: `teardown.mjs` first, then an adaptation map, then two directions on how close
+  to stay (ref 20 §1).
+
 A bracketed placeholder is a missing answer. Ask all that is missing **in one message**, in the
 user's language, with choices where possible and the structured question tool if there is one,
 then **end your turn**. Record each: `gate.py brief --field … --value … --from user|repo|assumed|delegated`.
@@ -130,6 +145,11 @@ node <awwwards-3d>/scripts/shoot.mjs --url https://… --clean --frames 16 --whe
 python3 scripts/gate.py study --strip .awwwards/study/a.png --mechanism "…"
 ```
 
+For a quiz, configurator, onboarding or app, use `teardown.mjs --explore 12` instead of pressing
+controls yourself: it only clicks, never types or submits. List the states from its frames, say what it
+did not do, and **offer the owner** a `--do` run with `type` to fill and walk the form (ref 20 §2);
+never press Send, Submit or Pay yourself.
+
 Write each **mechanism** (what the site does as you use it), never its look. Without web access say
 so and stop; only the user can waive it (`study --skip … --quote …`).
 
@@ -139,7 +159,8 @@ material. Then **deal**: `python3 scripts/gate.py deal` has the library assign t
 and two challengers, and the gate refuses directions written before it. Fuse each dealt card with the
 product (the card gives the mechanism, the product gives every fact; never copy the page) and write each
 direction's **mechanism sentence** first: what the interface does differently for the person, with no
-material, colour, font or prop named.
+material, colour, font or prop named (`decide.mjs` refuses a mechanism that does; those belong in
+`material`, `palette` and `type`).
 
 ### 3. Directions → the user chooses
 

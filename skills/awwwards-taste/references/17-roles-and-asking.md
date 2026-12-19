@@ -37,7 +37,7 @@ styles: nobody can choose "claymorphism" in the abstract. Show it (decision page
 
 | When | Ask | How |
 | --- | --- | --- |
-| Role 1 | business, who visits and why, the one action, real facts and proof, material they have, how bold, what the thing is (surface) | one message, three boldness options each with an example in their own terms |
+| Role 1 | business, who visits and why, the one action, real facts and proof, material they have, how bold, what the thing is (surface) | one message, three boldness options each with an example in their own terms; a bare superlative ("extraordinario") is not a boldness answer; for `app`/`flow` and for URL briefs the same message states the plan (SKILL.md step 1) |
 | Role 1, design.md found | reuse it or replace it (section 3) | in the same message |
 | Role 2 | which direction | decision page, never a wall of chat |
 | Role 3 | the axes | not asked separately: each direction card states them; picking the card approves them. A change comes in the steer box |
@@ -81,7 +81,7 @@ python3 scripts/gate.py direction --from-page      # records the pick and its fo
 
 Payload (`decide.mjs` header documents every field): `title`, `lead`, `lang`, and `options[]` with
 `id`, `label` (two or three plain words), `thesis` (one sentence a non-designer follows),
-`mechanism`, `first_viewport`, `journey`, `material`, `from` (the studied domain it grows from),
+`mechanism` (an action only: no colour, material, font or prop; the script refuses them), `first_viewport`, `journey`, `material`, `from` (the studied domain it grows from),
 `risk`, `axes{style,realism,layout,motion}`, `palette` (3 to 5 colours, each `"#hex"` or `{hex, role}`) and `type` (the faces, in words), both required for directions, `card` (the library card it grows from: the dealt id, or `"pick"` for
 your own idea, at most one), `image` (optional) and `recommended` on exactly one. The directions come
 after `gate.py deal`, which assigns the one to build and two challengers from `references/library/INDEX.md`;

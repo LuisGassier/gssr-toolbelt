@@ -56,12 +56,25 @@ if (new Set(options.map((o) => o.id)).size !== options.length) {
 }
 const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const swatch = (c) => (typeof c === "string" ? { hex: c } : c);
+// A mechanism says what the interface does, never how it looks (SKILL.md step 2): colours and materials are refused.
+const LOOK_WORDS = new RegExp(
+  "(?<![\\p{L}])(" + [
+    "rojo|roja|rojos|rojas|azul|azules|amarillo|amarilla|morado|morada|violeta|dorado|dorada|plateado|plateada|turquesa|carmes[ií]|escarlata",
+    "blue|yellow|purple|violet|golden|silver|crimson|scarlet|teal|pink",
+    "esmalte|enamel|lacado|lacquer|vidrio|glass|acero|steel|cobre|copper|bronce|bronze|lat[oó]n|brass|cuero|leather|madera|wood|m[aá]rmol|marble|cer[aá]mica|ceramic|terciopelo|velvet|ne[oó]n|cromo|chrome|metal|met[aá]lic[oa]s?|metallic|brillo|glossy|matte",
+  ].join("|") + ")(?![\\p{L}])", "iu");
 if (kind === "direction") {
   for (const o of options) {
     const pal = Array.isArray(o.palette) ? o.palette.map(swatch) : [];
     if (pal.length < 3 || pal.length > 5 || pal.some((c) => !c || !HEX.test(String(c.hex ?? "")))) {
       console.error(`option "${o.id}": a direction needs a palette of 3 to 5 colours, each "#hex" or {"hex":"#…","role":"…"} (a world with no colour is not a direction yet)`);
       console.error(`HINT: set option "${o.id}".palette to 3-5 hex colours, e.g. ["#1b1a17","#e8c26a","#f3f1ec"]`);
+      process.exit(2);
+    }
+    const look = String(o.mechanism ?? "").match(LOOK_WORDS);
+    if (look) {
+      console.error(`option "${o.id}": the mechanism names a look ("${look[0]}"); say what the interface does differently for the person, with no colour, material, font or prop (those belong in material, palette and type)`);
+      console.error(`HINT: rewrite option "${o.id}".mechanism as an action, e.g. "the queue becomes a bench you rearrange by hand", and move "${look[0]}" to material or palette`);
       process.exit(2);
     }
     if (!String(o.type ?? "").trim()) {
