@@ -37,12 +37,28 @@ reason a teardown measures the wrong screen. `--click-text "I'M READY TO PARTY"`
 selector is visible and `--wait-for "!.loader"` until it is gone; `--remove ".popup,#chat"` deletes
 pop-ups before measuring and before the strip; `--settle 8000` waits longer after load. **Gates that need a gesture.** Some sites open with an interaction ("pop the top", hold to enter, drag a
 handle). `--do` replays one: `--do '[{"wait":6000},{"move":[718,450]},{"wait":500},{"click":[718,450]},{"wait":4000}]'`
-(`click`/`hover` take `[x,y]` or a selector; also `drag`, `hold`, `move`, `key`, `scroll`, `wait`; a JSON file
-works too). Two things learned on a real site: **wait first**, because a gate that animates in ignores early
+(`click`/`hover` take `[x,y]` or a selector; also `drag`, `hold`, `move`, `key`, `scroll`, `wait`, strokes with the
+button held, `{"circle":[cx,cy,r]}` for "draw a zero" or `{"path":[[x,y],…]}`, and text, `{"type":"Luis","into":"input"}` then
+`{"key":"Enter"}`; a JSON file works too). If the first screen is a gate the tool warns that every figure describes the gate:
+open `hero-*.png`, re-run with the gesture, and look at the new hero before writing anything about the site. Two things learned on a real site: **wait first**, because a gate that animates in ignores early
 clicks (the same click at 4 s did nothing and at 8 s worked), and the tool warns when `--do` changed less than
 2% of the screen. Ask the person what the gesture is, or read the cursor hint and the listeners in
 `teardown.json` (`mousedown`, `wheel`, `keydown`) to guess. Then, on a virtual-scroll site, the landing starts
 after the gate: `--deep` samples it.
+
+**A security check or bot wall is not a gate.** When the first screen is a captcha or "your request cannot be processed",
+the teardown says so, skips the strip and writes BLOCKED at the top of `teardown.md`. Report it to the person, do not
+write a card from it, and do not try to read, solve or work around the check: ask for their own screenshots or another
+way in.
+
+**Flows and apps: `--explore 12`.** Quizzes, configurators, onboarding and apps have no scroll to record. `--explore`
+presses the most likely next control, keeps a frame of every state that changes (`explore/NN-*.png`) and tabulates them in
+`teardown.md`. It only clicks: it never types, never submits a form, never leaves the site, and it skips delete, pay and
+log-out controls. List the states **from those frames, in order**, not from the page's source (for a site that is not
+the person's own you cannot read it anyway, and the source says what the code could do, not what a visitor meets). Say
+what it did not do (form fields seen but not filled, buttons it never pressed) and what you therefore did not see; the order
+it presses in is a heuristic, so another branch may exist. To go further on a form the person owns, offer `--do` with
+`type`; do not submit anything yourself.
 
 Open
 `hero-*.png` first: if it shows a loader or a gate, re-run with these. The card lists pop-ups it saw

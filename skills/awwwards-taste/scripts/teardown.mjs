@@ -618,7 +618,7 @@ try {
     if (BLOCK.test(`${seen.title} ${seen.text}`) && seen.length < 1500) guard.blocked = { title: seen.title, text: seen.text.slice(0, 160) };
     const label = seen.labels.find((l) => GATE_LABEL.test(l)), gestureText = GATE_TEXT.exec(seen.text)?.[0];
     if (!guard.blocked && !opened && (label || (gestureText && seen.length < 600))) guard.gate = { label: label || null, text: gestureText || null };
-    if (guard.blocked) console.log(`WARNING: this looks like a bot wall, not the site ("${guard.blocked.title}" / "${guard.blocked.text.slice(0, 80)}"). Every measurement below describes the wall, the strip is skipped (--force keeps it), and teardown.md says so. Try CHROME_PATH with a headed Chrome, or measure by hand.`);
+    if (guard.blocked) console.log(`WARNING: this looks like a bot wall, not the site ("${guard.blocked.title}" / "${guard.blocked.text.slice(0, 80)}"). Every measurement below describes the wall, the strip is skipped (--force keeps it), and teardown.md says so. Do not try to solve or work around it: ask the owner for another way in (their own screenshots, or a version without the wall).`);
     if (guard.gate) console.log(`WARNING: the first screen looks like an entry gate (${guard.gate.label ? `a "${guard.gate.label}" control` : `"${guard.gate.text}"`}) and no --click-text / --click / --do was given: the numbers below describe the gate. Open hero-${desktopWidth}.png, then re-run with the gesture that opens it.${args.explore ? " (--explore will press through it and record the states in explore/, but the figures above still describe the gate.)" : ""}`);
     if (guard.blocked || guard.gate) result.guard = guard;
     if (opened) result.entry = Object.fromEntries(["click-text", "click", "do", "wait-for", "remove", "settle"].filter((k) => args[k] !== undefined).map((k) => [k, String(args[k]).slice(0, 300)]));
@@ -683,7 +683,7 @@ try {
   for (let k = 0; k < 10; k++) {
     await tab();
     const f = await evaluate(`(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect();
-      return { tag: e.tagName.toLowerCase(), label: (e.innerText || e.getAttribute("aria-label") || e.getAttribute("title") || "").trim().replace(/\s+/g, " ").slice(0, 40), outline: s.outlineStyle === "none" ? "none" : s.outlineWidth + " " + s.outlineStyle + " " + s.outlineColor, boxShadow: s.boxShadow === "none" ? "none" : s.boxShadow.slice(0, 60), inView: r.bottom > 0 && r.top < innerHeight,
+      return { tag: e.tagName.toLowerCase(), label: (e.innerText || e.getAttribute("aria-label") || e.getAttribute("title") || "").trim().replace(/\\s+/g, " ").slice(0, 40), outline: s.outlineStyle === "none" ? "none" : s.outlineWidth + " " + s.outlineStyle + " " + s.outlineColor, boxShadow: s.boxShadow === "none" ? "none" : s.boxShadow.slice(0, 60), inView: r.bottom > 0 && r.top < innerHeight,
         box: { x: r.x, y: r.y, w: r.width, h: r.height }, scroll: [scrollX, scrollY] }; })()`);
     if (!f) { desktop.keyboard.stops.push(null); continue; }
     f.visibleIndicator = f.outline !== "none" || f.boxShadow !== "none";
