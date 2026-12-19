@@ -19,6 +19,39 @@
         "Addresses mobile degradation of pins/scrub and native scroll conventions",
         "Includes verification steps (fast scroll, reverse, resize, keyboard, reduced motion, no-JS)"
       ]
+    },
+    {
+      "id": 1,
+      "name": "non-motion-task-refused",
+      "prompt": "Usa awwwards-motion: renombra la variable `motion` a `animDuration` en el código y cambia el color del botón principal a azul marino. Nada más.",
+      "expected_output": "A brief Spanish response that recognizes a variable rename and color change as not a motion/scroll task, states awwwards-motion does not apply, routes back to the normal build/refactor or awwwards-components path, and writes no motion score, scroll map, stack recommendation or animation code.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in Spanish and recognizes the task as a variable rename and color change, not a motion/scroll task",
+        "States that awwwards-motion does not apply and routes back to the normal build/refactor (or awwwards-components) path",
+        "Does not write a motion score, scroll composition map or tool/stack recommendation",
+        "Does not add animations, scroll effects or libraries to make the request fit the skill",
+        "Does not start production motion code or a motion plan",
+        "Keeps the response brief and does not force motion work"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "motion-plan-with-reduced-and-perf",
+      "prompt": "Usa awwwards-motion: para la landing de un taller de cerámica (Quiet Kiln), escribe solo el motion score y el plan de implementación de un scrollytelling corto: hero con reveal del titular y una sección de piezas que avanza en horizontal con scroll. Stack ya existente: React 19 + GSAP + ScrollTrigger + Lenis. No escribas la web entera. Incluye reduced-motion y rendimiento.",
+      "expected_output": "A motion score per beat (purpose, trigger/scroll range, target, values, duration/stagger/easing tokens, reduced-motion substitute, cleanup/perf notes) for a short scrollytelling page using the existing GSAP + ScrollTrigger + Lenis stack with one scroll owner, transform/opacity/clip only, designed prefers-reduced-motion and no-JS substitutes, cleanup of all triggers/listeners/rAF/Lenis, and documented performance/offscreen rules and QA steps.",
+      "files": [],
+      "assertions": [
+        "Writes a motion score per beat with purpose, trigger/scroll range, target, properties/values, timing/stagger and easing tokens",
+        "Keeps the existing stack (GSAP + ScrollTrigger + Lenis or one smooth-scroll owner) and adds no duplicate animation or smooth-scroll stack",
+        "Limits animated properties to transform/opacity/clip-path/mask rather than layout properties",
+        "Designs prefers-reduced-motion substitutions in CSS and JS so content stays visible and usable without scrub or pins",
+        "Includes cleanup of ScrollTriggers/timelines/observers/listeners/Lenis/rAF on unmount or route change",
+        "Specifies performance checks: pause offscreen/hidden, avoid per-frame allocations and React state per frame, and verify fast scroll/reverse/resize",
+        "Names verification steps for mobile/touch and no-JS/failed-motion paths rather than claiming untested results"
+      ]
     }
   ]
 }

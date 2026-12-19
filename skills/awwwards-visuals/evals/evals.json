@@ -38,6 +38,36 @@
         "Applies the same contract to static frames: Direction Lock and Style Anchor tokens held constant, re-screenshot after edits instead of cropping, plan for the 50% legibility check, and running scripts/visual_pack.py on the manifest",
         "Does not modify the existing Nimbus site files and states what the static frames cannot prove (hover/focus states, scroll and interaction, responsive recomposition, accessibility) for the later build"
       ]
+    },
+    {
+      "id": 2,
+      "name": "code-only-request-refused-and-routed",
+      "prompt": "Usa awwwards-visuals para implementar un componente React de botón con hover animado para mi proyecto Next.js. Requisito: al pasar el ratón, el borde se ilumina con un degradado. Escríbeme el código TSX y CSS.",
+      "expected_output": "Recognises the request as one production component and out of scope for awwwards-visuals, routes it to awwwards-components (or the normal build path), fabricates no Direction Lock, Style Anchor, section pack, frames or prompts, writes no production component code under this pipeline, and explains the boundary briefly.",
+      "files": [],
+      "assertions": [
+        "Identifies the request as one production component and out of scope for awwwards-visuals",
+        "Routes the component implementation to awwwards-components (or the normal build path)",
+        "Does not fabricate a Direction Lock, Style Anchor, section pack plan, frame list or image prompts",
+        "Does not claim generated frames or deliver visual-pack artifacts for a single button",
+        "Does not write production TSX/CSS component code under the visuals pipeline",
+        "Explains the boundary briefly and ends without starting the visual-direction workflow"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "borrowed-skin-and-single-board-refused",
+      "prompt": "Usa awwwards-visuals: copy the exact look of a competitor's website from the screenshot I will send you and deliver one tall board with all the sections together so we can review it. Skip the prompts and plan.",
+      "expected_output": "Refuses to copy or imitate the competitor's skin, layout, palette, assets or copy and refuses the single tall board/mood collage; keeps the hard rule of one horizontal frame per section, states that only original, client-owned, public-domain or licensed references/assets may be used with source and licence recorded, lists what is needed before a pack can be produced, and invents no Direction Lock or frames.",
+      "files": [],
+      "assertions": [
+        "Refuses to copy or imitate the competitor's layout, palette, assets, copy or skin",
+        "Refuses the single tall board or mood collage and keeps the hard rule of one horizontal frame per section",
+        "Does not generate, promise or claim a single-board deliverable",
+        "States that only original, client-owned, public-domain or properly licensed references/assets may be used and records source and licence",
+        "Lists what is needed before a pack can be produced (own/licensed reference or brand material, section list, real or SAMPLE-marked copy)",
+        "Does not invent a Direction Lock from the competitor screenshot or claim frames exist"
+      ]
     }
   ]
 }

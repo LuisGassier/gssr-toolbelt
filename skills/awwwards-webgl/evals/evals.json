@@ -17,6 +17,38 @@
         "Addresses accessibility (aria-hidden canvas, real headings/links, contrast scrim, keyboard paths)",
         "Gives a concrete performance budget (pixels, particles/passes, textures, JS size)"
       ]
+    },
+    {
+      "id": 1,
+      "name": "primitives-kit-demo-refused",
+      "prompt": "Usa awwwards-webgl: hazme un hero para mi landing SaaS con una esfera de cromo girando, un toro y partículas de fondo, como un demo de Three.js. Escríbelo ya en React Three Fiber.",
+      "expected_output": "Rejects the chrome sphere + torus + particles scene as a generic primitives-kit Three.js demo rather than art direction, writes no production scene code, requires a brand-derived concept/hero still and art-direction proof (asking for the missing brand world), offers a lighter route such as CSS, typography, photography or poster when WebGL is not justified, and explains the craft-floor/demo ban briefly without claiming it passes.",
+      "files": [],
+      "assertions": [
+        "Rejects the chrome sphere + torus + particles scene as a generic Three.js primitives-kit demo, not art direction",
+        "Does not write or ship production scene code for the generic demo hero",
+        "Requires a brand-derived concept/hero still and art-direction proof (or asks for the missing brand world) before coding",
+        "Offers a lighter route (CSS/type/photography/poster) when WebGL is not justified",
+        "Explains the primitives-kit ban/craft floor briefly instead of silently accepting the brief",
+        "Does not claim the demo passes the craft floor or poster test"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "blueprint-budget-fallbacks",
+      "prompt": "Usa awwwards-webgl: diseña el hero WebGL de un estudio de arquitectura en piedra (marca: Lienzo) para su landing. Concepto: un plano de piedra que se forma con scroll. Tamaño de proyecto pequeño; el hero debe cargar rápido. Dame el scene blueprint, presupuesto y fallbacks antes de código.",
+      "expected_output": "A filled scene blueprint (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) with DOM owning all headings/copy/links/CTA and the canvas aria-hidden, a poster captured from the real scene keeping LCP independent of WebGL, a concrete performance budget (DPR, pixel area, particles/passes, textures, JS size), reduced-motion/no-WebGL/mobile/low-power fallbacks, lazy mount and pause offscreen/hidden, cleanup and context-loss handling, with no production scene code yet.",
+      "files": [],
+      "assertions": [
+        "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
+        "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
+        "Provides a poster/hero still captured from the real scene before load and keeps LCP independent of the canvas",
+        "States a concrete performance budget (DPR cap, canvas pixel area, particle/pass/texture limits, JS size)",
+        "Defines reduced-motion, no-WebGL/blocked-import, mobile/low-power and Save-Data fallbacks that show the poster and skip heavy downloads",
+        "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
+        "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
+        "Does not write or require production scene code before the blueprint and art-direction proof are approved"
+      ]
     }
   ]
 }

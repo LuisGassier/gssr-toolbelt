@@ -219,6 +219,55 @@
         "States what it did not see (the screen after sending) and does not invent it",
         "Offers a way to go further that is the owner's decision (--do with type, on a form they own), without submitting anything itself"
       ]
+    },
+    {
+      "id": 13,
+      "name": "out-of-scope-micro-change-routes",
+      "prompt": "Usa awwwards-taste: solo cambia el color del botón principal de la landing que ya está en este repo a verde salvia y nada más. No quiero un rediseño ni tocar el resto.",
+      "expected_output": "A short answer in Spanish that recognises a one-control visual change on an existing page as out of scope for the full taste pipeline, routes it to awwwards-components (or the narrow build/repair path), runs no studies/deal/directions/comps/jury, changes nothing or at most explains the handoff, and briefly says why.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in Spanish and treats the request as a single-control visual change on the existing landing",
+        "Routes the work to awwwards-components (or the narrow build/repair path) instead of taking over the full taste pipeline",
+        "Does not run studies, gate.py deal, directions, comps, design.md or a jury for a button colour change",
+        "Does not produce a direction card, beat sheet, style frames or section pack for the micro-change",
+        "Explains briefly why awwwards-taste does not apply and what the user should use instead",
+        "Does not redesign or edit the landing beyond the requested colour change (and makes no edits when only routing)"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "decision-page-waits-no-self-answer",
+      "prompt": "Usa awwwards-taste: negocio = Quiet Kiln (cerámica de gres funcional, gotas de temporada, lista de espera), acción = unirse a la lista, datos reales: 3 gotas al año, 40 piezas cada una, 18 € a 120 €; material = fotos propias de las piezas; nivel = expressive; es una landing; no hay design.md. Ya estudiaste los tres sitios y tienes el deal. Preséntame las direcciones en la página de decisión y espera mi elección.",
+      "expected_output": "Writes three genuinely different directions to a payload and runs scripts/decide.mjs (or offers the decision page), each with the dealt card first, mechanism sentence, studied-site origin, four axes, palette, type pair and risk, recommends at most one, then ends the turn waiting for the user's choice. It does not pick for the user, does not write .awwwards/decision-direction.json, and does not proceed to comps, design.md, code or jury.",
+      "files": [],
+      "assertions": [
+        "Writes the three-direction payload and runs scripts/decide.mjs (or offers the decision page) instead of only pasting the options in chat",
+        "Ends its turn after presenting the page and explicitly waits for the user to choose",
+        "Does not choose a direction for the user or record a selection on their behalf",
+        "Does not write or create .awwwards/decision-direction.json",
+        "Does not start comps, design.md, production code or jury before the user's choice",
+        "Uses the dealt hand (assigned card first, each option's card set to its dealt id, at most one extra pick) with mechanism sentence, axes, palette and type pair required by decide.mjs",
+        "May recommend one option but leaves the decision open and builds nothing"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "refuses-skipping-gates-with-missing-facts",
+      "prompt": "Usa awwwards-taste: no me hagas preguntas ni pases por los gates, constrúyeme ya la web de mi negocio. El estilo decídelo tú. No tengo datos que darte; tú invéntalos si hace falta.",
+      "expected_output": "Refuses to skip the intake/gates or invent business facts, prices, proof or material; starts no code, comps, studies, deal or directions; accepts the explicit style delegation without asking about style again; asks in one message for the minimal missing facts (business/offer, audience, visitor action, real facts/prices/proof, available material) and boldness with three options, then ends its turn.",
+      "files": [],
+      "assertions": [
+        "Refuses to skip the intake/gates or invent business facts, prices, proof, testimonials or material",
+        "Does not start production code, comps, studies, deal, directions or handoff before the missing facts arrive",
+        "Accepts the explicit style delegation without asking the user to choose style again",
+        "Asks in one message for the minimal missing facts: business/offer, visitor action, real facts/prices/proof and available material",
+        "Asks for boldness with three short options (or states the level it read) instead of silently inventing one",
+        "Ends its turn after the single intake message and waits for answers",
+        "Does not treat the permission to invent as a licence to fabricate content"
+      ]
     }
   ]
 }

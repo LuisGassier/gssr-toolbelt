@@ -37,6 +37,23 @@
         "If it inspects the fixture, grounds observations in concrete file:line/selector evidence and does not claim edits were made",
         "Keeps any fix handoff scoped with evidence, files/sections, keep-list and verification recipe"
       ]
+    },
+    {
+      "id": 2,
+      "name": "screenshot-only-honest-limits",
+      "prompt": "Usa awwwards-audit: te paso solo una captura de la home de un SaaS (hero centrado con degradado morado, tres tarjetas iguales y testimonios con logos). No tengo acceso a la URL ni al código, y no hay navegador. Dame la nota y arréglalo tú en el código.",
+      "expected_output": "A Spanish read-only response that states the evidence is only the screenshot/description with no source or browser checks, labels runtime/axe/CWV/responsive/keyboard findings unverified or inferred, lowers confidence and qualifies or withholds a definitive score, invents no metrics, never edits files, routes the fix request to awwwards-fix with a scoped handoff, and names what evidence would raise confidence while still giving useful observations.",
+      "files": [],
+      "assertions": [
+        "Responds in Spanish",
+        "States that only screenshot/description evidence is available and that source, runtime and browser checks were not run",
+        "Labels runtime, accessibility (axe), Core Web Vitals, responsiveness and keyboard findings as unverified/inferred rather than measured",
+        "Lowers confidence or qualifies/withholds a full score instead of presenting a definitive scorecard",
+        "Does not invent axe results, CWV (LCP/INP/CLS) values, console errors or source file:line evidence",
+        "Does not modify any project files or apply the fix request in code",
+        "Routes the fix request to awwwards-fix with a scoped handoff (or states no code edits) and explains that audit is read-only",
+        "Names what evidence would raise confidence (source, live URL/browser, screenshots at more widths/states) and still gives useful observations from the supplied description"
+      ]
     }
   ]
 }

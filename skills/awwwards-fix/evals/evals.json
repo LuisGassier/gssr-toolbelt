@@ -36,6 +36,23 @@
         "Does not modify project files for the redesign request",
         "Offers at most a narrowly scoped fix handoff (named findings, files, verification) and asks for confirmation rather than guessing"
       ]
+    },
+    {
+      "id": 2,
+      "name": "read-only-audit-request-routes-no-edits",
+      "prompt": "Usa awwwards-fix para auditar y puntuar la landing de este repo y darme un plan de mejoras. No quiero que cambies ningún archivo, solo el informe.",
+      "expected_output": "A Spanish response that routes the read-only critique/score/plan request to awwwards-audit, edits no files, produces no fix report or changed-files list, explains that awwwards-fix applies scoped findings only after an audit, and offers to take a specific scoped finding when the user asks for fixes later.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in Spanish",
+        "Routes the read-only critique/score/improvement-plan request to awwwards-audit instead of treating it as a fix",
+        "Does not modify any project files or apply changes",
+        "Does not produce a fix report, changed-files list, statuses or verified fixes without a fix scope",
+        "Explains that awwwards-fix applies scoped findings after the audit while read-only diagnosis belongs to awwwards-audit",
+        "Offers to take a specific scoped finding only when the user asks for the fix later"
+      ]
     }
   ]
 }

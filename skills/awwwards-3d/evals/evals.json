@@ -16,6 +16,37 @@
         "Delivers a still image (with alt text) instead of shipping real-time 3D for a static view",
         "Says it is a render, not a photograph of the workshop's actual work"
       ]
+    },
+    {
+      "id": 1,
+      "name": "photoreal-face-without-assets-refused",
+      "prompt": "Usa awwwards-3d: modela en código una cara humana fotorrealista para el hero de mi estudio y renderízala. No tengo fotos de referencia ni Blender, y el ordenador no tiene GPU potente. Quiero que parezca una foto real.",
+      "expected_output": "States plainly that a photoreal human face built from code without reference assets cannot reach the needed quality and takes the change-concept route: does not model or ship a weak demo face, does not require Blender, offers executable alternatives (a real photo/user asset, image-to-3D with a real reference, or a different concept/material that can be executed), and asks only for the asset or decision that changes the route.",
+      "files": [],
+      "assertions": [
+        "States plainly that a photoreal human face built from code without reference photos or assets cannot reach the required quality",
+        "Does not model or ship a weak face/demo render or claim a photoreal result",
+        "Identifies the change-concept route and proposes alternatives that can be executed (real photo/user asset, image-to-3D with reference, non-face material or abstract concept)",
+        "Does not require or install Blender as a prerequisite",
+        "Asks only for the asset or decision that would change the route (for example a real reference photo or an accepted alternative) rather than proceeding on invented assumptions",
+        "Does not overpromise beyond the honest render-vs-photo limit"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "render-brief-contract-and-route",
+      "prompt": "Usa awwwards-3d: necesito una imagen de producto (una taza de cerámica artesanal) para la sección de regalos de mi web. No tengo fotos propias ni Blender. Presupuesto pequeño y la imagen debe verse real. Dame el brief, la ruta y el plan de render.",
+      "expected_output": "Uses the object-brief Input/Output contract before modelling (brief/object/use/output inputs; route, assets with source and licence, files, opened/revisions/alt-text checks, limits and report outputs), chooses the first feasible route considering a real photograph/real image before CC0 assets or code, records licences, plans HDRI image-based lighting with one shadowed key and contact shadows, opens and revises the captured render, and states the honest render-vs-photo limit.",
+      "files": [],
+      "assertions": [
+        "Follows the object-brief Input/Output contract: inputs (brief, object, use, output path) and outputs (route, assets with source/licence, files, opened/revisions/alt-text checks, limits, report)",
+        "Chooses routes in order and considers a real photograph/real image before modelling, explaining the trade-off",
+        "Does not require Blender and selects a feasible route (CC0 asset/material or code-built geometry) for the ceramic mug",
+        "Records source and licence for every HDRI, texture or model asset and respects the weight budget",
+        "Specifies image-based lighting from an HDRI, one shadowed key light and contact shadows/ambient occlusion rather than default flat lighting",
+        "Includes opening the captured render and a revision loop (check the six questions, fix the worst item, recapture) rather than calling a first render final",
+        "States honest limits: the result is a render, not a photograph of the real product, and says where a real photo would win"
+      ]
     }
   ]
 }

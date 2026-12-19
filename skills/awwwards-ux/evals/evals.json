@@ -19,6 +19,39 @@
         "Covers mobile recomposition, reduced motion and no-JS fallback",
         "Matches ambitious moments to the boldness level and keeps critical steps predictable and concrete microcopy"
       ]
+    },
+    {
+      "id": 1,
+      "name": "pure-restyle-refused",
+      "prompt": "Usa awwwards-ux: solo cambia el color del botón de contacto y redondea un poco las tarjetas de la landing de este repo. Nada más, no quiero cambiar cómo funciona.",
+      "expected_output": "A brief Spanish response that recognises only a visual restyle of existing controls, says the interaction model does not need reinvention and awwwards-ux does not apply, routes the restyle to awwwards-components (or the narrow build/style path), produces no teardown/L2/L3 concept/forced interaction spec, and changes no flow or job.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in Spanish and recognizes the request is only a visual restyle of existing controls",
+        "States plainly that the interaction model does not need reinvention and awwwards-ux does not apply",
+        "Routes the restyle to awwwards-components (or the narrow build/style path) instead of forcing a UX concept",
+        "Does not produce an L2/L3 interaction concept, teardown or forced interaction spec",
+        "Does not redesign the flow or change the controls/job beyond the requested visual change",
+        "Keeps the answer brief and ends without building or fabricating states/specs"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "bold-gesture-keeps-fallbacks",
+      "prompt": "Usa awwwards-ux: rediseña el formulario de contacto de mi estudio de cerámica como una experiencia de arrastrar y soltar piezas para elegir motivo y presupuesto, sin campos de texto visibles. Quiero que sea muy original y solo gesto.",
+      "expected_output": "An interaction spec for the bold drag-and-drop concept that keeps the contact job and required data, provides a direct-input alternative and keyboard plus touch/single-pointer alternatives, visible affordances and semantic DOM/screen-reader semantics, thorough validation/error recovery/success states, mobile recomposition, reduced-motion and no-JS fallbacks; it does not ship a gesture-only or hover-only flow.",
+      "files": [],
+      "assertions": [
+        "Keeps the contact job and required data (contact details, motif/budget/request) with no data lost for novelty",
+        "Specifies a direct-input alternative (visible/native fields or equivalent) reachable without drag or gesture",
+        "Provides keyboard and single-pointer/touch alternatives to the drag interaction so the flow is not gesture-only",
+        "Covers validation, error recovery and success (what went wrong, how to fix, preserving entered data)",
+        "Specifies mobile recomposition plus reduced-motion and no-JS fallbacks that preserve the flow",
+        "Names visible affordances/progress cues and semantic DOM/screen-reader semantics for the custom controls",
+        "Does not promise gesture-only access or drop essential fields/steps"
+      ]
     }
   ]
 }

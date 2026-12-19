@@ -30,14 +30,18 @@ REQUIRED_SECTIONS = ("non-negotiable", "workflow")
 INDEPENDENT_SKILLS = {"awwwards-3d"}
 CORE_SKILLS = {"awwwards-taste", "awwwards-visuals", "awwwards-ux", "awwwards-motion", "awwwards-webgl", "awwwards-components", "awwwards-audit", "awwwards-fix"}
 SKILL_NEEDLES = {
-    "awwwards-taste": ["design.md", "chrome", "tokens", "Quality gate"],
-    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate"],
-    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate"],
-    "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate"],
-    "awwwards-webgl": ["fallback", "poster", "Quality gate"],
-    "awwwards-components": ["world-fit", "states", "Quality gate"],
-    "awwwards-audit": ["Frontier gap", "Fixed, not verified", "Measured", "Quality gate"],
-    "awwwards-fix": ["diff-scoped", "Fixed, not verified", "Quality gate", "repair"],
+    "awwwards-taste": [
+        "design.md", "chrome", "tokens", "Quality gate",
+        "teardown", "--explore", "--do", "registries", "superlative", "bounded passes", "decision page",
+    ],
+    "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate", "one horizontal frame", "borrowed"],
+    "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate", "direct-input", "prefers-reduced-motion", "restyle", "state workbench"],
+    "awwwards-motion": ["prefers-reduced-motion", "scroll", "Quality gate", "motion score", "cleanup", "offscreen"],
+    "awwwards-webgl": ["fallback", "poster", "Quality gate", "primitives-kit", "aria-hidden", "webglcontextlost"],
+    "awwwards-components": ["world-fit", "states", "Quality gate", "semantic tokens", "reduced motion", "vanilla", "lightest"],
+    "awwwards-audit": ["Frontier gap", "Fixed, not verified", "Measured", "Quality gate", "read-only", "inferred", "awwwards-fix"],
+    "awwwards-fix": ["diff-scoped", "Fixed, not verified", "Quality gate", "repair", "left for you", "re-audit", "out-of-scope"],
+    "awwwards-3d": ["object-brief", "route", "change the concept", "hdri", "never required", "licence", "Quality gate"],
 }
 
 
