@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Atelier Nube</title>
+<style>body{margin:0;background:#111;color:#eee;font:20px system-ui}#gate{position:fixed;inset:0;display:grid;place-items:center;background:#111}#gate p{font:20px ui-monospace,monospace;letter-spacing:.1em}
+#site{padding:12vh 8vw;background:#f3ead8;color:#2a1d12;min-height:100vh;box-sizing:border-box}#site h1{font:700 8vw/1 Georgia,serif;margin:0 0 .3em}#site p{max-width:40ch}</style></head><body>
+<div id="gate"><p>DRAW A ZERO</p></div>
+<script>
+/* The site is only built once a closed loop has been drawn: nothing of it exists in the DOM behind the gate. */
+let pts=[],down=false;const gate=document.getElementById("gate");
+addEventListener("pointerdown",e=>{down=true;pts=[[e.clientX,e.clientY]]});
+addEventListener("pointermove",e=>{if(down)pts.push([e.clientX,e.clientY])});
+addEventListener("pointerup",()=>{down=false;if(pts.length<20)return;
+ const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+ const r=pts.reduce((a,p)=>a+Math.hypot(p[0]-cx,p[1]-cy),0)/pts.length;
+ const gap=Math.hypot(pts[0][0]-pts.at(-1)[0],pts[0][1]-pts.at(-1)[1]);
+ let ang=0;for(let i=1;i<pts.length;i++){let d=Math.atan2(pts[i][1]-cy,pts[i][0]-cx)-Math.atan2(pts[i-1][1]-cy,pts[i-1][0]-cx);while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;ang+=d}
+ if(r>60&&gap<r*0.4&&Math.abs(ang)>5.8){gate.remove();document.body.insertAdjacentHTML("beforeend",'<main id="site"><h1>Atelier Nube</h1><p>Handmade paper lamps from Valencia. Three collections a year, forty pieces each.</p></main>');}});
+</script></body></html>

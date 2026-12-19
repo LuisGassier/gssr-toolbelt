@@ -466,6 +466,12 @@ def deal(state: dict, reroll: bool, steer: str) -> None:
     for c in rest:
         if len(chosen) < 2 and c not in chosen:
             chosen.append(c)
+    kind = surface(state)
+    if kind and not any(kind in c["surface"] for c in [assigned, *chosen]):   # a hand with nothing for this surface teaches nothing about it
+        fits = [c for c in rest if kind in c["surface"] and c not in chosen]
+        fits.sort(key=lambda c: c["layout"] in {assigned["layout"], *(x["layout"] for x in chosen[:-1])})   # prefer another paradigm
+        if fits and chosen:
+            chosen[-1] = fits[0]
     state["deal"] = {"seed": seed, "round": n, "assigned": assigned["id"], "challengers": [c["id"] for c in chosen],
                      "history": history + [assigned["id"]] + [c["id"] for c in chosen], "steer": steer, "surface": field(state, "surface")}
     state["direction"] = None if reroll else state.get("direction")   # a new hand makes an old choice stale

@@ -32,8 +32,12 @@ Cards describe; they never license copying. Take the mechanism, not the skin, as
    "(you)" fields by looking at the site: mechanism, journey, what the easing and cursor *mean*, take /
    do not take. Leave `—` where you could not observe; never guess. The checklist at the end of
    `_template.md` is what a complete teardown covers.
-3. For an app, record states by hand into your own folder: `shoot.mjs --url … --steps states.json --sheet
-   states.png` (ref 18).
+3. For an app, a quiz or any flow, first let the teardown walk it: add `--explore 12`. It presses the most likely
+   next control, keeps a frame of every state that changes (`explore/`) and lists them in `teardown.md`; it never
+   types, never submits a form and never leaves the site. Where it stops (a form, a custom control it cannot see),
+   record the rest by hand: `shoot.mjs --url … --steps states.json --sheet states.png` (`click`, `dblclick`,
+   `type`, `key`, by selector, label or `[x,y]`; ref 18). If the first screen is a gate, `--do` opens it
+   (`circle`, `path`, `type`, `hold`); a captcha or bot wall is reported, never solved.
 4. Add one row to `INDEX.md` (it is what the deal reads) and mark the matrix cell.
 
 ## Rights

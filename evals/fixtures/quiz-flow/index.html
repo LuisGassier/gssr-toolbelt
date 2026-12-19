@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Coffee quiz</title>
+<style>body{margin:0;font:28px system-ui;background:#fde;padding:60px}button,.opt{font:inherit;cursor:pointer}.opt{border:3px solid #000;padding:18px;width:320px;margin:10px;background:#fff}</style></head><body>
+<div id="app"></div>
+<script>
+const app=document.getElementById("app");
+const screens={
+ start:()=>`<h1>Which roast are you?</h1><button id="go" style="padding:14px 40px">Start</button> <button style="font-size:18px">Delete my history</button>`,
+ q1:()=>`<h2>1 / 2 · How do you take it?</h2><div class="opt" onclick="show('q2')">Black</div><div class="opt" onclick="show('q2')">With milk</div>`,
+ q2:()=>`<h2>2 / 2 · When?</h2><button onclick="show('form')" style="padding:10px 30px">Next</button>`,
+ form:()=>`<h2>Send me my result</h2><form onsubmit="event.preventDefault();document.title='SUBMITTED'"><input placeholder="your email" style="font-size:24px"> <button type="submit" style="font-size:24px">Send</button></form>`
+};
+function show(k){app.innerHTML=screens[k]()}
+show("start");document.addEventListener("click",e=>{if(e.target.id==="go")show("q1")});
+</script></body></html>

@@ -30,6 +30,7 @@ complement, then propose a card.
 | [site-no-mercy-michel](site-no-mercy-michel.md) | site | experience | one click-fighting arm-wrestling game is the whole site: nickname, versus, rounds, taunting result, leaderboard | Glossy toy 3D on flat colour · 2–3 · gated state machine · rapid-click gesture |
 | [site-pouyaos](site-pouyaos.md) | site | app | a portfolio that is a fake desktop OS: icons, windows, start menu and terminal are the navigation | Desktop OS, dark glass · 2 · Workbench · windows that open, stack and take focus |
 | [site-ap-transit](site-ap-transit.md) | site | app | the whole product is one live dark subway map with floating glass chips and one route sheet | Dark map + saturated route colours · 2 · Canvas / map · pan, zoom and sheets over the map |
+| [site-design-quiz](site-design-quiz.md) | site | flow | a ten-question quiz on one stage: every answer is a full-screen verdict, then the reason arrives as a taped note | Collage / playful graphic · 1–2 · One stage · state machine of full-screen verdicts |
 
 ## Coverage matrix (fill a cell with card ids; `—` is a gap)
 
@@ -38,7 +39,7 @@ complement, then propose a card.
 | landing | gassier-talavera, noomo, mana, premotio | — | — | quynh-folio | ethiack | — | laboiteaslides | — | casa-momo, pda-archi, chande-bootcamp |
 | experience | altura-nueve, moutai-mesa, slosh, santioni-spirits, why-zero, no-mercy-michel | — | lando-norris, slosh, monet-100 | — | — | igloo | — | — | opportunity-root |
 | app / dashboard | — | ap-transit | — | — | pouyaos | — | — | — | — |
-| flow / form | — | — | — | — | — | — | — | — | — |
+| flow / form | design-quiz | — | — | — | — | — | — | — | — |
 | component | — | — | — | — | — | — | — | — | — |
 
 ## Wanted next (in the order they unblock the most)

@@ -14,7 +14,7 @@
 //                       {"click_text":"Pedir"},{"scroll":600},{"wait":800},{"shot":true}]   (--sheet tiles them)
 //   --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
 //                      gestures that open a site (click/hover by [x,y] or selector, drag, hold, move, key, scroll, wait);
-//                      strokes with the button held: {"circle":[cx,cy,r],"turns":1.08,"ms":1500} or {"path":[[x,y],...]};
+//                      strokes with the button held: {"circle":[cx,cy,r],"turns":1.04,"ms":1500} or {"path":[[x,y],...]};
 //                      text: {"type":"Luis","into":"input"} (the field is clicked first), then {"key":"Enter"}.
 //                      a JSON file works too. --do-wait ms (1500) is the pause after the last one.
 //   --wait-for SEL     wait until a selector is visible; "!SEL" waits until it is gone (loaders)
@@ -189,10 +189,10 @@ try {
         for (let k = 1; k <= steps; k++) { await MOVE(Math.round(x1 + ((x2 - x1) * k) / steps), Math.round(y1 + ((y2 - y1) * k) / steps), { buttons: 1 }); await pause(Number(a.ms ?? 500) / steps); }
         await UP(x2, y2);
       } else if (a.path || a.circle) {
-        // a stroke with the button held: [[x,y],...] or {"circle":[cx,cy,r],"turns":1.08}; "down":false only moves
+        // a stroke with the button held: [[x,y],...] or {"circle":[cx,cy,r],"turns":1.04}; "down":false only moves
         let pts = a.path;
         if (a.circle) {
-          const [cx, cy, r] = a.circle, turns = Number(a.turns ?? 1.08), n = Math.max(24, Math.round(48 * turns));
+          const [cx, cy, r] = a.circle, turns = Number(a.turns ?? 1.04), n = Math.max(24, Math.round(48 * turns));
           pts = Array.from({ length: n + 1 }, (_, k) => { const t = -Math.PI / 2 + (2 * Math.PI * turns * k) / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
         }
         const down = a.down !== false, [x0, y0] = pts[0], last = pts[pts.length - 1], dt = Number(a.ms ?? 1500) / pts.length;

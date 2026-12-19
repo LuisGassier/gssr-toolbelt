@@ -13,12 +13,16 @@
 //   --do '[{"click":[720,470]},{"drag":[700,480,700,700]},{"hold":[720,470],"ms":1500},{"wait":3000}]'
 //                              gestures that open a site: "pop the top", hold to enter, drag (click/hover by [x,y] or
 //                              selector, drag, hold, move, key, scroll, wait). Look at hero-*.png first to see what it asks.
-//                              also strokes with the button held ({"circle":[cx,cy,r],"turns":1.08,"ms":1500}, {"path":[[x,y],...]})
+//                              also strokes with the button held ({"circle":[cx,cy,r],"turns":1.04,"ms":1500}, {"path":[[x,y],...]})
 //                              and text ({"type":"Luis","into":"input"} then {"key":"Enter"}) for draw-a-zero and nickname gates.
 //                              A captcha / bot wall is detected and reported (the strip is skipped), never solved.
 //   --settle 8000              ms to wait after load (loaders)      --keep-banners   do not remove consent walls
 //   --no-probes                do not install the in-page recorders (listeners, rAF, canvas contexts) if a site breaks with them
 //
+// --explore [N]  press the most likely next control up to N times (default 8) and keep a frame of every state that changes
+//                (explore/NN-*.png and a table in teardown.md): quizzes, configurators, onboarding, apps. It only clicks:
+//                it never types, never submits a form, never leaves the origin and skips delete / pay / log-out controls.
+//                It lists the form fields it saw. A real form still needs --do with "type".
 // --deep adds the slow passes (about a minute more): the scroll sampled step by step (pins, scrub,
 // transforms, scrubbed video, canvas that responds, virtual scroll, files fetched while scrolling),
 // a cursor catalogue (crops with the pointer over each kind of target, follower lag), the footer, the
@@ -141,6 +145,49 @@ function findOverlays(vw, vh) {
     out.push(e);
   }
   return out.slice(0, 8);
+}
+/* --explore: what a visitor could press next on the screen as it is now. Reads only; nothing is clicked here. */
+function exploreInPage(seen) {
+  const vw = innerWidth, vh = innerHeight, norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
+  const BAD = /log ?out|sign ?out|delete|remove|buy|purchase|\bpay\b|checkout|subscribe|donate|unsubscribe|cerrar sesi|eliminar|comprar|pagar|suscri|download|descargar|app store|google play|cookie|privacy|terms/i;
+  const LANG = /^(it|en|es|fr|de|pt|nl|ca|ru|ja|zh|ko)$|language|idioma|lingua|langue|sprache/i;
+  const GOOD = /^(start|play|begin|enter|next|continue|go|let'?s|ok|yes|accept|got it|skip|empez|comenz|siguiente|jugar|continuar|entrar|open|try|explore|see)/i;
+  /* a custom image cursor is still a "this is pressable" signal: url(…pointer.png), or any cursor different from the parent's */
+  const NEUTRAL = /^(auto|default|text|none|move|not-allowed|wait|progress|grab|grabbing|crosshair|inherit|initial)$/;
+  const pressable = (e) => { const c = getComputedStyle(e).cursor, p = e.parentElement ? getComputedStyle(e.parentElement).cursor : ""; return c === "pointer" || (/url\(/.test(c) && /pointer|hand|click/i.test(c)) || (c !== p && !NEUTRAL.test(c) && !/^url\(.*(default|arrow)/i.test(c)); };
+  const nodes = new Set(document.querySelectorAll('button,[role=button],[role=tab],[role=menuitem],a[href],summary,label,input[type=radio],input[type=checkbox],[onclick],[tabindex="0"]'));
+  let n = 0;
+  for (const e of document.querySelectorAll("body *")) { if (++n > 4000) break; if (e.children.length <= 4 && pressable(e) && !(e.parentElement && pressable(e.parentElement))) nodes.add(e); }
+  const out = [], forms = [], submits = [];
+  for (const e of nodes) {
+    const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (r.width < 24 || r.height < 16 || s.display === "none" || s.visibility === "hidden" || e.disabled) continue;
+    const cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+    if (cx < 0 || cy < 0 || cx > vw || cy > vh) continue;
+    const top = document.elementFromPoint(cx, cy);
+    if (!top || !(e === top || e.contains(top) || top.contains(e))) continue;
+    const label = norm(e.innerText) || norm(e.getAttribute("aria-label")) || norm(e.getAttribute("title")) || norm(e.querySelector("img")?.alt) || "";
+    if (e.matches('button[type=submit],input[type=submit]') || (e.tagName === "BUTTON" && e.closest("form") && !e.getAttribute("type"))) { submits.push(label.slice(0, 40)); continue; }
+    if (e.tagName === "A") { try { const u = new URL(e.href, location.href); if (u.origin !== location.origin || /^(mailto|tel|javascript)/i.test(e.getAttribute("href") || "") || e.target === "_blank" || e.hasAttribute("download")) continue; } catch { continue; } }
+    if (BAD.test(label) || LANG.test(label)) continue;
+    const consent = !!e.closest('[class*="cookie" i],[id*="cookie" i],[class*="consent" i],[id*="consent" i],[class*="cmp" i],[id*="cmp" i]');
+    let score = consent ? 100 : 0, why = consent ? ["consent banner (silent)"] : [];
+    if (GOOD.test(label)) { score += 5; why.push("next-step wording"); }
+    if (/^(button|summary)$/i.test(e.tagName) || e.getAttribute("role") === "button") { score += 2; why.push("button"); }
+    if (pressable(e)) score += 1;
+    const frac = (r.width * r.height) / (vw * vh); if (frac > 0.004 && frac < 0.35) score += 1;
+    if (Math.abs(cx - vw / 2) < vw * 0.2 && Math.abs(cy - vh / 2) < vh * 0.3) { score += 1; why.push("central"); }
+    if (e.closest("header, nav, footer")) { score -= 2; why.push("site chrome"); }
+    if (!label) { score -= 1; why.push("no label"); }
+    const sig = `${e.tagName}|${label.slice(0, 30)}|${Math.round(cx / 24)}|${Math.round(cy / 24)}`;
+    if (seen.includes(sig)) continue;
+    out.push({ label: label.slice(0, 50) || `(unlabelled ${e.tagName.toLowerCase()})`, x: Math.round(cx), y: Math.round(cy), tag: e.tagName.toLowerCase(), score, why: why.join(", "), sig, silent: consent });
+  }
+  for (const i of document.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not([type=submit]):not([type=hidden]),textarea,select')) {
+    const r = i.getBoundingClientRect(); if (r.width < 20 || r.height < 10 || getComputedStyle(i).visibility === "hidden") continue;
+    forms.push(norm(i.getAttribute("aria-label") || i.getAttribute("placeholder") || i.name || i.type || i.tagName).slice(0, 40));
+  }
+  return { candidates: out.sort((a, b) => b.score - a.score).slice(0, 10), forms: [...new Set(forms)].slice(0, 12), submits: [...new Set(submits)].slice(0, 6) };
 }
 function overlaysReport() {
   const cut = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -483,10 +530,10 @@ try {
         for (let k = 1; k <= steps; k++) { await MOVE(Math.round(x1 + ((x2 - x1) * k) / steps), Math.round(y1 + ((y2 - y1) * k) / steps), { buttons: 1 }); await pause(Number(a.ms ?? 500) / steps); }
         await UP(x2, y2);
       } else if (a.path || a.circle) {
-        // a stroke with the button held: [[x,y],...] or {"circle":[cx,cy,r],"turns":1.08}; "down":false only moves
+        // a stroke with the button held: [[x,y],...] or {"circle":[cx,cy,r],"turns":1.04}; "down":false only moves
         let pts = a.path;
         if (a.circle) {
-          const [cx, cy, r] = a.circle, turns = Number(a.turns ?? 1.08), n = Math.max(24, Math.round(48 * turns));
+          const [cx, cy, r] = a.circle, turns = Number(a.turns ?? 1.04), n = Math.max(24, Math.round(48 * turns));
           pts = Array.from({ length: n + 1 }, (_, k) => { const t = -Math.PI / 2 + (2 * Math.PI * turns * k) / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
         }
         const down = a.down !== false, [x0, y0] = pts[0], last = pts[pts.length - 1], dt = Number(a.ms ?? 1500) / pts.length;
@@ -572,7 +619,7 @@ try {
     const label = seen.labels.find((l) => GATE_LABEL.test(l)), gestureText = GATE_TEXT.exec(seen.text)?.[0];
     if (!guard.blocked && !opened && (label || (gestureText && seen.length < 600))) guard.gate = { label: label || null, text: gestureText || null };
     if (guard.blocked) console.log(`WARNING: this looks like a bot wall, not the site ("${guard.blocked.title}" / "${guard.blocked.text.slice(0, 80)}"). Every measurement below describes the wall, the strip is skipped (--force keeps it), and teardown.md says so. Try CHROME_PATH with a headed Chrome, or measure by hand.`);
-    if (guard.gate) console.log(`WARNING: the first screen looks like an entry gate (${guard.gate.label ? `a "${guard.gate.label}" control` : `"${guard.gate.text}"`}) and no --click-text / --click / --do was given: the numbers below describe the gate. Open hero-${desktopWidth}.png, then re-run with the gesture that opens it.`);
+    if (guard.gate) console.log(`WARNING: the first screen looks like an entry gate (${guard.gate.label ? `a "${guard.gate.label}" control` : `"${guard.gate.text}"`}) and no --click-text / --click / --do was given: the numbers below describe the gate. Open hero-${desktopWidth}.png, then re-run with the gesture that opens it.${args.explore ? " (--explore will press through it and record the states in explore/, but the figures above still describe the gate.)" : ""}`);
     if (guard.blocked || guard.gate) result.guard = guard;
     if (opened) result.entry = Object.fromEntries(["click-text", "click", "do", "wait-for", "remove", "settle"].filter((k) => args[k] !== undefined).map((k) => [k, String(args[k]).slice(0, 300)]));
   }
@@ -781,6 +828,48 @@ try {
   result.performance = { lcp: desktop.probes?.lcp ?? null, cls: desktop.probes ? +desktop.probes.cls.toFixed(3) : null, longTasks: desktop.probes?.longTasks ?? null, longestTaskMs: desktop.probes?.longest ?? null, canvasContexts: desktop.probes?.ctx ?? [] };
   result.behaviour = { listeners: desktop.probes?.listeners ?? {}, waapiCalls: desktop.probes?.waapi ?? 0, audioContexts: desktop.probes?.audio ?? 0, mediaQueriesAsked: desktop.probes?.matchMedia ?? [] };
 
+  /* ---- --explore: press the most likely next control, again and again, and keep a frame of every state that changes. Never types, never submits, never leaves the origin. */
+  if (args.explore && !(result.guard?.blocked && !args.force)) {
+    const max = args.explore === true ? 8 : Number(args.explore) || 8, dir = join(out, "explore");
+    await mkdir(dir, { recursive: true });
+    await load(desktopWidth);
+    const seen = [], steps = [], formsSeen = new Set(), submitsSeen = new Set();
+    let still = 0, silentUsed = 0, stopped = `reached ${max} steps`;
+    const origin = await evaluate("location.origin"), textNow = () => evaluate("(document.body?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 4000)");
+    steps.push({ n: 0, label: "(start)", file: "explore/00-start.png", changedPct: 0 });
+    await shot(join(dir, "00-start.png"));
+    for (let i = 1; i <= max; i++) {
+      const found = await run(exploreInPage, seen);
+      found.forms.forEach((x) => formsSeen.add(x)); found.submits.forEach((x) => submitsSeen.add(x));
+      const next = found.candidates[0];
+      if (!next) { stopped = found.submits.length ? "only a form submit is left (never pressed)" : "nothing left to press"; break; }
+      seen.push(next.sig);
+      if (next.silent && silentUsed < 2) {   // a consent banner: accept it, keep no frame, do not spend a step
+        silentUsed++; i--;
+        await mouse("mouseMoved", next.x, next.y); await pause(300); await mouse("mousePressed", next.x, next.y, { button: "left", clickCount: 1 }); await mouse("mouseReleased", next.x, next.y, { button: "left", clickCount: 1 });
+        await pause(1200); continue;
+      }
+      const a = await grab(); await pause(500); const b = await grab(), ambient = pct((await diffPng(a, b, 240)).changed), textBefore = await textNow(), urlBefore = await evaluate("location.href");
+      await mouse("mouseMoved", next.x, next.y); await pause(350); await mouse("mousePressed", next.x, next.y, { button: "left", clickCount: 1 }); await mouse("mouseReleased", next.x, next.y, { button: "left", clickCount: 1 });
+      await pause(Number(args["click-wait"] ?? 1500));
+      let urlAfter = await evaluate("location.href"), left = false;
+      if (urlAfter !== urlBefore) {
+        const sameOrigin = await evaluate("location.origin") === origin;
+        if (!sameOrigin) { left = true; await call("Page.navigate", { url: urlBefore }); await pause(3000); await enter(); await pause(1500); }
+        else await pause(1500);
+      }
+      const c = await grab(), changed = pct((await diffPng(b, c, 240)).changed), textChanged = (await textNow()) !== textBefore;
+      const moved = !left && (changed > ambient + 1.5 || textChanged || urlAfter !== urlBefore);
+      if (!moved) { still++; steps.push({ n: i, label: next.label, at: [next.x, next.y], why: next.why, changedPct: changed, effect: left ? "left the site (went back)" : "no visible change" }); if (still >= 4) { stopped = "four presses in a row changed nothing"; break; } continue; }
+      still = 0;
+      const slug = next.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || next.tag, file = `${String(i).padStart(2, "0")}-${slug}.png`;
+      await shot(join(dir, file));
+      steps.push({ n: i, label: next.label, at: [next.x, next.y], why: next.why, changedPct: changed, urlChanged: urlAfter !== urlBefore ? urlAfter.replace(origin, "") : undefined, text: (await textNow()).slice(0, 140), file: `explore/${file}` });
+    }
+    result.explore = { steps, stopped, formsSeen: [...formsSeen], submitsSeen: [...submitsSeen], rule: "clicked only; never typed, never submitted a form, never left the origin" };
+    console.log(`explore: ${steps.filter((x) => x.file).length - 1} state(s) beyond the start; stopped because ${stopped}${formsSeen.size ? `; form fields seen (not filled): ${[...formsSeen].slice(0, 5).join(", ")}` : ""}`);
+  }
+
   await writeFile(join(out, "teardown.json"), JSON.stringify(result, null, 2) + "\n");
   await writeFile(join(out, "teardown.md"), cardDraft(result, desktopWidth));
 
@@ -810,6 +899,12 @@ try {
 process.exit(code);
 
 /* ------------------------------------------------------------------ the card draft */
+
+function exploreSection(r) {
+  const e = r.explore; if (!e) return "";
+  const rows = e.steps.map((x) => `| ${x.n} | ${x.label} | ${x.effect ?? "changed " + x.changedPct + "% of the screen"}${x.urlChanged ? " → " + x.urlChanged : ""} | ${x.file ? "`" + x.file + "`" : "—"} | ${x.text ? x.text.replace(/\|/g, "/") : ""} |`);
+  return `\n## States reached with --explore (${e.rule})\n\n| step | pressed | what happened | frame | text on screen |\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}\n\n- Stopped because: ${e.stopped}.${e.formsSeen.length ? `\n- Form fields seen, **not filled**: ${e.formsSeen.join(", ")}. A real form needs your own \`--do\` with \`type\`.` : ""}${e.submitsSeen.length ? `\n- Submit buttons seen, **never pressed**: ${e.submitsSeen.join(", ")}.` : ""}\n- The pressing order is a heuristic (next-step wording, buttons, centre of the screen); check the frames, a different branch may exist.\n`;
+}
 
 function guardNotes(r) {
   const out = [];
@@ -903,7 +998,7 @@ ${kbRows.join("\n") || "| — | — | — | — | — |"}
 
 - (you) Feel of the easing, weight, anticipation, overshoot, what the cursor *means*: —
 
-${deepSection(r, d, w)}
+${deepSection(r, d, w)}${exploreSection(r)}
 ## Take / do not take (you)
 - **Take:** —
 - **Do not take:** the skin, assets, layout, copy.
