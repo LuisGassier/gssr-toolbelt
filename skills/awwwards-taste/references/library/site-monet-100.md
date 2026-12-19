@@ -47,7 +47,7 @@ GSAP, ScrollTrigger, three.js and Draco / KTX2 / GLTF (all from the bundle); one
 
 ## Known weaknesses (measured)
 - LCP 544ms (i) · CLS 0.055 · long tasks 3 (longest 123ms).
-- No-JS: 264 characters of text, h1 "100 Year  without Monet" (`nojs.png`) · reduced motion: 19 animations running, rAF 912/s, 4.7% of pixels change in 1.2 s → **still visibly animating**.
+- No-JS: 264 characters of text, h1 "100 years without Monet" (`nojs.png`) · reduced motion: 19 animations running, rAF 912/s, 4.7% of pixels change in 1.2 s → **still visibly animating**.
 - Overlays over the page: `footer.mui-fin` "See the originals …" (docked to an edge) — part of the design.
 - Accessibility basics: h1×1 · images without alt 0 · buttons without a name 1 · links without a name 1 · skip link no · landmarks header, nav, footer.
 - Weight: 984 requests / 37,292 KB; 28 requests / 16,156 KB load during scroll. These numbers are measured after the Enter gate; a first pass on the gate alone read 531 requests / 14,971 KB, so quote the post-entry figures for the experience and the gate figures only for first load.
