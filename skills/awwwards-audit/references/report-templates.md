@@ -68,7 +68,7 @@ evidence, 3 live references compared, strengths/keep, generic/AI-era delators ma
 owned/borrowed, signature gap, ranked findings with evidence/fix/effort, scanner summary,
 Now/Next/Later plan, redesign direction if needed, limits). Fill every field; do not include
 empty boilerplate sections. Motion/Scroll/WebGL scores cite video/frame-sequence evidence or
-are labeled provisional. Scoring and caps: `references/06-frontier-calibration.md`.
+are labeled provisional. Scoring and caps: `references/frontier-calibration.md`.
 
 ## 3. Finding format and priority
 
@@ -165,8 +165,8 @@ one-fifth test)? Apply each and state the cap in the report.
 
 Audit is read-only; when fixes are requested, end with a handoff block that `awwwards-fix`
 can execute. The fix log itself (`Fixed` / `Left for you` / `Fixed, not verified`,
-before/after evidence, residual risk and re-audit delta) lives in `awwwards-fix` and its
-`assets/templates/fix-report.md`.
+before/after evidence, residual risk and re-audit delta) lives in `awwwards-fix`
+(`awwwards-fix/assets/templates/fix-report.md`).
 
 ```markdown
 ## Fix handoff (for awwwards-fix)

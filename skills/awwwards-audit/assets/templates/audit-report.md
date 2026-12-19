@@ -45,7 +45,7 @@ references compared side by side (URL + date viewed); answer "is this Awwwards l
 | **Weighted total** | 100% | **X.X / 10** | | |
 
 Scoring shorthand: 0 absent/broken · 1 default/template · 2 competent but conventional ·
-3 authored, few gaps · 4 exceptional, jury-level. Anchors in `references/00-rubric.md`.
+3 authored, few gaps · 4 exceptional, jury-level. Anchors in `references/rubric.md`.
 Unverified dimensions: score conservatively and say "not verifiable from available evidence".
 
 ## What makes it feel generic (if anything)

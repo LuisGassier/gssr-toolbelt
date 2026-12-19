@@ -112,7 +112,7 @@ medium for `overflow: hidden` and low for `overflow-x: hidden`).
    project uses Motion `useReducedMotion` only, or `next-image-priority-overuse` where the
    marked images are genuinely LCP candidates).
 4. Convert only confirmed leads into findings using the finding format in
-   `references/04-report-templates.md`; add visual/runtime evidence.
+   `references/report-templates.md`; add visual/runtime evidence.
 5. Never paste the scanner's advisory dimension scores into the rubric scorecard or quote
    `static_risk` as the audit verdict.
 

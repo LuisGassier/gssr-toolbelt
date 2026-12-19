@@ -47,7 +47,7 @@ unavailable). If the request is really a new direction or rebuild, route to
 - **Keep what works / exemption filter.** Always list strengths and a keep-list; never
   recommend genericizing a distinctive choice just because it is unusual. Before findings,
   write the **"What is NOT slop" / ratified decisions** list (see
-  `references/08-executable-evidence-and-deslop.md`): motivated boldness, documented
+  `references/executable-evidence-and-deslop.md`): motivated boldness, documented
   `design.md`/`system.md` ledger decisions, outside-diff code, system/linter-owned patterns and
   working conventional fallbacks are exempt unless they break a11y, usability or performance.
 - **No generic advice.** "Improve contrast", "add whitespace", "animate more" is not a
@@ -78,7 +78,7 @@ statuses belong to `awwwards-fix`.
 
 Identify site type/profile (showcase/agency · product/SaaS · e-commerce/conversion) and scope
 (full page, hero, flow, component, or codebase). Pick the matching weight profile from
-`references/00-rubric.md`. State evidence available (live/screenshots/code) and limitations
+`references/rubric.md`. State evidence available (live/screenshots/code) and limitations
 before scoring. If the user gives only a URL and no browser is available, say you are
 scoring from source/HTML only or ask for screenshots.
 
@@ -87,27 +87,27 @@ scoring from source/HTML only or ask for screenshots.
 - **Screenshots/renders**: 1440×900 hero + scrolled sections; 390×844 mobile; interaction
   states (hover/focus/menu/open/error) when possible. Capture chrome separately (masthead,
   open menu, footer, active tab, form error/receipt) for the swap/crop tests in
-  `references/07-chrome-and-dynamic-craft.md`. For responsive findings, open a **fresh page per
+  `references/chrome-and-dynamic-craft.md`. For responsive findings, open a **fresh page per
   width** at each breakpoint `bp` and `bp−1px`, plus 320/360/390/768/1024/1440/1920 and
   landscape 844×390; don't predict layout behavior from CSS alone.
 - **Runtime/probing** (when browser tooling is available): scroll behavior, sticky/pinned
   states, loading/entrance behavior, console errors, network heaviness, fonts, detected libs,
   interactive states, reduced-motion emulation.
-- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/08-executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and list remaining manual checks with status placeholders `Fixed / Left for you / Fixed, not verified` for the fix handoff.
+- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and list remaining manual checks with status placeholders `Fixed / Left for you / Fixed, not verified` for the fix handoff.
 - **Companion probes (v1.3.x):** `scripts/cross_browser_qa.js` (Chromium/Firefox/WebKit matrix + axe + screenshots), `scripts/cwv_lab_probe.js` (lab LCP/CLS/TBT medians — **never call lab numbers field p75**), `scripts/ax_tree_probe.js` (automated AX tree + Tab focus walk — not a manual screen-reader pass), `scripts/psi_field_probe.js` (field CrUX via PSI for a deployed public URL; `FIELD UNAVAILABLE` otherwise). Usage/exit codes: `scripts/README-QA-SCRIPTS.md`.
 - **Source**: inspect key files (layout, hero, CSS tokens, animation/WebGL setup, forms/nav)
   and/or run the static scanner:
   `python3 scripts/awwwards_scan.py <project-path> --format markdown` (see
-  `references/05-static-scanner.md`). Treat scanner output as leads to verify by reading code,
+  `references/static-scanner.md`). Treat scanner output as leads to verify by reading code,
   not as automatic truth; dismiss false positives explicitly.
 - **Standards**: Core Web Vitals thresholds and WCAG 2.2 AA baseline (details in
-  `references/00-rubric.md`). If you can't measure, don't score measured performance as if
+  `references/rubric.md`). If you can't measure, don't score measured performance as if
   you did; use observable proxies and mark confidence.
 
 ### Step 2 — Calibrate and score with anchors
 
-**First calibrate against the frontier** (`references/06-frontier-calibration.md`) and the
-chrome/dynamic-life/scroll-cinema tests in `references/07-chrome-and-dynamic-craft.md`:
+**First calibrate against the frontier** (`references/frontier-calibration.md`) and the
+chrome/dynamic-life/scroll-cinema tests in `references/chrome-and-dynamic-craft.md`:
 benchmark side by side against **3 live Awwwards references** (URL + date, not memory), judge
 the first 5 seconds and the full scroll sequence, and require video/frame-sequence evidence
 for Motion/Scroll/WebGL (stills cannot justify > 2 without `[inferred]` labeling). List
@@ -120,14 +120,14 @@ observed justification and why it is not one point higher. Mark dimensions not o
 **pattern-collage / AI-era template cap**: Art direction ≤ 2, Motion/Scroll/WebGL ≤ 2 if timid,
 verdict ≤ *Strong but derivative* (7.9), and overall ≤ 6.4 labeled "AI-era template with
 craft" when the frontier one-fifth test fails. Compute the weighted score with the profile and
-map it to a band (`references/00-rubric.md`). Never inflate: no 3 in Art direction without an
+map it to a band (`references/rubric.md`). Never inflate: no 3 in Art direction without an
 ownable world, no 4 without a named live reference-level comparison; tidy + derivative = 2.
 
 ### Step 3 — Identify signals
 
 - **Award-level signals present** (which ones, where).
 - **Generic delators and AI-era slop tells present** with exact evidence from
-  `references/02-award-signals-and-generic-delators.md` (including the 2024–2026 cliché list:
+  `references/award-signals-and-generic-delators.md` (including the 2024–2026 cliché list:
   HUD costume, type trio, `[CAP. 0x]`, fake Q1 2027 availability, mono as costume, primitive
   3D, AI copy cadence, proof-free claims) — mark each trait *owned* or *borrowed*; don't
   flag brand-owned traits.
@@ -162,7 +162,7 @@ brief; never silently redesign or expand scope here.
 
 ## Rubric at a glance
 
-Dimensions (weights vary by profile — see `references/00-rubric.md`):
+Dimensions (weights vary by profile — see `references/rubric.md`):
 
 Art direction & identity · Typography · Color & surface · Layout & composition · Motion &
 choreography · Scroll & storytelling · WebGL/3D & media craft · UX & interaction originality ·
@@ -176,26 +176,26 @@ placeholder content ≤ 6.4 · mobile broken ≤ 6.9 · CWV fail −0.5 · deriv
 
 Reference files:
 
-- `references/00-rubric.md` — full 0–4 anchors, profiles/weights, bands, caps, Core Web Vitals
+- `references/rubric.md` — full 0–4 anchors, profiles/weights, bands, caps, Core Web Vitals
   and WCAG 2.2 baseline, confidence and frontier scoring discipline.
-- `references/01-evidence-and-modes.md` — what to inspect per mode, screenshot/runtime/code
+- `references/evidence-and-modes.md` — what to inspect per mode, screenshot/runtime/code
   evidence checklist, how to write evidence-backed findings, limits/assumptions.
-- `references/02-award-signals-and-generic-delators.md` — award signals vs generic tells with
+- `references/award-signals-and-generic-delators.md` — award signals vs generic tells with
   examples and counter-examples (avoid false positives).
-- `references/04-report-templates.md` — report shapes per mode, scoring math examples and the
+- `references/report-templates.md` — report shapes per mode, scoring math examples and the
   fix handoff shape (edits and fix logs live in `awwwards-fix`).
-- `references/05-static-scanner.md` — scanner usage, detectors, severities, false-positive
+- `references/static-scanner.md` — scanner usage, detectors, severities, false-positive
   caveats, exit codes.
 - `scripts/README-QA-SCRIPTS.md` — usage, dependencies, outputs, exit codes and security notes
   for `playwright_audit.js`, `contact_sheet.py`, `render_film_frames.js`, `encode_film_frames.py`.
-- `references/06-frontier-calibration.md` — why audits over-score, live-reference benchmark
+- `references/frontier-calibration.md` — why audits over-score, live-reference benchmark
   protocol, pattern-collage cap, dimension frontier tests, AI-slop tell checklist, rescored
   calibration case, Frontier gap reporting rule.
-- `references/07-chrome-and-dynamic-craft.md` — design.md/ratified-spec check, chrome audit
+- `references/chrome-and-dynamic-craft.md` — design.md/ratified-spec check, chrome audit
   (swap/crop/state tests, generic delators, countable rhythm triggers), dynamic-life table,
   scroll-cinema mechanism verification, fresh-load viewport evidence loop, certain-vs-lead,
   slow-motion/frequency QA, use-what-exists ladder, chrome/dynamic Frontier gap wording.
-- `references/08-executable-evidence-and-deslop.md` — bundled `playwright_audit.js` /
+- `references/executable-evidence-and-deslop.md` — bundled `playwright_audit.js` /
   `contact_sheet.py` usage, evidence tiers/statuses, certain-vs-lead, **What is NOT slop**
   exemption filter, status/handoff tokens for `awwwards-fix`, change-scoped/variant review,
   audit checklist. `scripts/playwright_audit.js` + `scripts/contact_sheet.py` are the

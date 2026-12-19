@@ -63,7 +63,7 @@ Rules:
 ### Source (deep audits with code)
 
 - Run `scripts/awwwards_scan.py <path> --md scan.md --json scan.json` (see
-  `references/05-static-scanner.md`), then triage.
+  `references/static-scanner.md`), then triage.
 - Read the key files: layout/root, tokens/CSS theme, hero/page sections, nav, forms,
   motion/scroll setup, WebGL/canvas host, image/font config, package.json.
 - Check: semantic structure, heading order, labels, focus styles, reduced-motion branches,
@@ -80,14 +80,14 @@ capture, site type/audience/goal.
    where your eye lands first, and the primary action you can find.
 2. **Structure (2–5 min):** mark sections, hierarchy, type scale, spacing rhythm, palette,
    repeated card patterns; note generic tells from
-   `references/02-award-signals-and-generic-delators.md`.
+   `references/award-signals-and-generic-delators.md`.
 3. **Craft (5–9 min):** annotate typography, imagery/media treatment, composition variety,
    visible states (mark unseen states `[inferred]`), mobile composition.
 4. **Score (9–12 min):** score all 13 dimensions 0–4 for the profile, marking evidence
    `[seen]` or `[inferred]`; give provisional scores + "verify" note for performance,
    accessibility, interaction where evidence is missing.
 5. **Output (12–15 min):** overall + verdict, 3–5 findings in the finding format
-   (`references/04-report-templates.md`), quick wins vs signature bets, one big move,
+   (`references/report-templates.md`), quick wins vs signature bets, one big move,
    **Protect list** (what to keep), open questions for deep mode.
 
 Rules: no code changes; no invented runtime metrics; describe visible symptoms and what to

@@ -11,7 +11,7 @@
 - 7. Frontier gap line additions for chrome + dynamic world
 - 8. Anti-generic chrome report checklist
 
-Use this alongside `06-frontier-calibration.md`. It closes the gaps that let an audit call a
+Use this alongside `frontier-calibration.md`. It closes the gaps that let an audit call a
 page "8/10" while a human jury says "the nav and footer look generic, the 3D is only a
 background, and it doesn't feel alive past the hero."
 

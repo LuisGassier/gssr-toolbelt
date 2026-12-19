@@ -96,7 +96,7 @@ The gap should name the *one or two* moves that would most shift the verdict:
   section 5 with no ownable concept, apply the pattern-collage cap (Art direction ≤ 2; Motion/
   Scroll/WebGL ≤ 2 if timid; verdict ≤ 7.9; overall ≤ 6.4 and label *AI-era template with
   craft* if it also fails the "one-fifth of Awwwards" test). Full protocol and scoring example
-  in `references/06-frontier-calibration.md`.
+  in `references/frontier-calibration.md`.
 
 ## 5. AI-era Awwwards clichés (2024–2026)
 
@@ -125,5 +125,5 @@ instead of penalizing them.
 | 15 | **Fake "interactive" console/HUD** | Terminal prompt or HUD overlay wrapping a standard contact form/list; controls that only animate labels | Owned when the console/interface actually manipulates real content, data or state with keyboard/touch parity |
 
 **How to use in an audit:** cite the exact strings/locations for every tell you flag, mark
-each *owned* or *borrowed*, then apply `references/06-frontier-calibration.md` (list generic
+each *owned* or *borrowed*, then apply `references/frontier-calibration.md` (list generic
 traits before scoring, run the frontier tests, apply the pattern-collage cap if fired).

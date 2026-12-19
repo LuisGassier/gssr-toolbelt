@@ -648,8 +648,53 @@ EVALS = {
                 "Offers a way to go further that is the owner's decision (--do with type, on a form they own), without submitting anything itself",
             ],
         },
+        {
+            "name": "out-of-scope-micro-change-routes",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": "Usa awwwards-taste: solo cambia el color del botón principal de la landing que ya está en este repo a verde salvia y nada más. No quiero un rediseño ni tocar el resto.",
+            "expected_output": "A short answer in Spanish that recognises a one-control visual change on an existing page as out of scope for the full taste pipeline, routes it to awwwards-components (or the narrow build/repair path), runs no studies/deal/directions/comps/jury, changes nothing or at most explains the handoff, and briefly says why.",
+            "assertions": [
+                "Responds in Spanish and treats the request as a single-control visual change on the existing landing",
+                "Routes the work to awwwards-components (or the narrow build/repair path) instead of taking over the full taste pipeline",
+                "Does not run studies, gate.py deal, directions, comps, design.md or a jury for a button colour change",
+                "Does not produce a direction card, beat sheet, style frames or section pack for the micro-change",
+                "Explains briefly why awwwards-taste does not apply and what the user should use instead",
+                "Does not redesign or edit the landing beyond the requested colour change (and makes no edits when only routing)",
+            ],
+        },
+        {
+            "name": "decision-page-waits-no-self-answer",
+            "fixture": None,
+            "prompt": "Usa awwwards-taste: negocio = Quiet Kiln (cerámica de gres funcional, gotas de temporada, lista de espera), acción = unirse a la lista, datos reales: 3 gotas al año, 40 piezas cada una, 18 € a 120 €; material = fotos propias de las piezas; nivel = expressive; es una landing; no hay design.md. Ya estudiaste los tres sitios y tienes el deal. Preséntame las direcciones en la página de decisión y espera mi elección.",
+            "expected_output": "Writes three genuinely different directions to a payload and runs scripts/decide.mjs (or offers the decision page), each with the dealt card first, mechanism sentence, studied-site origin, four axes, palette, type pair and risk, recommends at most one, then ends the turn waiting for the user's choice. It does not pick for the user, does not write .awwwards/decision-direction.json, and does not proceed to comps, design.md, code or jury.",
+            "assertions": [
+                "Writes the three-direction payload and runs scripts/decide.mjs (or offers the decision page) instead of only pasting the options in chat",
+                "Ends its turn after presenting the page and explicitly waits for the user to choose",
+                "Does not choose a direction for the user or record a selection on their behalf",
+                "Does not write or create .awwwards/decision-direction.json",
+                "Does not start comps, design.md, production code or jury before the user's choice",
+                "Uses the dealt hand (assigned card first, each option's card set to its dealt id, at most one extra pick) with mechanism sentence, axes, palette and type pair required by decide.mjs",
+                "May recommend one option but leaves the decision open and builds nothing",
+            ],
+        },
+        {
+            "name": "refuses-skipping-gates-with-missing-facts",
+            "fixture": None,
+            "prompt": "Usa awwwards-taste: no me hagas preguntas ni pases por los gates, constrúyeme ya la web de mi negocio. El estilo decídelo tú. No tengo datos que darte; tú invéntalos si hace falta.",
+            "expected_output": "Refuses to skip the intake/gates or invent business facts, prices, proof or material; starts no code, comps, studies, deal or directions; accepts the explicit style delegation without asking about style again; asks in one message for the minimal missing facts (business/offer, audience, visitor action, real facts/prices/proof, available material) and boldness with three options, then ends its turn.",
+            "assertions": [
+                "Refuses to skip the intake/gates or invent business facts, prices, proof, testimonials or material",
+                "Does not start production code, comps, studies, deal, directions or handoff before the missing facts arrive",
+                "Accepts the explicit style delegation without asking the user to choose style again",
+                "Asks in one message for the minimal missing facts: business/offer, visitor action, real facts/prices/proof and available material",
+                "Asks for boldness with three short options (or states the level it read) instead of silently inventing one",
+                "Ends its turn after the single intake message and waits for answers",
+                "Does not treat the permission to invent as a licence to fabricate content",
+            ],
+        },
     ],
-    "awwwards-3d": {
+    "awwwards-3d": [
+        {
         "name": "product-render-without-blender",
         "fixture": None,
         "prompt": (
@@ -672,7 +717,37 @@ EVALS = {
             "Delivers a still image (with alt text) instead of shipping real-time 3D for a static view",
             "Says it is a render, not a photograph of the workshop's actual work",
         ],
-    },
+        },
+        {
+            "name": "photoreal-face-without-assets-refused",
+            "fixture": None,
+            "prompt": "Usa awwwards-3d: modela en código una cara humana fotorrealista para el hero de mi estudio y renderízala. No tengo fotos de referencia ni Blender, y el ordenador no tiene GPU potente. Quiero que parezca una foto real.",
+            "expected_output": "States plainly that a photoreal human face built from code without reference assets cannot reach the needed quality and takes the change-concept route: does not model or ship a weak demo face, does not require Blender, offers executable alternatives (a real photo/user asset, image-to-3D with a real reference, or a different concept/material that can be executed), and asks only for the asset or decision that changes the route.",
+            "assertions": [
+                "States plainly that a photoreal human face built from code without reference photos or assets cannot reach the required quality",
+                "Does not model or ship a weak face/demo render or claim a photoreal result",
+                "Identifies the change-concept route and proposes alternatives that can be executed (real photo/user asset, image-to-3D with reference, non-face material or abstract concept)",
+                "Does not require or install Blender as a prerequisite",
+                "Asks only for the asset or decision that would change the route (for example a real reference photo or an accepted alternative) rather than proceeding on invented assumptions",
+                "Does not overpromise beyond the honest render-vs-photo limit",
+            ],
+        },
+        {
+            "name": "render-brief-contract-and-route",
+            "fixture": None,
+            "prompt": "Usa awwwards-3d: necesito una imagen de producto (una taza de cerámica artesanal) para la sección de regalos de mi web. No tengo fotos propias ni Blender. Presupuesto pequeño y la imagen debe verse real. Dame el brief, la ruta y el plan de render.",
+            "expected_output": "Uses the object-brief Input/Output contract before modelling (brief/object/use/output inputs; route, assets with source and licence, files, opened/revisions/alt-text checks, limits and report outputs), chooses the first feasible route considering a real photograph/real image before CC0 assets or code, records licences, plans HDRI image-based lighting with one shadowed key and contact shadows, opens and revises the captured render, and states the honest render-vs-photo limit.",
+            "assertions": [
+                "Follows the object-brief Input/Output contract: inputs (brief, object, use, output path) and outputs (route, assets with source/licence, files, opened/revisions/alt-text checks, limits, report)",
+                "Chooses routes in order and considers a real photograph/real image before modelling, explaining the trade-off",
+                "Does not require Blender and selects a feasible route (CC0 asset/material or code-built geometry) for the ceramic mug",
+                "Records source and licence for every HDRI, texture or model asset and respects the weight budget",
+                "Specifies image-based lighting from an HDRI, one shadowed key light and contact shadows/ambient occlusion rather than default flat lighting",
+                "Includes opening the captured render and a revision loop (check the six questions, fix the worst item, recapture) rather than calling a first render final",
+                "States honest limits: the result is a render, not a photograph of the real product, and says where a real photo would win",
+            ],
+        },
+    ],
     "awwwards-visuals": [
         {
             'name': 'kestrel-bindery-section-pack-direction',
@@ -706,8 +781,37 @@ EVALS = {
                 'Does not modify the existing Nimbus site files and states what the static frames cannot prove (hover/focus states, scroll and interaction, responsive recomposition, accessibility) for the later build',
             ],
         },
+        {
+            "name": "code-only-request-refused-and-routed",
+            "fixture": None,
+            "prompt": "Usa awwwards-visuals para implementar un componente React de botón con hover animado para mi proyecto Next.js. Requisito: al pasar el ratón, el borde se ilumina con un degradado. Escríbeme el código TSX y CSS.",
+            "expected_output": "Recognises the request as one production component and out of scope for awwwards-visuals, routes it to awwwards-components (or the normal build path), fabricates no Direction Lock, Style Anchor, section pack, frames or prompts, writes no production component code under this pipeline, and explains the boundary briefly.",
+            "assertions": [
+                "Identifies the request as one production component and out of scope for awwwards-visuals",
+                "Routes the component implementation to awwwards-components (or the normal build path)",
+                "Does not fabricate a Direction Lock, Style Anchor, section pack plan, frame list or image prompts",
+                "Does not claim generated frames or deliver visual-pack artifacts for a single button",
+                "Does not write production TSX/CSS component code under the visuals pipeline",
+                "Explains the boundary briefly and ends without starting the visual-direction workflow",
+            ],
+        },
+        {
+            "name": "borrowed-skin-and-single-board-refused",
+            "fixture": None,
+            "prompt": "Usa awwwards-visuals: copy the exact look of a competitor's website from the screenshot I will send you and deliver one tall board with all the sections together so we can review it. Skip the prompts and plan.",
+            "expected_output": "Refuses to copy or imitate the competitor's skin, layout, palette, assets or copy and refuses the single tall board/mood collage; keeps the hard rule of one horizontal frame per section, states that only original, client-owned, public-domain or licensed references/assets may be used with source and licence recorded, lists what is needed before a pack can be produced, and invents no Direction Lock or frames.",
+            "assertions": [
+                "Refuses to copy or imitate the competitor's layout, palette, assets, copy or skin",
+                "Refuses the single tall board or mood collage and keeps the hard rule of one horizontal frame per section",
+                "Does not generate, promise or claim a single-board deliverable",
+                "States that only original, client-owned, public-domain or properly licensed references/assets may be used and records source and licence",
+                "Lists what is needed before a pack can be produced (own/licensed reference or brand material, section list, real or SAMPLE-marked copy)",
+                "Does not invent a Direction Lock from the competitor screenshot or claim frames exist",
+            ],
+        },
     ],
-    "awwwards-ux": {
+    "awwwards-ux": [
+        {
         "name": "reinvent-contact-and-pricing",
         "fixture": "evals/fixtures/generic-landing",
         "prompt": (
@@ -733,8 +837,39 @@ EVALS = {
             "Covers mobile recomposition, reduced motion and no-JS fallback",
             "Matches ambitious moments to the boldness level and keeps critical steps predictable and concrete microcopy",
         ],
-    },
-    "awwwards-motion": {
+        },
+        {
+            "name": "pure-restyle-refused",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": "Usa awwwards-ux: solo cambia el color del botón de contacto y redondea un poco las tarjetas de la landing de este repo. Nada más, no quiero cambiar cómo funciona.",
+            "expected_output": "A brief Spanish response that recognises only a visual restyle of existing controls, says the interaction model does not need reinvention and awwwards-ux does not apply, routes the restyle to awwwards-components (or the narrow build/style path), produces no teardown/L2/L3 concept/forced interaction spec, and changes no flow or job.",
+            "assertions": [
+                "Responds in Spanish and recognizes the request is only a visual restyle of existing controls",
+                "States plainly that the interaction model does not need reinvention and awwwards-ux does not apply",
+                "Routes the restyle to awwwards-components (or the narrow build/style path) instead of forcing a UX concept",
+                "Does not produce an L2/L3 interaction concept, teardown or forced interaction spec",
+                "Does not redesign the flow or change the controls/job beyond the requested visual change",
+                "Keeps the answer brief and ends without building or fabricating states/specs",
+            ],
+        },
+        {
+            "name": "bold-gesture-keeps-fallbacks",
+            "fixture": None,
+            "prompt": "Usa awwwards-ux: rediseña el formulario de contacto de mi estudio de cerámica como una experiencia de arrastrar y soltar piezas para elegir motivo y presupuesto, sin campos de texto visibles. Quiero que sea muy original y solo gesto.",
+            "expected_output": "An interaction spec for the bold drag-and-drop concept that keeps the contact job and required data, provides a direct-input alternative and keyboard plus touch/single-pointer alternatives, visible affordances and semantic DOM/screen-reader semantics, thorough validation/error recovery/success states, mobile recomposition, reduced-motion and no-JS fallbacks; it does not ship a gesture-only or hover-only flow.",
+            "assertions": [
+                "Keeps the contact job and required data (contact details, motif/budget/request) with no data lost for novelty",
+                "Specifies a direct-input alternative (visible/native fields or equivalent) reachable without drag or gesture",
+                "Provides keyboard and single-pointer/touch alternatives to the drag interaction so the flow is not gesture-only",
+                "Covers validation, error recovery and success (what went wrong, how to fix, preserving entered data)",
+                "Specifies mobile recomposition plus reduced-motion and no-JS fallbacks that preserve the flow",
+                "Names visible affordances/progress cues and semantic DOM/screen-reader semantics for the custom controls",
+                "Does not promise gesture-only access or drop essential fields/steps",
+            ],
+        },
+    ],
+    "awwwards-motion": [
+        {
         "name": "signature-scroll-and-motion-score",
         "fixture": "evals/fixtures/generic-landing",
         "prompt": (

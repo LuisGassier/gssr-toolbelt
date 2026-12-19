@@ -62,7 +62,7 @@ score.
     primitives); verdict ≤ *Strong but derivative* (**7.9**). If it also fails the frontier
     "one-fifth of Awwwards" test → overall capped at **6.4**, label **"AI-era template with
     craft."** Single traits are not banned; the cap is about the unowned combination and
-    requires cited evidence. See `references/06-frontier-calibration.md`.
+    requires cited evidence. See `references/frontier-calibration.md`.
 
 ## 2. Site profiles and weights
 
@@ -270,12 +270,12 @@ say so and report the median of multiple mobile runs. FID is retired; use INP.
 - **Motion/Scroll/WebGL from video or frame sequence only.** Stills cannot justify > 2 without
   `[inferred]` labeling and lower confidence.
 - **List generic/AI-patterned traits before scoring**, run the frontier tests, and apply caps
-  explicitly (see `references/06-frontier-calibration.md`).
+  explicitly (see `references/frontier-calibration.md`).
 - Show the weighted math in the report (table with weights × scores) so the total is
   auditable.
 
 **Frontier calibration pointer:** before finalizing any score or verdict, read
-`references/06-frontier-calibration.md` — benchmark against 3 live Awwwards references side
+`references/frontier-calibration.md` — benchmark against 3 live Awwwards references side
 by side, apply the pattern-collage cap, run the dimension frontier tests (world/swap, scroll
 mechanics, primitive-kit, console-skin, costume-combo, AI-tic tests), and include the
 "Frontier gap" line in the report.

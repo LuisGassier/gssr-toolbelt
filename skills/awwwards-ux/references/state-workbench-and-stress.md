@@ -54,7 +54,7 @@ Goal: try to break the UI/flow on purpose, look once, and report only what actua
    workbench out of production or behind a dev flag; leave an overflow/keyboard regression check
    only if it can run reliably in CI.
 
-Stress axes examples for showcase landings (see `awwwards-audit/references/08-executable-evidence-and-deslop.md`):
+Stress axes examples for showcase landings (see `awwwards-audit/references/executable-evidence-and-deslop.md`):
 scroll reversal mid-pin, fast fling through film, resize while pinned, anchor click from each
 nav item, reduced-motion toggle, no-JS, WebGL blocked, Save-Data, 200% zoom, focus on every
 control; for forms: duplicate submit, network failure, validation error then edit, stale receipt.

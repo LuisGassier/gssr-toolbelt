@@ -45,6 +45,7 @@ with an eval that needs it.
 | A new site / landing / portfolio / brand experience, or a full redesign | Run this skill end-to-end: direction → beat sheet → build with specialists → gates |
 | Only a creative direction, mood, style proposals, "qué estilo me recomiendas" | Run Intake + Explore mode; deliver three directions and a recommendation; stop before code unless asked |
 | Critique, score, "por qué se ve genérico", audit, improve plan | Hand off to `awwwards-audit` if available; otherwise apply `references/quality-gates.md` and produce a findings + plan report |
+| Fix existing code, apply an audit report or prioritized plan (not a redesign) | Hand off to `awwwards-fix` if available; otherwise apply the smallest scoped repair and note the handoff |
 | Rethinking a form, pricing, onboarding, nav, data display to be bolder | Hand off to `awwwards-ux` (use the core stance below only if unavailable) |
 | Scroll effects, GSAP/Lenis, reveals, transitions, motion | Hand off to `awwwards-motion` |
 | Three.js / R3F / shaders / 3D hero / fluid / distortion | Hand off to `awwwards-webgl` |
@@ -191,8 +192,10 @@ card can be 5 lines and beat sheet can be 2–3 rows, but the thinking still hap
 - **Components (`awwwards-components`)**: ask for bespoke components matching the tokens and
   direction, with props table, states, reduced-motion, and agnostic spec when the stack isn't
   React.
-- **Audit (`awwwards-audit`)**: use for a pre-ship critique of an existing site or your own
-  result; fix findings in priority order.
+- **Audit (`awwwards-audit`)**: use for a read-only pre-ship critique of an existing site or your own
+  result; it produces findings and a scoped fix handoff, not edits.
+- **Fix (`awwwards-fix`)**: use to apply an audit report, prioritized plan or explicit fix request to
+  existing code, diff-scoped and verified before/after; redesigns still route to this skill.
 
 Give specialists the minimum context they need: direction card excerpt, beat job, content,
 stack versions, constraints. Do not ask them to invent a separate art direction.
