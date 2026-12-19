@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T02:53:26.828957+00:00",
+  "title": "Design System: Decision page (awwwards-taste)",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Mineral ground",
+        "canonical": "#eef0f2"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Gallery paper",
+        "canonical": "#fafbfc"
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Preview canvas",
+        "canonical": "#e1e5e9"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal ink",
+        "canonical": "#1d242b"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted graphite",
+        "canonical": "#555f6a"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Fine rule",
+        "canonical": "#c9cfd6"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Gallery indigo",
+        "canonical": "#3049bc"
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Indigo hover",
+        "canonical": "#24399b"
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "White on indigo",
+        "canonical": "#ffffff"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Soft indigo",
+        "canonical": "#e9edff"
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error carmine",
+        "canonical": "#a62337"
+      },
+      "dark-ground": {
+        "role": "neutral",
+        "displayName": "Slate ground",
+        "canonical": "#191d24"
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Slate paper",
+        "canonical": "#242a33"
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Slate canvas",
+        "canonical": "#303743"
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Pale ink",
+        "canonical": "#f1f3f7"
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Muted pale slate",
+        "canonical": "#b5bfcc"
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Slate rule",
+        "canonical": "#47515f"
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Pale indigo",
+        "canonical": "#b5c2ff"
+      },
+      "dark-accent-hover": {
+        "role": "primary",
+        "displayName": "Pale indigo hover",
+        "canonical": "#d2d9ff"
+      },
+      "dark-on-accent": {
+        "role": "neutral",
+        "displayName": "Deep indigo ink",
+        "canonical": "#172456"
+      },
+      "dark-accent-soft": {
+        "role": "primary",
+        "displayName": "Muted indigo slate",
+        "canonical": "#303b60"
+      },
+      "dark-error": {
+        "role": "error",
+        "displayName": "Pale carmine",
+        "canonical": "#ffc1cc"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Gallery heading",
+        "purpose": "The decision title."
+      },
+      "title": {
+        "displayName": "Proposal name",
+        "purpose": "Identifies the proposal above its preview."
+      },
+      "body": {
+        "displayName": "Reading text",
+        "purpose": "Thesis, lead and explanatory copy."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Palette, specimen and other group labels."
+      },
+      "swatch-code": {
+        "displayName": "Hex value",
+        "purpose": "Identifies the supplied palette colors."
+      }
+    },
+    "shadows": [
+      {
+        "name": "theme-button",
+        "value": "0 1px 3px #00000016",
+        "purpose": "A slight lift for the active theme control."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Selection transition when motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-proposal",
+        "value": "840px"
+      },
+      {
+        "name": "compact",
+        "value": "540px"
+      },
+      {
+        "name": "short-height",
+        "value": "450px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Confirm choice",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Commits the current selection.",
+      "html": "<button class=\"ds-confirm\">Confirmar elección</button>",
+      "css": ".ds-confirm{font:600 13px/1.5 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;padding:10px 16px;border-radius:8px;cursor:pointer;background:var(--accent,#3049bc);color:var(--on-accent,#fff);border:1px solid var(--accent,#3049bc);}.ds-confirm:hover{background:var(--accent-hover,#24399b);}.ds-confirm:focus-visible{outline:2px solid var(--accent,#3049bc);outline-offset:4px;}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "An alternate decision in the footer.",
+      "html": "<button class=\"ds-secondary\">Decide tú</button>",
+      "css": ".ds-secondary{font:600 13px/1.5 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;padding:10px 16px;border-radius:8px;cursor:pointer;background:transparent;color:var(--ink,#1d242b);border:1px solid var(--rule,#c9cfd6);}.ds-secondary:hover{background:var(--canvas,#e1e5e9);}.ds-secondary:focus-visible{outline:2px solid var(--accent,#3049bc);outline-offset:4px;}"
+    },
+    {
+      "name": "Proposal selection",
+      "kind": "button",
+      "refersTo": "selection-active",
+      "description": "The selected proposal carries a check and accent fill.",
+      "html": "<button class=\"ds-selection\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"7\"/><path d=\"m4.5 8 2.2 2.2 4.8-5\"/></svg> Seleccionada</button>",
+      "css": ".ds-selection{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 9px;background:var(--accent,#3049bc);color:var(--on-accent,#fff);border:1px solid var(--accent,#3049bc);border-radius:7px;font:600 12px/1.5 \"Helvetica Neue\",Arial,sans-serif;cursor:pointer}.ds-selection:focus-visible{outline:2px solid var(--accent,#3049bc);outline-offset:4px;}"
+    },
+    {
+      "name": "Direction field",
+      "kind": "input",
+      "refersTo": "textarea",
+      "description": "Captures the visitor’s own creative direction.",
+      "html": "<textarea class=\"ds-direction\" placeholder=\"Cuéntanos qué ajustar…\"></textarea>",
+      "css": ".ds-direction{box-sizing:border-box;width:100%;min-height:110px;resize:vertical;padding:12px 14px;border:1px solid var(--rule,#c9cfd6);border-radius:9px;background:var(--surface,#fafbfc);color:var(--ink,#1d242b);font:15px/1.5 \"Helvetica Neue\",Arial,sans-serif}.ds-direction::placeholder{color:var(--muted,#555f6a)}.ds-direction:focus-visible{outline:2px solid var(--accent,#3049bc);outline-offset:4px;}"
+    },
+    {
+      "name": "Gallery navigation",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Arrows move the horizontal gallery.",
+      "html": "<div class=\"ds-nav\"><span>1–2 / 4</span><button aria-label=\"Anterior\" disabled><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><path d=\"M19 12H5m6-6-6 6 6 6\"/></svg></button><button aria-label=\"Siguiente\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:6px;font:12px/1.5 \"Helvetica Neue\",Arial,sans-serif;color:var(--muted,#555f6a)}.ds-nav span{margin-right:8px;font-variant-numeric:tabular-nums}.ds-nav button{display:grid;place-items:center;width:42px;height:42px;background:var(--surface,#fafbfc);color:var(--ink,#1d242b);border:1px solid var(--rule,#c9cfd6);border-radius:8px;cursor:pointer}.ds-nav button:disabled{opacity:.44;cursor:default}.ds-nav button:hover:not(:disabled){background:var(--accent-soft,#e9edff);color:var(--accent,#3049bc)}.ds-nav button:focus-visible{outline:2px solid var(--accent,#3049bc);outline-offset:4px;}"
+    },
+    {
+      "name": "Palette specimen",
+      "kind": "chip",
+      "refersTo": "sheet",
+      "description": "Labeled colors from a proposal.",
+      "html": "<div class=\"ds-palette\"><div><i style=\"background:#3049bc\"></i><code>#3049BC</code></div><div><i style=\"background:#eef0f2\"></i><code>#EEF0F2</code></div><div><i style=\"background:#1d242b\"></i><code>#1D242B</code></div></div>",
+      "css": ".ds-palette{display:flex;gap:3px}.ds-palette>div{flex:1;min-width:0}.ds-palette i{display:block;height:34px;border:1px solid #00000010;border-radius:3px}.ds-palette code{display:block;margin-top:5px;overflow-wrap:anywhere;font:500 10px/1.3 ui-monospace,Menlo,monospace;color:var(--ink,#1d242b)}"
+    },
+    {
+      "name": "Gallery sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "A proposal preview and its identifying information.",
+      "html": "<article class=\"ds-sheet\"><h3>Dirección editorial</h3><div class=\"ds-preview\"></div><p>Una composición clara y expresiva.</p></article>",
+      "css": ".ds-sheet{padding:16px;border:1px solid var(--rule,#c9cfd6);border-radius:14px;background:var(--surface,#fafbfc);color:var(--ink,#1d242b)}.ds-sheet h3{margin:0 0 14px;font:600 24px/1.13 \"Avenir Next\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.035em}.ds-sheet p{margin:12px 0 0;font:500 15px/1.45 \"Helvetica Neue\",Arial,sans-serif}.ds-preview{background:var(--canvas,#e1e5e9);aspect-ratio:16/9;border-radius:8px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Contemporary design gallery",
+    "overview": "A mineral-white gallery presents large, aligned design studies. The optional dark theme follows the same hierarchy, with slate surfaces and pale indigo state colors. The proposals provide the visual variety through imagery, palettes and type samples.",
+    "keyCharacteristics": [
+      "One horizontal rail with a glimpse of the next proposal.",
+      "Aligned content and explicit comparison controls.",
+      "Indigo selection and a persistent confirmation bar."
+    ],
+    "rules": [
+      {
+        "name": "Proposal colors",
+        "body": "Render the palette values from the supplied option in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "Local fonts",
+        "body": "Use the local font stacks and identify the type specimens as approximations.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Keep the actual proposals dominant and aligned.",
+      "Give selection and keyboard focus the accent.",
+      "Support native scrolling, visible focus, touch and reduced motion.",
+      "Preserve the standalone offline experience."
+    ],
+    "donts": []
+  }
+}
