@@ -588,6 +588,8 @@ def read_decision(kind: str) -> dict:
         raise SystemExit(f"{path} is not an answer from the decision page")
     if data.get("choice") == "reroll":
         raise SystemExit(f"the user wants a new hand, not one of these. Their steer: {data.get('steer') or '(none)'}")
+    if data.get("choice") == "own" and len(str(data.get("own", "")).strip()) < 20:
+        raise SystemExit(f"{path} says the user proposed their own direction but holds no text for it")
     return data
 
 
@@ -600,7 +602,9 @@ def pick_from_page(state: dict) -> None:
     data = read_decision("direction")
     options, steer = data["options"], (data.get("steer") or "").strip()
     delegated = data["choice"] == "delegate"
-    pick = (next((o for o in options if o.get("recommended")), options[0]) if delegated
+    own = str(data.get("own", "")).strip() if data["choice"] == "own" else ""
+    pick = ({"label": "The user's own direction", "thesis": own, "axes": {}} if own
+            else next((o for o in options if o.get("recommended")), options[0]) if delegated
             else next((o for o in options if o["id"] == data["choice"]), None))
     if not pick:
         raise SystemExit(f"the answer names '{data['choice']}', which is not one of the options")
@@ -617,14 +621,21 @@ def pick_from_page(state: dict) -> None:
         blind = [t for t in texts if not any(h in t.lower() for h in hosts)]
         if blind:
             raise SystemExit(f"every direction names the studied site its idea comes from ({', '.join(hosts)}): fill `from` in the option; missing in: {blind[0][:60]}")
-    quote = (f'left it to the model on the decision page: "{steer}"' if delegated else f'chose "{pick["label"]}" on the decision page'
+    quote = (f'proposed their own direction on the decision page: "{own}"' if own
+             else f'left it to the model on the decision page: "{steer}"' if delegated else f'chose "{pick["label"]}" on the decision page'
              + (f' and asked: "{steer}"' if steer else ""))
-    state["direction"] = {"offered": texts, "pick": pick["label"], "quote": quote, "steer": steer, "by": "page"}
+    state["direction"] = {"offered": texts, "pick": pick["label"], "quote": quote, "steer": steer, "by": "page", **({"own": own} if own else {})}
     for axis in AXES:
         if str(pick.get("axes", {}).get(axis, "")).strip():
             state.setdefault("brief", {})[axis] = {"value": pick["axes"][axis].strip(), "from": "delegated" if delegated else "direction", "quote": quote}
     save(state)
-    print(f"direction: {pick['label']} ({'delegated' if delegated else 'chosen by the user'})")
+    print(f"direction: {pick['label']} ({'delegated' if delegated else 'written by the user' if own else 'chosen by the user'})")
+    if own:
+        print(f'THE USER\'S OWN DIRECTION, in their words: "{own}"\n'
+              "  Build this, not one of the dealt cards: the cards were offered, they chose to write their own. Do not average it with an offered\n"
+              "  direction and do not replace their concept with yours. Name the world it implies, derive the four axes from their text and record\n"
+              "  them with their quote (`gate.py brief --field style|realism|layout|motion --value … --from user --quote \"…\"`). If the text is too\n"
+              "  thin to name a world, ask one question; do not guess. Then go on to the comps.")
     if steer:
         print(f"the user's change to apply when building it: {steer}")
     if missing := [a for a in AXES if a not in state["brief"]]:

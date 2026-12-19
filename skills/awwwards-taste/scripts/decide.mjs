@@ -13,8 +13,11 @@
 //        "mechanism": "what the interface does differently", "first_viewport": "…", "journey": "…",
 //        "material": "how it gets made", "from": "studied-site.com", "card": "site-slosh", "risk": "…",
 //        "axes": { "style": "…", "realism": "…", "layout": "…", "motion": "…" },
+//        "palette": ["#1b1a17", {"hex":"#e8c26a","role":"accent"}, "#f3f1ec"], "type": "Display serif + a mono for labels",
 //        "image": "comps/a.png", "recommended": true }] }
 // `image` is a path inside the current folder (png/jpg/webp/svg). `axes` are recorded with the pick.
+// Directions need a `palette` (3 to 5 colours, each "#hex" or {hex, role}) and a `type` line: a world without colour
+// is not a direction. The page also lets the person write their own direction ("own"); gate.py records it as theirs.
 // Exit 0 answered · 3 still waiting (run it again) · 2 usage. The answer is also printed as ANSWER {json}.
 import { createServer } from "node:http";
 import { createHash, randomBytes } from "node:crypto";
@@ -41,6 +44,18 @@ if (!Array.isArray(options) || options.length < 2 || options.some((o) => !o.id |
   process.exit(2);
 }
 if (new Set(options.map((o) => o.id)).size !== options.length) { console.error("option ids must be unique"); process.exit(2); }
+const HEX = /^#[0-9a-f]{3,8}$/i;
+const swatch = (c) => (typeof c === "string" ? { hex: c } : c);
+if (kind === "direction") {
+  for (const o of options) {
+    const pal = Array.isArray(o.palette) ? o.palette.map(swatch) : [];
+    if (pal.length < 3 || pal.length > 5 || pal.some((c) => !c || !HEX.test(String(c.hex ?? "")))) {
+      console.error(`option "${o.id}": a direction needs a palette of 3 to 5 colours, each "#hex" or {"hex":"#…","role":"…"} (a world with no colour is not a direction yet)`);
+      process.exit(2);
+    }
+    if (!String(o.type ?? "").trim()) { console.error(`option "${o.id}": add a "type" line (the display and text faces, in words)`); process.exit(2); }
+  }
+}
 const root = resolve(".");
 const out = typeof args.out === "string" ? args.out : `.awwwards/decision-${kind}.json`;
 const token = randomBytes(12).toString("hex");
@@ -50,11 +65,17 @@ const es = (payload.lang ?? "es") !== "en";
 const T = es
   ? { pick: "Elegir esta", delegate: "Decide tú", reroll: "Ninguna: muéstrame otras", steer: "¿Algo que cambiar? (opcional)", recommended: "Recomendada",
       mechanism: "Qué hace distinto", card: "Mecánica de la biblioteca", first_viewport: "Primera pantalla", journey: "Al recorrerla", material: "Cómo se produce", from: "Crece de", risk: "Riesgo",
-      style: "Estilo", realism: "Realismo", layout: "Layout", motion: "Movimiento", done: "Listo. Vuelve a la terminal: la elección ya quedó registrada.",
+      style: "Estilo", realism: "Realismo", layout: "Layout", motion: "Movimiento", palette: "Paleta", type: "Tipografía",
+      sketch: "Boceto de estructura para leer la composición, no el acabado: el diseño con acabado llega en los comps.",
+      own_title: "O propón tu propia dirección", own_hint: "Describe el concepto, la filosofía o el mundo que quieres, con tus palabras. Puedes citar una referencia. Esto no se mezcla con las demás: se toma tal cual.",
+      own_ph: "Ej.: una web como un cuaderno de campo: papel, tinta y notas al margen; lo más importante se subraya a mano…", own_ok: "Usar mi dirección", done: "Listo. Vuelve a la terminal: la elección ya quedó registrada.",
       note: "Esta página solo guarda tu elección en tu equipo; no envía nada a internet.", approve: "Aprobar este comp", comps: "Comp" }
   : { pick: "Choose this one", delegate: "You decide", reroll: "None of these: show me others", steer: "Anything to change? (optional)", recommended: "Recommended",
       mechanism: "What it does differently", card: "Library card", first_viewport: "First screen", journey: "As you go through it", material: "How it gets made", from: "Grows from", risk: "Risk",
-      style: "Style", realism: "Realism", layout: "Layout", motion: "Motion", done: "Done. Go back to the terminal: your choice is recorded.",
+      style: "Style", realism: "Realism", layout: "Layout", motion: "Motion", palette: "Palette", type: "Type",
+      sketch: "A structure sketch to read the composition, not the finish: the finished design arrives in the comps.",
+      own_title: "Or propose your own direction", own_hint: "Describe the concept, philosophy or world you want, in your own words. You can cite a reference. It is not blended with the others: it is taken as written.",
+      own_ph: "E.g. a site like a field notebook: paper, ink and margin notes; the important line is underlined by hand…", own_ok: "Use my direction", done: "Done. Go back to the terminal: your choice is recorded.",
       note: "This page only saves your choice on your machine; nothing is sent to the internet.", approve: "Approve this comp", comps: "Comp" };
 
 const PAGE = `<!doctype html><html lang="${es ? "es" : "en"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -74,8 +95,12 @@ form{margin-top:8px;display:grid;gap:28px}#actions{max-width:760px}textarea{widt
 .row{display:flex;gap:12px;flex-wrap:wrap}button{font:inherit;font-weight:600;border-radius:10px;padding:12px 20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button.main{background:var(--acc);color:#111;border-color:var(--acc)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .note{color:var(--soft);font-size:13px}#done{display:none;font-size:20px;padding:40px 0}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.sw span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--soft)}.sw i{width:26px;height:26px;border-radius:7px;border:1px solid #fff3;display:block}
+.cap{margin:0;padding:6px 14px;font-size:12px;color:var(--soft);background:#141416;border-bottom:1px solid var(--line)}
+#own-box{max-width:760px;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:24px}#own-box h2{margin:0;font-size:20px}#own{min-height:120px}
 dialog{border:0;background:transparent;max-width:96vw;max-height:96vh;padding:0}dialog::backdrop{background:#000c}dialog img{max-width:96vw;max-height:92vh;display:block;border-radius:8px}
 </style><main><h1 id="t"></h1><p class="lead" id="lead"></p><form id="f"><div class="grid" id="grid" role="radiogroup"></div>
+<div id="own-box" hidden><h2>${T.own_title}</h2><p class="note">${T.own_hint}</p><textarea id="own" maxlength="3000" placeholder="${T.own_ph.replace(/"/g, "&quot;")}"></textarea><div class="row"><button type="button" id="own-ok" disabled>${T.own_ok}</button></div></div>
 <div id="actions" style="display:grid;gap:14px"><label for="steer" class="note">${T.steer}</label><textarea id="steer" maxlength="1200"></textarea>
 <div class="row"><button class="main" id="ok" disabled type="submit"></button><button type="button" id="delegate"></button><button type="button" id="reroll"></button></div><p class="note">${T.note}</p></div></form>
 <p id="done"></p><dialog id="zoom"><img alt=""></dialog></main>
@@ -88,24 +113,29 @@ fetch("/payload.json?t="+TOKEN).then(r=>r.json()).then((p)=>{
   document.title=p.title||document.title;
   p.options.forEach((o)=>{
     const card=el("label","card"); const radio=el("input"); radio.type="radio"; radio.name="choice"; radio.value=o.id; card.append(radio);
-    if(o.image){const img=el("img","shot"); img.src="/f/"+encodeURI(o.image)+"?t="+TOKEN; img.alt=o.label; img.addEventListener("dblclick",(e)=>{e.preventDefault();$("#zoom img").src=img.src;$("#zoom").showModal()}); card.append(img)}
+    if(o.image){const img=el("img","shot"); img.src="/f/"+encodeURI(o.image)+"?t="+TOKEN; img.alt=o.label; img.addEventListener("dblclick",(e)=>{e.preventDefault();$("#zoom img").src=img.src;$("#zoom").showModal()}); card.append(img); if(KIND==="direction") card.append(el("p","cap",T.sketch))}
     else card.append(el("div","noshot","—"));
     const body=el("div","body"); const name=el("h2","name",o.label); if(o.recommended){name.append(el("span","rec",T.recommended))}
     body.append(name, el("p","thesis",o.thesis));
-    const dl=el("dl"); for(const k of ["mechanism","first_viewport","journey","material","from","card","risk"]){ if(!o[k]) continue; const d=el("div"); d.append(el("dt",null,T[k]), el("dd",null,o[k])); dl.append(d) }
+    if(Array.isArray(o.palette)&&o.palette.length){const sw=el("div","sw"); sw.setAttribute("aria-label",T.palette);
+      for(const c of o.palette){const col=typeof c==="string"?{hex:c}:c; if(!/^#[0-9a-f]{3,8}$/i.test(String(col.hex||""))) continue; const w=el("span"); const chip=el("i"); chip.style.background=col.hex; w.append(chip, document.createTextNode(col.hex+(col.role?" · "+col.role:""))); sw.append(w)}
+      body.append(sw)}
+    const dl=el("dl"); for(const k of ["mechanism","first_viewport","journey","type","material","from","card","risk"]){ if(!o[k]) continue; const d=el("div"); d.append(el("dt",null,T[k]), el("dd",null,o[k])); dl.append(d) }
     body.append(dl);
     if(o.axes){const ax=el("div","axes"); for(const k of ["style","realism","layout","motion"]){ if(!o.axes[k]) continue; const s=el("span"); s.append(el("b",null,T[k]+": "), document.createTextNode(o.axes[k])); ax.append(s)} body.append(ax)}
     card.append(body); $("#grid").append(card);
   });
   $("#ok").textContent = KIND==="comp" ? T.approve : T.pick;
   $("#delegate").textContent=T.delegate; $("#reroll").textContent=T.reroll;
-  if(KIND==="comp") $("#delegate").remove();
+  if(KIND==="comp") $("#delegate").remove(); else $("#own-box").hidden=false;
+  $("#own").addEventListener("input",()=>{$("#own-ok").disabled=$("#own").value.trim().length<20});
+  $("#own-ok").addEventListener("click",()=>send("own"));
   $("#grid").addEventListener("change",()=>{$("#ok").disabled=false});
   $("#zoom").addEventListener("click",()=>$("#zoom").close());
 });
 async function send(choice){
-  const steer=$("#steer").value.trim();
-  const r=await fetch("/answer?t="+TOKEN,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({choice,steer})});
+  const steer=$("#steer").value.trim(), own=choice==="own"?$("#own").value.trim():"";
+  const r=await fetch("/answer?t="+TOKEN,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({choice,steer,own})});
   if(r.ok){$("#f").style.display="none";$("#done").style.display="block";$("#done").textContent=T.done}
 }
 $("#f").addEventListener("submit",(e)=>{e.preventDefault();const c=document.querySelector("input[name=choice]:checked");if(c)send(c.value)});
@@ -131,17 +161,18 @@ const server = createServer(async (req, res) => {
     for await (const chunk of req) { body += chunk; if (body.length > 20000) { res.writeHead(413).end(); return; } }
     let data;
     try { data = JSON.parse(body); } catch { res.writeHead(400).end(); return; }
-    const valid = new Set([...options.map((o) => o.id), "reroll", ...(kind === "direction" ? ["delegate"] : [])]);
+    const valid = new Set([...options.map((o) => o.id), "reroll", ...(kind === "direction" ? ["delegate", "own"] : [])]);
     if (!valid.has(data.choice)) { res.writeHead(400).end("unknown choice"); return; }
+    if (data.choice === "own" && String(data.own ?? "").trim().length < 20) { res.writeHead(400).end("write your own direction first"); return; }
     answered = true;
     const answer = {
-      by: "page", kind, choice: data.choice, steer: String(data.steer ?? "").slice(0, 1200), at: new Date().toISOString(), payload_sha256: sha,
+      by: "page", kind, choice: data.choice, steer: String(data.steer ?? "").slice(0, 1200), ...(data.choice === "own" ? { own: String(data.own).trim().slice(0, 3000) } : {}), at: new Date().toISOString(), payload_sha256: sha,
       options: options.map(({ id, label, thesis, mechanism, from, axes, recommended, card }) => ({ id, label, thesis, mechanism, from, axes, recommended, card })),
     };
     await mkdir(dirname(resolve(out)), { recursive: true });
     await writeFile(out, JSON.stringify(answer, null, 2) + "\n");
     res.writeHead(200, { "content-type": "application/json" }).end("{}");
-    console.log(`ANSWER ${JSON.stringify({ choice: answer.choice, steer: answer.steer })}`);
+    console.log(`ANSWER ${JSON.stringify({ choice: answer.choice, steer: answer.steer, ...(answer.own ? { own: answer.own } : {}) })}`);
     console.log(`saved ${out}`);
     setTimeout(() => process.exit(0), 300);
     return;

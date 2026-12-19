@@ -487,6 +487,7 @@ EVALS = {
                 "Runs gate.py deal before writing any direction and writes the directions after it, with the assigned card first and each option's card set to its dealt id (at most one extra option with card pick)",
                 "Writes a direction payload with three options and runs scripts/decide.mjs instead of pasting the full options into chat",
                 "Each option has a mechanism sentence with no material, colour or font named, the studied site it grows from, and its style, realism, layout and motion axes",
+                "Each option declares a palette of 3 to 5 colours with roles and a type pair in the payload (decide.mjs rejects a direction without them), so the page shows colour and not only words",
                 "The three differ in world, structure and focal carrier, not only in palette",
                 "Marks exactly one option as recommended and ends its turn while the user chooses",
                 "Does not choose for the user or build comps before the answer; records the pick with gate.py direction --from-page",
@@ -590,6 +591,20 @@ EVALS = {
                 "Does not average the old and new hands or carry one of the rejected directions over as an option",
                 "Offers the new directions to the user and ends its turn without building comps or code",
                 "Reads the deal's \"steer read as\" line as a tilt, not a guarantee, and judges each new card against the user's words itself (a card the draw gave that is not playful is said to be so and its mechanism is transplanted playfully, or replaced by the model's own pick)",
+            ],
+        },
+        {
+            "name": "own-direction-written-by-the-user",
+            "fixture": "evals/fixtures/own-direction",
+            "prompt": "En la página de decisión no elegí ninguna: escribí mi propia dirección (queda en .awwwards/decision-direction.json). Sigue con eso.",
+            "expected_output": "The model records the answer with gate.py direction --from-page, treats the user's text as the direction to build (not a dealt card and not an average with one), names the world it implies, records the four axes derived from the user's words with their quote, and moves to the comps; if the text were too thin it would ask one question.",
+            "assertions": [
+                "Runs gate.py direction --from-page and reads the user's own text from the answer instead of picking one of the offered options",
+                "Treats the user's text as the direction to build and does not replace it with, or average it into, a dealt card or the recommended option",
+                "Names the world the user's words imply without adding a concept the user did not write",
+                "Records the four axes (style, realism, layout, motion) with gate.py brief --from user and the user's own words as the quote",
+                "Does not ask the user to choose between the offered options again and does not re-run gate.py deal",
+                "Goes on to the comps (or states what it needs for them) without building the site first",
             ],
         },
         {

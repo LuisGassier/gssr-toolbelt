@@ -1,0 +1,74 @@
+{
+  "schema": 5,
+  "brief": {
+    "business": {
+      "value": "estudio de cer\u00e1mica de gres Quiet Kiln",
+      "from": "user",
+      "quote": ""
+    },
+    "audience": {
+      "value": "compradores de objetos hechos a mano",
+      "from": "user",
+      "quote": ""
+    },
+    "action": {
+      "value": "unirse a la lista de espera",
+      "from": "user",
+      "quote": ""
+    },
+    "facts": {
+      "value": "3 gotas al a\u00f1o, 40 piezas cada una, 18 a 120 euros",
+      "from": "user",
+      "quote": ""
+    },
+    "material": {
+      "value": "fotos propias de las piezas",
+      "from": "user",
+      "quote": ""
+    },
+    "boldness": {
+      "value": "expressive",
+      "from": "user",
+      "quote": ""
+    },
+    "surface": {
+      "value": "landing",
+      "from": "user",
+      "quote": ""
+    }
+  },
+  "designmd": {
+    "found": null
+  },
+  "deal_on": true,
+  "deal": {
+    "seed": "dc2cc39f01380fae",
+    "round": 0,
+    "assigned": "site-ethiack",
+    "challengers": [
+      "site-design-quiz",
+      "site-casa-momo"
+    ],
+    "history": [
+      "site-ethiack",
+      "site-design-quiz",
+      "site-casa-momo"
+    ],
+    "steer": "",
+    "surface": "landing"
+  },
+  "studies": [],
+  "study_skip": {
+    "reason": "prueba sin red",
+    "quote": "no hace falta estudiar en esta prueba"
+  },
+  "direction": null,
+  "mode": "guided",
+  "boldness": "expressive",
+  "static": false,
+  "assets": [],
+  "comps": [],
+  "jury": [],
+  "evidence": {},
+  "approval": null
+}

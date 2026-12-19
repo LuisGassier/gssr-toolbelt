@@ -1,0 +1,50 @@
+{
+  "by": "page",
+  "kind": "direction",
+  "choice": "own",
+  "steer": "",
+  "own": "Una web como un cuaderno de campo: papel, tinta y notas al margen; lo importante se subraya a mano.",
+  "at": "2026-12-19T02:24:33.035Z",
+  "payload_sha256": "19dd9570d70671b104ca75b0ccd65f5527c987d6a34f148cc15ed256b3fbe4cf",
+  "options": [
+    {
+      "id": "a",
+      "label": "Mundo a",
+      "thesis": "Una frase clara.",
+      "from": "x.com",
+      "axes": {
+        "style": "s",
+        "realism": "2",
+        "layout": "one stage",
+        "motion": "m"
+      },
+      "card": "site-ethiack"
+    },
+    {
+      "id": "b",
+      "label": "Mundo b",
+      "thesis": "Una frase clara.",
+      "from": "x.com",
+      "axes": {
+        "style": "s",
+        "realism": "2",
+        "layout": "one stage",
+        "motion": "m"
+      },
+      "card": "site-design-quiz"
+    },
+    {
+      "id": "c",
+      "label": "Mundo c",
+      "thesis": "Una frase clara.",
+      "from": "x.com",
+      "axes": {
+        "style": "s",
+        "realism": "2",
+        "layout": "one stage",
+        "motion": "m"
+      },
+      "card": "site-casa-momo"
+    }
+  ]
+}

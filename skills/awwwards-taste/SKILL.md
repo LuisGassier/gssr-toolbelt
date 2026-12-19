@@ -142,8 +142,11 @@ material, colour, font or prop named.
 Offer the dealt directions on the decision page, each a different world (the assigned card first, each
 option's `card` set to its dealt id, plus at most one `"pick"` of your own): name, thesis, mechanism,
 which studied site it grows from, first screen, what happens as they go, material and how it gets
-produced, **its four axes** (style, realism, layout, motion; ref 19), risk, and what you would need
-from them. Recommend one. Then:
+produced, **its four axes** (style, realism, layout, motion; ref 19), **its palette** (3 to 5 colours,
+each with a role) **and its type pair** (`decide.mjs` refuses a direction without them: a world with no
+colour is not a direction), risk, and what you would need from them. Recommend one. The images on this
+page are rough structure sketches by design (the page says so under each one); the finished look is the
+comps (step 5). The page also lets the person **write their own direction**; take it as written. Then:
 
 ```bash
 node scripts/decide.mjs --kind direction --payload .awwwards/direction.json
@@ -151,7 +154,9 @@ python3 scripts/gate.py direction --from-page      # records the pick and its ax
 ```
 
 End your turn while they look. If they pick with a steer, apply it; if they choose "none", build a
-new hand from the steer, never an average. One-shot skips the page and goes to the comps.
+new hand from the steer, never an average. If they wrote their own direction, `gate.py direction --from-page`
+records it as theirs: build that, derive its four axes from their words (`brief --from user --quote`), and
+never swap it for a dealt card. One-shot skips the page and goes to the comps.
 
 ### 4. Production designer: make it producible
 
