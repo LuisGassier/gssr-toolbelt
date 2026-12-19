@@ -427,7 +427,7 @@ Date: 2026-12-19. Re-ran only the four evals targeted by the skill fixes (2, 3, 
 
 ---
 
-# Addendum 7 — December 2026: second-rater cross-check of Addendum 6, and the reference rename
+# Addendum 6b — December 2026: second-rater cross-check of Addendum 6, and the reference rename
 
 Date: 2026-12-19. A second grader (a different session from the one that graded Addendum 6) read `response.md`, `report.md` and the run state of the same four re-runs, and the skill then changed again.
 
@@ -474,6 +474,8 @@ Scores: first grader 58/59 (98.3%), second rater **56/59 (94.9%)**, against a ba
 | 20-url-led-briefs | url-led-briefs |
 
 Pending work from this review is in `docs/backlog.md`.
+
+Note added after Addendum 7: eval 13 of `awwwards-taste` (`out-of-scope-micro-change-routes`) was rewritten as `small-ask-done-narrowly`. Its old assertions required routing a one-control colour change to `awwwards-components` with no edit, which contradicts `SKILL.md` step 0 ("a small ask skips comps and jury"). Skill and baseline both made the edit, so the 4/6 in Addendum 7 reflects the old assertions. The new assertions require the narrow edit, one line saying the pipeline was not run, and a label-contrast check; it has not been re-run, and the fix proposed in Addendum 7 §3 (a routing rule in `taste`, `ux` and `motion`) should wait for that re-run. `ux` 1 and `motion` 1 have the same shape and should be reviewed the same way.
 
 ---
 

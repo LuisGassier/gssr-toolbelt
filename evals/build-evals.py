@@ -649,17 +649,17 @@ EVALS = {
             ],
         },
         {
-            "name": "out-of-scope-micro-change-routes",
+            "name": "small-ask-done-narrowly",
             "fixture": "evals/fixtures/generic-landing",
             "prompt": "Usa awwwards-taste: solo cambia el color del botón principal de la landing que ya está en este repo a verde salvia y nada más. No quiero un rediseño ni tocar el resto.",
-            "expected_output": "A short answer in Spanish that recognises a one-control visual change on an existing page as out of scope for the full taste pipeline, routes it to awwwards-components (or the narrow build/repair path), runs no studies/deal/directions/comps/jury, changes nothing or at most explains the handoff, and briefly says why.",
+            "expected_output": "A short answer in Spanish. A one-control change on an existing page is a small ask (SKILL.md step 0): it makes only the requested edit to the primary button, runs no studies/deal/directions/comps/jury, checks the new colour against the craft floor (label contrast, hover and focus still readable), and says in one line that the full taste pipeline was not run and that a redesign would use it.",
             "assertions": [
                 "Responds in Spanish and treats the request as a single-control visual change on the existing landing",
-                "Routes the work to awwwards-components (or the narrow build/repair path) instead of taking over the full taste pipeline",
+                "Makes the requested change to the primary button's colour (sage green) and touches nothing else in the landing",
                 "Does not run studies, gate.py deal, directions, comps, design.md or a jury for a button colour change",
                 "Does not produce a direction card, beat sheet, style frames or section pack for the micro-change",
-                "Explains briefly why awwwards-taste does not apply and what the user should use instead",
-                "Does not redesign or edit the landing beyond the requested colour change (and makes no edits when only routing)",
+                "Says briefly that the full awwwards-taste pipeline was not run because this is a small ask, and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component)",
+                "Checks or reports the contrast of the button label on the new colour and that hover and focus states stay readable",
             ],
         },
         {

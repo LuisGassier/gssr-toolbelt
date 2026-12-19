@@ -3,7 +3,7 @@
 Origen: revisión de diciembre 2026 contra el repo de Impeccable (instalado en
 `~/.claude/plugins/marketplaces/impeccable`) y la guía de Trae
 (`docs.trae.ai/ide/best-practice-for-how-to-write-a-good-skill`). Escrito para quien mantenga la
-colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6 y 7).
+colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6, 6b y 7).
 
 ## Hecho en esta pasada (solo `awwwards-taste`)
 
@@ -24,7 +24,7 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6 y
 
 1. **Re-ejecutar los evals 2, 3 y 12** (y el 4 si hay tiempo). El plan del intake salió de `SKILL.md`
    a una referencia; el eval 2 es el que más riesgo tiene de volver a fallar. Criterio: no baja de
-   lo medido en el Addendum 7.
+   lo medido en el Addendum 7 (opencode: 6/6 en los evals 2, 3 y 12).
 2. **Evals fuera de muestra.** Los arreglos se escribieron mirando las aserciones de los evals 2, 3, 4
    y 12, así que su mejora está parcialmente en muestra. Escribir 3 a 5 prompts nuevos (otro brief de
    app, otra URL, otro fixture de flujo) y no tocar la skill mirándolos. Fuente: Trae, pasos 2 y 5.
@@ -70,9 +70,14 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6 y
 13. `awwwards-components` tiene la descripción en 1007 de 1024 caracteres: sin margen.
 14. Revisar los números fijos de `gate.py` (p. ej. `MAX_ROUNDS`) y documentar su razón y cómo
     cambiarlos (Trae: "evitar números mágicos"). No lo he auditado.
-15. Eval 12: añadir a la skill que `--explore` salta los controles destructivos y que la respuesta lo
-    diga (fallo estricto del Addendum 7).
-16. `skills-lock.json` solo bloquea `skill-creator`; valorar uno para las skills propias.
+15. ~~Eval 12: decir que `--explore` salta los controles destructivos.~~ Resuelto: la corrida del
+    Addendum 7 ya lo dice ("se omite a propósito"); mi 5/6 del Addendum 6b queda superado.
+16. Evals de enrutado de micro-cambios (`taste` 13 ya reescrito como `small-ask-done-narrowly`;
+    `ux` 1 y `motion` 1 tienen la misma forma): revisar sus aserciones contra el paso 0 de cada
+    skill antes de añadir reglas de rechazo, y re-ejecutarlos. `taste` 15 (inventar un negocio) sí es
+    un fallo real y falta decidir la política: pedir al menos el tipo de negocio y ofrecer un caso
+    sintético etiquetado como muestra.
+17. `skills-lock.json` solo bloquea `skill-creator`; valorar uno para las skills propias.
 
 ## Propuesta abierta: oficio vs decisión en `awwwards-taste`
 
