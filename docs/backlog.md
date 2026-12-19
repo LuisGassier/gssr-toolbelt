@@ -1,0 +1,81 @@
+# Backlog de mejora de las skills awwwards-*
+
+Origen: revisión de diciembre 2026 contra el repo de Impeccable (instalado en
+`~/.claude/plugins/marketplaces/impeccable`) y la guía de Trae
+(`docs.trae.ai/ide/best-practice-for-how-to-write-a-good-skill`). Escrito para quien mantenga la
+colección. Los resultados medidos están en `evals/RESULTS.md` (Addendum 5, 6 y 7).
+
+## Hecho en esta pasada (solo `awwwards-taste`)
+
+| Cambio | Dónde | Probado |
+| --- | --- | --- |
+| Mecanismo sin colores ni materiales, rechazado por script | `scripts/decide.mjs` | a mano; el eval 4 lo pasó |
+| Intake: la audacia solo se lee de palabras de atrevimiento; una superlativa suelta se pregunta | `SKILL.md` | evals 2 y 3 |
+| Plan en el mismo mensaje del intake (app/flow, URL) | `references/asking-and-intake.md` §2b | **sin re-ejecutar tras moverlo** |
+| Chrome del mundo y registries como viñeta propia | `asking-and-intake.md` §2b | **sin re-ejecutar** |
+| "El brief manda" y "verificar en rondas acotadas" | `SKILL.md` 12 y 13, `craft-floor.md` | sin eval |
+| Fila de fallo si `python3` o `gate.py` no corren | `SKILL.md` | sin eval |
+| Tabla de grado de libertad | `workflow-and-modes.md` §0 | sin eval |
+| Referencias por tarea y `routing.md` | `skills/awwwards-taste/references/` | lint y validate en verde; sin eval |
+
+## Pendiente, por prioridad
+
+### P0: bloquea confiar en lo anterior
+
+1. **Re-ejecutar los evals 2, 3 y 12** (y el 4 si hay tiempo). El plan del intake salió de `SKILL.md`
+   a una referencia; el eval 2 es el que más riesgo tiene de volver a fallar. Criterio: no baja de
+   lo medido en el Addendum 7.
+2. **Evals fuera de muestra.** Los arreglos se escribieron mirando las aserciones de los evals 2, 3, 4
+   y 12, así que su mejora está parcialmente en muestra. Escribir 3 a 5 prompts nuevos (otro brief de
+   app, otra URL, otro fixture de flujo) y no tocar la skill mirándolos. Fuente: Trae, pasos 2 y 5.
+
+### P1: valor alto, esfuerzo medio
+
+3. **Reglas con ID atadas a evals.** Etiquetar las reglas clave (`<!-- rule:brief-wins -->`) y que
+   `lint-awwwards-suite.py` falle si una regla no tiene al menos una aserción que la cite
+   (`"rule": "…"` en `evals.json`). Fuente: Impeccable (~150 reglas con `rule:` y
+   `tests/skill-reference.test.mjs`); Trae: "toda regla nueva corresponde a un eval".
+4. **Harness de comportamiento con varios modelos.** Hoy el 84,7 % o 94,9 % es de un solo modelo, con
+   un evaluador. Correr los mismos prompts con al menos otro modelo (p. ej. el que usa opencode) y
+   comparar. Fuente: `tests/skill-behavior` de Impeccable (cuatro modelos).
+5. **Renombrar las referencias de las otras siete skills** (`awwwards-audit` 00–08, `-motion`, `-ux`,
+   `-visuals`, `-webgl`, `-components`, `-3d`) por tarea, con su `routing.md` si pasan de ~8 archivos.
+   Hay que actualizar los `ref NN` internos, los enlaces cruzados y cualquier mención en `evals/`.
+   Cuidado: un reemplazo automático confundió `ref 11` de `awwwards-webgl` con el de `awwwards-taste`;
+   revisar el diff a mano.
+6. **Modo `read`** (docs, artículos, guías, changelogs). Las superficies actuales son `landing`,
+   `experience`, `app`, `flow` y `component`; el contenido para leer no tiene criterio propio. Tocaría
+   `surfaces.md`, la tabla de intake, la lista de superficies en `gate.py` y lo que ve el jurado.
+   Fuente: Impeccable, modos Persuade, Operate, Read y Experience.
+
+### P2: valor medio
+
+7. **`gate.py doctor`:** informa de deriva entre `design.md`, `.awwwards/state.json` y lo que lee la
+   versión actual, y nunca la repara como efecto secundario de otra tarea. Fuente: `doctor.md`.
+8. **Hook tras editar UI** que ejecute `awwwards_scan.py` y muestre los hallazgos, para no esperar al
+   gate de ship. Fuente: `hooks.md` de Impeccable.
+9. **Mapa de regiones antes de producir assets:** separar lo que varía por su cuenta (contenido que
+   se cambia, partes móviles, estructura) y marcar el material "pintado". Iría entre el paso 5
+   (comps) y el 4 (assets). Fuente: `region-map.md`.
+10. **Comprobación de fuga al ship:** que el brief, la dirección y las etiquetas de muestra no queden
+    en comentarios HTML, `data-*`, JSON-LD ni bundles. Fuente: contrato de dirección en `new-work.md`.
+11. **Aplanar referencias encadenadas.** `production-pipeline` tiene 13 menciones a otras referencias;
+    `quality-gates` y `computed-tokens`, 7 y 6. Trae pide un solo nivel enlazado desde `SKILL.md`. Medir antes si el
+    agente de verdad encadena lecturas.
+12. **Bucle de calibración con uso real** (Trae, paso 6): anotar disparos falsos, referencias que el
+    agente no leyó y relecturas repetidas, y convertirlos en evals nuevos.
+
+### P3: higiene
+
+13. `awwwards-components` tiene la descripción en 1007 de 1024 caracteres: sin margen.
+14. Revisar los números fijos de `gate.py` (p. ej. `MAX_ROUNDS`) y documentar su razón y cómo
+    cambiarlos (Trae: "evitar números mágicos"). No lo he auditado.
+15. Eval 12: añadir a la skill que `--explore` salta los controles destructivos y que la respuesta lo
+    diga (fallo estricto del Addendum 7).
+16. `skills-lock.json` solo bloquea `skill-creator`; valorar uno para las skills propias.
+
+## Decidido no adoptar
+
+- Distribución multiplataforma (carpetas por harness, build desde `SKILL.src.md`): otro problema y otro
+  tamaño.
+- Motor binario (Rust) y extensión de navegador de Impeccable.

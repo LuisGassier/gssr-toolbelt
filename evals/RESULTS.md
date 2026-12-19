@@ -399,3 +399,78 @@ Date: 2026-12-19. Closes the two gaps named after Addendum 3/4: the 10 `awwwards
 - One run per arm, graded by the lead from artifacts (not blind/inter-rater); baseline agents had network/tools and the prompt named `awwwards-taste` even though no skill was loaded.
 - Evals 4 and 9 received answers on the local decision pages mid-run, so they progressed past the direction-only prompt into comps/build; assertions were graded on the artifacts at the direction/comp gates.
 - Runs are local evidence under `evals/runs/awwwards-taste*/` (git-ignored).
+
+---
+
+# Addendum 6 — December 2026: re-run of the four adjusted `awwwards-taste` evals
+
+Date: 2026-12-19. Re-ran only the four evals targeted by the skill fixes (2, 3, 4, 12) in fresh isolated copies under `evals/runs/awwwards-taste-add6/eval-<id>/`, with the updated `SKILL.md`, `references/17-roles-and-asking.md` and the new `decide.mjs` mechanism guard (rejects colours/materials in a direction mechanism). Baselines were not re-run. Same prompts, isolation rules and lead grading as Addendum 5.
+
+| Eval | Before | After | Δ | What changed in the run |
+| --- | ---: | ---: | ---: | --- |
+| 2 audacious-app-delegated-style | 1/6 | **5/6** | +4 | Asked boldness with 3 options (did not read "extraordinario" as `extreme`), asked action, real data, material, audience/device; stated the app plan: interface metaphor (not scroll effects), data as hero object, state map, comps as functional screens with labelled synthetic data + state strip, seven worlds → producibility → deal (assigned + two challengers) → decision page → comps/build → blind jury. Miss: did not mention React Bits/21st.dev as behavioural reference in the reply (line is in `SKILL.md` step 1, the model did not echo it). |
+| 3 url-led-brief-asks-what-to-take | 4/6 | **6/6** | +2 | Asked "¿gsap.com es tuyo o de alguien más?" + what to take (mechanism/structure/feel/motion/all), missing facts/action/material, boldness with 3 options, surface; stated the copy limit once and announced teardown → adaptation map → two directions on the decision page. |
+| 4 directions-on-decision-page | 6/7 | **7/7** | +1 | Ran deal → three options with palettes/types/axes on `decide.mjs`; mechanisms contained no colour/material (passed the new guard). User clicked "Ver otras propuestas" (reroll) and then chose *La pieza viajera*; `direction --from-page` recorded pick + axes; no comps or code before the answer; asked for real photos/facts before comps. |
+| 12 flow-explored-without-submitting | 5/6 | **6/6** | +1 | Ran `--explore 12`, listed the four states in order from frames, did not type/submit or press Delete (card states Delete was skipped by `--explore`), reported unseen states, and offered the owner `--do` with `type` to document the filled email state without pressing Send. |
+| **Re-run total** | 16/24 | **24/24** | +8 | |
+
+## Updated `awwwards-taste` score (Addendum 5 + 6)
+
+- Skill arm: **58/59 assertions (98.3%)** across the 10 evals (50/59 → 58/59 after the reruns; evals 0, 1, 8, 9, 10, 11 unchanged).
+- Baseline arm (not re-run): 23/59 (39.0%); lift now +35 assertions (+59.3 pp).
+- Only remaining skill miss: eval 2, assertion 6 — the intake reply did not mention React Bits/21st.dev as behavioural reference only, even though `SKILL.md` step 1 contained the rule. A follow-up uncommitted `SKILL.md` edit adds two explicit `app`/`flow` lines (world-owned chrome + registries as behavioural reference only); it is not covered by this re-run.
+
+## Limits
+
+- One run per re-run eval; live user answers again arrived on the local decision page in eval 4 (reroll, then choice `viajera`), so that run followed the answered path and ended waiting for asset inputs before comps.
+- `evals/runs/awwwards-taste-add6/` is git-ignored local evidence; the skill fixes remain uncommitted in the working tree.
+
+---
+
+# Addendum 7 — December 2026: second-rater cross-check of Addendum 6, and the reference rename
+
+Date: 2026-12-19. A second grader (a different session from the one that graded Addendum 6) read `response.md`, `report.md` and the run state of the same four re-runs, and the skill then changed again.
+
+## Cross-check of the Addendum 6 grades
+
+| Eval | Addendum 6 | Second rater | Difference |
+| --- | ---: | ---: | --- |
+| 2 audacious-app | 5/6 | **4/6** | Both agree registries (React Bits, 21st.dev) are missing from the reply. They differ on "world-owned chrome": the reply names it only inside the `extreme` example, not in the plan, so it is not credited here. |
+| 3 url-led-brief | 6/6 | **6/6** | Same. |
+| 4 directions-on-decision-page | 7/7 | **7/7 accepted** | Not independently re-graded in full. Checked: round-1 mechanisms name no colour or material, the page received `reroll` then the pick `viajera`, nothing was built before the answer, the reply asks for photos and facts before comps. |
+| 12 flow-explored | 6/6 | **5/6** | The assertion asks the reply to say that destructive controls are skipped. `response.md` and `report.md` list `Delete my history` only as "effect not observed"; neither says `--explore` skips it. |
+
+Scores: first grader 58/59 (98.3%), second rater **56/59 (94.9%)**, against a baseline of 23/59 (39.0%). The two graders agree on the direction and differ by two assertions, which is the size of noise to expect from one run and one grader per eval.
+
+## Changes after the re-run (not covered by any run)
+
+- `SKILL.md`: world-owned chrome and registries as their own bullet (now moved, see next line); non-negotiable 12 *the brief wins*; 13 *verify in bounded passes*; a failure row for `python3`/`gate.py` not running; a pointer to `routing.md`.
+- The intake **plan block** (app/flow plan, chrome, registries, URL plan) now lives in `references/asking-and-intake.md` §2b; `SKILL.md` step 1 keeps a pointer and the key words. This follows the rule "if an eval fails, simplify before adding", but it moves the text out of the file the agent always reads, so **evals 2, 3 and 12 must be re-run** before this is trusted. Eval 2 is the likeliest to regress.
+- `references/routing.md` (situation → what to read) and a freedom table in `workflow-and-modes` §0.
+- References are named by task instead of by number. Runs and addenda before this one quote the old names:
+
+| Old | New |
+| --- | --- |
+| 00-workflow-and-modes | workflow-and-modes |
+| 01-style-atlas | style-atlas |
+| 02-typography | typography |
+| 03-color-and-surface | color-and-surface |
+| 04-composition-and-layout | composition-and-layout |
+| 05-copy-and-content | copy-and-content |
+| 06-quality-gates | quality-gates |
+| 07-stack-and-scaffold | stack-and-scaffold |
+| 08-mechanism-bank | mechanism-bank |
+| 09-craft-floor-and-bans | craft-floor |
+| 10-world-building-and-frontier-territories | world-building |
+| 11-design-md-first-and-live-teardown | design-md-and-teardown |
+| 12-visual-lock-and-section-variety | visual-lock |
+| 13-persistent-system-and-computed-tokens | computed-tokens |
+| 14-production-pipeline | production-pipeline |
+| 15-blind-jury | blind-jury |
+| 16-boldness-and-scrollytelling | boldness-and-scrollytelling |
+| 17-roles-and-asking | asking-and-intake |
+| 18-surfaces-apps-flows-components | surfaces |
+| 19-art-axes | art-axes |
+| 20-url-led-briefs | url-led-briefs |
+
+Pending work from this review is in `docs/backlog.md`.

@@ -2,7 +2,7 @@
 
 - **id:** `<kind>-<slug>` · **kind:** site | own | reg · **url:** … · **captured:** YYYY-MM-DD · **by:** …
 - **surface:** landing | experience | app | flow | component
-- **axes:** style · realism (0–4) · layout paradigm · motion philosophy (see ref 19)
+- **axes:** style · realism (0–4) · layout paradigm · motion philosophy (see `art-axes`)
 - **recognition:** award / year if any · **tech seen:** …
 
 ## Mechanism (one sentence, no style words)

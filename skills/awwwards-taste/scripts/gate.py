@@ -731,7 +731,7 @@ def jury_pack(state: dict, round_name: str, build: str | None, refs: list[str], 
     state["jury"].append(record)
     save(state)
     print(f"pack ready: {pack}")
-    print("give the reviewer a copy of this folder and only the reviewer prompt from references/15-blind-jury.md")
+    print("give the reviewer a copy of this folder and only the reviewer prompt from references/blind-jury.md")
 
 
 def jury_record(state: dict, round_name: str, verdict: str, reviewer: str) -> None:

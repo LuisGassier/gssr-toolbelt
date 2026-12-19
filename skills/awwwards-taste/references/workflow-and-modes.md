@@ -2,6 +2,7 @@
 
 ## Contents
 
+- 0. How much freedom each part allows
 - 1. Route the request first
 - 2. Intake: get only what unlocks a direction
 - 3. Startup modes (support all three; pick one deliberately)
@@ -20,8 +21,22 @@ pick a startup mode, choose the right specialists, and produce artifacts that ke
 coherent.
 
 > The seven hand-offs, the ask-first protocol, the design.md decision and the decision page live
-> in `SKILL.md` and `references/17-roles-and-asking.md`; where this file and those differ, they
+> in `SKILL.md` and `references/asking-and-intake.md`; where this file and those differ, they
 > win. This file keeps the startup modes and the direction-set format.
+
+## 0. How much freedom each part allows
+
+Constraint strength follows fragility: give judgment where many answers are good, give a template
+where one shape is preferred, give a script where a mistake is expensive.
+
+| Freedom | Where it applies here | How it is guided |
+| --- | --- | --- |
+| High | the world, the idea, style, composition, copy, the signature moment | heuristics and tests (`world-building`, `art-axes`, idea-survival test); the user's taste decides |
+| Medium | direction cards, comps payload, design.md, handoff, intake reply | templates and field lists (`assets/templates/`, `asking-and-intake`) |
+| Low | gates, asking order, decision page, teardown, jury, what counts as `OPEN` | scripts that refuse (`gate.py`, `decide.mjs`, `teardown.mjs`); do not improvise around them |
+
+If a run fails an eval, first simplify the prose or move the rule into a script; add a rule only
+with an eval that needs it.
 
 ## 1. Route the request first
 
@@ -29,7 +44,7 @@ coherent.
 | --- | --- |
 | A new site / landing / portfolio / brand experience, or a full redesign | Run this skill end-to-end: direction → beat sheet → build with specialists → gates |
 | Only a creative direction, mood, style proposals, "qué estilo me recomiendas" | Run Intake + Explore mode; deliver three directions and a recommendation; stop before code unless asked |
-| Critique, score, "por qué se ve genérico", audit, improve plan | Hand off to `awwwards-audit` if available; otherwise apply `references/06-quality-gates.md` and produce a findings + plan report |
+| Critique, score, "por qué se ve genérico", audit, improve plan | Hand off to `awwwards-audit` if available; otherwise apply `references/quality-gates.md` and produce a findings + plan report |
 | Rethinking a form, pricing, onboarding, nav, data display to be bolder | Hand off to `awwwards-ux` (use the core stance below only if unavailable) |
 | Scroll effects, GSAP/Lenis, reveals, transitions, motion | Hand off to `awwwards-motion` |
 | Three.js / R3F / shaders / 3D hero / fluid / distortion | Hand off to `awwwards-webgl` |
@@ -66,7 +81,7 @@ wins) and what fails. A redesign is not a blank slate.
 ### Mode A — Explore → Choose → Build (default for greenfield and open briefs)
 
 1. Write the intake summary + assumptions (≤ 10 lines), then name the **category rut** and
-   its predictable opposite (see `10-world-building-and-frontier-territories.md`).
+   its predictable opposite (see `world-building.md`).
 2. Run world-building: list 7 concrete visual systems from the audience's real world across
    ≥3 material families; build **three complete worlds** using the format in
    `assets/templates/direction-card.md` ("Direction-set format"). The differences must be in
@@ -113,7 +128,7 @@ and must replace the incumbent world, not split the difference with it.
 ## 3b. The design.md gate (all modes)
 
 Before production HTML/CSS/JS exists, fill `assets/templates/design-md.md` and run the cold-read
-test in `references/11-design-md-first-and-live-teardown.md`. The direction card is the pitch;
+test in `references/design-md-and-teardown.md`. The direction card is the pitch;
 `design.md` is the build contract — especially its **chrome table** (why the masthead, menu,
 footer, buttons, tabs and forms are world objects rather than default UI) and its
 **dynamic-life map** (what moves at idle, on pointer, on scroll and on click in every act).
@@ -139,7 +154,7 @@ do not introduce a second animation library or CSS framework.
 (`@import "tailwindcss"` + `@theme` tokens), `motion` (`motion/react`) for UI/state motion,
 GSAP 3.13+ (ScrollTrigger, SplitText, Flip, etc.) + Lenis for scroll choreography, R3F + drei
 + three for protagonist WebGL, `next/font` for fonts, `next/image` for imagery. Add only what
-the direction uses. See `references/07-stack-and-scaffold.md` for the concrete setup skeleton.
+the direction uses. See `references/stack-and-scaffold.md` for the concrete setup skeleton.
 
 ## 5. Engagement pipeline and artifacts
 
@@ -184,7 +199,7 @@ stack versions, constraints. Do not ask them to invent a separate art direction.
 
 ## 7. Build order that avoids rework
 
-0. **Read `09-craft-floor-and-bans.md` again.** Write the world, weird constraint and
+0. **Read `craft-floor.md` again.** Write the world, weird constraint and
    refusals at the top of the working notes; ban the category/AI-era tells by name.
 1. Tokens + fonts + base layout shell (`page.tsx`, header/footer placeholders, world-specific
    surface treatment, skip link, metadata).

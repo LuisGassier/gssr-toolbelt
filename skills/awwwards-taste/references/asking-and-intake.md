@@ -4,6 +4,7 @@
 
 - 1. The seven roles
 - 2. Asking: never assume what the user can answer
+  - 2b. Say the plan in the same message
 - 3. An existing design.md
 - 4. The decision page
 - 5. Token budget
@@ -18,10 +19,10 @@ missing, and leaves one short document or one recorded gate command.
 | --- | --- | --- | --- | --- |
 | 1 | Strategist | request, repo, existing site, design.md | brief: business, audience, action, facts, material, boldness, **surface**, design.md decision | `gate.py check comps` stops asking about the brief |
 | 2 | Concept director | brief, studied mechanisms (library first) | seven worlds → three directions, each one mechanism sentence, shown on the decision page | the user picked (or delegated) and `direction --from-page` ran |
-| 3 | Art director | the picked direction | the four axes: style, realism, layout, motion (ref 19); the comps | the user approved a comp |
+| 3 | Art director | the picked direction | the four axes: style, realism, layout, motion (`art-axes`); the comps | the user approved a comp |
 | 4 | Production designer | direction, producibility table | named source for every image, engine or model | every asset declared, none depends on something unobtainable |
 | 5 | Interaction and motion director | direction, surface | the signature moment (landing) or the state map (app, flow), reduced-motion twin | it is drawn in the comp or in the state list |
-| 6 | System engineer | approved comp | design.md: tokens, chrome, rules, budgets | cold-read test passes (ref 11) |
+| 6 | System engineer | approved comp | design.md: tokens, chrome, rules, budgets | cold-read test passes (`design-md-and-teardown`) |
 | 7 | Builder and critic | design.md, comp | hero → jury, rest, verification | `gate.py check ship` is `OPEN` |
 
 Roles 3, 4 and 5 meet in the **comp**: it is the one place where the art, what can be produced
@@ -37,7 +38,7 @@ styles: nobody can choose "claymorphism" in the abstract. Show it (decision page
 
 | When | Ask | How |
 | --- | --- | --- |
-| Role 1 | business, who visits and why, the one action, real facts and proof, material they have, how bold, what the thing is (surface) | one message, three boldness options each with an example in their own terms; a bare superlative ("extraordinario") is not a boldness answer; for `app`/`flow` and for URL briefs the same message states the plan (SKILL.md step 1) |
+| Role 1 | business, who visits and why, the one action, real facts and proof, material they have, how bold, what the thing is (surface) | one message, three boldness options each with an example in their own terms; a bare superlative ("extraordinario") is not a boldness answer; for `app`/`flow` and for URL briefs the same message states the plan (§2b below) |
 | Role 1, design.md found | reuse it or replace it (section 3) | in the same message |
 | Role 2 | which direction | decision page, never a wall of chat |
 | Role 3 | the axes | not asked separately: each direction card states them; picking the card approves them. A change comes in the steer box |
@@ -51,6 +52,24 @@ answer the business. A delegated field is not a licence to be quick: run the int
 still pass the jury. In `oneshot` mode every field behaves as delegated.
 
 Placeholders (`[negocio]`) are missing answers. Never invent a business, prices, proof or contact.
+
+### 2b. Say the plan in the same message
+
+The user should see what happens next, not only questions. Add the block that applies to the same message that asks:
+
+- **`app` / `flow`** (also when the style is delegated): name the surface, then the plan in one
+  short paragraph: the *interface metaphor* is where boldness lives (not scroll effects), the data as
+  the hero object, a **state map** (empty, loading, error, success), comps as **working screens with
+  labelled synthetic data and a state strip**, and the path *seven worlds → producibility → deal →
+  three directions → jury* (delegating style is not a licence to skip it).
+- **`app` / `flow`, two more lines, never left out:** (a) **chrome belongs to the world**: navigation,
+  command palette, panels, toasts, dialogs, tabs, focus ring and selection colour are objects of the
+  same world, not a stock shell around it; (b) **registries** (React Bits, 21st.dev, shadcn) are
+  behavioural reference only: read how a pattern behaves, rebuild it in the project's tokens (`surfaces`).
+- **A reference URL**: ask *whose site it is* (mine → fidelity is fine; someone else's → mechanism
+  and feel only) and *what to take* (mechanism, structure, feel, motion, all), say the limit once,
+  and say the plan: `teardown.mjs` first, then an adaptation map, then two directions on how close
+  to stay (`url-led-briefs` §1).
 
 ## 3. An existing design.md
 
@@ -109,8 +128,10 @@ result:
 3. Words first. Rough frames only for the shortlist; **at most two** comps get polish passes, and
    every comp gets the same first pass (a favourite polished five times beside a draft is not a choice).
 4. Reuse before writing: engines in `awwwards-3d/assets`, registry primitives (`awwwards-components`
-   ref 08) adapted to tokens, library mechanisms.
-5. Jury only on the hero and on the journey or state strip, at most three rounds each; fix what the
+   `mechanism-bank`) adapted to tokens, library mechanisms.
+5. Verify in bounded passes: one batched inspection round (desktop and 390px together), one batch of
+   fixes, at most one confirming round, then stop; the cap covers screenshots, scans, micro-edits and
+   rebuilds together. Jury only on the hero and on the journey or state strip, at most three rounds each; fix what the
    jury names (its tells) before asking again.
 6. Do not re-print files in chat; report paths and decisions.
 7. Stop and ask when the same defect survives two rounds: more passes are not the answer, the idea

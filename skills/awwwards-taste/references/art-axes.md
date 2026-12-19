@@ -6,12 +6,12 @@ Boldness says *how far*. These four say *what kind*: **style** (material philoso
 into whatever the model reaches for.
 
 **They are derived, not picked from a menu.** Start from the concept's mechanism and world
-(ref 10): what is the thing made of, how is it organised, how does it move? The answers *are*
+(`world-building`): what is the thing made of, how is it organised, how does it move? The answers *are*
 the axes. A style chosen first ("let's do glassmorphism") is costume; if removing it leaves the
-same page, it was never a direction (idea-survival test, ref 09). Each direction card states its
+same page, it was never a direction (idea-survival test, `craft-floor`). Each direction card states its
 four axes in one short phrase each, so the user approves them by choosing the card.
 
-The atlas (`01-style-atlas.md`) names whole families; this file is the independent vocabulary
+The atlas (`style-atlas.md`) names whole families; this file is the independent vocabulary
 underneath them. Use both only after the world is chosen.
 
 ## 1. Style: the material philosophy
@@ -31,7 +31,7 @@ underneath them. Use both only after the world is chosen.
 
 ## 2. Realism ladder
 
-Each rung costs more to *produce*; pick the lowest that the concept needs, and check ref 14
+Each rung costs more to *produce*; pick the lowest that the concept needs, and check `production-pipeline`
 phase 0 (producibility) before promising it.
 
 | Rung | Reads as | Needs |
@@ -71,7 +71,7 @@ must always know where they are, what they can do, and how to leave.
 | --- | --- | --- |
 | State-only | motion confirms an action; nothing moves otherwise | tools, flows |
 | Choreographed reveal | elements arrive with weight and order, once | landings, features |
-| Scroll-linked formation | scroll re-forms one cast (ref 16) | experiences, extreme landings |
+| Scroll-linked formation | scroll re-forms one cast (`boldness-and-scrollytelling`) | experiences, extreme landings |
 | Camera | scroll or pointer moves a camera through a scene | showcases, products |
 | Physics / drag | things have mass, can be thrown, pulled, stacked | toy-like, tactile, tools with objects |
 | Ambient life | the world breathes at idle (light, dust, slow drift) | any, in the background, never competing |

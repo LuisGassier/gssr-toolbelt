@@ -37,13 +37,13 @@ the hero as unverified. The ship gate stays blocked by design.
 
 ## Judge journeys and states, not covers
 
-For an `app` or `flow` the strip is a sequence of interaction states (ref 18) and the round is
+For an `app` or `flow` the strip is a sequence of interaction states (`surfaces`) and the round is
 called `states`: `gate.py jury-pack --round states --build states.png --ref …`. Add to the prompt:
 "Each image is a strip of one product in use, left to right, top to bottom. Also judge how well
 empty, loading, error and success states are designed, and whether the chrome belongs to the same world."
 
 
-For any site meant to scroll, capture frames for your build and for each reference (ref 16),
+For any site meant to scroll, capture frames for your build and for each reference (`boldness-and-scrollytelling`),
 tile each into one sheet and pack the sheets. Add to the prompt: "Each image is a filmstrip of
 one site being scrolled, left to right, top to bottom. Also judge the daring of the idea, how
 one state turns into the next, and how much of the strip is just a page moving up."
@@ -104,6 +104,6 @@ which biases in their favour.
 surface "warmth" and can rank a richly dressed concept first — a staged notebook-on-a-desk, a
 hyper-detailed HUD, a glass composition — even when it frames a standard layout. A top-half
 verdict does not prove the work is free of slop or that the idea is original. When a build
-wins on styling, run the idea-survival test (ref 09) yourself and check real working sizes on
+wins on styling, run the idea-survival test (`craft-floor`) yourself and check real working sizes on
 operational apps. A human creative director's critique overrides a model verdict: if the
 human calls it slop or costume, rework the direction — do not argue with the verdict.

@@ -20,7 +20,7 @@ fastest.
 
 ## Gate 0 — Craft floor and world (v1.1, run before Gate 1)
 
-Load `references/09-craft-floor-and-bans.md`. This gate is pass/fail on the **rendered
+Load `references/craft-floor.md`. This gate is pass/fail on the **rendered
 result**, not on code or intentions.
 
 - [ ] World/territory is named from the audience's real cultural world (not a style-atlas
@@ -45,7 +45,7 @@ result**, not on code or intentions.
 - [ ] Browser surfaces (selection, caret, scrollbar, focus ring, underline) are themed from
       the palette; no emoji icons; real/sample-labelled content only.
 
-**Fix if failed:** return to `references/10-world-building-and-frontier-territories.md` and
+**Fix if failed:** return to `references/world-building.md` and
 build a new world/comp; changing accent colors or adding effects will not pass Gate 0.
 
 ## Gate 1 — Concept and specificity ("would this fit ten other brands?")
@@ -55,7 +55,7 @@ build a new world/comp; changing accent colors or adding effects will not pass G
 - [ ] At least one **signature moment** a visitor could describe to a friend.
 - [ ] The number of signature moments matches the boldness level; one focal motion at a time,
       everything else is disciplined support.
-- [ ] **Journey (ref 16):** recorded frames show distinct states that turn into one another; no
+- [ ] **Journey (`boldness-and-scrollytelling`):** recorded frames show distinct states that turn into one another; no
       run of frames that is the same page moving up.
 - [ ] No template skeleton: centered hero + gradient + feature cards + logo cloud is gone or
       transformed beyond recognition; sections vary in composition/rhythm.
@@ -65,17 +65,17 @@ build a new world/comp; changing accent colors or adding effects will not pass G
 - [ ] No generic claims, fake proof, lorem ipsum, or "placeholder" presented as final.
 - [ ] The content (headlines, labels, imagery) could only belong to this project.
 
-**Fix if failed:** return to `references/10-world-building-and-frontier-territories.md` and
+**Fix if failed:** return to `references/world-building.md` and
 the comp. Change the world/concept/layout/type/scroll system, not the gradient colors.
 
 ## Gate 2 — Visual craft
 
-- [ ] Typography follows `references/02-typography.md`: ≤ 3 families, one signature type move,
+- [ ] Typography follows `references/typography.md`: ≤ 3 families, one signature type move,
       intentional line breaks on hero at 390px and 1440px, body measure ≤ 75ch.
-- [ ] Palette follows `references/03-color-and-surface.md`: ≤ 1 accent family + states, tokens
+- [ ] Palette follows `references/color-and-surface.md`: ≤ 1 accent family + states, tokens
       in use, contrast AA verified on real backgrounds.
 - [ ] One material story (paper, glass, metal, night, clay, raw, editorial) across sections.
-- [ ] Composition follows `references/04-composition-and-layout.md`: consistent margins/grid,
+- [ ] Composition follows `references/composition-and-layout.md`: consistent margins/grid,
       varied section archetypes, clear focal point per fold, no card-box soup.
 - [ ] No default blue/purple gradient, no rainbow gradient headings, no six identical cards,
       no generic icon grid, no clip-art/emoji UI.

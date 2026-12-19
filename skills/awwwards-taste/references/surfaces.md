@@ -5,7 +5,7 @@ produces, what the jury sees, and what "bold" means.
 
 | Surface | Role 5 produces | Comps show | Jury rounds | Captures at ship |
 | --- | --- | --- | --- | --- |
-| `landing` | signature moment + scroll story (ref 16) | first viewport | hero + journey (unless `sober`/`--static`) | no-JS, reduced-motion strip |
+| `landing` | signature moment + scroll story (`boldness-and-scrollytelling`) | first viewport | hero + journey (unless `sober`/`--static`) | no-JS, reduced-motion strip |
 | `experience` (portfolio, showcase, campaign) | the whole journey as one cast re-forming | first viewport + two later states | hero + journey | no-JS, reduced-motion strip |
 | `app` (product UI, dashboard, tool) | **state map**: idle, hover, focus, select, open, error, empty, loading, success | the working screen with data + two states | hero + **states** | reduced-motion (no-JS is blank by design) |
 | `flow` (form, checkout, onboarding, booking) | step map + recovery paths (`awwwards-ux`) | first step + the hardest step | hero + states | reduced-motion |
@@ -22,13 +22,13 @@ in this order of leverage:
 1. **The interface metaphor changes what the controls are.** Not a skin on cards and a sidebar: a
    mixing desk, a ledger, a chart table, a cockpit, a workshop bench, a map. The test: remove the
    style and the layout, controls and data display must still be different from the category
-   default (idea-survival test, ref 09).
+   default (idea-survival test, `craft-floor`).
 2. **The data is the hero object.** The chart, queue, timeline or inventory is built as a
    physical or spatial thing with material and light, not a rounded rectangle with a sparkline.
 3. **States are the story.** Empty, loading, overflow, error, success, offline and the first-run
    moment are designed with the same care as the main screen. Most award-level tools are won here.
 4. **Chrome belongs to the world.** Navigation, command palette, panels, toasts, dialogs, tabs,
-   focus ring and selection colour are objects of the same world (ref 11 chrome table).
+   focus ring and selection colour are objects of the same world (`design-md-and-teardown` chrome table).
 5. **Material and density.** Real materials (CSS layers, SVG filters, canvas, shader, procedural
    3D) at the density the task needs. Dense and beautiful beats airy and empty.
 

@@ -134,7 +134,7 @@ works with keys and at 390px; (d) contrast/state test — hover, focus-visible, 
   contrast; record unused/undefined token variables)
 - `system.md` persistent memory (Direction → Tokens → Patterns → Decisions ledger → page
   overrides), updated via ledger decisions — see `assets/templates/system.md` and
-  `references/13-persistent-system-and-computed-tokens.md`.
+  `references/computed-tokens.md`.
 
 ## 10. Build order & acceptance checks
 

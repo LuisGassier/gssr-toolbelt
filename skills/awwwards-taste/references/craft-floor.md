@@ -27,6 +27,10 @@ recognisable 2024–2026 patterns.
 
 ## 1. Hard bans (reject and rewrite)
 
+**The brief wins.** These bans reject *defaults*. When the user pinned an aesthetic, era, material,
+font or palette that a ban would reject, honour it, say the conflict once, and keep the rest of the
+floor. The idea-survival test still applies to what you add around it.
+
 ### Copy, chrome and typography costume
 
 - **BAN — eyebrow / kicker labels above headings.** No tiny uppercase label or bracketed
@@ -98,7 +102,7 @@ recognisable 2024–2026 patterns.
 
 > **Three-tell rule.** If three or more of the banned tells appear together, the direction is
 > an AI-era template regardless of how polished it is. Do not soften it with a new accent
-> colour: produce a new world (see `10-world-building-and-frontier-territories.md`).
+> colour: produce a new world (see `world-building.md`).
 
 > **Seen in testing (2026-12):** a water-board dashboard was staged as an open ledger on a
 > wooden desk — ribbon, rubber stamp, handwriting font, hand-drawn canal map, paper tabs. A
@@ -219,8 +223,8 @@ one look shows before looking again.
 
 ## 4. Verification loop (do not skip)
 
-1. **Look at the rendered page** at desktop and mobile after every significant pass; don't
-   judge from code.
+1. **Look at the rendered page** at desktop and mobile in the same bounded round (one batch of
+   fixes, at most one confirming round; SKILL.md non-negotiable 13); don't judge from code.
 2. **Walk the scroll sequence** as a contact sheet/video (hero → transitions → each act →
    footer); check handoffs, reversibility, resize, reduced motion, mobile.
 3. **Fresh-eyes critique** after the build: run `awwwards-audit` calibration (reference

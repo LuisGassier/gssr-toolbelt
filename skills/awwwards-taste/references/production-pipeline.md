@@ -15,9 +15,9 @@ Quality comes from stopping at the right places. `scripts/gate.py` keeps the sta
 refuses to open a phase whose evidence is missing. Run it from the project root; `gate.py next`
 prints the first unmet requirement so you do not have to read the state to know what is left.
 
-The brief also records the **surface** (`landing`, `experience`, `app`, `flow`, `component`; ref 18),
-whether an existing **design.md** is reused or replaced (ref 17 §3; with *reuse* the world work is
-skipped), and the four **art axes** (ref 19), which `direction --from-page` records from the
+The brief also records the **surface** (`landing`, `experience`, `app`, `flow`, `component`; `surfaces`),
+whether an existing **design.md** is reused or replaced (`asking-and-intake` §3; with *reuse* the world work is
+skipped), and the four **art axes** (`art-axes`), which `direction --from-page` records from the
 card the user picked.
 
 ## Two modes
@@ -40,7 +40,7 @@ which comp won, what the others were, and that they never saw them.
 A brief states audience, job, real scene, tension, constraints and refusals; it never hands
 out props as the idea. If the brief you receive lists props (paper, stamps, handwriting, tape,
 cassettes, ledger lines), rebuild the product's mechanism, data and audience work first and
-let the material change the interface structure — a prop list is mood, not a design (ref 09,
+let the material change the interface structure — a prop list is mood, not a design (`craft-floor`,
 idea-survival test).
 
 Before any visual choice, write each direction's **mechanism sentence**: what the interface
@@ -66,7 +66,7 @@ nearest one you can execute well. Their call.
 Proof must be real. A client's work is shown with screenshots or photos of that work. A logo on
 a white tile is not proof. If there are none, ask for them; meanwhile mark the slot `SAMPLE`.
 
-After the producibility table, run `gate.py deal` (ref 17 §4): the library assigns the direction to build
+After the producibility table, run `gate.py deal` (`asking-and-intake` §4): the library assigns the direction to build
 and two challengers, and the directions are written after it.
 
 Declare each carrier: `gate.py asset --name … --kind … --file … --license … --source …`
@@ -100,8 +100,8 @@ comp; a first render is a draft.
   say what each one costs, recommend one, **end your turn**, then `gate.py approve --from-page`
   (or, with no browser, `approve --comp a --by user --quote "…"`). Never write the quote for them
   or take silence as approval. Give every comp the same first pass; only the shortlisted comps
-  get more (ref 17 §5).
-- `oneshot`: `gate.py jury-pack --round comps`, run the jury (ref 15), `jury-record`.
+  get more (`asking-and-intake` §5).
+- `oneshot`: `gate.py jury-pack --round comps`, run the jury (`blind-jury`), `jury-record`.
 
 Without `awwwards-3d` installed, capture with any headless browser; only the PNGs matter.
 
@@ -114,7 +114,7 @@ with the approved comp: composition, type scale, colour, material, light, the mo
 action. Models reliably believe their build matches when it does not; look at both images,
 list the differences, fix, repeat. Motion comes after the still matches.
 
-Then run the jury on the hero (ref 15). `gate.py check ship` needs the build in the **top half**
+Then run the jury on the hero (`blind-jury`). `gate.py check ship` needs the build in the **top half**
 of the ranking (1st or 2nd of 4). For the same code the worst verdict counts, so asking again
 changes nothing; editing any source or asset file voids the verdict and needs a new capture and
 round. After three rounds, stop and report what the jury keeps naming; a fourth needs the
@@ -122,7 +122,7 @@ user's words (`--reopen`).
 
 ## Phase 3 — The rest of the page
 
-Build the storyboard of ref 16: the hero's cast re-forms through every chapter. Content that
+Build the storyboard of `boldness-and-scrollytelling`: the hero's cast re-forms through every chapter. Content that
 people must read holds still while they read it; between those rests, the world moves.
 
 For each section, capture it and ask: would this look like the same studio made it as the
@@ -131,10 +131,10 @@ hero? Flat cards on a flat ground after a rich hero is the usual failure.
 ## Phase 4 — Verify and ship
 
 For an `app` or `flow`, the journey is the sequence of states: record it with
-`shoot.mjs --steps` (ref 18) and run the `states` round instead of `journey`; the no-JS capture is
+`shoot.mjs --steps` (`surfaces`) and run the `states` round instead of `journey`; the no-JS capture is
 not required because a client-rendered app is blank without scripts by design, and `component`
 needs only the hero round. Above `sober`, for pages, record the whole scroll of your build and of
-the references as filmstrips (ref 16) and run the `journey` jury round (`init --static` only for pages nobody is meant to
+the references as filmstrips (`boldness-and-scrollytelling`) and run the `journey` jury round (`init --static` only for pages nobody is meant to
 travel through). Look at the page as other visitors get it, and register both captures:
 
 ```bash
@@ -146,7 +146,7 @@ python3 scripts/gate.py evidence --name reduced --file .awwwards/captures/reduce
 
 A full-page capture cannot show a fixed canvas below the first screen; that is why reduced
 motion is recorded as a scroll. Phone layouts are not gated yet: record the 390px strip and
-read it yourself. Then Gates 1–9 in ref 06, the craft floor in ref 09, 390px, keyboard,
+read it yourself. Then Gates 1–9 in `quality-gates`, the craft floor in `craft-floor`, 390px, keyboard,
 reduced motion, no-JS. `gate.py check ship` must print `OPEN`; if it does not, say so plainly
 in the handoff with the reason. Never report a blocked build as finished.
 

@@ -30,7 +30,7 @@ Cards describe; they never license copying. Take the mechanism, not the skin, as
    colour, hover, keyboard, cursor, motion, libraries, network, no-JS, reduced motion and 390px, samples
    the scroll, records it as `strip.png`, and writes `teardown.md`: a draft of the card with every
    measurable field filled in. If `hero-*.png` shows a loader or an entry gate, re-run with `--click-text`,
-   `--wait-for` or `--remove` (ref 20 §2).
+   `--wait-for` or `--remove` (`url-led-briefs` §2).
 2. Save `teardown.md` as `<kind>-<slug>.md` (`site-`, `own-`, `reg-` for a registry pattern) and fill the
    "(you)" fields by looking at the site: mechanism, journey, what the easing and cursor *mean*, take /
    do not take. Leave `—` where you could not observe; never guess. The checklist at the end of
@@ -39,7 +39,7 @@ Cards describe; they never license copying. Take the mechanism, not the skin, as
    next control, keeps a frame of every state that changes (`explore/`) and lists them in `teardown.md`; it never
    types, never submits a form and never leaves the site. Where it stops (a form, a custom control it cannot see),
    record the rest by hand: `shoot.mjs --url … --steps states.json --sheet states.png` (`click`, `dblclick`,
-   `type`, `key`, by selector, label or `[x,y]`; ref 18). If the first screen is a gate, `--do` opens it
+   `type`, `key`, by selector, label or `[x,y]`; `surfaces`). If the first screen is a gate, `--do` opens it
    (`circle`, `path`, `type`, `hold`); a captcha or bot wall is reported, never solved.
 4. Add one row to `INDEX.md` (it is what the deal reads) and mark the matrix cell.
 

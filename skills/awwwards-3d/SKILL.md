@@ -107,7 +107,7 @@ all materials grey: if the form disappears, texture was hiding weak geometry.
 ## A living cast for scrollytelling
 
 `assets/cast/journey.js` re-forms one set of instanced objects as the visitor scrolls (see
-`awwwards-taste` ref 16). It assumes three.js and a perspective scene; for a flat or top-down
+`awwwards-taste/references/boldness-and-scrollytelling.md`). It assumes three.js and a perspective scene; for a flat or top-down
 piece with thousands of small items, keep the idea (`readJourney`) and write the renderer that
 suits it. Copy it with `stage.js`. To review motion, record the page scrolling:
 

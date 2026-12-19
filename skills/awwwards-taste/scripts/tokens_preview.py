@@ -2,7 +2,7 @@
 """tokens_preview.py — compile design tokens, compute WCAG contrast, emit CSS + zero-JS preview.
 
 Stdlib only (Python 3.9+). Input is a flat, DTCG-inspired `tokens.json` documented in
-`assets/templates/tokens.example.json` and `references/13-persistent-system-and-computed-tokens.md`.
+`assets/templates/tokens.example.json` and `references/computed-tokens.md`.
 
 Outputs written into --out:
   tokens.css         CSS custom properties for every valid token (generated header; do not edit)

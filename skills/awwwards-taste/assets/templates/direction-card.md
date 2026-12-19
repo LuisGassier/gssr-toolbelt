@@ -6,7 +6,7 @@ traceable to a line here; if a new idea does not fit, revise the card explicitly
 > **Next step, before production code:** expand the locked direction into `design.md` using
 > `assets/templates/design-md.md` (world sentence, tokens, anti-generic chrome table, act/scroll
 > handoffs, dynamic-life/3D map, copy, a11y, budgets, kill list). See
-> `references/11-design-md-first-and-live-teardown.md`.
+> `references/design-md-and-teardown.md`.
 
 ```markdown
 # Direction: [Name — 2–4 evocative words]

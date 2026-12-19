@@ -1,6 +1,6 @@
 # Prototipo: el muro que se rearma
 
-Banco de pruebas de las reglas de recorrido de `awwwards-taste` (ref 16): los mismos 198
+Banco de pruebas de las reglas de recorrido de `awwwards-taste` (`boldness-and-scrollytelling`): los mismos 198
 azulejos forman todos los capítulos (muro, estallido, túnel, murales, tibor, piso, tu pieza).
 No es un sitio terminado y no ha pasado por jurado.
 

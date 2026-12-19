@@ -21,7 +21,7 @@ world, with their brand, content and assets. Not to clone a page.
 | --- | --- |
 | What do you want from it? | the **mechanism** (what it does as you use it) · the **structure** (layout, navigation, pacing) · the **feel** (type, colour, material, light) · the **motion and interaction** (easing, cursor, hover) · **all of it, as close as is fair** |
 | Whose site is it? | **mine** (a migration or redesign of my own site: fidelity is fine, with my own assets) · **someone else's** (I transplant the mechanism and the feel; I do not copy its code, copy, images, brand or exact layout) |
-| What changes? | their brand, content, audience and goal: the usual brief (ref 17 §2), plus anything that must stay |
+| What changes? | their brand, content, audience and goal: the usual brief (`asking-and-intake` §2), plus anything that must stay |
 
 Say the limit once, plainly: you will learn how it is made and make it theirs; you will not copy
 another site's text, images, marks or source. If it is their own site, the limit does not apply to
@@ -116,9 +116,9 @@ page, each naming the reference in `from`:
 
 1. **Close adaptation**: same mechanism and structure, their brand, content and assets.
 2. **Same mechanism, new world**: keep the mechanism and the feel, re-ground the material, structure
-   and metaphor in their audience's world (ref 10).
+   and metaphor in their audience's world (`world-building`).
 
-Recommend one with a reason, state the four axes for each (ref 19), and end your turn. If they pick
+Recommend one with a reason, state the four axes for each (`art-axes`), and end your turn. If they pick
 "none", ask what is missing; do not average. Then continue as usual: comps, design.md, hero, jury.
 
 The jury compares against **other** live sites at the same ambition; the reference you studied cannot

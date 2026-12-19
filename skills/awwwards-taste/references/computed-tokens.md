@@ -62,7 +62,7 @@ Paths in this reference are relative to the skill root (`skills/awwwards-taste/`
 
 ## 3. Workflow
 
-1. Lock the direction and write `design.md`; run its cold-read test (`references/11-design-md-first-and-live-teardown.md`).
+1. Lock the direction and write `design.md`; run its cold-read test (`references/design-md-and-teardown.md`).
 2. Write `tokens.json` from the world. `assets/templates/tokens.example.json` shows the schema
    and a realistic passing manifest; it is a format example, not a palette to copy blindly.
    Include colors (+aliases), typography roles, spacing, radii, motion, and a `contrast_pairs`
@@ -277,6 +277,6 @@ specimens are state demonstrations, not production accessibility contracts.
 - `assets/templates/tokens.example.json` — runnable example manifest (10/10 computed pairs pass).
 - `assets/templates/system.md` — persistent system template (Direction, Tokens, Patterns, ledger, overrides, exemptions, update protocol).
 - `assets/templates/design-md.md` — world/build contract written before code.
-- `references/11-design-md-first-and-live-teardown.md` — design.md protocol and live teardown.
-- `references/12-visual-lock-and-section-variety.md` — Style Anchor, composition variety, decision ledger.
+- `references/design-md-and-teardown.md` — design.md protocol and live teardown.
+- `references/visual-lock.md` — Style Anchor, composition variety, decision ledger.
 - `../awwwards-components/references/12-design-system-artifacts-and-token-consumption.md` — component consumption guide.

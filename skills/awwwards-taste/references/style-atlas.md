@@ -20,21 +20,21 @@
 - Quick selection matrix
 
 > **v1.1 caution:** families below are vocabulary, not worlds. Do **not** pick a family by
-> default or assemble a collage of them: run `10-world-building-and-frontier-territories.md`
+> default or assemble a collage of them: run `world-building.md`
 > first, then use the atlas to name a host/guest trait. The visual habits in several observed
 > families (dark HUD, mono labels, giant caps + serif italic) are now AI-era tells — check
-> `09-craft-floor-and-bans.md` before applying them literally.
+> `craft-floor.md` before applying them literally.
 
 Use this file after world-building and before writing a direction card. Pick **one** world as the host; each family is a full system (concept → type → palette → composition → material → motion → interaction) that predicts every section of the page.
 
 **How this file relates to the others**
 
-- `02-typography.md` owns scale, pairing and expressive treatments; roles here are display / text / accent (mono, italic serif, pixel, script). Size ranges are the observed or intended band, not a replacement for 02 §3 tokens.
-- `03-color-and-surface.md` owns palette archetypes, contrast and material stories. Starter tokens below are family-specific *extensions* (the accent idea + field/ink pairing that make the family recognisable); base roles (`field`, `ink`, `surface`, `accent`, `line`, states), radii and grain rules live in 03.
-- `04-composition-and-layout.md` owns the stances (editorial grid, poster/stage, Swiss/systematic, broken/expressive, spatial/canvas, modular bento, narrative scroll). Each family names the stance it uses.
-- `05-copy-and-content.md` §8 owns tone; each family names its matching tone label.
-- `06-quality-gates.md` is the arbiter. A family never overrides a gate; pitfalls below are where real award sites failed those gates in the 2026 teardown of 12 live award-winning sites (accessibility/performance audit).
-- `08-mechanism-bank.md` lists the 57 reusable mechanics (`M01`–`M57`) you pick from when filling the beat sheet; `awwwards-motion` and `awwwards-webgl` own implementation depth.
+- `typography.md` owns scale, pairing and expressive treatments; roles here are display / text / accent (mono, italic serif, pixel, script). Size ranges are the observed or intended band, not a replacement for 02 §3 tokens.
+- `color-and-surface.md` owns palette archetypes, contrast and material stories. Starter tokens below are family-specific *extensions* (the accent idea + field/ink pairing that make the family recognisable); base roles (`field`, `ink`, `surface`, `accent`, `line`, states), radii and grain rules live in 03.
+- `composition-and-layout.md` owns the stances (editorial grid, poster/stage, Swiss/systematic, broken/expressive, spatial/canvas, modular bento, narrative scroll). Each family names the stance it uses.
+- `copy-and-content.md` §8 owns tone; each family names its matching tone label.
+- `quality-gates.md` is the arbiter. A family never overrides a gate; pitfalls below are where real award sites failed those gates in the 2026 teardown of 12 live award-winning sites (accessibility/performance audit).
+- `mechanism-bank.md` lists the 57 reusable mechanics (`M01`–`M57`) you pick from when filling the beat sheet; `awwwards-motion` and `awwwards-webgl` own implementation depth.
 
 **Evidence key:** *Observed* = seen in the live teardown (screenshots, DOM, network, bundles). *Extrapolated* = no pure exemplar in the 12-site sample; built from adjacent observed cues and must be validated against real references before locking.
 
@@ -250,7 +250,7 @@ Use this when the brief fits none of A–M or the client rejects all three direc
 2. **Cast the type roles.** Decide what each voice does in the metaphor — stamp, ledger, caption, narrator, instrument. Choose display / text / accent accordingly, set scale ranges and the single signature type move (02 §1). Max three families.
 3. **Derive the palette from the metaphor's material.** Pick 3–5 tokens (`field`, `ink`, `accent`, `surface`, `signal`) plus one imagery treatment. Check against 03's archetypes — if it duplicates one, you are renaming, not inventing; change the accent idea or imagery.
 4. **Decide what the site is made of.** Paper, glass, metal, clay, pixels, footage, data. State WebGL's role explicitly: protagonist, accent, or absent. If "accent", name the one object it renders.
-5. **Set the motion character.** Tempo (slow / snappy), one easing family, one signature transition, and what scroll does (native, smooth, pinned, horizontal). Map it to one or two mechanics in `08-mechanism-bank.md`.
+5. **Set the motion character.** Tempo (slow / snappy), one easing family, one signature transition, and what scroll does (native, smooth, pinned, horizontal). Map it to one or two mechanics in `mechanism-bank.md`.
 6. **Design one signature interaction** no competitor would ship — and make it the only loud thing. Everything else is quiet support (see 08 "Combining rules").
 7. **Write the refusals.** Five things this family never does (e.g. "no glass, no gradient text, no rounded cards, no centered paragraphs, no stock photography"). Refusals keep it from drifting back to generic.
 8. **Name it, prove it, test it.** Give it a two-word name; build a 6-image reference board; fill the direction card; screenshot the hero at 1440×900 and 390×844; check it is not A–M with a new coat of paint.

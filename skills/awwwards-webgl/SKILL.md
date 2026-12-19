@@ -53,7 +53,7 @@ networks.
   explicit handoffs (`references/10-dynamic-3d-systems-and-pipelines.md`), and is only worth
   it when the first act already holds up as a still. Quiet sections are a valid answer.
 - **Continuity beats scene count.** For scrollytelling, re-form one cast of objects across
-  chapters (`awwwards-3d/assets/cast/journey.js`, `awwwards-taste` ref 16) before building
+  chapters (`awwwards-3d/assets/cast/journey.js`, `awwwards-taste/references/boldness-and-scrollytelling.md`) before building
   separate scenes per section.
 - **Assets and light before shaders.** For HDRIs, PBR materials, models and the studio stage
   use `awwwards-3d`; custom shaders are for what measured materials cannot do.
