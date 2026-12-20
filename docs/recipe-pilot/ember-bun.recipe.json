@@ -1,0 +1,167 @@
+{
+  "id": "ember-bun",
+  "source": {"prompt": "ms-prompt-emberbun.md", "card": "site-motionsites-ember-bun.md"},
+  "tier": "interactive",
+  "premise": "one object is the hero of three sections; scroll drives a pre-rendered film of it and the finished object lands on one place of a second image",
+  "genes": {
+    "subject": "food-hero-object",
+    "stage_colour": {"mode": "flat-dark", "value": "#110E09", "origin": "measured"},
+    "finale": "handoff-to-still"
+  },
+  "acts": [
+    {
+      "id": "main",
+      "family": "timeline",
+      "carrier": "decoded-film",
+      "render": "canvas2d",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "s",
+          "kind": "continuous",
+          "extent": "scrollLength = 6H desktop, 5.2H phones; s = clamp(scrollY / extent)",
+          "inputs": ["scroll", "arrows(scrollTo hold)", "slider dashes (display only)"],
+          "smoothing": {
+            "lib": "lenis",
+            "duration": 1.35,
+            "easing": "expo-out",
+            "note": "call lenis.raf yourself; v1.1.13 ignores autoRaf"
+          }
+        },
+        "secondary": []
+      },
+      "time_map": {
+        "kind": "segments",
+        "segments": [
+          {"s": [0, 0], "film": "clip A by wall-clock 4.2 s, then its last frame; any scroll ends the intro"},
+          {"s": [0, 0.3], "film": "clip B 0 -> 2.0 s", "ease": "linear"},
+          {
+            "s": [0.3, 0.4],
+            "film": "clip B 2.0 -> 4.2 s",
+            "ease": "out-cubic",
+            "why": "fast start hides a 0.2 s cross-dissolve"
+          },
+          {"s": [0.4, 0.55], "film": "hold clip B 4.2 s", "why": "labels need a plateau to be read"},
+          {
+            "s": [0.55, 0.75],
+            "film": "clip C 0 -> 3.3 s",
+            "ease": "linear",
+            "note": "tail after 3.3 s fades the effect away: never played"
+          },
+          {
+            "s": [0.75, 1],
+            "film": "hold clip C 3.3 s; object flies to the plinth (land = ease-in-out-cubic over .75-.85)"
+          }
+        ]
+      },
+      "ui_beats": {
+        "anchor": ["screen", "film"],
+        "items": [
+          {"id": "s1-left-right-copy", "out": [0.02, 0.085], "drift_up_u": 60},
+          {"id": "s2-title", "in": [0.06, 0.12], "out": [0.6, 0.72], "drift": "+26u in, .28H up out"},
+          {"id": "labels x4", "in": [0.36, 0.4], "stagger": 0.012, "out": [0.555, 0.585], "line_grows": "20% -> 100%"},
+          {"id": "arrows", "in": [0.1, 0.14], "out": [0.58, 0.66]},
+          {"id": "dashes", "active_flip": 0.08, "out": [0.68, 0.76]},
+          {"id": "s3-copy", "in": [0.8, 0.88], "drift": "+30u"},
+          {"id": "tags x6", "in": [0.83, 0.89], "stagger": 0.01, "drift_px": 10}
+        ]
+      }
+    }
+  ],
+  "frame": {
+    "design": [1440, 810],
+    "unit": "min(innerWidth/1440, innerHeight/810) px; sizes are N*u; positions are offsets from window centre",
+    "phones": {"max_width": 820, "unit": "1px", "layout": "separate"}
+  },
+  "media": [
+    {
+      "id": "clips",
+      "kind": "clip",
+      "count": 3,
+      "format": "1920x1080, 25 fps, ~106 frames, H.264, 1 keyframe, no audio",
+      "stage": "flat near-black, identical in all clips",
+      "chained": "clip n+1 starts on the last frame of clip n",
+      "measure": ["stage rgb from border pixels", "fps", "frame count", "subject centre/width/base-y in the last frame"],
+      "brief_inferred": "Locked 16:9 camera, flat near-black stage, no text. A: floating ingredient column above a bottom bun hovers ~1.2 s then drops one by one and stacks. B: starts on A's last frame; squeeze bottle enters from the top edge and pipes sauce, rings and pickles scatter, then an exploded vertical stack held. C: starts on that stack, layers collapse into the finished burger, thick sauce pours from the top."
+    },
+    {
+      "id": "start-still",
+      "kind": "still",
+      "format": "16:9 webp ~1920w",
+      "brief_inferred": "First frame of clip A, used for first paint and no-JS."
+    },
+    {
+      "id": "lineup-plate",
+      "kind": "still",
+      "format": "16:9 no text",
+      "measure": ["plinth x fraction", "plinth top fraction", "object width fraction on plate"],
+      "brief_inferred": "Six different finished products on dark stone plinths of staggered heights against the same near-black wall; the plinth where the hero lands is front-centre."
+    }
+  ],
+  "tokens": {
+    "static": {"bg": "#110E09", "ink": "#F6EEDC", "accent": "#E3B23C", "on-accent": "#17130F", "body": "rgba(246,238,220,.86)"}
+  },
+  "type": [
+    {
+      "role": "display+body",
+      "family": "Castoro",
+      "weights": [400, "400i"],
+      "quirk": "hairline -webkit-text-stroke .2px on headlines"
+    },
+    {"role": "labels+pills", "family": "Jost", "weights": [600], "quirk": "tracked caps .14-.16em"}
+  ],
+  "chrome": [
+    "nav: menu icon, small wordmark, centred logo with flame glyphs, 3 links, outline pill, search icon",
+    "fixed chat button"
+  ],
+  "intro": {
+    "kind": "wall-clock film + reveal list",
+    "reveal": "opacity+translateY(16px), 1000 ms, cubic-bezier(.2,.7,.2,1), delays 150+80i ms, failsafe 2.6 s"
+  },
+  "ambient": "none",
+  "signature": [
+    {"module": "film-scrub", "params": "1600x900 JPEG q.9, 60-bitmap LRU, prefetch 3 behind / 8 ahead"},
+    {"module": "seam-dissolve", "params": "0.5 s, previous clip last frame on top, alpha 1 - smoothstep"},
+    {
+      "module": "top-stretch",
+      "params": "top 2 source rows stretched up to y=0 while the frame top is below the page top"
+    },
+    {"module": "edge-feather", "params": "left/right/bottom gradients to stage colour, max(40, 4% fw)"},
+    {
+      "module": "object-handoff",
+      "params": "destination-in elliptical mask 3x->1x, scale+translate onto a plate anchor, plate fades in"
+    }
+  ],
+  "motion_rules": ["everything is a pure function of s so scroll-up is exact", "nav and chat never fade"],
+  "reduced_motion": "intro skipped to last frame; copy at full opacity; still scroll-driven; no autonomous motion",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": [
+      "stage rgb 17,14,9",
+      "burger centre (.493,.53), width .346, bottom bun y .833",
+      "plinth x .4155, plinth top .808, burger/plate .151",
+      "clip fps/frames/duration"
+    ],
+    "chosen_on_feature": ["4 label anchors (film fractions)", "6 tag anchors (plate fractions)", "film placement lerp 1394->1477u"],
+    "design": ["type sizes in u", "UI windows and staggers", "easings"]
+  },
+  "quirks": [
+    "copy cross-fades over film (DOM), never baked in",
+    "film placement blends two framings by k2 = ease(seg(s,.02,.14))"
+  ],
+  "lessons": [
+    "models fade effects at clip tails: say which seconds are used",
+    "generators drift a few px between chained clips: dissolve, do not trust"
+  ],
+  "qa_hook": "",
+  "_notes": [
+    {
+      "path": "id",
+      "text": "Pilot recipe v1 — distilled from ms-prompt-emberbun.md (no URLs, no copy, no brand: structure and numbers only)"
+    },
+    {"path": "acts.ui_beats.anchor", "text": "labels and tags are placed from fractions of the film frame / plate"},
+    {"path": "frame.phones", "text": "film 2.2*W wide, labels from film fractions, arrows hidden"},
+    {"path": "acceptance", "text": "6 observable statements"}
+  ]
+}

@@ -1,18 +1,19 @@
 # Recipe pilot — can a build prompt be reduced to a schema?
 
-> **Status (later the same day):** the schema was then tried on all 22 prompts in the folder and v1 failed on 9 of them
-> (`fit-test.md`). The corrected schema is `schema-v2.md`; `matcha-latte.recipe.yaml` is the first recipe written in it.
-> The three recipes below are still v1. Where this file and `fit-test.md` disagree, `fit-test.md` is newer.
+> **Status:** eight recipes now exist in schema v2.1 (`schema-v2.md`): `ember-bun`, `kicklab`, `vasari` (migrated from v1; content
+> checked identical to the originals), and `matcha-latte`, `frostgate`, `bakery-tour`, `stride`, `saltline` (written in v2.1, the last four being
+> the ones that broke v1). All eight pass a structural check (required keys, enums, timeline needs `time_map`, set needs `items`).
+> `fit-test.md` has the fit results for all 28 prompts. Where this file and `fit-test.md` disagree, `fit-test.md` is newer.
 
 Date: 2026-12-19. Scope: three prompts distilled by hand (Ember & Bun, Kicklab, Vasari), then a
 structural check on two more that were not used to design the schema (Brewnight, Gym Flythrough).
-Files: `ember-bun.recipe.yaml`, `kicklab.recipe.yaml`, `vasari.recipe.yaml`. Recipes keep structure
+Files: `ember-bun.recipe.json`, `kicklab.recipe.json`, `vasari.recipe.json` (then YAML; since converted to JSON). Recipes keep structure
 and numbers; they contain no URLs, no copy and no brand (the raw prompts stay local).
 
 **What this is not:** nothing was built from a recipe yet, so it says nothing about output quality.
 The sample is five prompts from one author's pipeline.
 
-## The schema (v1)
+## The schema (v1, historical: the current one is `schema-v2.md`)
 
 | Key | Meaning |
 | --- | --- |
@@ -37,10 +38,9 @@ The sample is five prompts from one author's pipeline.
    different drivers and no pair repeats (decoded film × scroll; stacked cutouts × wheel-step; 3D
    sprite arc × drag-spring). That is the matrix to fill and the reason a dice over genes can make
    combinations nobody wrote (e.g. stacked cutouts × scroll).
-3. **Signatures are mostly one-offs.** 17 named modules; only 2 appear in two recipes
-   (`mask-slide-text`, `sprite-crop`). Across the five prompts the repeats are `film-scrub`
-   (Ember, Gym), `fly-to-cart` (Kicklab, Brewnight), `sprite-crop` (+ Gym's athlete sheet) and the
-   design-frame unit (four of five). So the reusable layer is **carrier + driver + state kind +
+3. **Signatures are mostly one-offs.** Over the eight v2.1 recipes: 51 signature entries, 47 distinct; only `film-scrub` (3: Ember,
+   Bakery, Saltline), `sprite-crop` (2) and `mask-slide-text` (2) repeat. Across the 28 prompts, search shows `fly-to-cart` in 3 and the
+   design-frame unit in 16. So the reusable layer is **carrier + driver + state kind +
    craft floor**; signature moves are what makes each page different and should be kept as worked
    examples (trigger, parameters, cost), not pre-built code. Caveat: the module names are mine; a
    coarser split (seam-dissolve + top-stretch + edge-feather = one "film compositing") changes the counts.
@@ -77,17 +77,69 @@ Schema v1.1 = v1 + `media.kind: clip-on-entry`, `driver: autoplay`, `ui_beats.an
 walk clips, hotspots, WASD) probably needs a third family (`scene`) and a `driver: walk`. Kumo and
 Stride (a pinned GLB) need `carrier: pinned-model`. These are the real held-out test.
 
+## Coverage so far (12 acts in 8 recipes) and the pairs nobody has written
+
+| carrier / driver | scroll | wheel-step | drag-spring | walk | autoplay | hover |
+| --- | --- | --- | --- | --- | --- | --- |
+| decoded-film | ember-bun, saltline | – | – | – | – | – |
+| layered-cutouts | frostgate | – | – | – | – | – |
+| pinned-model | matcha-latte, stride (inside) | – | matcha-latte, stride (hero) | – | stride (hero) | matcha-latte |
+| stacked-cutouts | – | kicklab | – | – | – | – |
+| sprite-arc-3d | – | – | vasari | – | – | – |
+| shader-composite | – | bakery-tour | bakery-tour | bakery-tour | – | bakery-tour |
+| dom-panels | saltline (gallery, process) | – | – | – | – | stride (shop) |
+
+Empty cells are the dice's mutation candidates, untested hypotheses and not recommendations: *stacked-cutouts × scroll* (a Kicklab whose
+shoes change as you scroll), *sprite-arc-3d × scroll*, *decoded-film × drag-spring* (scrub a film by dragging), *pinned-model × wheel-step*
+(a Stride hero without the page). Each is only worth trying if its carrier module exists as tested code: today only `film-scrub` does.
+
+## Where the skill uses them
+
+**Today nothing in the skill reads a recipe.** What is wired: `probe_media`, the film-scrub recipe and its reference, and the build-spec
+template. The recipes live in this folder only. The proposal below is what to wire, in the order it pays off.
+
+Two formats for two readers: the **JSON recipe** is for scripts (`gate.py`, `probe_media`, `check_recipes.py`, a future compiler); the
+**library card** (markdown, one per mechanism) is what the model reads. The model never loads all recipes: each is ~2-3 k tokens, and
+reading eight to "get inspired" would anchor it on copying. A recipe is opened only after a direction that has one is chosen.
+
+| Skill step | What a recipe does there | What is read | Status |
+| --- | --- | --- | --- |
+| 2. study + deal | the card (INDEX row) is dealt as today; a card that has a recipe names it (`recipe: <id>`). Later the deal can draw genes (carrier x driver) | INDEX rows only (one line each) | not wired |
+| 4. make it producible | each `media[]` entry becomes a row of the producibility table (image, carried by, obtained how, achievable?); `brief_inferred` is the media brief to hand the user; a medium the user cannot produce drops the option or moves it down the feasibility ladder | the chosen recipe's `media` and `genes` | not wired |
+| 5. comps | `tokens`, `type`, `frame` and `ui_beats` seed the comp; the comp must change the skin (stage colour, type voice, easing family), not the mechanism | the chosen recipe | not wired |
+| after comp, before the hero | **compile the recipe to the 12-part build spec** (`one-shot-build-spec.md`); `probe_media` replaces every `measurable` number with a measured one | recipe + probe output | compiler not written |
+| 7. build and critic | `acceptance` and `qa_hook` become the checks the audit and the blind jury run; the carrier's tested code (`film-scrub`) is used as is | recipe, audit | partly (film-scrub) |
+
+**When the skill should decide to use one** (all three must hold, otherwise it builds without a recipe):
+1. the brief has one hero object or scene and the surface is `landing` or `experience`, with boldness above `sober`;
+2. the dealt card has a recipe, or the user pasted a ready-made prompt (then distil it to a recipe first, validate it with
+   `check_recipes.py`, and only then build: distilling forces the measuring and the feasibility questions that a straight copy skips);
+3. the user confirms they can produce the media the recipe needs. If not, take the next rung of the ladder (baked 3D, pinned model built
+   in code, layered CSS); never build against media nobody has.
+
+**Distance from the recipe** is a user choice and the skill should ask it once: *clone* (same mechanism and numbers, new brand and copy),
+*reskin* (same mechanism, new subject, stage colour, type and easing), *recombine* (genes from two recipes). A recipe is never copied as a
+page: its brand, copy and media always change.
+
+**Static recipes** (`tier: static`: looping video, nav, entrance stagger) do not go through the deal at all. They teach polish (stagger tables,
+glass and cut-corner buttons, design-unit sizing) and belong to `awwwards-components` and the craft floor.
+
 ## Next steps, in value order
 
 1. ~~`probe_media`~~ **done**: `skills/awwwards-visuals/scripts/probe_media.py` (`tests/test_probe_media.mjs`). Measures stage colour,
    alpha box, sheet crop boxes, clip fps/hold/subject box and the drift between chained clips. It found one real bug while being
    built: ffmpeg's default yuv→rgb path reads near-black 3 levels low against Chrome, so it now uses the exact conversion.
 2. ~~Fit the remaining prompts~~ **done, and it failed**: 9 of 22 need structural changes (`fit-test.md`, `schema-v2.md`).
-   Next: migrate the three v1 recipes to v2, write v2 recipes for Stride, Saltline, Frostgate and Bakery (the four that broke
-   v1 in different ways), then test on the prompts added after this (the blind test only holds for the four that were new).
+   Then **done too**: the three v1 recipes migrated, and v2.1 recipes written for Stride, Saltline, Frostgate and Bakery. A first blind check of
+   v2 on six prompts added later gave 0 structural breaks and four additive fields (v2.1).
+3. ~~Machine format and validator~~ **done**: recipes are JSON (`*.recipe.json`; comments kept as `_notes`), the allowed values live in
+   `schema-v2.json`, and `check_recipes.py` (stdlib) validates them; `tests/test_recipe_schema.mjs` proves it fails on 12 kinds of broken recipe.
+4. **Next:** (a) decide where the skill reads them (see "Where the skill uses them" below); (b) the compiler recipe → 12-part build spec, with a round-trip check against the original prompt's numbers;
+   (c) extend `probe_media` to match a clip's first and last frame against a still (Bakery's clips must start and end on the node photos);
+   (d) capture reference frames for the prompts (still missing) and add the `media pack` section to the library cards;
+   (e) the dice over genes, only once at least two carriers beyond `film-scrub` exist as tested code.
 3. **Carrier + driver catalogue** with tested code (film-scrub already exists); signatures as examples.
 4. **Compiler**: recipe → the 12-part build spec (`one-shot-build-spec.md`), then a round-trip check
    (regenerated numbers vs the original prompt's) to prove nothing important was lost in distillation.
 5. **Dice over genes** with mutation (change one or two genes of a known-good recipe, randomise skin axes).
-6. **Format:** YAML is for review. Before any script reads recipes, move to a stdlib-parsable format
-   (JSON) because the repo's Python is dependency-free; no PyYAML here.
+6. ~~Format~~ done: JSON, because the repo's Python is dependency-free and has no YAML parser.

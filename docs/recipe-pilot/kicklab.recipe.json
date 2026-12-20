@@ -1,0 +1,169 @@
+{
+  "id": "kicklab",
+  "source": {"prompt": "ms-prompt-kicklab.md"},
+  "tier": "interactive",
+  "premise": "one product is shown big in a non-scrolling stage; a wheel step swaps it for the next colourway and the whole page re-themes",
+  "genes": {
+    "subject": "product-object-with-variants",
+    "stage_colour": {"mode": "per-item-theme", "value": "15 animated tokens per item", "origin": "chosen"},
+    "finale": "add-to-cart"
+  },
+  "acts": [
+    {
+      "id": "main",
+      "family": "set",
+      "carrier": "stacked-cutouts",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["wheel-step"],
+      "state": {
+        "primary": {
+          "variable": "i",
+          "kind": "discrete",
+          "extent": "12 items, start index 5, clamp (no loop on input; autoplay wraps)",
+          "inputs": [
+            "wheel: normalise deltaMode; impulse = armed and > avg(last4)*1.35+2; sustained = >=2 prior, >=8, 1200 ms since last step; re-arm when value < 97% of previous",
+            "arrows, left/right keys, touch swipe |dx|>40 horizontal-dominant, thumbnail click, B key",
+            "autoplay every 4200 ms, stopped for good on any interaction"
+          ],
+          "smoothing": "one step per 1200 ms; further requests queue one deep"
+        },
+        "secondary": []
+      },
+      "items": {
+        "count": 12,
+        "fields": [
+          "colourway",
+          "model_name",
+          "model_no",
+          "new_dot",
+          "source (single|sheet)",
+          "alpha_bbox (4 fractions)",
+          "theme (15 colours)"
+        ],
+        "transition": {
+          "out": {
+            "what": "old shoe",
+            "ms": 380,
+            "motion": "translateX(-dir*34%) rotate(-dir*7deg), opacity 1->0",
+            "ease": "cubic-bezier(.45,0,.55,1)"
+          },
+          "in": {
+            "what": "new shoe",
+            "ms": 820,
+            "delay": 380,
+            "motion": "from translateX(dir*34%) rotate(dir*7deg) to rest",
+            "ease": "cubic-bezier(.22,1,.36,1)",
+            "no_crossfade": true
+          },
+          "theme": {
+            "tokens": 15,
+            "ms": 1100,
+            "how": "@property <color> custom props, one transition on :root",
+            "first_set": "instant"
+          },
+          "giant_name": {
+            "out": "letters sink under masks 320 ms, 16 ms stagger",
+            "in": "rebuild, rise 820 ms, 34 ms stagger",
+            "cancel": "token cancels stale swaps",
+            "fit": "scaled so every name equals the width of the reference name"
+          },
+          "text_slides": {"out": "260 ms translateY(-100%)", "in": "420 ms from translateY(100%)"},
+          "shadow": "dips to 35% opacity and back over 1100 ms"
+        }
+      }
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "min(100vw/1440, 100vh/900); helpers place by frame coordinate (centre/tl/tr/bl/br/bc)",
+    "phones": {
+      "max_width": 820,
+      "also": "aspect < 1:1",
+      "unit": "min(100vw/430, 100svh/860)",
+      "layout": "stage becomes a one-column grid, body scrolls, no wheel stepping, swipe steps"
+    }
+  },
+  "media": [
+    {
+      "id": "shoe-cutouts",
+      "kind": "cutout",
+      "count": 12,
+      "format": "7 single 2048x1360 PNG + 1 sheet 3504x2336 (3x2) holding 6; loaded via an image proxy as webp",
+      "stage": "transparent",
+      "measure": [
+        "alpha bbox per shoe as fractions",
+        "boxAr = max aspect over all 12 (shared contain box keeps every sole on one line)"
+      ],
+      "brief_inferred": "One running shoe model in 12 colourways, identical side-three-quarter angle, scale and lighting, transparent background; six of them on one 3x2 sheet to keep requests low."
+    }
+  ],
+  "tokens": {
+    "themed": {
+      "count": 12,
+      "keys": 15,
+      "stage_shading": "radial top glow + light band at ~55% + linear, all colour-mix of bgA/bgB/bgDeep/glow",
+      "shadows": "colour-mix of --sh so shadows re-tint"
+    }
+  },
+  "type": [
+    {
+      "role": "all",
+      "family": "Schibsted Grotesk",
+      "weights": [400, 900],
+      "quirk": "giant name 175u, 900, tracking -.05em, white"
+    }
+  ],
+  "chrome": [
+    "account block + points + rank pill",
+    "right product panel with hexagon badges and 3 feature rows",
+    "giant model name behind the shoe",
+    "7-thumbnail rail with sliding select pill",
+    "progress bar to free shipping",
+    "X/Y/B key-button actions"
+  ],
+  "intro": {
+    "kind": "one WAAPI timeline",
+    "fill": "backwards",
+    "steps": "letters rise 1000 ms +45 ms/letter; shoe drops 1500 ms; fade-ups 800 ms staggered 90/70 ms; arrows+thumbs pop .55->1 with overshoot; select pill clip-path reveal",
+    "start": "fonts + first images decoded, 2.5 s max, failsafe 4 s"
+  },
+  "ambient": [
+    "pointer parallax: .px depth 5..14, ease .07",
+    "shoe tilts toward cursor rotateY 9deg rotateX 5deg",
+    "bob = sin(t*2pi/4.2 s), shadow scales 5%"
+  ],
+  "signature": [
+    {"module": "theme-glide", "params": "15 @property colours, 1.1 s cubic-bezier(.45,0,.25,1)"},
+    {"module": "wheel-step-gesture", "params": "impulse + sustained detection, 1200 ms cooldown, queue depth 1"},
+    {"module": "sprite-crop", "params": "bbox-fit div: img width 100/bw %, left -x0/bw*100 %"},
+    {"module": "mask-slide-text", "params": "per-letter masks, sink then rise"},
+    {"module": "parallax-depth", "params": "data-d table, fine pointers only"},
+    {
+      "module": "fly-to-cart",
+      "params": "quadratic bezier, 17 keyframes, 950 ms, badge pop, key squish, subtotal counts up"
+    }
+  ],
+  "motion_rules": ["no cross-fade between items: out finishes before in starts", "latest request wins, one deep"],
+  "reduced_motion": "no transitions, no intro, no float, no autoplay, no parallax; switching swaps instantly",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": ["12 alpha bboxes", "sheet and single sizes", "boxAr = max aspect"],
+    "chosen_on_feature": ["15 theme tokens x 12 (could be derived from each shoe's dominant colours: hypothesis)"],
+    "design": ["type sizes in u", "all timings and easings", "hexagon path"]
+  },
+  "quirks": [
+    "console-game UI skin (hexagons, key circles, rank pill) is style, not mechanism",
+    "mobile is a different layout (flow grid), not a scaled stage"
+  ],
+  "lessons": [
+    "one sheet for six products = one request per size",
+    "shared contain box so soles align across different aspect ratios"
+  ],
+  "qa_hook": "",
+  "_notes": [
+    {"path": "id", "text": "Pilot recipe v1 — distilled from ms-prompt-kicklab.md (no URLs, no copy, no brand)"},
+    {"path": "acts.items.transition", "text": "choreography of one switch"},
+    {"path": "acceptance", "text": "the prompt has none: the skill must add it"}
+  ]
+}

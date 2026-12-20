@@ -1,0 +1,163 @@
+{
+  "id": "frostgate",
+  "source": {"prompt": "ms-prompt-frostgate.md"},
+  "tier": "interactive",
+  "premise": "a pinned stage plays one continuous camera move built from 13 separately cut-out illustration layers that slide at different speeds; there is no headline, the scene is the hero",
+  "genes": {
+    "subject": "illustrated-landscape",
+    "stage_colour": {"mode": "flat-light", "value": "#C3C3CD", "origin": "chosen"},
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "dive",
+      "family": "timeline",
+      "carrier": "layered-cutouts",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "u",
+          "kind": "continuous",
+          "extent": "track 420vh; p = clamp((scroll - top)/(height - vh)); u = clamp((p - .03)/.94) so the top and bottom each hold a still moment",
+          "inputs": ["scroll"],
+          "smoothing": {
+            "lib": "lenis",
+            "lerp": 0.085,
+            "wheelMultiplier": 0.9,
+            "note": "lenis.raf from own rAF; re-render only if p changed > 1e-5"
+          }
+        },
+        "secondary": []
+      },
+      "time_map": {
+        "kind": "keyframes",
+        "keyframes": {
+          "keys": [0, 0.42, 1],
+          "curve": "monotone-cubic-hermite",
+          "tangents": "0 at A and at C (ease in from rest, ease out to rest)",
+          "layers": [
+            {"id": "sky", "y": [0, 0, -0.12]},
+            {"id": "side", "y": [0, -0.15, -0.6], "extra": "soft bottom fade 10"},
+            {"id": "stairs-base", "y": [0, -0.1, -0.6]},
+            {"id": "hall", "y": [0, -0.1, -0.6]},
+            {
+              "id": "stairs-band-2",
+              "y": [0, -0.15, -0.63],
+              "extra": "copy of stairs visible from 66% height down, 1.2% feather; fade 5"
+            },
+            {"id": "people-band-2", "y": [0, -0.15, -0.63], "extra": "static mask strip 66.8%-68%"},
+            {"id": "stairs-band-3", "y": [0, -0.2, -0.66], "extra": "visible from 72% down; fade 7"},
+            {"id": "people-band-3", "y": [0, -0.2, -0.66], "extra": "visible from 67.5% down"},
+            {"id": "larch", "y": [0, -0.2, -0.8], "extra": "two halves pushed out +-7% of frame width; fade 30"},
+            {"id": "pav", "y": [0, -0.2, -0.85], "extra": "fade 14"},
+            {"id": "mid", "y": [0, -0.27, -0.95], "extra": "halves +-5%; fade 18"},
+            {"id": "near", "y": [0, -0.36, -1.2], "extra": "halves +-6%; fade 34"},
+            {"id": "flags", "y": [0.14, 0.14, 0], "extra": "opacity 0->1 linearly over u .55-.90"},
+            {
+              "id": "arch",
+              "y": [1.0, 0.16, -0.07],
+              "scale": [1, 1, 1.75],
+              "extra": "origin bottom centre; past B its legs dissolve: fb = 26*clamp(tC/.35)"
+            },
+            {
+              "id": "cave-in",
+              "y": [0.22, 0.2, 0],
+              "scale": [0.8, 0.8, 1],
+              "extra": "seen only through the arch opening via a moving soft mask, never a clip"
+            }
+          ],
+          "frame_pan": "when the 16:9 frame is taller than the viewport it also pans up by spare*.6*K(u), K = same spline through 0,1,1",
+          "rule": "every layer that lifts gets a soft bottom fade f = fade*min(1, -y*fadeSpeed) so a cut edge never shows as a line"
+        }
+      },
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {
+            "id": "nav",
+            "effect": "7 links + logo row rises in on load, 1 s cubic-bezier(.22,1,.36,1), delay .25 s + .07 s per item"
+          }
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "layers",
+      "kind": "cutout",
+      "count": 13,
+      "format": "16:9 PNG 2688x1520, transparent unless noted; sky and lake opaque; stairs reused 3x, people 2x, larch/mid/near each 2x (halves)",
+      "stage": "transparent",
+      "measure": [
+        "alpha edges where each layer is cut (e.g. hall bottom ~67%",
+        "side bottom ~66%)",
+        "confirm layers stack to the finished picture at offset 0"
+      ],
+      "brief_inferred": "Generate the whole scene as ONE stacked set: every layer a full 16:9 frame that, drawn at offset 0 with the others, forms the finished picture. Layers: opaque sky; side halls; stairs with no people, fading to transparent above ~50%; main hall; people only; two tall trees at the edges; two pavilion towers; mid pines; big foreground boughs; an opaque lake with a gate; cave walls with a transparent mouth; an arch with a transparent opening below ~61%; prayer flags from the top edge."
+    }
+  ],
+  "frame": {
+    "design": null,
+    "unit": "frame-relative: every motion value is in frame heights or widths, the 16:9 frame covers the viewport at width max(100%, 177.78vh)",
+    "phones": {
+      "max_width": 820,
+      "layout": "same-with-variables",
+      "note": "tall screens see the centre column at full height; nav wraps with the logo on its own row"
+    }
+  },
+  "tokens": {"static": {"ink": "#14182A", "lilac-1": "#E1DEDF", "lilac-2": "#C3C3CD", "lilac-3": "#AFB8CA"}},
+  "type": [{"role": "nav", "family": "Jost", "weights": [500], "quirk": "tracked caps; the only text on the page"}],
+  "chrome": ["centred nav row pinned near the bottom: 3 links, a mountain line logo, 3 links"],
+  "intro": {"kind": "wait for all images decode (5 s failsafe), then card fades in .9 s and nav items rise staggered"},
+  "ambient": "none",
+  "signature": [
+    {
+      "module": "keyframed-parallax-layers",
+      "params": "one monotone cubic spline through (0,A),(.42,B),(1,C) per value; per-layer y table"
+    },
+    {"module": "soft-bottom-fade", "params": "mask-image gradient driven by lift so cut edges never show"},
+    {
+      "module": "split-tree-halves",
+      "params": "same image placed twice, clipped left/right, pushed apart so the layer behind shows"
+    },
+    {"module": "depth-bands", "params": "copies of one image shown from a given height down, each band rising faster"},
+    {
+      "module": "arch-window-reveal",
+      "params": "a zooming frame whose opening reveals a second scene through a moving soft mask"
+    }
+  ],
+  "motion_rules": [
+    "one continuous move, no pause at the lake",
+    "every animated value lives on the same curve",
+    "scrolling up reverses exactly"
+  ],
+  "reduced_motion": "track becomes 100vh, no Lenis, no loop, scene rendered once frozen at p = .42 (the arch over the lake)",
+  "acceptance": "present",
+  "qa_hook": "",
+  "numbers": {
+    "measurable": ["cut heights of the banded layers", "layer alpha edges"],
+    "chosen_on_feature": ["B at u = .42", "band thresholds 66% / 72% / 67.5%", "flag ramp .55-.90"],
+    "design": ["y tables", "arch scale 1.75", "halves offsets", "fade values"]
+  },
+  "lessons": [
+    "generate layers as a stacked set, not as separate pictures",
+    "one image reused in bands and halves gives depth with no extra assets",
+    "never let a lifted layer show its cut edge"
+  ],
+  "quirks": [
+    "no copy at all: navigation is the only text",
+    "every size is relative to the frame, so choreography is identical at every aspect ratio"
+  ],
+  "_notes": [
+    {
+      "path": "id",
+      "text": "Recipe v2.1 — distilled from ms-prompt-frostgate.md (read: key sections + full choreography). Structure and numbers only."
+    },
+    {"path": "genes.stage_colour", "text": "palette family of five lilacs + one ink"},
+    {"path": "acts.render", "text": "19 <img> elements, transform and mask per layer per frame"},
+    {"path": "acts.time_map.keyframes.keys", "text": "A monastery, B arch framing the lake, C inside the cave"},
+    {"path": "acts.time_map.keyframes.layers", "text": "y in frame heights, applied as translate3d(dx%, y*100%, 0)"}
+  ]
+}

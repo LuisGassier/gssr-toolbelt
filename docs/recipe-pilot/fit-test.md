@@ -54,16 +54,42 @@ Verdicts under **v1.1**: `FITS` unchanged · `+PARAM` one field or enum extended
    an expo-out-like cubic-bezier appears in 14 of the 18 prompts that use any cubic-bezier (the exact `.22,1,.36,1` in only 4);
    138 of 140 CDN references are one account.
 
-## Corpus-wide counts (search over all 22)
+## Second round: six prompts added later, tried against schema v2 (blind)
+
+Same read depths and verdict scale. Verdicts are against **v2** (`schema-v2.md`), whose changes were derived from the 22 above.
+
+| Prompt | Words | Read | Family | Carrier | Driver | v2 | What it needed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| iris | 632 | skim | static | looping video (an orb) | — | FITS | — |
+| Lauberhorn | 1004 | key | static | still plate + seamless looping drone video | — | FITS | media lesson only: video rendered from the plate, mirror-padded, laid at 111.11% width so its middle sits on the plate |
+| haven | 1651 | key | static | looping video + widgets | drag, hover, click | +PARAM | `state.primary` may be **null**; secondaries: thermostat dial, brightness slider that dims the room behind the glass, pointer tilt |
+| chainmind | 2092 | key | timeline | pinned model **built in code** (three.js) | scroll | +PARAM | anchors can target the **camera**, not the object; `media.kind: model` may be `code-built` |
+| viva | 2256 | key | timeline | 8 layered image pieces rendered in WebGL2 | time intro + scroll | +PARAM | `carrier.render: dom \| canvas2d \| webgl` (Frostgate does the same carrier in DOM) |
+| rime | 3028 | key | set (front / back) | pinned model in a **panel** | drag, wheel, arrows, thumbnails, inertia, auto-spin | +PARAM | `carrier.placement: fullscreen-fixed \| panel`; `qa_hook` (`?still`); a third fly-to-cart |
+
+**Round-two tally (6):** FITS 2 · +PARAM 4 · BREAKS 0. All four additions are additive fields; none changes the structure. Counting both
+rounds, v2 has now been wrong structurally on 0 of 6 unseen prompts, after v1.1 was wrong on 9 of 22. Still a small sample from one
+author's pipeline, and four of the six verdicts rest on a key-sections read, not a full one.
+
+**What the new six add to the picture**
+
+- The state-less tier is bigger than it looked: with iris, Lauberhorn, flowpath and vortx, four of 28 prompts have no scroll, wheel, drag or
+  pointer words at all, and haven and consentinel add only widget-level state. That is a fifth of the corpus.
+- `chainmind` builds its robot **in code** (three.js primitives, no GLB). That is the route the suite already prefers (no Blender, no
+  image-to-3D service) and it produced a prompt of 2 k words: the cheapest "real 3D" in the folder.
+- Two prompts ship a **QA hook** in the page itself (KV freight `?rec=1` with `window.__recTime`, rime `?still`). The spec should say so.
+- fly-to-cart now appears in 3 prompts (brewnight, stride, rime) plus kicklab's add-to-bag, so it is the most repeated *signature*.
+
+## Corpus-wide counts, 28 prompts (search over all)
 
 | Item | Prompts |
 | --- | --- |
-| frame-by-frame decode of an MP4 (mp4box / VideoDecoder) | 6: Gym, alpine, bakery, coconut, emberbun, saltline |
-| a design-frame unit (`--u` or `N·u`) | 11 |
-| a reduced-motion section | 18 |
-| an acceptance checklist | 10 |
+| frame-by-frame decode of an MP4 (mp4box / VideoDecoder) | 6 |
+| a design-frame unit (`--u` or `N·u`) | 16 |
+| a reduced-motion section | 23 |
+| an acceptance checklist | 14 |
 | transparent sheet cropped with CSS | 11 |
-| three.js / WebGL | 3: bakery, matcha-latte, stride |
+| three.js / WebGL | 6 |
+| a looping video background | 21 |
 | a `noscript` / no-JS page | 0 |
-
-So decoded film is the single most repeated *tested* mechanism (6 of 22) and the one already in the suite as a recipe.
+| a QA hook in the page (`?rec`, `?still`) | 2 |

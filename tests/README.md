@@ -92,6 +92,10 @@ and kills its own headless Chrome profile.
   objects are joined by a faint shadow, an opaque plate): meta, stage colour, subject box, hold time,
   seam drift between chained clips, alpha box, crop boxes within 2 px, the joined-by-shadow warning,
   and exit code 2 on bad input. SKIPs without ffmpeg or Pillow.
+- `test_recipe_schema.mjs` — `docs/recipe-pilot/check_recipes.py` against `schema-v2.json`: every shipped `*.recipe.json` validates, and 12
+  deliberately broken copies (bad family, carrier, driver, tier, media kind, stage mode, acceptance; timeline without `time_map`; `time_map.kind`
+  without its block; missing `qa_hook`; state without `secondary`; empty `acts`) plus an id/file-name mismatch each fail with the right message.
+  Keys starting with `_` are ignored; unreadable JSON exits 1, a missing schema exits 2.
 - `lib.mjs` — shared spawn/temp-dir/assert helpers.
 
 ## Skip policy
