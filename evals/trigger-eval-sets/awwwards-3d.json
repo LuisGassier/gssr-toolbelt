@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Necesito un modelo 3D de una caja de producto para el hero de la web, con materiales realistas, pero no quiero instalar Blender.",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero que el render del frasco de crema se vea realista, con luz de estudio y materiales que no parezcan plástico de demo. No tengo Blender ni fotos del producto.",
+    "should_trigger": true
+  },
+  {
+    "query": "El modelo glTF de mi producto se ve plano y las texturas parecen ruido procedural; consigue HDRI, PBR y una escena de luz decente para un still del hero.",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito un still 3D de unos auriculares hechos en código, con biseles y una sombra de contacto creíble, para usarlo como póster de la web.",
+    "should_trigger": true
+  },
+  {
+    "query": "¿Puedes modelar una pieza mecánica sencilla en código y exportarla a GLB y PNG para mi landing sin herramientas de pago?",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz una reconstrucción 3D a partir de esta foto de producto y prepárala para usarla como imagen del hero en web.",
+    "should_trigger": true
+  },
+  {
+    "query": "I need a realistic 3D render of a wooden chair for a furniture site, no Blender, with CC0 lighting and textures.",
+    "should_trigger": true
+  },
+  {
+    "query": "The product image on our site looks like a cheap Three.js demo: can you build a better 3D model, material and studio light for a still image?",
+    "should_trigger": true
+  },
+  {
+    "query": "Hazme un modelo 3D realista de un frasco de perfume para el hero, con materiales PBR y luz de estudio, sin usar Blender.",
+    "should_trigger": true
+  },
+  {
+    "query": "Renderiza este producto en 3D para el póster de la web y que no parezca un demo de Three.js.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea un hero WebGL en tiempo real con un toroide que gire con el scroll y shaders líquidos.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade un parallax en scroll con GSAP a la sección de producto.",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera un style frame por sección para la landing de la cafetería, sin código aún.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz una tarjeta con tilt 3D y borde spotlight en React, con estados de foco.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita el rendimiento y la accesibilidad de esta página y dame un plan priorizado.",
+    "should_trigger": false
+  },
+  {
+    "query": "Quiero rediseñar mi landing entera a nivel Awwwards: propón direcciones y constrúyela.",
+    "should_trigger": false
+  },
+  {
+    "query": "Arregla el contraste del botón y el menú móvil de esta landing sin rediseñar.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find a studio photo of a ceramic mug for the hero; we already have product shots.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea una escena Three.js en tiempo real con shaders líquidos y partículas GPU para el hero.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade animaciones al scroll con GSAP y Lenis a la landing.",
+    "should_trigger": false
+  }
+]

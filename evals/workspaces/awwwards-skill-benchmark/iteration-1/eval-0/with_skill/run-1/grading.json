@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Starts from our reference library and reads the named cards instead of searching the web for other sites",
+      "passed": true,
+      "evidence": "«He seguido `awwwards-taste` en modo `guided`»; trabaja con las tres fichas de la biblioteca («borradores sacados del prompt publicado», «teardown medido»), sin buscar otros sitios."
+    },
+    {
+      "text": "Names what mechanism is kept from each of site-frostgate-dive, site-vasari-archive and site-content-architecture, not just their colours or looks",
+      "passed": true,
+      "evidence": "Tabla «Qué tomo de cada referencia»: content-architecture = costura vertical, etiquetas mono y objeto que cambia de papel; frostgate = curva monótona, abertura-máscara y sticky; vasari = archivo por índice con regla de años y hoja que crece con clip-path."
+    },
+    {
+      "text": "Chooses one host world and at most two guest traits on single axes rather than mixing three full layouts equally",
+      "passed": true,
+      "evidence": "«Elijo un anfitrión y dos invitados, cada invitado en un solo eje»: content-architecture anfitrión; frostgate invitado en movimiento; vasari en layout/navegación."
+    },
+    {
+      "text": "Enforces the compatibility contract: one focal action per view, one scroll driver or heavy carrier, no duplicate jobs, one chrome/easing system",
+      "passed": true,
+      "evidence": "«un único Lenis y un único rAF»; «Un solo portador pesado: fotografía... Un solo sistema de cromo... Dos curvas de easing»; descarta dither wipe y tinta; el mapa marca «One focal motion per view... One scroll driver... No duplicate jobs»."
+    },
+    {
+      "text": "Gives every combined effect a visitor job and a fallback (reduced motion, no-JS, touch and/or no-WebGL where relevant)",
+      "passed": true,
+      "evidence": "El mapa tiene columna «Visitor job» y «Fallback» por acto; la respuesta da fallback sin JS (lista de obras enlazadas), reduced-motion (fotos apiladas y archivo en cuadrícula) y móvil 390px (costura horizontal, arrastre táctil)."
+    },
+    {
+      "text": "Adapts type roles, colour logic, material and copy to Norte Luz and its real architecture photos; does not copy the references' text, images, marks or exact layout",
+      "passed": true,
+      "evidence": "«El vórtice de texto se convierte en tu fotografía real», «acento sacado de tus fotos sobre un cromo neutro», grotesca + mono; descarta kanji, paleta crema/negro, piel VHS y copy de las referencias."
+    },
+    {
+      "text": "Plans implementation in the existing Next.js stack through the production pipeline and quality gates without writing production code, comps or directions yet",
+      "passed": true,
+      "evidence": "Esquema Next.js App Router (app/page.tsx, ruta interceptada, next/image) sin código; pipeline con puertas «Brief → 3 estudios → deal → tres direcciones → receta → comps → design.md → hero → jurado → verificación → check ship»; «Aún no hay código, comps ni direcciones»."
+    },
+    {
+      "text": "Mentions the recombination map or equivalent section/effect table as the artifact that records the combination and refusals",
+      "passed": true,
+      "evidence": "«El mapa completo está en `repo/.awwwards/recombination-map.md`»; el archivo existe con «Section and effect plan», «Compatibility checks» y «Refusals»."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

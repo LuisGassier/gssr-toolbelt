@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Añade scrollytelling con GSAP y Lenis a la landing: una sección pinneada, reveals de texto y una galería horizontal, sin romper reduced motion.",
+    "should_trigger": true
+  },
+  {
+    "query": "La landing funciona pero se siente muerta al hacer scroll; diseña un motion score con dos momentos fuertes y transiciones, y dime con qué stack.",
+    "should_trigger": true
+  },
+  {
+    "query": "We need a page transition and a preloader that hands off into the hero, plus subtle reveals. Keep reduced-motion and no-JS content readable.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add pinned sections, a horizontal gallery driven by scroll, and text reveals to the product page with GSAP ScrollTrigger. Show cleanup and performance notes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make the scroll experience feel cinematic: sticky stack, parallax layers and a scroll-linked frame sequence, but don't make it janky on mobile.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea un cursor personalizado y microinteracciones de hover en la landing, asegurando que en táctil y reduced-motion haya alternativa.",
+    "should_trigger": true
+  },
+  {
+    "query": "El scroll de esta web va a tirones y las animaciones se acumulan. Propón un plan de motion más sobrio, con duraciones, easings y cleanup.",
+    "should_trigger": true
+  },
+  {
+    "query": "Añade una transición entre páginas y reveals escalonados para el sitio; la página ya existe, no rediseñar la dirección.",
+    "should_trigger": true
+  },
+  {
+    "query": "Hazme animaciones al scroll para la landing: reveal del titular, una sección pinneada y una galería horizontal.",
+    "should_trigger": true
+  },
+  {
+    "query": "Añade scrollytelling con GSAP y Lenis, y cuida reduced-motion y el rendimiento.",
+    "should_trigger": true
+  },
+  {
+    "query": "Renombra la variable `motion` a `animDuration` y cambia el color del botón.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un hero WebGL con Three.js y cámara por scroll.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña toda la web desde cero con una dirección nueva.",
+    "should_trigger": false
+  },
+  {
+    "query": "Diseña un componente de botón magnético y una tarjeta spotlight.",
+    "should_trigger": false
+  },
+  {
+    "query": "Reinventa el flujo de reserva y sus estados.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita la página y dame un plan priorizado.",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera un pack de style frames por sección para la landing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Modela y renderiza una silla en 3D realista.",
+    "should_trigger": false
+  },
+  {
+    "query": "Renombra la variable motion y cambia el color del botón principal.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un hero WebGL con shaders y cámara por scroll.",
+    "should_trigger": false
+  }
+]

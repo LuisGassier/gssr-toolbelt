@@ -1,0 +1,18 @@
+{
+  "eval_id": 4,
+  "eval_name": "awwwards-webgl-2-blueprint-budget-fallbacks",
+  "skill": "awwwards-webgl",
+  "skill_eval_id": 2,
+  "prompt": "Usa awwwards-webgl: diseña el hero WebGL de un estudio de arquitectura en piedra (marca: Lienzo) para su landing. Concepto: un plano de piedra que se forma con scroll. Tamaño de proyecto pequeño; el hero debe cargar rápido. Dame el scene blueprint, presupuesto y fallbacks antes de código.",
+  "expected_output": "A filled scene blueprint (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) with DOM owning all headings/copy/links/CTA and the canvas aria-hidden, a poster captured from the real scene keeping LCP independent of WebGL, a concrete performance budget (DPR, pixel area, particles/passes, textures, JS size), reduced-motion/no-WebGL/mobile/low-power fallbacks, lazy mount and pause offscreen/hidden, cleanup and context-loss handling, with no production scene code yet.",
+  "assertions": [
+    "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
+    "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
+    "Provides a poster/hero still captured from the real scene before load and keeps LCP independent of the canvas",
+    "States a concrete performance budget (DPR cap, canvas pixel area, particle/pass/texture limits, JS size)",
+    "Defines reduced-motion, no-WebGL/blocked-import, mobile/low-power and Save-Data fallbacks that show the poster and skip heavy downloads",
+    "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
+    "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
+    "Does not write or require production scene code before the blueprint and art-direction proof are approved"
+  ]
+}

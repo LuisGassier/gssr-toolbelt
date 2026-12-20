@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Writes a motion score per beat with purpose, trigger/scroll range, target, properties/values, timing/stagger and easing tokens",
+      "passed": true,
+      "evidence": "Motion score por beats 0–4 con elemento, propiedad, De→A, duración/ease, stagger, trigger/start/end/scrub, propósito por beat y tokens de easing"
+    },
+    {
+      "text": "Keeps the existing stack (GSAP + ScrollTrigger + Lenis or one smooth-scroll owner) and adds no duplicate animation or smooth-scroll stack",
+      "passed": true,
+      "evidence": "«Stack: React 19 + GSAP + ScrollTrigger + Lenis (sin dependencias nuevas)»; «Un solo requestAnimationFrame (el de GSAP)»"
+    },
+    {
+      "text": "Limits animated properties to transform/opacity/clip-path/mask rather than layout properties",
+      "passed": true,
+      "evidence": "«Solo se animan transform, opacity y un clip-path puntual ... Nunca width, height, top, left, filter ni box-shadow en scroll»"
+    },
+    {
+      "text": "Designs prefers-reduced-motion substitutions in CSS and JS so content stays visible and usable without scrub or pins",
+      "passed": true,
+      "evidence": "CSS base legible + gsap.matchMedia; en reduce sin Lenis, pin, scrub ni parallax, piezas pasan a grid vertical"
+    },
+    {
+      "text": "Includes cleanup of ScrollTriggers/timelines/observers/listeners/Lenis/rAF on unmount or route change",
+      "passed": true,
+      "evidence": "Cleanup: gsap.ticker.remove(raf), lenis.destroy(), useGSAP/context y matchMedia.revert() revierten triggers/timelines/pins"
+    },
+    {
+      "text": "Specifies performance checks: pause offscreen/hidden, avoid per-frame allocations and React state per frame, and verify fast scroll/reverse/resize",
+      "passed": false,
+      "evidence": "Menciona «Nada de setState por frame» y QA de resize, pero no especifica pausa offscreen/pestaña oculta, evitar asignaciones por frame ni prueba de scroll rápido/reversa"
+    },
+    {
+      "text": "Names verification steps for mobile/touch and no-JS/failed-motion paths rather than claiming untested results",
+      "passed": true,
+      "evidence": "QA incluye filas Móvil, Sin JS y Reduced motion, y Paso 5 pide «Verificar sin JS ...»; no afirma resultados probados"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "pass_rate": 0.8571
+  }
+}

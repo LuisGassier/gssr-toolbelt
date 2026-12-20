@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Nuestro formulario de contacto y la sección de precios funcionan pero son genéricos; replantea la interacción para que sea original sin perder conversión.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nuestro checkout funciona pero es el típico formulario paso a paso; rediseña el modelo de interacción para que sea memorable sin perder conversión.",
+    "should_trigger": true
+  },
+  {
+    "query": "The onboarding flow for our SaaS is usable but forgettable. Propose an interaction model that replaces the standard wizard while keeping every state and error clear.",
+    "should_trigger": true
+  },
+  {
+    "query": "Rediseña la navegación y el filtro del catálogo: en vez de sidebar + cards genéricas, plantea una forma más original de explorar y comparar productos.",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero repensar la tabla de precios para que no sean tres tarjetas aburridas; que el usuario entienda y compare sin fricción.",
+    "should_trigger": true
+  },
+  {
+    "query": "Nuestro formulario de reserva de pistas de pádel necesita una interacción más propia y rápida en móvil, sin romper accesibilidad.",
+    "should_trigger": true
+  },
+  {
+    "query": "Rethink the dashboard's data table and filters so they feel authored and not like a stock admin template, while keeping keyboard and screen-reader use.",
+    "should_trigger": true
+  },
+  {
+    "query": "El quiz de nuestra web funciona pero es un listado de radios; conviértelo en una experiencia de decisión con estados claros y accesible.",
+    "should_trigger": true
+  },
+  {
+    "query": "Replantea este formulario de contacto para que la interacción sea más original sin perder conversión.",
+    "should_trigger": true
+  },
+  {
+    "query": "Rediseña la experiencia del checkout y del onboarding: quiero algo más original y accesible.",
+    "should_trigger": true
+  },
+  {
+    "query": "Cambia el color del botón de contacto y redondea las tarjetas.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña toda la web con nueva dirección visual.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea el componente de formulario en React con su receta vanilla.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade un scrollytelling con scroll horizontal y pinned.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita la usabilidad y accesibilidad con score.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz un hero WebGL con shaders.",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera style frames por sección.",
+    "should_trigger": false
+  },
+  {
+    "query": "Aplica el fix del foco visible y la altura del menú móvil.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cambia el color del botón y redondea las tarjetas.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea el componente de formulario en React con su spec vanilla.",
+    "should_trigger": false
+  }
+]

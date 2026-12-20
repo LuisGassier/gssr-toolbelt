@@ -115,6 +115,14 @@ and kills its own headless Chrome profile.
   `grading.json` + `timing.json` + `run.json` into `benchmark.json`/`benchmark.md`,
   computing per-config mean/stddev for pass rate, time and tokens plus the with-vs-without
   delta, and failing cleanly when no `grading.json` exists.
+- `test_skill_hygiene.mjs` — static checks for all 9 `awwwards-*`: `compatibility`
+  declared (20–500 chars), description ≤1024 with Spanish trigger text, no loose
+  `DESIGN.md`/`PRODUCT.md`/`.impeccable` at skill root, no raw `ms-prompt-*` corpus inside the
+  skill, body imperative-order count ≤8 with explanatory reasons ≥ orders (heuristic, not a
+  proof), and body ≤500 lines.
+- `test_trigger_eval_sets.mjs` — `evals/trigger-eval-sets/*.json`: 20 queries per awwwards
+  skill (10/10), `{query, should_trigger}` schema for skill-creator `run_loop.py`, sync with
+  `trigger-queries.json`, and Spanish positive + negative trigger coverage.
 - `lib.mjs` — shared spawn/temp-dir/assert helpers.
 
 ## Skip policy

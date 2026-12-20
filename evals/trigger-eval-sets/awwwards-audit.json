@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Audita nuestra landing y dime por qué se ve genérica y cómo llegar a nivel Awwwards, con score y plan priorizado.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this live site like an Awwwards jury: score the art direction, motion, UX and accessibility with evidence, and give a prioritized improvement plan. Don't edit anything.",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito un diagnóstico honesto de por qué mi portfolio no se siente premium, con hallazgos concretos y un plan.",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz una crítica de la home y del checkout de esta tienda: qué funciona, qué la delata como plantilla y qué arreglarías primero.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tengo solo capturas de esta página, sin URL ni código. ¿Qué puedes decir de su diseño y accesibilidad, y qué nota merece?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compara el nivel de nuestro sitio con referencias actuales de Awwwards y dime qué nos falta para competir.",
+    "should_trigger": true
+  },
+  {
+    "query": "Evalúa la experiencia de esta app: jerarquía, estados, motion, rendimiento y accesibilidad; entrega evidencias y un plan por impacto.",
+    "should_trigger": true
+  },
+  {
+    "query": "¿Es esta web digna de un premio? Sé severo y justifica cada punto con evidencia, sin tocar archivos.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audita mi web y dime por qué se ve genérica; quiero una nota con evidencias y un plan priorizado.",
+    "should_trigger": true
+  },
+  {
+    "query": "Critica esta página como jurado de Awwwards: puntúa el diseño, la accesibilidad y el rendimiento y dime qué mejorar.",
+    "should_trigger": true
+  },
+  {
+    "query": "Aplica ese plan de mejoras a la landing y verifica antes y después.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña la landing entera con una dirección nueva.",
+    "should_trigger": false
+  },
+  {
+    "query": "Cambia el color del botón principal a verde salvia y nada más.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz un style frame por sección para validar la dirección visual.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implementa el hero en WebGL con shaders.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade scroll storytelling y animaciones GSAP a la landing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un componente de navegación tipo command palette.",
+    "should_trigger": false
+  },
+  {
+    "query": "Corrige el contraste y el foco visible del menú móvil en el código actual.",
+    "should_trigger": false
+  },
+  {
+    "query": "Arregla el foco visible y el contraste del menú móvil de mi landing, sin rediseñar.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña mi web entera con una dirección visual nueva.",
+    "should_trigger": false
+  }
+]

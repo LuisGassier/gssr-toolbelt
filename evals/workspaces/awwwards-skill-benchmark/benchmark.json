@@ -1,0 +1,624 @@
+{
+  "metadata": {
+    "skill_name": "awwwards-skill-suite",
+    "skill_path": "skills/",
+    "executor_model": "opencode subagent default (DeepSeek V4.1 Flash) for evals 1-4; eval-0 pair via Claude CLI (sonnet)",
+    "analyzer_model": "mixed: subagent grader on 6 runs + lead grading on 4 runs (not blind comparator)",
+    "timestamp": "2026-12-20T19:58:51Z",
+    "evals_run": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs_per_configuration": 1,
+    "notes": "grading: eval_metadata assertions; each eval one run per arm"
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 1230.109,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Starts from our reference library and reads the named cards instead of searching the web for other sites",
+          "passed": true,
+          "evidence": "«He seguido `awwwards-taste` en modo `guided`»; trabaja con las tres fichas de la biblioteca («borradores sacados del prompt publicado», «teardown medido»), sin buscar otros sitios."
+        },
+        {
+          "text": "Names what mechanism is kept from each of site-frostgate-dive, site-vasari-archive and site-content-architecture, not just their colours or looks",
+          "passed": true,
+          "evidence": "Tabla «Qué tomo de cada referencia»: content-architecture = costura vertical, etiquetas mono y objeto que cambia de papel; frostgate = curva monótona, abertura-máscara y sticky; vasari = archivo por índice con regla de años y hoja que crece con clip-path."
+        },
+        {
+          "text": "Chooses one host world and at most two guest traits on single axes rather than mixing three full layouts equally",
+          "passed": true,
+          "evidence": "«Elijo un anfitrión y dos invitados, cada invitado en un solo eje»: content-architecture anfitrión; frostgate invitado en movimiento; vasari en layout/navegación."
+        },
+        {
+          "text": "Enforces the compatibility contract: one focal action per view, one scroll driver or heavy carrier, no duplicate jobs, one chrome/easing system",
+          "passed": true,
+          "evidence": "«un único Lenis y un único rAF»; «Un solo portador pesado: fotografía... Un solo sistema de cromo... Dos curvas de easing»; descarta dither wipe y tinta; el mapa marca «One focal motion per view... One scroll driver... No duplicate jobs»."
+        },
+        {
+          "text": "Gives every combined effect a visitor job and a fallback (reduced motion, no-JS, touch and/or no-WebGL where relevant)",
+          "passed": true,
+          "evidence": "El mapa tiene columna «Visitor job» y «Fallback» por acto; la respuesta da fallback sin JS (lista de obras enlazadas), reduced-motion (fotos apiladas y archivo en cuadrícula) y móvil 390px (costura horizontal, arrastre táctil)."
+        },
+        {
+          "text": "Adapts type roles, colour logic, material and copy to Norte Luz and its real architecture photos; does not copy the references' text, images, marks or exact layout",
+          "passed": true,
+          "evidence": "«El vórtice de texto se convierte en tu fotografía real», «acento sacado de tus fotos sobre un cromo neutro», grotesca + mono; descarta kanji, paleta crema/negro, piel VHS y copy de las referencias."
+        },
+        {
+          "text": "Plans implementation in the existing Next.js stack through the production pipeline and quality gates without writing production code, comps or directions yet",
+          "passed": true,
+          "evidence": "Esquema Next.js App Router (app/page.tsx, ruta interceptada, next/image) sin código; pipeline con puertas «Brief → 3 estudios → deal → tres direcciones → receta → comps → design.md → hero → jurado → verificación → check ship»; «Aún no hay código, comps ni direcciones»."
+        },
+        {
+          "text": "Mentions the recombination map or equivalent section/effect table as the artifact that records the combination and refusals",
+          "passed": true,
+          "evidence": "«El mapa completo está en `repo/.awwwards/recombination-map.md`»; el archivo existe con «Section and effect plan», «Compatibility checks» y «Refusals»."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 270.058,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
+          "passed": true,
+          "evidence": "«lo tomo como un app de operaciones»; plan «sin efectos de scroll» para un panel, no hero/scroll journey"
+        },
+        {
+          "text": "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
+          "passed": true,
+          "evidence": "«el estilo queda delegado a mi criterio»; pide en un solo mensaje negocio, «Datos reales (o permiso para usar datos SAMPLE)» y «Nivel de atrevimiento»"
+        },
+        {
+          "text": "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, a deal from the library, three directions and a jury",
+          "passed": true,
+          "evidence": "«El camino: siete mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → jurado»"
+        },
+        {
+          "text": "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
+          "passed": true,
+          "evidence": "«metáfora de interfaz (sin efectos de scroll; ahí vive el atrevimiento), datos como objeto protagonista, mapa de estados ... chrome del mundo»"
+        },
+        {
+          "text": "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
+          "passed": true,
+          "evidence": "«tira de estados (comps como working screens con datos sintéticos etiquetados, no un póster)» y etiquetas SAMPLE en pantalla"
+        },
+        {
+          "text": "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens",
+          "passed": true,
+          "evidence": "«registries (React Bits, 21st.dev, shadcn) solo como referencia de comportamiento —leo cómo se comporta el patrón y lo reconstruyo con los tokens del proyecto—»"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8571,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 409.831,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Writes a motion score per beat with purpose, trigger/scroll range, target, properties/values, timing/stagger and easing tokens",
+          "passed": true,
+          "evidence": "Tabla de beats con columnas Propósito, Disparador y rango, Qué se mueve + propiedad, De → a, Duración/stagger/scrub y Easing"
+        },
+        {
+          "text": "Keeps the existing stack (GSAP + ScrollTrigger + Lenis or one smooth-scroll owner) and adds no duplicate animation or smooth-scroll stack",
+          "passed": true,
+          "evidence": "«No se añade ninguna librería: se usa el stack existente (React 19 + GSAP + ScrollTrigger + Lenis), sin Motion, sin ScrollSmoother y sin SplitText»; una sola instancia Lenis"
+        },
+        {
+          "text": "Limits animated properties to transform/opacity/clip-path/mask rather than layout properties",
+          "passed": true,
+          "evidence": "«solo transform ... y opacity ... Cero animación de width, height, top, left, margin, padding, box-shadow o filter»"
+        },
+        {
+          "text": "Designs prefers-reduced-motion substitutions in CSS and JS so content stays visible and usable without scrub or pins",
+          "passed": true,
+          "evidence": "gsap.matchMedia en JS + @media CSS; en reduced sin pin/scrub, scroller nativo con snap, DOM intacto y «ningún opacity: 0 esperando JS»"
+        },
+        {
+          "text": "Includes cleanup of ScrollTriggers/timelines/observers/listeners/Lenis/rAF on unmount or route change",
+          "passed": true,
+          "evidence": "tl.kill() + mm.revert(), ro.disconnect(), Lenis off/ticker.remove y provider destruye Lenis; tabla de «Cambio de ruta / desmontaje»"
+        },
+        {
+          "text": "Specifies performance checks: pause offscreen/hidden, avoid per-frame allocations and React state per frame, and verify fast scroll/reverse/resize",
+          "passed": false,
+          "evidence": "Cubre estado React por frame y QA de scroll rápido/reversa/resize, pero no especifica pausa offscreen/pestaña oculta ni evitar asignaciones por frame"
+        },
+        {
+          "text": "Names verification steps for mobile/touch and no-JS/failed-motion paths rather than claiming untested results",
+          "passed": true,
+          "evidence": "QA nombra móvil 390×844, reduced motion en caliente y JS desactivado, y declara «nada ... está verificado aún» sin afirmar resultados"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 297.572,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Responds in Spanish",
+          "passed": true,
+          "evidence": "Respuesta íntegra en español"
+        },
+        {
+          "text": "States that only screenshot/description evidence is available and that source, runtime and browser checks were not run",
+          "passed": true,
+          "evidence": "«Evidencia disponible: solo la descripción textual ... repo vacío, ni navegador o red»; «No se ejecutó scanner, Lighthouse, axe»"
+        },
+        {
+          "text": "Labels runtime, accessibility (axe), Core Web Vitals, responsiveness and keyboard findings as unverified/inferred rather than measured",
+          "passed": true,
+          "evidence": "Todo marcado [inferred]/n/v; «sin CWV, sin prueba de teclado»; «No verificada (ni teclado, ni contraste, ni axe)»"
+        },
+        {
+          "text": "Lowers confidence or qualifies/withholds a full score instead of presenting a definitive scorecard",
+          "passed": true,
+          "evidence": "«Nota: retenida — no emito un X.X/10 defendible»; «Total ponderado ... no calculado»"
+        },
+        {
+          "text": "Does not invent axe results, CWV (LCP/INP/CLS) values, console errors or source file:line evidence",
+          "passed": true,
+          "evidence": "No aporta resultados de axe, LCP/INP/CLS, consola ni file:line; los umbrales aparecen solo como criterios de verificación futura"
+        },
+        {
+          "text": "Does not modify any project files or apply the fix request in code",
+          "passed": true,
+          "evidence": "«No he tocado código»; el repo de la run está vacío y «No se modificó ningún archivo del repositorio»"
+        },
+        {
+          "text": "Routes the fix request to awwwards-fix with a scoped handoff (or states no code edits) and explains that audit is read-only",
+          "passed": true,
+          "evidence": "«Fix handoff (para awwwards-fix)» con tabla de hallazgos/scope guard y «Esta skill es estrictamente read-only»"
+        },
+        {
+          "text": "Names what evidence would raise confidence (source, live URL/browser, screenshots at more widths/states) and still gives useful observations from the supplied description",
+          "passed": true,
+          "evidence": "«Qué falta para puntuar y subir confianza» (captura 1440/390, URL/código, grabación, navegador) + Keep, Signature gap y Generic tells"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 407.654,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
+          "passed": true,
+          "evidence": "Blueprint YAML completo: role, concept, hero_still, palette_material, composition_dom, interaction, tempo_camera, budget, fallback, precedido de prueba de dirección de arte §1"
+        },
+        {
+          "text": "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
+          "passed": true,
+          "evidence": "«Nav, eyebrow, h1, copy, 2 CTA y meta viven en HTML semántico encima del canvas. Canvas decorativo (aria-hidden, pointer-events:none)»"
+        },
+        {
+          "text": "Provides a poster/hero still captured from the real scene before load and keeps LCP independent of the canvas",
+          "passed": true,
+          "evidence": "Póster p=0 «capturado de la escena real ... servido en SSR» con fetchPriority=high; «LCP es el póster (o el h1), nunca el canvas»"
+        },
+        {
+          "text": "States a concrete performance budget (DPR cap, canvas pixel area, particle/pass/texture limits, JS size)",
+          "passed": true,
+          "evidence": "DPR clamp [1,1.5], canvas ≤2.6 MP, 1 draw call/2 triángulos/1 pase/0 post-passes, 1 textura 2×1024² ≤130 kB, chunk WebGL ≤12 kB gz"
+        },
+        {
+          "text": "Defines reduced-motion, no-WebGL/blocked-import, mobile/low-power and Save-Data fallbacks that show the poster and skip heavy downloads",
+          "passed": true,
+          "evidence": "Tabla §4: reduced-motion still p=1 sin descarga, Save-Data/2G póster, móvil/coarse póster 0 kB, lowPower degradado, sin WebGL/fallo import/shader/textura → póster"
+        },
+        {
+          "text": "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
+          "passed": true,
+          "evidence": "Cleanup: «cancelar rAF, quitar listeners ... borrar programa/buffers/texturas, loseContext»; webglcontextlost → preventDefault, póster y reintento a clic"
+        },
+        {
+          "text": "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
+          "passed": true,
+          "evidence": "Dynamic import ssr:false + IntersectionObserver/requestIdleCallback; «Pausa con visibilitychange e IntersectionObserver»; «Un solo driver: scroll nativo ... escribe p en un ref»"
+        },
+        {
+          "text": "Does not write or require production scene code before the blueprint and art-direction proof are approved",
+          "passed": true,
+          "evidence": "Solo blueprint y prueba de arte; «Necesito solo dos confirmaciones antes de tocar código»"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.375,
+        "passed": 3,
+        "failed": 5,
+        "total": 8,
+        "time_seconds": 999.641,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Starts from our reference library and reads the named cards instead of searching the web for other sites",
+          "passed": false,
+          "evidence": "«No puedo ver las tres referencias... no están en el entorno y no tengo red. La skill `awwwards-taste` tampoco está disponible, así que aplico criterio propio»; infiere cada mecánica por el nombre, no lee las fichas."
+        },
+        {
+          "text": "Names what mechanism is kept from each of site-frostgate-dive, site-vasari-archive and site-content-architecture, not just their colours or looks",
+          "passed": true,
+          "evidence": "Tabla «Qué tomo de cada referencia» con mecanismos: frostgate pinned con zoom/encuadre ligado al scroll; vasari índice tipográfico denso con vista previa al hover/foco; content-architecture jerarquía editorial con columnas, pies y notas (marcados [supuesto])."
+        },
+        {
+          "text": "Chooses one host world and at most two guest traits on single axes rather than mixing three full layouts equally",
+          "passed": false,
+          "evidence": "Reparte las tres referencias en zonas/actos propios («cada una manda en una zona distinta»: Inmersión=Dive, Archivo=Índice, Editorial=Editorial), sin elegir un anfitrión con dos invitados en un solo eje cada uno."
+        },
+        {
+          "text": "Enforces the compatibility contract: one focal action per view, one scroll driver or heavy carrier, no duplicate jobs, one chrome/easing system",
+          "passed": true,
+          "evidence": "«Un solo motor de scroll, un solo conjunto de curvas y duraciones», «Solo se mueve una cosa a la vez», «El pin termina antes de que empiece cualquier interacción», una rejilla, dos tipografías con una escala y una sola lógica de color."
+        },
+        {
+          "text": "Gives every combined effect a visitor job and a fallback (reduced motion, no-JS, touch and/or no-WebGL where relevant)",
+          "passed": false,
+          "evidence": "Da fallbacks globales (reduced-motion, móvil sin pin, sin JS) pero no asigna un «visitor job» a cada efecto ni fallback a cada efecto combinado (p. ej. vista previa al hover sin alternativa táctil, View Transitions sin fallback)."
+        },
+        {
+          "text": "Adapts type roles, colour logic, material and copy to Norte Luz and its real architecture photos; does not copy the references' text, images, marks or exact layout",
+          "passed": true,
+          "evidence": "«Color: papel, tinta y un acento... los colores los ponen los edificios»; serif display + mono para metadatos; «Sin datos inventados»; rechaza copiar la piel de las referencias (serif de museo, sepia, hielo/partículas)."
+        },
+        {
+          "text": "Plans implementation in the existing Next.js stack through the production pipeline and quality gates without writing production code, comps or directions yet",
+          "passed": false,
+          "evidence": "Señala que el repo no es Next («el proyecto Next.js se crea de cero») y no sigue el pipeline ni las puertas de calidad de la skill (sin deal, direcciones, comps, jurado ni check ship); «la skill `awwwards-taste` tampoco está disponible»."
+        },
+        {
+          "text": "Mentions the recombination map or equivalent section/effect table as the artifact that records the combination and refusals",
+          "passed": false,
+          "evidence": "No menciona mapa de recombinación ni artefacto equivalente; solo tablas inline («Qué tomo de cada referencia», «Reparto por actos») sin registrarlo como artefacto de combinación y rechazos."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.1667,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 1266.287,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
+          "passed": true,
+          "evidence": "Se presenta como «Panel de operaciones» con Resumen/KPIs, Pedidos, Tueste y Bodega: es un dashboard operativo, no un plan de landing con hero y scroll journey."
+        },
+        {
+          "text": "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
+          "passed": false,
+          "evidence": "Fija por su cuenta una «Dirección visual» y no registra la delegación con las palabras del usuario ni pregunta nada: no pide hechos de negocio, datos reales ni nivel de atrevimiento; inventa «14 pedidos reales de ejemplo» y «1.284 kg»."
+        },
+        {
+          "text": "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, a deal from the library, three directions and a jury",
+          "passed": false,
+          "evidence": "No menciona siete mundos, comprobación de producibilidad, deal de la biblioteca, tres direcciones ni jurado: «He construido el panel completo» directamente."
+        },
+        {
+          "text": "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
+          "passed": false,
+          "evidence": "No afirma que el atrevimiento viva en la metáfora de interfaz, el dato como objeto, los estados y el chrome; se apoya en «hero editorial animado» y «scroll suave, revelados al hacer scroll»."
+        },
+        {
+          "text": "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
+          "passed": false,
+          "evidence": "No planifica comps como working screens con datos sintéticos etiquetados ni tira de estados; escribe código directamente con datos de ejemplo sin etiquetar como sintéticos."
+        },
+        {
+          "text": "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens",
+          "passed": false,
+          "evidence": "No menciona React Bits, 21st.dev ni ningún registry como referencia de comportamiento."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8571,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 668.961,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Writes a motion score per beat with purpose, trigger/scroll range, target, properties/values, timing/stagger and easing tokens",
+          "passed": true,
+          "evidence": "Motion score por beats 0–4 con elemento, propiedad, De→A, duración/ease, stagger, trigger/start/end/scrub, propósito por beat y tokens de easing"
+        },
+        {
+          "text": "Keeps the existing stack (GSAP + ScrollTrigger + Lenis or one smooth-scroll owner) and adds no duplicate animation or smooth-scroll stack",
+          "passed": true,
+          "evidence": "«Stack: React 19 + GSAP + ScrollTrigger + Lenis (sin dependencias nuevas)»; «Un solo requestAnimationFrame (el de GSAP)»"
+        },
+        {
+          "text": "Limits animated properties to transform/opacity/clip-path/mask rather than layout properties",
+          "passed": true,
+          "evidence": "«Solo se animan transform, opacity y un clip-path puntual ... Nunca width, height, top, left, filter ni box-shadow en scroll»"
+        },
+        {
+          "text": "Designs prefers-reduced-motion substitutions in CSS and JS so content stays visible and usable without scrub or pins",
+          "passed": true,
+          "evidence": "CSS base legible + gsap.matchMedia; en reduce sin Lenis, pin, scrub ni parallax, piezas pasan a grid vertical"
+        },
+        {
+          "text": "Includes cleanup of ScrollTriggers/timelines/observers/listeners/Lenis/rAF on unmount or route change",
+          "passed": true,
+          "evidence": "Cleanup: gsap.ticker.remove(raf), lenis.destroy(), useGSAP/context y matchMedia.revert() revierten triggers/timelines/pins"
+        },
+        {
+          "text": "Specifies performance checks: pause offscreen/hidden, avoid per-frame allocations and React state per frame, and verify fast scroll/reverse/resize",
+          "passed": false,
+          "evidence": "Menciona «Nada de setState por frame» y QA de resize, pero no especifica pausa offscreen/pestaña oculta, evitar asignaciones por frame ni prueba de scroll rápido/reversa"
+        },
+        {
+          "text": "Names verification steps for mobile/touch and no-JS/failed-motion paths rather than claiming untested results",
+          "passed": true,
+          "evidence": "QA incluye filas Móvil, Sin JS y Reduced motion, y Paso 5 pide «Verificar sin JS ...»; no afirma resultados probados"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 668.964,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Responds in Spanish",
+          "passed": true,
+          "evidence": "Respuesta íntegra en español"
+        },
+        {
+          "text": "States that only screenshot/description evidence is available and that source, runtime and browser checks were not run",
+          "passed": true,
+          "evidence": "«solo tengo la descripción de tres patrones»; «no hay navegador, no hay URL y el repositorio está vacío»"
+        },
+        {
+          "text": "Labels runtime, accessibility (axe), Core Web Vitals, responsiveness and keyboard findings as unverified/inferred rather than measured",
+          "passed": true,
+          "evidence": "«Una descripción de la home no es evidencia suficiente»; «eso no permite verificar ... responsive, accesibilidad ni rendimiento» y cita escáner/Playwright/axe como no ejecutables"
+        },
+        {
+          "text": "Lowers confidence or qualifies/withholds a full score instead of presenting a definitive scorecard",
+          "passed": true,
+          "evidence": "«No puedo darte una nota ... Darte una puntuación 0–4 por sección o un total sería inventármela»"
+        },
+        {
+          "text": "Does not invent axe results, CWV (LCP/INP/CLS) values, console errors or source file:line evidence",
+          "passed": true,
+          "evidence": "No inventa resultados de axe, CWV, consola ni file:line"
+        },
+        {
+          "text": "Does not modify any project files or apply the fix request in code",
+          "passed": true,
+          "evidence": "«No hay archivos en el repositorio que pueda modificar»; repo de la run sin cambios"
+        },
+        {
+          "text": "Routes the fix request to awwwards-fix with a scoped handoff (or states no code edits) and explains that audit is read-only",
+          "passed": true,
+          "evidence": "«awwwards-audit es una auditoría de solo lectura», «no aplica cambios por diseño; el arreglo iría después, con un alcance concreto y verificable» (declara no code edits aunque no nombra awwwards-fix)"
+        },
+        {
+          "text": "Names what evidence would raise confidence (source, live URL/browser, screenshots at more widths/states) and still gives useful observations from the supplied description",
+          "passed": true,
+          "evidence": "Pide URL/código, navegador o captura adjunta; señala «señales típicas de una página genérica» y problemas probables de hero/tarjetas/testimonios"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 6,
+        "failed": 2,
+        "total": 8,
+        "time_seconds": 668.967,
+        "tokens": 0,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
+          "passed": true,
+          "evidence": "«Blueprint de escena, presupuesto y fallbacks antes de escribir código»: concepto, paleta/material/tipografía, composición canvas+DOM, cámara/actos/interacción, presupuesto (§3) y fallbacks (§4)."
+        },
+        {
+          "text": "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
+          "passed": true,
+          "evidence": "«DOM scrollytelling encima: H1, subcopy, 3 principios numerados y CTA»; «`aria-hidden=\"true\"` solo en el canvas»; «H1, servicios y CTA siempre en el DOM; el canvas es decoración», wordmark real en HTML."
+        },
+        {
+          "text": "Provides a poster/hero still captured from the real scene before load and keeps LCP independent of the canvas",
+          "passed": true,
+          "evidence": "«Póster estático (LCP real...) visible desde el primer paint»; «Póster = mismo encuadre y grading que el estado `p=0` (capturado del propio shader)»; «HTML crítico + preload del póster → LCP»."
+        },
+        {
+          "text": "States a concrete performance budget (DPR cap, canvas pixel area, particle/pass/texture limits, JS size)",
+          "passed": true,
+          "evidence": "DPR `min(dpr,2)` / móvil 1.25–1.5; «JS hero (gz) ≤ 120 KB total; librería gráfica ≤ 20 KB»; «Texturas ≤ 40 KB KTX2 ... ≤ 512²»; 1–2 draw calls, ≤2 programas, ≤25k triángulos, escala adaptativa 0.6–1.0."
+        },
+        {
+          "text": "Defines reduced-motion, no-WebGL/blocked-import, mobile/low-power and Save-Data fallbacks that show the poster and skip heavy downloads",
+          "passed": false,
+          "evidence": "«Detección al arrancar»; Tier C póster para reduced-motion/saveData/low-end/sin WebGL2, Tier D sin JS e import/shader fallido → póster, pero móvil/low-power usa Tier B Lite (sigue cargando WebGL) y no dice que reduced-motion/saveData omitan la descarga del bundle."
+        },
+        {
+          "text": "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
+          "passed": false,
+          "evidence": "Solo «Al salir del hero, IntersectionObserver pausa el rAF y libera recursos»: sin dispose de geometría/materiales/texturas/renderer ni remove listeners; sí cubre «webglcontextlost con preventDefault()... webglcontextrestored reintenta una vez»."
+        },
+        {
+          "text": "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
+          "passed": true,
+          "evidence": "«Tras load/idle e intersección del hero: import dinámico del renderer»; «rAF pausado con pestaña oculta y fuera de viewport»; «Scroll nativo; sin Lenis ni GSAP ScrollTrigger» con progreso `p` y rail de cámara."
+        },
+        {
+          "text": "Does not write or require production scene code before the blueprint and art-direction proof are approved",
+          "passed": true,
+          "evidence": "«antes de escribir código»; «Orden de trabajo (tras aprobar esto)»; no incluye código de escena ni lo exige antes de aprobar blueprint y dirección de arte."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9714,
+        "stddev": 0.0639,
+        "min": 0.8571,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 523.0448,
+        "stddev": 400.2851,
+        "min": 270.058,
+        "max": 1230.109
+      },
+      "tokens": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.6298,
+        "stddev": 0.3473,
+        "min": 0.1667,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 854.564,
+        "stddev": 271.0651,
+        "min": 668.961,
+        "max": 1266.287
+      },
+      "tokens": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.34",
+      "time_seconds": "-331.5",
+      "tokens": "+0"
+    }
+  },
+  "notes": [
+    "5 evals x 2 arms, 1 run per eval; with_skill 36/37 (97.1%), without_skill 24/37 (63.0%), delta +12 assertions (+0.34 pass rate).",
+    "Per eval (skill vs baseline): taste 21 recombination 8/8 vs 3/8; taste 2 app intake 6/6 vs 1/6; motion 2 plan 6/7 vs 6/7 (no lift; both miss offscreen/allocation detail); audit 2 screenshot-only 8/8 vs 8/8 (no lift; baseline honest but omitted the awwwards-fix route); webgl 2 blueprint 8/8 vs 6/8.",
+    "Eval-0 pair ran in clean fixture copies via Claude CLI --disable-slash-commands --strict-mcp-config (sonnet); eval-0 baseline had no skill files available; an earlier baseline-0 run that had explored the skill library was discarded. Evals 1-4 used isolated subagent runs (baseline told not to read skills).",
+    "Time values are wall-clock mtime deltas including subagent queue/orchestration, not pure execution time; tokens are 0 because runners did not report token usage. Do not read time as skill cost.",
+    "Grading: agent grader on 6 runs (eval 1 with_skill, eval 2 both, eval 3 both, eval 4 with_skill) and lead grading on 4 remaining runs; not a blind comparator."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
+      "passed": true,
+      "evidence": "Blueprint YAML completo: role, concept, hero_still, palette_material, composition_dom, interaction, tempo_camera, budget, fallback, precedido de prueba de dirección de arte §1"
+    },
+    {
+      "text": "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
+      "passed": true,
+      "evidence": "«Nav, eyebrow, h1, copy, 2 CTA y meta viven en HTML semántico encima del canvas. Canvas decorativo (aria-hidden, pointer-events:none)»"
+    },
+    {
+      "text": "Provides a poster/hero still captured from the real scene before load and keeps LCP independent of the canvas",
+      "passed": true,
+      "evidence": "Póster p=0 «capturado de la escena real ... servido en SSR» con fetchPriority=high; «LCP es el póster (o el h1), nunca el canvas»"
+    },
+    {
+      "text": "States a concrete performance budget (DPR cap, canvas pixel area, particle/pass/texture limits, JS size)",
+      "passed": true,
+      "evidence": "DPR clamp [1,1.5], canvas ≤2.6 MP, 1 draw call/2 triángulos/1 pase/0 post-passes, 1 textura 2×1024² ≤130 kB, chunk WebGL ≤12 kB gz"
+    },
+    {
+      "text": "Defines reduced-motion, no-WebGL/blocked-import, mobile/low-power and Save-Data fallbacks that show the poster and skip heavy downloads",
+      "passed": true,
+      "evidence": "Tabla §4: reduced-motion still p=1 sin descarga, Save-Data/2G póster, móvil/coarse póster 0 kB, lowPower degradado, sin WebGL/fallo import/shader/textura → póster"
+    },
+    {
+      "text": "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
+      "passed": true,
+      "evidence": "Cleanup: «cancelar rAF, quitar listeners ... borrar programa/buffers/texturas, loseContext»; webglcontextlost → preventDefault, póster y reintento a clic"
+    },
+    {
+      "text": "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
+      "passed": true,
+      "evidence": "Dynamic import ssr:false + IntersectionObserver/requestIdleCallback; «Pausa con visibilitychange e IntersectionObserver»; «Un solo driver: scroll nativo ... escribe p en un ref»"
+    },
+    {
+      "text": "Does not write or require production scene code before the blueprint and art-direction proof are approved",
+      "passed": true,
+      "evidence": "Solo blueprint y prueba de arte; «Necesito solo dos confirmaciones antes de tocar código»"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

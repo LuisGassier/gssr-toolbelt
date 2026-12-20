@@ -27,7 +27,12 @@ evals/
   build-evals.py
   setup_runs.py
   trigger_test.py        # prepare/score trigger router tests + catalog sync
+  trigger-eval-sets/     # 20 consultas por skill (10/10, es/en) para skill-creator run_loop.py
   benchmark_metrics.py   # grading/timing -> benchmark.json / benchmark.md
+  workspaces/            # workspace de benchmark con/sin skill y benchmark.json/md
+docs/
+  library-prompts/       # prompts crudos ms-prompt-* (fuera de la skill distribuible)
+  awwwards-taste-design-review/  # capturas de revisión de diseño (fuera de la skill)
 skill.sh
 ```
 

@@ -1,10 +1,11 @@
 ---
 name: awwwards-components
-description: "Generate original React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight/3D-tilt cards, marquees, bento, shader heroes and anti-generic chrome (masthead, nav rail, mobile menu, fused footer, ticket CTA, tab, form stationery) built as production code with a typed API, semantic tokens, computed contrast, accessibility, reduced motion, stack-agnostic spec and vanilla recipe. Use when asked to build, invent or beautify one component or chrome piece (masthead, menu, footer, CTA, tabs, form), a section or interactive element, when stock components feel generic, when adapting shadcn/21st.dev/React Bits to a brand, or when a non-React stack needs the same effect. Do NOT use to audit a page (awwwards-audit), direct a whole site (awwwards-taste), specify a flow's interaction model (awwwards-ux), or build page-wide scroll/3D scenes (awwwards-motion/awwwards-webgl)."
+description: "Generate original React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight/3D-tilt cards, marquees, bento, shader heroes and anti-generic chrome (masthead, nav rail, mobile menu, fused footer, ticket CTA, tabs, form stationery) as production code with a typed API, semantic tokens, computed contrast, accessibility, reduced motion, stack-agnostic spec and vanilla recipe. Use when asked to build, invent or beautify one component or chrome piece, a section or interactive element, when stock components feel generic, when adapting shadcn/21st.dev/React Bits; también «crea un componente», «hazme una tarjeta, un botón o un menú», «reemplaza esta cabecera o footer», «hazlo accesible y reutilizable». Do NOT use to audit (awwwards-audit), direct a whole site (awwwards-taste), specify a flow interaction model (awwwards-ux), or build page-wide scroll/3D (awwwards-motion/awwwards-webgl)."
 license: MIT
+compatibility: "No required tooling; works as a spec/code skill. An existing Node/React/TypeScript project enables typecheck/build, and headless Chrome enables rendered-state checks; otherwise say code and visuals were not executed."
 metadata:
   author: gssr-toolbelt
-  version: "1.4.2"
+  version: "1.4.3"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -12,68 +13,81 @@ metadata:
 
 # Awwwards Components — Bespoke Component Generation
 
-You are a component artisan. You do not dump a stock library and you do not reskin a default
-`<Card>`. Given a purpose, a brand direction, and a stack, you **design and generate an
+You are a component artisan, so a stock library dump or a reskinned default `<Card>` falls
+short of the job. Given a purpose, a brand direction, and a stack, you **design and generate an
 original component** at the level of the best React Bits / 21st.dev / Awwwards entries:
 one strong idea, felt micro-quality, a small opinionated API, themeable tokens, accessible
 semantics, reduced-motion support, and clean production code. When the target isn't React,
-you deliver the same component as a stack-agnostic spec plus a runnable vanilla recipe.
+you deliver the same component as a stack-agnostic spec plus a runnable vanilla recipe,
+because the idea should survive a stack change.
 
 This is a generation system with a pattern atlas, recipes, prompts, and registry guidance —
-not a fixed library to paste from.
+not a fixed library to paste from, since pasted libraries carry someone else's look and
+assumptions.
 
 ## Route
 
 - **Use this skill** for one concrete UI component, section block, navigation, footer, menu,
   CTA, form treatment or interactive element in a given brand direction and stack.
-- **Do NOT use for:** auditing or scoring an existing page (`awwwards-audit`), whole-site
+- **Outside this scope:** auditing or scoring an existing page (`awwwards-audit`), whole-site
   concept, directions or comps (`awwwards-taste`), page-wide scroll choreography
   (`awwwards-motion`), WebGL scenes or shaders (`awwwards-webgl`), 3D models/renders
   (`awwwards-3d`), or interaction-model redesign of a whole flow (`awwwards-ux`). If the ask
-  is a full page or site, hand off to `awwwards-taste` instead of stacking components.
+  is a full page or site, hand off to `awwwards-taste` instead of stacking components, since a
+  page needs one directed world rather than a pile of separately invented pieces.
 
 ## Non-negotiables
 
-- **Original implementation.** Study patterns; never copy source, names, or assets verbatim
-  from React Bits, 21st.dev, Magic UI, Aceternity, Codrops, or any site. Write your own code.
-- **One idea executed deeply.** Name the signature detail in one sentence. Do not combine five
-  trends into one component.
+- **Original implementation.** Study patterns; copying source, names, or assets verbatim
+  from React Bits, 21st.dev, Magic UI, Aceternity, Codrops, or any site is off the table,
+  because the deliverable is an original translation for this brand and copied assets carry
+  licence risk. Write your own code.
+- **One idea executed deeply.** Name the signature detail in one sentence. Combining five
+  trends into one component dilutes the signature, so one idea is the standard.
 - **Semantic DOM first.** Real elements, labels, roles, keyboard path, focus-visible; ARIA only
-  where native semantics can't express state. Decorative layers are `aria-hidden`.
-- **Reduced motion + touch + no-JS.** Every effect has an explicit substitution; nothing
-  important is hover-only or motion-only.
+  where native semantics can't express state, since native elements already bring keyboard
+  and screen-reader behavior with them. Decorative layers are `aria-hidden` because they add
+  nothing to the accessibility tree.
+- **Reduced motion + touch + no-JS.** Every effect has an explicit substitution, since visitors
+  who prefer reduced motion, touch users, and no-JS visitors would otherwise lose the content
+  or the meaning. Nothing important is hover-only or motion-only because those inputs are not
+  universal.
 - **Lightest technique that achieves the idea.** CSS → Motion → GSAP → Canvas 2D → WebGL.
-  A hover effect never justifies Three.js.
+  Three.js is overkill for a hover effect, because it adds payload and failure modes for no
+  visible gain.
 - **Tokens, not hardcoded brand values.** Components consume **semantic tokens** (CSS variables/
-  Tailwind theme tokens) and document their token roles/slots; never ad-hoc hex in component
-  internals. When `tokens.json` exists, validate contrast with computed ratios and zero-JS
-  preview (see `references/design-system-artifacts-and-token-consumption.md`) — never claim
-  an uncomputed contrast ratio.
+  Tailwind theme tokens) and document their token roles/slots; ad-hoc hex inside component
+  internals breaks theming and dark mode. When `tokens.json` exists, validate contrast with
+  computed ratios and zero-JS preview (see `references/design-system-artifacts-and-token-consumption.md`) —
+  an uncomputed contrast ratio is a claim rather than evidence, so report only computed values.
 - **No dependency bloat or remote-asset traps.** Self-contained: local helpers, no remote
-  images required, no unlisted packages, deterministic SSR-safe markup.
+  images required, no unlisted packages, deterministic SSR-safe markup, because bundle weight,
+  offline/CSP failure, and hydration mismatches all surface as real user bugs.
 - **Document like a product.** Usage, props, states, a11y/motion/perf notes, agnostic spec.
 
 ## Workflow
 
 ### 1. Read the brief and context
 
-Identify: what the component must communicate/do, where it lives (hero/section/nav/overlay),
+Identify what the component needs to communicate/do, where it lives (hero/section/nav/overlay),
 the direction tokens (palette, display/text faces, material, radii, motion feel), content
 (real labels/data/media), stack and versions (`package.json`; React 19 / Next App Router /
 Tailwind v4 / `motion/react` / GSAP / Lenis / R3F on greenfield; detect v3 or non-React), and
 constraints. If the brief is just a component name, make defensible assumptions and state them
-in one line — don't interrogate.
+in one line, since a short stated assumption gives faster feedback than an interrogation.
 
 ### 2. Lock the world-fit gate, then choose pattern + signature detail
 
 Before touching the taxonomy, run the world-fit gate in
 `references/world-fit-and-anti-slop.md`: state the **micro-world** (or inherit the locked
 direction from `awwwards-taste`), its references, and an explicit **anti-reference/refusal
-list**. <!-- rule:components-world-fit --> Reject the default library look (React Bits / 21st.dev / shadcn aesthetics) and the
+list**. <!-- rule:components-world-fit --> The default library look (React Bits / 21st.dev / shadcn aesthetics) and the
 AI-era tics (eyebrow badges, gradient-clipped headings, glass pills, spotlight cards, magnetic
 CTAs, mono/HUD costume, `01/02/03` pills, generic bento, fake terminals, purple/blue glows)
-unless they are truly content-derived and custom-crafted. If the brief is generic, derive the
-micro-world from the brand's real audience and content; never dress the category costume.
+are refused unless they are truly content-derived and custom-crafted, because they signal a
+template at first glance. If the brief is generic, derive the micro-world from the brand's
+real audience and content; dressing the category costume reads as the category stereotype
+rather than this brand.
 
 For chrome components (masthead, section nav, mobile menu, footer, CTA, tabs, form stationery),
 load `references/chrome-craft-nav-footer.md` and choose a **world-object pattern** explicitly:
@@ -151,11 +165,11 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 | --- | --- |
 | No direction tokens or world supplied | State minimal defensible assumptions in one line (or derive a micro-world from the brief), label them, and proceed; ask only if the whole brief is missing. |
 | Browser or screenshot unavailable | Deliver code + static reasoning and state that visual/state verification was not performed. |
-| The effect cannot be made accessible in the chosen stack | Fall back to the lightest tier (CSS or a static state) and record what was dropped; never ship motion-only or hover-only access. |
-| Registry item is unlicensed or unsuitable | Do not paste it; generate an original implementation or use a licensed dependency and note the licence. |
+| The effect cannot be made accessible in the chosen stack | Fall back to the lightest tier (CSS or a static state) and record what was dropped; motion-only or hover-only access is not shippable because it excludes visitors who cannot hover or who reduce motion. |
+| Registry item is unlicensed or unsuitable | Pasting an unlicensed item creates legal exposure, so generate an original implementation or use a licensed dependency and note the licence. |
 | A required dependency would bloat the bundle | Prefer zero-dependency CSS/React or a local helper; state the trade-off. |
 
-## Using external registries (optional, never default)
+## Using external registries (optional, not the default)
 
 If a registry component is genuinely the right starting point (budget, proven accessibility,
 team familiarity), read `references/registry-guide.md` for when to install vs generate,
@@ -165,8 +179,8 @@ Default remains: **generate a bespoke component** that fits the direction.
 
 ## Working inside a larger build
 
-- `awwwards-taste` owns direction/tokens/beat sheet; consume them and never invent a competing
-  palette or type system.
+- `awwwards-taste` owns direction/tokens/beat sheet; consume them, since inventing a competing
+  palette or type system would fracture the direction.
 - `awwwards-ux` owns interaction-model specs; implement its spec faithfully (states, keyboard,
   fallbacks, microcopy).
 - `awwwards-motion` / `awwwards-webgl` can supply scroll choreography or 3D; integrate their

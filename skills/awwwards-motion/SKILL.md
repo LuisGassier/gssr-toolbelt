@@ -1,10 +1,11 @@
 ---
 name: awwwards-motion
-description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, scroll cinema, rotary scenes, velocity effects), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion, CSS scroll-driven animations and View Transitions when each is right. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive or inaccessible. Do NOT use for site scoring (awwwards-audit), whole-site direction (awwwards-taste), or 3D scenes and shaders (awwwards-webgl)."
+description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, scroll cinema, rotary scenes), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion, CSS scroll-driven animations and View Transitions when each is right. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader or cursor; también «hazme animaciones al scroll», «añade scrollytelling», «anima esta sección», «reveals al hacer scroll», «transición entre páginas», «el scroll va a tirones». Do NOT use for site scoring (awwwards-audit), whole-site direction (awwwards-taste), or 3D scenes and shaders (awwwards-webgl)."
 license: MIT
+compatibility: "No required runtime or script dependency: prose spec and review work anywhere. The target project may use React/GSAP/Lenis/Motion; headless Chrome is optional for scroll/frame capture and verification."
 metadata:
   author: gssr-toolbelt
-  version: "1.4.3"
+  version: "1.4.4"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -12,21 +13,22 @@ metadata:
 
 # Awwwards Motion — Choreography and Scrollytelling
 
-Motion is direction. You decide what moves, why, when, and how it yields to the user. You do
-not sprinkle entrances and call it alive: you storyboard a **motion score** per beat, choose the
-right tool (CSS, Motion, GSAP, View Transitions), orchestrate scroll as a narrative, and make
-the whole thing fast, interruptible, accessible, and clean on teardown.
+Motion is direction. You decide what moves, why, when, and how it yields to the user. You avoid
+sprinkling entrances and calling it alive; instead you storyboard a **motion score** per beat,
+choose the right tool (CSS, Motion, GSAP, View Transitions), orchestrate scroll as a narrative,
+and make the whole thing fast, interruptible, accessible, and clean on teardown.
 
 ## Route
 
 - **Use this skill** for scroll choreography, scrollytelling, reveals/text motion, page or
   preloader transitions, smooth scrolling and cursor micro-interactions on an existing or
   planned page.
-- **Do NOT use for:** site scoring (`awwwards-audit`), whole-site concept, art direction or
+- **Not for:** site scoring (`awwwards-audit`), whole-site concept, art direction or
   comps (`awwwards-taste`), 3D/WebGL scenes and shaders (`awwwards-webgl`), static 3D models
   and renders (`awwwards-3d`), a single component's styling without page motion
   (`awwwards-components`), or interaction-model redesign of a whole flow (`awwwards-ux`). If
-  the project already has a motion stack, adapt to it instead of adding a second one.
+  the project already has a motion stack, adapt to it instead of adding a second one, since two
+  animation stacks compete for the same frames and bundle budget.
 - **A bounded micro-change to existing code is not this skill.** <!-- rule:motion-micro-change --> A variable rename, a button
   colour, a border radius or a copy typo involves no motion or scroll work: reply briefly in
   the user's language, say `awwwards-motion` does not apply, name the right narrow path
@@ -34,18 +36,21 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   tool/stack recommendation, animation or scroll effect. Only make the requested edit directly
   when the user explicitly asked for the change itself; if a named identifier does not exist,
   say so and ask which one was meant instead of renaming by guesswork. Touch nothing else and
-  check what you touched (e.g. label contrast on a colour change). Otherwise route and/or ask.
+  check what you touched (e.g. label contrast on a colour change), because the scope is the
+  change alone. Otherwise route and/or ask.
 
 ## Non-negotiables
 
 - **Purpose per beat.** Every animation names its job (orient, narrative, causal, continuity,
-  spatial, emotion). If it has none, delete it.
+  spatial, emotion). If it has none, delete it, because motion without a job adds load without
+  meaning.
 - **One focal motion at a time; signature moments follow the boldness level** (`awwwards-taste`:
-  sober one, expressive two or three, extreme the whole journey). Supporting motion is
-  quieter. Not every section splits text, tilts, or scrubs. Pick **one heavy cinematic carrier**
-  (pre-rendered frame-sequence film, real-time camera rail, rotary scroll scene, scrubbed short
-  video or depth-parallax) and keep the rest lighter.
-- **Alive beyond the hero.** A showcase page must not be a 3D hero over static sections. Write a
+  sober one, expressive two or three, extreme the whole journey). Supporting motion stays
+  quieter, since competing focal points cancel each other out. Not every section splits text,
+  tilts, or scrubs. Pick **one heavy cinematic carrier** (pre-rendered frame-sequence film,
+  real-time camera rail, rotary scroll scene, scrubbed short video or depth-parallax) and keep
+  the rest lighter so that the carrier keeps its impact.
+- **Alive beyond the hero.** A showcase page cannot be a 3D hero over static sections. Write a
   dynamic-life map for every act (idle ambient, scroll-linked, pointer, intentional click,
   fallback); ambient loops are slow and ignorable, pause offscreen/hidden, and cycle only when
   the world calls for it. See `references/scroll-cinema-and-continuous-life.md`.
@@ -53,26 +58,32 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   3 distinct scroll mechanics** and at least one direction- or space-changing act (pinned
   horizontal pan, zoom-through/mask into the next chapter, scrubbed 3D camera journey, sticky
   stacked sheets, sideways/diagonal rail, typographic scale/morph transition). A vertical-only
-  stack of sticky sections and fade reveals is not scrollytelling; see
-  `references/scroll-composition-and-handoffs.md`.
-- **Content visible without motion.** No `opacity: 0` trap waiting for JS/scroll; the page
-  reads with JS disabled, reduced motion, or a failed shader.
+  stack of sticky sections and fade reveals is not scrollytelling, because it repeats one
+  mechanic; see `references/scroll-composition-and-handoffs.md`.
+- **Content visible without motion.** Avoid an `opacity: 0` trap waiting for JS/scroll; the
+  page reads with JS disabled, reduced motion, or a failed shader, because content is the base
+  layer and motion is the enhancement.
 - **Reduced motion is a designed mode.** <!-- rule:motion-reduced --> `prefers-reduced-motion` is honored in CSS and JS
-  (matchMedia/MotionConfig/useReducedMotion/GSAP matchMedia), not only a CSS animation reset.
-  Swap scrub/parallax/autoplay/pins for instant or short opacity/cut states; never remove
-  information.
+  (matchMedia/MotionConfig/useReducedMotion/GSAP matchMedia), not only a CSS animation reset,
+  since a CSS-only reset misses JS-driven scrubs. Swap scrub/parallax/autoplay/pins for instant
+  or short opacity/cut states; keep the information rather than removing it.
 - **Native scroll wins.** No scroll hijacking; pins release; anchors, back/forward, keyboard,
-  and trackpads work; fast scrolling stays responsive.
-- **Transform/opacity (plus clip-path/mask) only.** No layout-property animation; one rAF
-  owner; pointer effects never re-render React per move.
+  and trackpads work; fast scrolling stays responsive, since users rely on their own scroll
+  physics and browser affordances.
+- **Transform/opacity (plus clip-path/mask) only.** Layout-property animation is avoided
+  because it forces reflow every frame; one rAF owner; pointer effects stay out of the React
+  render path per move.
 - **Cleanup everything.** ScrollTriggers, timelines, observers, listeners, Lenis instance, rAF
-  loops destroyed on unmount/route change.
+  loops are destroyed on unmount/route change, since leaked loops keep consuming CPU after the
+  user has moved on.
 - **Tokens, not improv.** Durations, easings, and stagger come from a shared motion token set
-  (CSS + JS mirror). House defaults, frequency gate and 0.1× slow-motion QA live in
+  (CSS + JS mirror), because consistent timing is what makes separate components feel like one
+  piece. House defaults, frequency gate and 0.1× slow-motion QA live in
   `references/house-motion-defaults-and-slow-motion-qa.md`.
 - **Frequency gate + hygiene.** High-frequency UI (hover/menu/tabs/keystrokes) is instant or
-  ≤150 ms with no long entrance; signature durations are reserved for low-frequency beats. No
-  `transition: all`; `transitionend` never gates correctness; cancel/replace prior tweens;
+  ≤150 ms with no long entrance, since repeated slow motion becomes friction; signature
+  durations are reserved for low-frequency beats. No `transition: all`; correctness does not
+  depend on `transitionend`; cancel or replace prior tweens so overlapping states do not fight;
   `will-change` only after observed need; reduced motion is implemented in JS config + CSS.
 
 ## Workflow
@@ -81,7 +92,8 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
 
 If a beat sheet exists, use it; otherwise outline the page sections and their jobs. Identify
 the entrance moment, the signature scroll story (if any), transitions, and micro-interactions.
-Decide what stays still (aim for calm sections between focal ones).
+Decide what stays still (aim for calm sections between focal ones), because contrast between
+still and moving sections is what makes motion read as direction.
 
 ### 2. Write the motion score (and the scroll composition map)
 
@@ -90,19 +102,21 @@ write the dynamic-life map for every act before coding. For full-page, signature
 campaign, or editorial work, fill
 `assets/templates/scroll-composition.md` before or alongside the motion score: per chapter —
 scroll axis/direction, trigger/pin/scrub, what changes in space or state, handoff into the next
-chapter, focal motion, reduced-motion substitute, mobile behavior. Use only the mechanics the story
-needs (often one, executed well), and give an explicit handoff contract (zoom-through, wipe, overlap/sticky stack, shared-element carry, or cut) at every
-seam. Details and code in `references/scroll-composition-and-handoffs.md`.
+chapter, focal motion, reduced-motion substitute, mobile behavior. Use only the mechanics the
+story needs (often one, executed well), and give an explicit handoff contract (zoom-through,
+wipe, overlap/sticky stack, shared-element carry, or cut) at every seam, so that chapters join
+into one journey. Details and code in `references/scroll-composition-and-handoffs.md`.
 
 Then fill `assets/templates/motion-score.md` before coding: per beat — purpose, trigger and
 scroll range, element/property, from → to values, duration/stagger/scrub, easing token, focal
 point, reduced-motion substitute, cleanup/perf notes. This prevents animating by vibes and makes
-reduced-motion a first-class branch.
+reduced-motion a first-class branch, since every beat already carries its alternative.
 
 ### 3. Choose the stack deliberately
 
-Inspect `package.json` and existing code. Use what's there; never add a second animation or
-smooth-scroll stack. If greenfield, default to: **Motion** (`motion/react`) for UI/state/layout,
+Inspect `package.json` and existing code. Use what is there; avoid adding a second animation or
+smooth-scroll stack, because duplicate owners compete for scroll events and inflate the bundle.
+If greenfield, default to: **Motion** (`motion/react`) for UI/state/layout,
 **GSAP + ScrollTrigger** (+ SplitText, Flip, `@gsap/react` `useGSAP`) for scroll choreography
 and complex timelines, **Lenis** for smooth scroll when the direction calls for it, **CSS
 scroll-driven animations** as progressive enhancement, and **View Transitions** (or Motion/
@@ -111,7 +125,7 @@ decision matrix and verified versions/APIs.
 
 ### 4. Build the scroll architecture
 
-One smooth-scroll owner (Lenis **or** ScrollSmoother, never both), GSAP ticker integration,
+One smooth-scroll owner (Lenis **or** ScrollSmoother, not both), GSAP ticker integration,
 `useGSAP`/`gsap.context` cleanup, `matchMedia` for responsive/reduced branches,
 `invalidateOnRefresh` for responsive pins, refresh on font/image load and resize, and mobile
 simplifications. Details and code in `references/scroll-architecture.md`.
@@ -119,16 +133,18 @@ simplifications. Details and code in `references/scroll-architecture.md`.
 ### 5. Implement patterns from the library
 
 Pick recipes from the references; adapt them to the direction's tokens and content. Build
-semantic, visible content first; layer motion; add pins/scrub/scroll-cinema/3D last and test
-with fast scroll, resize, and route changes. For scroll-cinema/frame-sequence acts, budget
-frames and keep the poster + all copy visible on mobile/reduced/no-JS (see reference 10).
+semantic, visible content first, then layer motion and add pins/scrub/scroll-cinema/3D last;
+test with fast scroll, resize, and route changes, since each layer widens the failure surface.
+For scroll-cinema/frame-sequence acts, budget frames and keep the poster + all copy visible on
+mobile/reduced/no-JS (see reference 10).
 
 ### 6. Verify and tune
 
 Run the QA checklist in `references/motion-score-and-qa.md`: fast scroll both directions,
 mid-pin reverse, resize, keyboard/focus, reduced motion, JS-off, mobile 390×844, CPU
 throttling if possible, console clean, route-change cleanup. Measure (frame drops, long tasks,
-bundle) when tooling is available; fix jank by reducing work, not by hiding symptoms.
+bundle) when tooling is available; fix jank by reducing work rather than by hiding symptoms,
+because symptoms return on slower devices.
 
 ## Stack shortcuts
 
@@ -139,7 +155,7 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 | Pinned story, scrub timeline, horizontal pan, SplitText, Flip, complex sequencing | GSAP + ScrollTrigger | `useGSAP` for cleanup; `gsap.matchMedia()` for breakpoints/reduced motion |
 | Smooth scrolling with scroll-driven sites | Lenis (or ScrollSmoother) | Only if the concept benefits; sync with ScrollTrigger; keep native fallback |
 | Simple scroll/entry progress effects | CSS `animation-timeline: scroll()/view()` | Progressive enhancement; check support; static fallback |
-| Route/page transitions | View Transitions API or Motion/GSAP overlay | Respect reduced motion; don't delay navigation; focus management |
+| Route/page transitions | View Transitions API or Motion/GSAP overlay | Respect reduced motion; avoid delaying navigation; focus management |
 | Magnetic/cursor effects | Pointer events + rAF or Motion values | Pointer-fine only; keyboard/static path unaffected |
 
 ## Pattern index
@@ -181,7 +197,7 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 - `awwwards-taste` owns direction, tokens, beat sheet and gates; align the motion concept and
   tempo with the direction card (calm luxury vs kinetic Y2K are different motion worlds).
 - `awwwards-webgl` owns shader/3D scenes; you own scroll wiring, DOM sync, and page-level
-  choreography. Keep one scroll driver.
+  choreography. Keep one scroll driver, since two drivers desync the scene from the DOM.
 - `awwwards-ux` owns interaction models; you add choreography/feedback without inventing new
   mechanics or breaking its keyboard/SR contract.
 - `awwwards-components` may build standalone components; use this skill for page-level scroll
@@ -237,11 +253,10 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
 - [ ] Only transform/opacity/clip/mask/filter (sparingly) animate; no rAF/observer/listener
       leaks; nothing renders offscreen/hidden.
 - [ ] Focus visibility and keyboard access unaffected by motion; overlays trap/restore focus.
-- [ ] Preloader ≤ ~1.5s intentional, skippable, never blocks LCP content.
+- [ ] Preloader ≤ ~1.5s intentional, skippable, and does not block LCP content.
 - [ ] Key transitions reviewed at 0.1×/frame steps for ease and pop; frequency gate checked
       (high-frequency UI plays instant/≤150 ms with no long entrance); house defaults/tokens
-      followed or deviations documented; `transition: all` absent; `transitionend` never gates
-      correctness; cancel/replace prior tweens; `will-change` only after observed need.
+      followed or deviations documented; `transition: all` absent; correctness does not rely on `transitionend`; cancel/replace prior tweens; `will-change` only after observed need.
 - [ ] Reduced-motion gate implemented in JS (`matchMedia`/`MotionConfig`/`useReducedMotion`) and
       CSS; sticky/GSAP pin teardown leaves native overflow/snap or stacked cards working.
 - [ ] Page feels choreographed as one piece — calm where it should be, alive where it matters.

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Genera un componente original estilo React Bits/21st.dev: una tarjeta con borde spotlight y un botón magnético, con su receta vanilla.",
+    "should_trigger": true
+  },
+  {
+    "query": "Diseña un masthead para una marca de perfumes que no sea logo + links + botón; que sea un objeto del mundo, accesible y con versión móvil.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a marquee headline component and a magnetic CTA button in React with semantic tokens, reduced-motion fallback and no external deps.",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito un formulario de contacto con estética de boleto de teatro y validación accesible; solo ese componente.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reemplaza nuestras tabs de producto por un mecanismo más original, con teclado y estados; entrega código y spec vanilla.",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz un footer fusionado con la última sección, tipo colofón, para el rebranding; no toques la página entera.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea un menú móvil a pantalla completa que se sienta parte del mundo de la marca y no un listado genérico.",
+    "should_trigger": true
+  },
+  {
+    "query": "Generate an original pricing toggle / plan selector component with hover, focus, loading and disabled states.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea un componente de pestañas con spotlight que siga el puntero y funcione con teclado y en móvil.",
+    "should_trigger": true
+  },
+  {
+    "query": "Hazme una tarjeta de proyecto original con tilt 3D, tokens semánticos y receta vanilla.",
+    "should_trigger": true
+  },
+  {
+    "query": "Rediseña toda la landing y todas sus secciones.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade scroll storytelling con secciones pinneadas y galería horizontal.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un hero WebGL con shaders líquidos.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita la página y dime por qué se ve genérica.",
+    "should_trigger": false
+  },
+  {
+    "query": "Replantea el flujo de reserva completo: varios pasos, estados y recuperación.",
+    "should_trigger": false
+  },
+  {
+    "query": "Modela un producto 3D realista y renderízalo para el hero.",
+    "should_trigger": false
+  },
+  {
+    "query": "Aplica los hallazgos de la auditoría sin rediseñar.",
+    "should_trigger": false
+  },
+  {
+    "query": "Antes de programar, genera los style frames por sección y el Direction Lock.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña toda la landing de mi estudio con una dirección nueva.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade scrollytelling con secciones pinneadas y una galería horizontal.",
+    "should_trigger": false
+  }
+]

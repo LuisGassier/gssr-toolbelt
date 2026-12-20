@@ -57,10 +57,10 @@
   {
    "id": "alpine-tower-ride",
    "file": "ms-prompt-alpine-tower-ride.md",
-   "sha256": "4675705204876601c4c8832fd2d83eab425ebef3df17e2ed9fc55c81bfa3de78",
-   "words": 4027,
+   "sha256": "71b7e7455785292426d005b3ace83266fb710ff371a7ecfd2bc7f6ee4ba113b5",
+   "words": 4063,
    "signals": {
-    "headings": 22,
+    "headings": 23,
     "libs": [
      "mp4box"
     ],
@@ -107,7 +107,9 @@
    "status": "raw-only",
    "fit": "+PARAM",
    "fit_schema": "v1.1",
-   "read": "skim"
+   "read": "skim",
+   "stale_curation": true,
+   "prev_sha256": "4675705204876601c4c8832fd2d83eab425ebef3df17e2ed9fc55c81bfa3de78"
   },
   {
    "id": "bakery-tour",
@@ -230,10 +232,10 @@
   {
    "id": "brewnight",
    "file": "ms-prompt-brewnight.md",
-   "sha256": "c16042d7d5fbfbc994931e2a25b6cf11ef1120144c8bcdf762cd5d270c837c10",
-   "words": 3392,
+   "sha256": "8483fd5721ab5a58ce48d0d28d093f238c30e03e06a8a4b4eb9127b694d164fc",
+   "words": 3468,
    "signals": {
-    "headings": 15,
+    "headings": 16,
     "libs": [],
     "drivers": {
      "scroll": 0,
@@ -279,7 +281,9 @@
    "card": "site-brewnight-cold-brew.md",
    "fit": "FITS",
    "fit_schema": "v1.1",
-   "read": "skim"
+   "read": "skim",
+   "stale_curation": true,
+   "prev_sha256": "c16042d7d5fbfbc994931e2a25b6cf11ef1120144c8bcdf762cd5d270c837c10"
   },
   {
    "id": "chainmind",
@@ -390,16 +394,16 @@
   {
    "id": "Coffee-Spiral",
    "file": "ms-prompt-Coffee-Spiral.md",
-   "sha256": "4ffb6d439462b1a8d55f45ca2f4f00a6bbd89e30afe4dd7ea3ad0393fc56b3e7",
-   "words": 4977,
+   "sha256": "52fa5a6a06c5e918b110c3481ab83583e817ab933b2f437f353de50a2c331ed5",
+   "words": 5103,
    "signals": {
-    "headings": 15,
+    "headings": 16,
     "libs": [
      "three",
      "webgl"
     ],
     "drivers": {
-     "scroll": 13,
+     "scroll": 14,
      "wheel": 1,
      "drag": 2,
      "pointer": 0,
@@ -444,15 +448,17 @@
    "fit": "+PARAM",
    "fit_schema": "v2",
    "read": "full",
-   "note": "chroma-green film keyed in WebGL with the stage colour drawn by the page and a second layer in front of the nav; one reel clock across splash, scroll film, dive, circle reveal and landing; needs ui_beats.anchor 'world' (circle centred on a projected 3D object, 3D tag canvas), same additive as medusa; no card exists yet"
+   "note": "chroma-green film keyed in WebGL with the stage colour drawn by the page and a second layer in front of the nav; one reel clock across splash, scroll film, dive, circle reveal and landing; needs ui_beats.anchor 'world' (circle centred on a projected 3D object, 3D tag canvas), same additive as medusa; no card exists yet",
+   "stale_curation": true,
+   "prev_sha256": "4ffb6d439462b1a8d55f45ca2f4f00a6bbd89e30afe4dd7ea3ad0393fc56b3e7"
   },
   {
    "id": "consentinel",
    "file": "ms-prompt-consentinel.md",
-   "sha256": "1a6ffa91844e61281201035f4de186c2419c6e2ea2f56a99f5acddf29a324e1a",
-   "words": 1904,
+   "sha256": "34c36e98a2fa613048600cff93c462ee17cdcc43808d101ac542242a90cffe65",
+   "words": 1965,
    "signals": {
-    "headings": 0,
+    "headings": 1,
     "libs": [],
     "drivers": {
      "scroll": 1,
@@ -500,7 +506,9 @@
    "fit": "+PARAM",
    "fit_schema": "v2",
    "read": "full",
-   "note": "static hero over a looping plate; needed frame.tiers (three tiers keyed to frame shape with a second floored scale) beyond frame.phones; 'no JS renders finished' is stated here (my earlier 0-of-22 count missed it)"
+   "note": "static hero over a looping plate; needed frame.tiers (three tiers keyed to frame shape with a second floored scale) beyond frame.phones; 'no JS renders finished' is stated here (my earlier 0-of-22 count missed it)",
+   "stale_curation": true,
+   "prev_sha256": "1a6ffa91844e61281201035f4de186c2419c6e2ea2f56a99f5acddf29a324e1a"
   },
   {
    "id": "emberbun",
@@ -1101,10 +1109,10 @@
   {
    "id": "matcha-latte",
    "file": "ms-prompt-matcha-latte.md",
-   "sha256": "656cfeb33fd37f85906520d058b9595848848411f8ac79ff04097f3a0d65e1db",
-   "words": 3568,
+   "sha256": "05508513a558c49db0e8b5d72c48a2145e31db2de7e649ddb11f9f93b533cc0a",
+   "words": 3669,
    "signals": {
-    "headings": 18,
+    "headings": 19,
     "libs": [
      "lenis",
      "three",
@@ -1156,15 +1164,17 @@
    "card": "site-motionsites-kumo-cup.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
-   "read": "full"
+   "read": "full",
+   "stale_curation": true,
+   "prev_sha256": "656cfeb33fd37f85906520d058b9595848848411f8ac79ff04097f3a0d65e1db"
   },
   {
    "id": "medusa",
    "file": "ms-prompts-medusa.md",
-   "sha256": "4855ea4100fbaeda26e6c3e852e022738d9dc6b6b76b725a05159e785803a733",
-   "words": 7231,
+   "sha256": "36b901f39501e729a58a28da17a3a2bcb502c57c28ee47410c1a7a4035913c51",
+   "words": 7280,
    "signals": {
-    "headings": 10,
+    "headings": 11,
     "libs": [
      "three",
      "webgl"
@@ -1212,7 +1222,9 @@
    "fit": "+PARAM",
    "fit_schema": "v2",
    "read": "full",
-   "note": "all procedural, no media; time_map.keyframes needs per-channel key times (keyframes.channels) not only shared keys, and ui_beats.anchor needs a 'world' value (3D anchors projected to the screen); no reduced-motion section in the prompt"
+   "note": "all procedural, no media; time_map.keyframes needs per-channel key times (keyframes.channels) not only shared keys, and ui_beats.anchor needs a 'world' value (3D anchors projected to the screen); no reduced-motion section in the prompt",
+   "stale_curation": true,
+   "prev_sha256": "4855ea4100fbaeda26e6c3e852e022738d9dc6b6b76b725a05159e785803a733"
   },
   {
    "id": "mint-tin",
@@ -1597,10 +1609,10 @@
   {
    "id": "rime",
    "file": "ms-prompt-rime.md",
-   "sha256": "66e7cfd84c5386ca958c4afa6cf09b19e69c6bbdb57064305ddf3580f8b91bc7",
-   "words": 3028,
+   "sha256": "8bc260fe55b12dae4d2f24fef7bdce81942d334e1a468449a7aa6d9aa51acf34",
+   "words": 3092,
    "signals": {
-    "headings": 16,
+    "headings": 17,
     "libs": [
      "three",
      "webgl"
@@ -1650,21 +1662,23 @@
    "status": "raw-only",
    "fit": "+PARAM",
    "fit_schema": "v2",
-   "read": "key"
+   "read": "key",
+   "stale_curation": true,
+   "prev_sha256": "66e7cfd84c5386ca958c4afa6cf09b19e69c6bbdb57064305ddf3580f8b91bc7"
   },
   {
    "id": "saltline",
    "file": "ms-prompt-saltline.md",
-   "sha256": "4327d9fd70c4b05b39f8fc3549a2ade8cbc4a867f0b030f224352e6b8d7b87e1",
-   "words": 3847,
+   "sha256": "cbc13935e99b4aaef4227593589150cd6ca5c103129b7b20f0d74cba0d850499",
+   "words": 3912,
    "signals": {
-    "headings": 20,
+    "headings": 21,
     "libs": [
      "lenis",
      "mp4box"
     ],
     "drivers": {
-     "scroll": 15,
+     "scroll": 16,
      "wheel": 0,
      "drag": 0,
      "pointer": 0,
@@ -1708,7 +1722,9 @@
    "card": "site-saltline-build.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
-   "read": "skim"
+   "read": "skim",
+   "stale_curation": true,
+   "prev_sha256": "4327d9fd70c4b05b39f8fc3549a2ade8cbc4a867f0b030f224352e6b8d7b87e1"
   },
   {
    "id": "Skytear",
@@ -1768,10 +1784,10 @@
   {
    "id": "stride",
    "file": "ms-prompt-stride.md",
-   "sha256": "7b8f268f82eb99dff0b25eefc81a028834f32a187191e84cbfa148f2dfe9ebe2",
-   "words": 6742,
+   "sha256": "44beb6c8ce4674f7b48985f21719bdb084585cc2744d5e104ff1c2dc8200939c",
+   "words": 6844,
    "signals": {
-    "headings": 23,
+    "headings": 24,
     "libs": [
      "three",
      "webgl"
@@ -1824,7 +1840,9 @@
    "card": "site-stride-traveller.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
-   "read": "key"
+   "read": "key",
+   "stale_curation": true,
+   "prev_sha256": "7b8f268f82eb99dff0b25eefc81a028834f32a187191e84cbfa148f2dfe9ebe2"
   },
   {
    "id": "vasari",

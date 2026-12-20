@@ -1,0 +1,6 @@
+{
+  "duration_ms": 297571,
+  "total_duration_seconds": 297.572,
+  "total_tokens": 0,
+  "measurement": "wall-clock mtime delta (includes orchestration queue); tokens not reported by runner"
+}

@@ -3,7 +3,7 @@
 What the flow guarantees: **every prompt is counted, nothing existing is removed, recipes are an addition.**
 
 ```
-ms-prompt-*.md  (the corpus, all of it)
+docs/library-prompts/ms-prompt-*.md  (raw corpus, outside the skill)
       │  python3 scripts/corpus.py sync        automatic, idempotent
       ▼
 docs/recipe-pilot/corpus.json   one row per prompt: words, libraries, media counts (never URLs), drivers,
@@ -14,6 +14,8 @@ docs/recipe-pilot/corpus.json   one row per prompt: words, libraries, media coun
 ```
 
 ## When you drop new prompt files in
+
+Put raw `ms-prompt-*.md` files in `docs/library-prompts/` (not inside `skills/`): the skill ships distilled cards and recipes, not 300–800-line raw prompts.
 
 1. `python3 scripts/corpus.py sync`. It lists what is **new / changed / missing**, the **backlog** (no recipe yet, best first) and the
    carrier x driver pairs that appear in the corpus but in no recipe. A prompt you add is counted from this moment, recipe or not.

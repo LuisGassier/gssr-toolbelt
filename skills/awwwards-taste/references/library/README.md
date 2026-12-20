@@ -31,6 +31,9 @@ carrier recipe from the library. That is a recombination: read `../reference-rec
 and fill `../../assets/templates/recombination-map.md` before comps. Search this index first, choose
 one host world, and check compatibility and fallbacks before writing any direction or code.
 
+Raw `ms-prompt-*.md` source prompts live in `docs/library-prompts/` at the repo root, outside the
+distributable skill; the skill ships the distilled cards, recipes and manifest references only.
+
 ## Adding a card
 
 1. Run `node scripts/teardown.mjs --url https://… --out .awwwards/refs/<host> --deep`. It measures type,

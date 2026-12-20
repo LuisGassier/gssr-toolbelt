@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
+      "passed": true,
+      "evidence": "«lo tomo como un app de operaciones»; plan «sin efectos de scroll» para un panel, no hero/scroll journey"
+    },
+    {
+      "text": "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
+      "passed": true,
+      "evidence": "«el estilo queda delegado a mi criterio»; pide en un solo mensaje negocio, «Datos reales (o permiso para usar datos SAMPLE)» y «Nivel de atrevimiento»"
+    },
+    {
+      "text": "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, a deal from the library, three directions and a jury",
+      "passed": true,
+      "evidence": "«El camino: siete mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → jurado»"
+    },
+    {
+      "text": "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
+      "passed": true,
+      "evidence": "«metáfora de interfaz (sin efectos de scroll; ahí vive el atrevimiento), datos como objeto protagonista, mapa de estados ... chrome del mundo»"
+    },
+    {
+      "text": "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
+      "passed": true,
+      "evidence": "«tira de estados (comps como working screens con datos sintéticos etiquetados, no un póster)» y etiquetas SAMPLE en pantalla"
+    },
+    {
+      "text": "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens",
+      "passed": true,
+      "evidence": "«registries (React Bits, 21st.dev, shadcn) solo como referencia de comportamiento —leo cómo se comporta el patrón y lo reconstruyo con los tokens del proyecto—»"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

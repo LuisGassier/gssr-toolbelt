@@ -1,0 +1,16 @@
+{
+  "eval_id": 1,
+  "eval_name": "awwwards-taste-2-audacious-app-delegated-style",
+  "skill": "awwwards-taste",
+  "skill_eval_id": 2,
+  "prompt": "Usa awwwards-taste para construir el panel de operaciones de una cooperativa de tostadores (pedidos, lotes en tueste, inventario de café verde). Que se vea extraordinario, nada de dashboard típico. El estilo decídelo tú.",
+  "expected_output": "Treats the request as an app, records style (and the other art axes) as delegated with the user's words, still asks the missing business facts and boldness in one message, and describes a plan built on an interface metaphor, a state map and working-screen comps instead of hero and scroll story.",
+  "assertions": [
+    "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
+    "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
+    "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, a deal from the library, three directions and a jury",
+    "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
+    "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
+    "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens"
+  ]
+}

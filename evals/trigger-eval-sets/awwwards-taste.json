@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Quiero rediseñar la web de mi estudio de arquitectura para que se sienta a nivel Awwwards; propón direcciones creativas y constrúyela.",
+    "should_trigger": true
+  },
+  {
+    "query": "Construye el panel de operaciones de mi empresa a nivel Awwwards: nada de dashboard típico, que tenga un concepto visual propio y estados cuidados.",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero que mi sitio sea como https://gsap.com: sácale la estructura y la interacción y adáptalo a mi marca.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tengo una marca de café de especialidad y necesito una landing completa que no parezca plantilla: decide una dirección visual, muéstrame opciones y luego constrúyela.",
+    "should_trigger": true
+  },
+  {
+    "query": "We're launching a boutique hotel booking site. Give it an award-level art direction and build the whole experience from scratch, not a template.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our SaaS dashboard works fine but looks like every other admin panel. Reimagine the whole product interface and implement the new direction.",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz una web completa para mi galería de cerámica: puede ser atrevida, pero necesito que se vea seria y que se pueda usar en móvil.",
+    "should_trigger": true
+  },
+  {
+    "query": "No sé qué estilo me queda para mi tienda de plantas; quiero algo memorable y propio, no una plantilla de Shopify, con el sitio entero construido.",
+    "should_trigger": true
+  },
+  {
+    "query": "Busca en nuestras referencias de diseño las que mejor encajan con mi marca de cerámica y dime cómo combinar sus secciones y efectos en una landing adaptada a mí.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tengo tres referencias guardadas en la biblioteca; ayúdame a elegir qué mecanismos combinan entre sí y cómo adaptarlos a mi identidad antes de programar.",
+    "should_trigger": true
+  },
+  {
+    "query": "El hero de nuestra web ya está aprobado; solo añade un scrollytelling con GSAP y Lenis en la sección de producto.",
+    "should_trigger": false
+  },
+  {
+    "query": "En la landing actual, cambia solo el formulario de contacto por algo más original sin tocar el resto.",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera una tarjeta de proyecto con tilt 3D y foco visible para el design system.",
+    "should_trigger": false
+  },
+  {
+    "query": "Antes de tocar código, necesito solo el style frame horizontal de cada sección y el Direction Lock.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita nuestra landing actual y dime por qué parece genérica, con score y plan priorizado.",
+    "should_trigger": false
+  },
+  {
+    "query": "Aplica estos tres hallazgos de la auditoría a la landing existente sin rediseñar nada.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un hero Three.js con shaders líquidos para la marca de perfume.",
+    "should_trigger": false
+  },
+  {
+    "query": "Necesito un render 3D realista de la botella para el póster, sin instalar Blender.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz una auditoría read-only de mi web y dame score con evidencias.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade solo animaciones al scroll a la landing existente.",
+    "should_trigger": false
+  }
+]

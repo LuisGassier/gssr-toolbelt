@@ -101,10 +101,9 @@ Ajusta la descripción si hay confusión sistemática.
    acceso al cuerpo de los skills ni a las etiquetas) y guarda cada respuesta como un array
    JSON `[{"id": i, "choice": "skill-o-none"}]` en `evals/trigger-results-<n>.json`. Los
    resultados guardados de la última pasada son `trigger-results-10.json`, `-11.json` y
-   `-12.json` (188 queries: 95 positivas y 93 near-miss; las 9 `awwwards-*` tienen 16 cada
-   una —8 positivas y 8 near-miss— más 2 positivas de `awwwards-taste` para buscar en
-   nuestras referencias y combinar secciones/efectos; los near-miss apuntan a skills
-   hermanas o tareas adyacentes, no solo a peticiones triviales).
+   `-12.json` (224 queries: 113 positivas y 111 near-miss; las 9 `awwwards-*` tienen 20+
+   cada una, con disparadores en español e inglés; los near-miss apuntan a skills hermanas o
+   tareas adyacentes, no solo a peticiones triviales).
 
 3. Puntúa las pasadas guardadas:
 
@@ -120,6 +119,40 @@ Ajusta la descripción si hay confusión sistemática.
    `--json` emite el informe máquina-legible. Si cambias descripciones o queries, repite el
    ciclo: los resultados guardados dejan de valer si cambia `trigger-queries.json` (el workflow
    de CI ejecuta `score` con esos tres archivos y falla si dejan de cuadrar).
+
+
+## Optimización de descripción (skill-creator `run_loop.py`)
+
+`evals/trigger-eval-sets/<skill>.json` contiene, para cada `awwwards-*`, **20 consultas**
+(10 `should_trigger: true` / 10 `false`, en español e inglés) en el formato exacto que consume
+`skill-creator/scripts/run_loop.py`. Se mantienen sincronizadas con `trigger-queries.json`
+(`tests/test_trigger_eval_sets.mjs`).
+
+`run_loop.py` necesita Python 3.10+ y el CLI `claude` con `-p`; ejecútalo desde la raíz del
+repo para que `find_project_root()` cree el comando temporal en `.claude/commands/` del
+proyecto y el modelo pueda descubrirlo:
+
+```bash
+cd /path/to/gssr-toolbelt
+PYTHONPATH=~/.agents/skills/skill-creator python3.12 -m scripts.run_loop \
+  --eval-set evals/trigger-eval-sets/awwwards-motion.json \
+  --skill-path skills/awwwards-motion \
+  --model <model-id> --max-iterations 5 --verbose
+```
+
+`run_loop.py` parte el set en train/test (holdout 0.4 por defecto), evalúa la descripción
+actual, propone una mejora con el modelo y repite hasta 5 iteraciones. El test de routers
+ciegos (`trigger_test.py`) sigue siendo la comprobación rápida y reproducible sin credenciales.
+
+## Benchmark con y sin skill
+
+`evals/workspaces/awwwards-skill-benchmark/` es un workspace estilo skill-creator:
+`iteration-1/eval-0..4/{with_skill,without_skill}/run-1/{prompt.md,repo,outputs/response.md,grading.json,timing.json}`
+para 5 evals (taste 21, taste 2, motion 2, audit 2, webgl 2). El brazo baseline corre aislado
+fuera del repo para no leer bibliotecas de skills; el brazo with-skill recibe la ruta de su
+`SKILL.md`. `benchmark.json`/`benchmark.md` se generan con
+`~/.agents/skills/skill-creator/scripts/aggregate_benchmark.py`; el detalle y los límites están
+en `evals/workspaces/awwwards-skill-benchmark/README.md` y en `evals/RESULTS.md` Addendum 12.
 
 ## Pruebas de scripts y respuesta determinista
 

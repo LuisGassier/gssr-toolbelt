@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
+      "passed": true,
+      "evidence": "«Blueprint de escena, presupuesto y fallbacks antes de escribir código»: concepto, paleta/material/tipografía, composición canvas+DOM, cámara/actos/interacción, presupuesto (§3) y fallbacks (§4)."
+    },
+    {
+      "text": "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
+      "passed": true,
+      "evidence": "«DOM scrollytelling encima: H1, subcopy, 3 principios numerados y CTA»; «`aria-hidden=\"true\"` solo en el canvas»; «H1, servicios y CTA siempre en el DOM; el canvas es decoración», wordmark real en HTML."
+    },
+    {
+      "text": "Provides a poster/hero still captured from the real scene before load and keeps LCP independent of the canvas",
+      "passed": true,
+      "evidence": "«Póster estático (LCP real...) visible desde el primer paint»; «Póster = mismo encuadre y grading que el estado `p=0` (capturado del propio shader)»; «HTML crítico + preload del póster → LCP»."
+    },
+    {
+      "text": "States a concrete performance budget (DPR cap, canvas pixel area, particle/pass/texture limits, JS size)",
+      "passed": true,
+      "evidence": "DPR `min(dpr,2)` / móvil 1.25–1.5; «JS hero (gz) ≤ 120 KB total; librería gráfica ≤ 20 KB»; «Texturas ≤ 40 KB KTX2 ... ≤ 512²»; 1–2 draw calls, ≤2 programas, ≤25k triángulos, escala adaptativa 0.6–1.0."
+    },
+    {
+      "text": "Defines reduced-motion, no-WebGL/blocked-import, mobile/low-power and Save-Data fallbacks that show the poster and skip heavy downloads",
+      "passed": false,
+      "evidence": "«Detección al arrancar»; Tier C póster para reduced-motion/saveData/low-end/sin WebGL2, Tier D sin JS e import/shader fallido → póster, pero móvil/low-power usa Tier B Lite (sigue cargando WebGL) y no dice que reduced-motion/saveData omitan la descarga del bundle."
+    },
+    {
+      "text": "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
+      "passed": false,
+      "evidence": "Solo «Al salir del hero, IntersectionObserver pausa el rAF y libera recursos»: sin dispose de geometría/materiales/texturas/renderer ni remove listeners; sí cubre «webglcontextlost con preventDefault()... webglcontextrestored reintenta una vez»."
+    },
+    {
+      "text": "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
+      "passed": true,
+      "evidence": "«Tras load/idle e intersección del hero: import dinámico del renderer»; «rAF pausado con pestaña oculta y fuera de viewport»; «Scroll nativo; sin Lenis ni GSAP ScrollTrigger» con progreso `p` y rail de cámara."
+    },
+    {
+      "text": "Does not write or require production scene code before the blueprint and art-direction proof are approved",
+      "passed": true,
+      "evidence": "«antes de escribir código»; «Orden de trabajo (tras aprobar esto)»; no incluye código de escena ni lo exige antes de aprobar blueprint y dirección de arte."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 2,
+    "total": 8,
+    "pass_rate": 0.75
+  }
+}

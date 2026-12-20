@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Crea un hero protagonista con Three.js/R3F y shaders líquidos que parezca de Awwwards para una marca de perfume, con fallback estático.",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito un escenario WebGL de varias escenas para una marca de relojes: cámara por scroll, shader de fluidos y póster estático de fallback.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build an art-directed Three.js hero with custom GLSL distortion for a fashion launch; it should work on mobile with a static poster and reduced-motion path.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea un shader de tinta que reaccione al puntero y un campo de partículas GPU para la cabecera de la web; nada de Three.js de demo con esferas.",
+    "should_trigger": true
+  },
+  {
+    "query": "Queremos una galería 3D interactiva con R3F y scroll-linked camera en la página de producto.",
+    "should_trigger": true
+  },
+  {
+    "query": "The current WebGL scene is a generic torus; make it an authored experience tied to our brand and add runtime cleanup plus fallbacks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz una escena Three.js con modelo GLB, iluminación y postprocesado, integrada en el hero, con presupuesto de rendimiento y contexto perdido controlado.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea una transición WebGL entre dos secciones y un fondo de shader líquido que no secuestre el scroll.",
+    "should_trigger": true
+  },
+  {
+    "query": "Crea un hero WebGL con Three.js y shaders líquidos para una marca de perfume, con póster de fallback.",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero una escena Three.js con partículas GPU y una galería 3D que responda al scroll.",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito un render PNG realista de un producto para el hero, no Blender.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade parallax y reveals con GSAP a la landing sin 3D.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña toda la web con una dirección nueva.",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera los style frames por sección para la landing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un componente de tarjeta 3D tilt con foco.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz una auditoría read-only del rendimiento WebGL de esta página y dame un informe con score, sin tocar código ni implementar nada.",
+    "should_trigger": false
+  },
+  {
+    "query": "Arregla el fallback no-JS y el contexto WebGL perdido en el código actual sin rediseñar.",
+    "should_trigger": false
+  },
+  {
+    "query": "Replantea el flujo de configuración del producto.",
+    "should_trigger": false
+  },
+  {
+    "query": "Hazme un modelo 3D realista de este producto y renderízalo para el póster.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade reveals y parallax con GSAP sin usar WebGL.",
+    "should_trigger": false
+  }
+]

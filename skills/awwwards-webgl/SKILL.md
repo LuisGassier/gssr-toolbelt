@@ -1,10 +1,11 @@
 ---
 name: awwwards-webgl
-description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level sites: dynamic multi-act 3D systems, shader hero backgrounds, asset-first engraving/cut-out worlds, custom geometry, GLB/HDRI pipelines, real-time scroll camera rails, scroll-cinema frame sequences baked from your own 3D scene, rotary scenes, image/video displacement, curved galleries, kinetic 3D type, fluid/ink and GPU particles, shader transitions and post-processing — with performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, a living 3D-heavy landing, or when WebGL is the protagonist. Do NOT use for static 3D models/renders (awwwards-3d), site scoring (awwwards-audit), or plain page motion without 3D (awwwards-motion)."
+description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level sites: multi-act 3D systems, shader hero backgrounds, asset-first worlds, custom geometry, GLB/HDRI pipelines, scroll camera rails, scroll-cinema frame sequences, rotary scenes, image/video displacement, galleries, kinetic 3D type, fluid/ink, GPU particles, transitions and post-processing — with performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D or a living 3D-heavy landing; también «crea un hero WebGL», «escena Three.js con shaders», «shader líquido», «galería 3D con scroll», «partículas GPU». Do NOT use for static 3D models/renders (awwwards-3d), site scoring (awwwards-audit), or plain page motion without 3D (awwwards-motion)."
 license: MIT
+compatibility: "Node.js 22+ and headless Chrome for render_film_frames.js capture; Python 3.10+ with Pillow for encode_film_frames.py. Pure Three.js/R3F/GLSL authoring has no script dependency; capture scripts are optional."
 metadata:
   author: gssr-toolbelt
-  version: "1.5.2"
+  version: "1.5.3"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -23,51 +24,58 @@ networks.
 
 - **Use this skill** when a site needs a real-time WebGL, Three.js, R3F or GLSL hero, scene,
   shader effect, 3D gallery, scroll-driven 3D or GPU visual as an authored experience.
-- **Do NOT use for:** static 3D models, materials, lighting or product stills (`awwwards-3d`),
+- **Not for:** static 3D models, materials, lighting or product stills (`awwwards-3d`),
   page-level scroll wiring and DOM motion without WebGL (`awwwards-motion`), site scoring
   (`awwwards-audit`), whole-site art direction and comps (`awwwards-taste`), or a single DOM
   component with no 3D scene (`awwwards-components`). If a poster, photograph or CSS
-  composition carries the message equally well, say so and propose that lighter route.
+  composition carries the message equally well, say so and propose that lighter route, because
+  it ships faster and reaches more devices.
 
 ## Non-negotiables
 
 - **Concept first.** Every scene has a metaphor/meaning for the brand and a hero still that
   would make a good poster. "Generic noise gradient + chrome sphere" is not a direction unless
   it is explicitly the brand concept — and then it still needs art direction (palette, grain,
-  composition, type).
+  composition, type), since a default environment reads as an unowned demo.
 - **No primitives-kit scenes.** <!-- rule:webgl-primitives-ban --> A protagonist built from icosahedron/torus/sphere/cylinder/box
-  primitives + generic particles + sprite glow is a rejected Three.js demo, not art direction.
-  Either pick a non-primitive approach or earn primitives as a strict conceptual system meeting
-  the craft floor in `references/craft-floor-and-primitives-ban.md`; pass the demo smell test.
+  primitives + generic particles + sprite glow is a rejected Three.js demo, not art direction,
+  because those default shapes signal a template rather than a concept. Either pick a
+  non-primitive approach or earn primitives as a strict conceptual system meeting the craft
+  floor in `references/craft-floor-and-primitives-ban.md`; pass the demo smell test.
 - **Asset- or shader-first, proven before coding.** Decide what carries the image (authored
   imagery/GLB vs. custom GLSL/typography/texture planes), build a reference board and world
-  derived from the audience, and pass the hero still / poster test before writing scene code.
-  Full rules, craft floor and review rubric: `references/craft-floor-and-primitives-ban.md`.
+  derived from the audience, and pass the hero still / poster test before writing scene code,
+  so that the look leads the code rather than emerging from it. Full rules, craft floor and
+  review rubric: `references/craft-floor-and-primitives-ban.md`.
 - **DOM owns content.** Headings, copy, links, CTAs, prices live in semantic HTML; the canvas
-  is `aria-hidden` decoration/presentation, with a real DOM link/image for media it depicts.
+  is `aria-hidden` decoration/presentation, with a real DOM link/image for media it depicts,
+  because screen-reader and no-WebGL users need the same information.
 - **Poster and fallback always.** <!-- rule:webgl-poster-fallback --> A static poster/frame captured from the **real scene** renders
-  before load, for WebGL failure, low-power/mobile fallback, and reduced motion. LCP must not
-  depend on the canvas. By default phones, save-data and reduced motion get the poster/plate
-  and do not download Three.js or heavy textures. A mobile live-Three exception is allowed
-  only as an explicit ratified decision in `design.md` (§12) / state with a measured
-  device/DPR cap, byte budget and fallback; it is never the default and must not be claimed
-  as one.
+  before load, for WebGL failure, low-power/mobile fallback, and reduced motion, since first
+  paint and failure states both need a complete image. LCP does not depend on the canvas. By
+  default phones, save-data and reduced motion get the poster/plate and skip Three.js and heavy
+  textures. A mobile live-Three exception is allowed only as an explicit ratified decision in
+  `design.md` (§12) / state with a measured device/DPR cap, byte budget and fallback; it is not
+  the default and is not claimed as one.
 - **One act done completely before a second.** A multi-act world needs a stage map with
-  explicit handoffs (`references/dynamic-3d-systems-and-pipelines.md`), and is only worth
-  it when the first act already holds up as a still. Quiet sections are a valid answer.
+  explicit handoffs (`references/dynamic-3d-systems-and-pipelines.md`), and is only worth it
+  when the first act already holds up as a still, because a weak opening act undercuts every
+  later one. Quiet sections are a valid answer.
 - **Continuity beats scene count.** For scrollytelling, re-form one cast of objects across
   chapters (`awwwards-3d/assets/cast/journey.js`, `awwwards-taste/references/boldness-and-scrollytelling.md`) before building
-  separate scenes per section.
+  separate scenes per section, since a recurring cast makes the journey read as one world.
 - **Assets and light before shaders.** For HDRIs, PBR materials, models and the studio stage
   use `awwwards-3d`; custom shaders are for what measured materials cannot do.
 - **Cheap by default.** Clamp DPR (≤ 1.5–2), lazy-mount near viewport, pause offscreen and on
   hidden tabs, avoid per-frame allocations, cap particles/passes/texture sizes, size the
-  canvas by its CSS box, clean up GPU resources and listeners on unmount.
+  canvas by its CSS box, clean up GPU resources and listeners on unmount, because frame cost
+  compounds across devices and drains batteries.
 - **Calm interaction.** Smoothed pointer response with small ranges, one scroll-driven arc,
   idle motion gentle. No dizzying auto-orbit or chaotic pointer chaos; motion respects
   `prefers-reduced-motion`.
 - **Reset context errors.** Handle `webglcontextlost`/`restored`, wrap in an error boundary,
-  show the fallback, log nothing noisy to production console.
+  show the fallback, keep production console noise-free, since a lost context is recoverable
+  only when the fallback path is wired.
 - **Original code/assets.** Write your own shader/scene code; use assets with clear licenses;
   no copied signature scenes from demos.
 
@@ -97,7 +105,8 @@ assumption in one line and continue.
 Use the table in `references/art-direction.md`: **none / accent / scene / protagonist**.
 Answer: concept/metaphor, hero frame, palette + material, composition with DOM, interaction
 (pointer and scroll), tempo, camera/FOV, type overlay, budget, fallback. If the brief does not
-justify WebGL, say so and propose a lighter direction (CSS, typography, photography).
+justify WebGL, say so and propose a lighter direction (CSS, typography, photography), because
+a lighter medium often serves the message better.
 
 ### 2. Pass the craft floor and art-direction proof (mandatory before a blueprint)
 
@@ -120,7 +129,8 @@ single signature scene): atmospheres/mesh gradient,
 liquid object hero, editorial distortion gallery, scroll story stage, kinetic 3D type, curved
 draggable gallery, fluid/ink bloom, orbital data/globe, or product stage/turntable. Any
 secondary WebGL use is low-cost (grain, one hover distortion). Avoid stacking bloom + DoF +
-chromatic aberration + fluid + particles unless the concept and budget truly support it.
+chromatic aberration + fluid + particles unless the concept and budget truly support it,
+because post passes multiply frame cost.
 
 ### 4. Choose stack and setup once
 
@@ -135,11 +145,11 @@ integration, and shader setup live in `references/stack-and-setup.md` and
 ### 5. Build in layers
 
 1. **Static composition** — DOM content + the poster/hero still (an image or CSS gradient) at
-   desktop and mobile. The page must already look designed here.
+   desktop and mobile. The page already looks designed here.
 2. **Canvas stage** — sized container, camera/FOV, responsive framing, DPR clamp, lazy mount,
    error boundary; render the static frame first.
 3. **Scene / shader** — geometry, materials, textures (correct color space/aspect), GLSL
-   formulas, uniforms; tune in tiers (low/med/high) and with debug controls during dev, never
+   formulas, uniforms; tune in tiers (low/med/high) and with debug controls during dev, not
    shipped.
 4. **Interaction** — pointer smoothing (lerp), scroll progress wiring (ScrollTrigger/Motion/
    own scroll math, one driver), hover/click states; all clamped and interruptible.
@@ -163,7 +173,7 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 | --- | --- | --- |
 | React/Next, protagonist scene with DOM overlays and scroll sync | R3F + drei + three | Dynamic import `ssr: false`; `useFrame` mutations, no React state per frame; R3F v9 pairs with React 19 |
 | Shader/material helpers, loaders, text, instancing | drei (`shaderMaterial`, `useTexture`, `Text`, `Text3D`, `Instances`, `Environment`, `Float`, `MeshTransmissionMaterial`, `PerformanceMonitor`, `Preload`) | Import only what is used; check bundle cost |
-| Full-screen post-processing | `@react-three/postprocessing` (`EffectComposer`, `Bloom`, `Noise`, `Vignette`, `DepthOfField`, `ChromaticAberration`) | Each effect costs ms; do DoF only on desktop tiers |
+| Full-screen post-processing | `@react-three/postprocessing` (`EffectComposer`, `Bloom`, `Noise`, `Vignette`, `DepthOfField`, `ChromaticAberration`) | Each effect costs ms; keep DoF to desktop tiers |
 | Non-React or tiny canvas effect | OGL or vanilla three.js | Smaller bundle, direct rAF/ResizeObserver; cleanup by hand |
 | Scroll-driven scene | GSAP ScrollTrigger or Motion `useScroll` → progress ref/uniform | One scroll driver; lerp toward target progress; clamp |
 | 3D text | drei `<Text>` (MSDF/troika) for crisp text, `<Text3D>` for extruded | Keep copy in DOM for SEO/a11y |
@@ -217,7 +227,7 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 
 | Failure | Action |
 | --- | --- |
-| The brief does not justify WebGL or has no ownable concept | Say so and propose the lighter route (CSS/type/photography/poster); never build a generic demo scene. |
+| The brief does not justify WebGL or has no ownable concept | Say so and propose the lighter route (CSS/type/photography/poster); avoid building a generic demo scene. |
 | Three.js/WebGL unavailable, blocked or context lost | Show the real-scene poster and semantic DOM content; show `no-webgl` state cleanly, diagnose in the report, retry only on explicit user action. |
 | Budget exceeded after adaptive tiers | Drop to poster/static plate on the affected devices, report measured numbers and exactly what was cut. |
 | FPS/device/field CWV cannot be verified | Label it unverified; report only what was measured (local/lab) and never call lab numbers field p75. |
@@ -247,7 +257,7 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 - [ ] Dynamic-life/stage map written for every 3D act; one heavy carrier budgeted; scene
       handoffs clean; by default phone/reduced/save-data get the poster/plate without Three or
       heavy textures; a mobile live-Three exception only as an explicit ratified decision in
-      `design.md`/state with measured device/DPR cap, byte budget and fallback (never claimed
+      `design.md`/state with measured device/DPR cap, byte budget and fallback (not claimed
       as default); blocked Three import shows poster + `no-webgl` cleanly.
 - [ ] Palette/material/grain match the site; DOM typography composed with the scene; text
       contrast verified over the busiest frames.

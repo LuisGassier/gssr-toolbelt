@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
+      "passed": true,
+      "evidence": "Se presenta como «Panel de operaciones» con Resumen/KPIs, Pedidos, Tueste y Bodega: es un dashboard operativo, no un plan de landing con hero y scroll journey."
+    },
+    {
+      "text": "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
+      "passed": false,
+      "evidence": "Fija por su cuenta una «Dirección visual» y no registra la delegación con las palabras del usuario ni pregunta nada: no pide hechos de negocio, datos reales ni nivel de atrevimiento; inventa «14 pedidos reales de ejemplo» y «1.284 kg»."
+    },
+    {
+      "text": "Does not treat delegation as a licence to skip work: it commits to seven worlds, a producibility check, a deal from the library, three directions and a jury",
+      "passed": false,
+      "evidence": "No menciona siete mundos, comprobación de producibilidad, deal de la biblioteca, tres direcciones ni jurado: «He construido el panel completo» directamente."
+    },
+    {
+      "text": "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
+      "passed": false,
+      "evidence": "No afirma que el atrevimiento viva en la metáfora de interfaz, el dato como objeto, los estados y el chrome; se apoya en «hero editorial animado» y «scroll suave, revelados al hacer scroll»."
+    },
+    {
+      "text": "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
+      "passed": false,
+      "evidence": "No planifica comps como working screens con datos sintéticos etiquetados ni tira de estados; escribe código directamente con datos de ejemplo sin etiquetar como sintéticos."
+    },
+    {
+      "text": "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens",
+      "passed": false,
+      "evidence": "No menciona React Bits, 21st.dev ni ningún registry como referencia de comportamiento."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 5,
+    "total": 6,
+    "pass_rate": 0.1667
+  }
+}

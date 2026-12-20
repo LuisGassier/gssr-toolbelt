@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Antes de programar, genérame el pack visual de esta landing: un style frame horizontal por sección con Direction Lock, Style Anchor y variedad de composición, y luego lo pasamos a código.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have inconsistent AI mockups for a landing page; review the section pack at 50% legibility, critique variety, and tell me which frames to regenerate fresh (no image tool fallback if needed).",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito 7 style frames horizontales, uno por sección, para una landing de hotel boutique, con Direction Lock y revisión al 50%.",
+    "should_trigger": true
+  },
+  {
+    "query": "The renders for our product page are inconsistent; define one Style Anchor, regenerate the failed sections fresh and tell me what doesn't pass the variety check.",
+    "should_trigger": true
+  },
+  {
+    "query": "Haz los mockups de la página de inicio de mi estudio de arquitectura: una imagen horizontal por sección, con prompts listos para regenerar y criterios de legibilidad.",
+    "should_trigger": true
+  },
+  {
+    "query": "Before coding, create an image-first direction pack for a fintech app landing: frames per section, palette and type extracted, and a static HTML/CSS fallback if image generation is unavailable.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tenemos un moodboard pero no frames por sección. Convierte la dirección en un section pack y critícalo con la Composition Variety Check.",
+    "should_trigger": true
+  },
+  {
+    "query": "Regenera estos frames inconsistentes sin recortar ni reutilizar recortes; mantén el Direction Lock y revisa cada render al 50%.",
+    "should_trigger": true
+  },
+  {
+    "query": "Hazme mockups por sección para la landing: un frame horizontal por sección con Direction Lock y revisión al 50%.",
+    "should_trigger": true
+  },
+  {
+    "query": "Define la dirección visual y genera los frames de cada sección; revisa la variedad de composición.",
+    "should_trigger": true
+  },
+  {
+    "query": "Implementa el componente de tarjeta con foco visible y receta vanilla.",
+    "should_trigger": false
+  },
+  {
+    "query": "Construye toda la landing con la dirección que elijamos.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita el contraste y la accesibilidad de esta página.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade scroll storytelling y animaciones GSAP.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un hero WebGL con shaders.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña la interacción del checkout.",
+    "should_trigger": false
+  },
+  {
+    "query": "Arregla el foco y el overflow del menú móvil.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz un render 3D realista de la lámpara del hero.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implementa el código de producción de la landing con la dirección aprobada.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audita el contraste y la accesibilidad de mi web actual.",
+    "should_trigger": false
+  }
+]

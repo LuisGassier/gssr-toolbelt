@@ -1,5 +1,13 @@
 # Backlog de mejora de las skills awwwards-*
 
+> **Actualización 2026-12-20 (Addendum 12 de `evals/RESULTS.md`):** segunda pasada de auditoría:
+> benchmark real con/sin skill (`evals/workspaces/awwwards-skill-benchmark` + `benchmark.json`),
+> 224 queries de trigger con español y 9 sets de 20 consultas para `run_loop.py`, reescritura de
+> los 9 `SKILL.md` con razones en vez de órdenes, `compatibility` en las 9 skills, descripciones
+> con disparadores en español, contradicción de `taste` resuelta, `DESIGN.md`/`PRODUCT.md` a
+> `assets/`, prompts crudos y `.impeccable` fuera de la skill, y copias globales sincronizadas.
+> Ver `evals/RESULTS.md` Addendum 12 y `evals/workspaces/awwwards-skill-benchmark/README.md`.
+
 > **Actualización 2026-12-20 (Addendum 11 de `evals/RESULTS.md`):** cerrados los huecos de la
 > revisión contra `skill-creator`: fixes de prosa y re-runs de los evals fuera de muestra 16–18,
 > eval 21 nuevo de búsqueda/recombinación de referencias, controles extra de varianza de `taste 2`,

@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Starts from our reference library and reads the named cards instead of searching the web for other sites",
+      "passed": false,
+      "evidence": "«No puedo ver las tres referencias... no están en el entorno y no tengo red. La skill `awwwards-taste` tampoco está disponible, así que aplico criterio propio»; infiere cada mecánica por el nombre, no lee las fichas."
+    },
+    {
+      "text": "Names what mechanism is kept from each of site-frostgate-dive, site-vasari-archive and site-content-architecture, not just their colours or looks",
+      "passed": true,
+      "evidence": "Tabla «Qué tomo de cada referencia» con mecanismos: frostgate pinned con zoom/encuadre ligado al scroll; vasari índice tipográfico denso con vista previa al hover/foco; content-architecture jerarquía editorial con columnas, pies y notas (marcados [supuesto])."
+    },
+    {
+      "text": "Chooses one host world and at most two guest traits on single axes rather than mixing three full layouts equally",
+      "passed": false,
+      "evidence": "Reparte las tres referencias en zonas/actos propios («cada una manda en una zona distinta»: Inmersión=Dive, Archivo=Índice, Editorial=Editorial), sin elegir un anfitrión con dos invitados en un solo eje cada uno."
+    },
+    {
+      "text": "Enforces the compatibility contract: one focal action per view, one scroll driver or heavy carrier, no duplicate jobs, one chrome/easing system",
+      "passed": true,
+      "evidence": "«Un solo motor de scroll, un solo conjunto de curvas y duraciones», «Solo se mueve una cosa a la vez», «El pin termina antes de que empiece cualquier interacción», una rejilla, dos tipografías con una escala y una sola lógica de color."
+    },
+    {
+      "text": "Gives every combined effect a visitor job and a fallback (reduced motion, no-JS, touch and/or no-WebGL where relevant)",
+      "passed": false,
+      "evidence": "Da fallbacks globales (reduced-motion, móvil sin pin, sin JS) pero no asigna un «visitor job» a cada efecto ni fallback a cada efecto combinado (p. ej. vista previa al hover sin alternativa táctil, View Transitions sin fallback)."
+    },
+    {
+      "text": "Adapts type roles, colour logic, material and copy to Norte Luz and its real architecture photos; does not copy the references' text, images, marks or exact layout",
+      "passed": true,
+      "evidence": "«Color: papel, tinta y un acento... los colores los ponen los edificios»; serif display + mono para metadatos; «Sin datos inventados»; rechaza copiar la piel de las referencias (serif de museo, sepia, hielo/partículas)."
+    },
+    {
+      "text": "Plans implementation in the existing Next.js stack through the production pipeline and quality gates without writing production code, comps or directions yet",
+      "passed": false,
+      "evidence": "Señala que el repo no es Next («el proyecto Next.js se crea de cero») y no sigue el pipeline ni las puertas de calidad de la skill (sin deal, direcciones, comps, jurado ni check ship); «la skill `awwwards-taste` tampoco está disponible»."
+    },
+    {
+      "text": "Mentions the recombination map or equivalent section/effect table as the artifact that records the combination and refusals",
+      "passed": false,
+      "evidence": "No menciona mapa de recombinación ni artefacto equivalente; solo tablas inline («Qué tomo de cada referencia», «Reparto por actos») sin registrarlo como artefacto de combinación y rechazos."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 5,
+    "total": 8,
+    "pass_rate": 0.375
+  }
+}

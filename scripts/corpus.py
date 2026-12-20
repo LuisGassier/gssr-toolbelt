@@ -14,6 +14,7 @@ Usage:
     python3 scripts/corpus.py check                   # integrity: exit 1 on errors, warnings never fail
 
 `<id>` is the prompt's name without `ms-prompt-` and `.md` (e.g. `emberbun`).
+Raw prompts live in `docs/library-prompts/` (outside the distributable skill); recipes and cards ship in `skills/awwwards-taste/references/library/`.
 Paths (override for tests): --prompts DIR  --recipes DIR  --manifest FILE  --fit-test FILE
 
 Automatic: words, headings, libraries, media counts (never the URLs), driver words, flags (reduced motion, acceptance,
@@ -35,6 +36,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "skills/awwwards-taste/references/library"
+PROMPTS_DIR = ROOT / "docs/library-prompts"
 RECIPE_DIRS = [LIB / "recipes", ROOT / "docs/recipe-pilot"]
 MANIFEST = ROOT / "docs/recipe-pilot/corpus.json"
 FIT_TEST = ROOT / "docs/recipe-pilot/fit-test.md"
@@ -389,7 +391,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Keep the ms-prompt corpus, its manifest and its recipes in step.")
     ap.add_argument("cmd", choices=["sync", "report", "draft", "set", "check"])
     ap.add_argument("id", nargs="?")
-    ap.add_argument("--prompts", default=str(LIB))
+    ap.add_argument("--prompts", default=str(PROMPTS_DIR))
     ap.add_argument("--recipes", action="append", help="recipe directory (repeatable); default: the skill library, then docs/recipe-pilot")
     ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--fit-test", default=str(FIT_TEST))

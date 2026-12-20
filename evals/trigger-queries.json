@@ -938,5 +938,185 @@
     "skill": "awwwards-taste",
     "should_trigger": true,
     "prompt": "Tengo tres referencias guardadas en la biblioteca; ayúdame a elegir qué mecanismos combinan entre sí y cómo adaptarlos a mi identidad antes de programar."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Hazme un modelo 3D realista de un frasco de perfume para el hero, con materiales PBR y luz de estudio, sin usar Blender."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Renderiza este producto en 3D para el póster de la web y que no parezca un demo de Three.js."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Crea una escena Three.js en tiempo real con shaders líquidos y partículas GPU para el hero."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Añade animaciones al scroll con GSAP y Lenis a la landing."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Audita mi web y dime por qué se ve genérica; quiero una nota con evidencias y un plan priorizado."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Critica esta página como jurado de Awwwards: puntúa el diseño, la accesibilidad y el rendimiento y dime qué mejorar."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Arregla el foco visible y el contraste del menú móvil de mi landing, sin rediseñar."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Rediseña mi web entera con una dirección visual nueva."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Arregla estos hallazgos de la auditoría en mi landing: foco visible, menú móvil y prueba social falsa, sin rediseñar."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Corrige la accesibilidad del formulario y el desbordamiento a 390px en el código actual; verifica antes y después."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Haz una auditoría read-only de mi web y dame un plan con score."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Rediseña por completo la landing con otra identidad."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Crea un componente de pestañas con spotlight que siga el puntero y funcione con teclado y en móvil."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Hazme una tarjeta de proyecto original con tilt 3D, tokens semánticos y receta vanilla."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Rediseña toda la landing de mi estudio con una dirección nueva."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Añade scrollytelling con secciones pinneadas y una galería horizontal."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Hazme animaciones al scroll para la landing: reveal del titular, una sección pinneada y una galería horizontal."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Añade scrollytelling con GSAP y Lenis, y cuida reduced-motion y el rendimiento."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Renombra la variable motion y cambia el color del botón principal."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Crea un hero WebGL con shaders y cámara por scroll."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Rediseña mi web entera a nivel Awwwards: propón direcciones creativas y constrúyela con mi marca."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Hazme una landing para mi tienda de cerámica que no parezca una plantilla, con dirección visual propia."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Haz una auditoría read-only de mi web y dame score con evidencias."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Añade solo animaciones al scroll a la landing existente."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": true,
+    "prompt": "Replantea este formulario de contacto para que la interacción sea más original sin perder conversión."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": true,
+    "prompt": "Rediseña la experiencia del checkout y del onboarding: quiero algo más original y accesible."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": false,
+    "prompt": "Cambia el color del botón y redondea las tarjetas."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": false,
+    "prompt": "Crea el componente de formulario en React con su spec vanilla."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "Hazme mockups por sección para la landing: un frame horizontal por sección con Direction Lock y revisión al 50%."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "Define la dirección visual y genera los frames de cada sección; revisa la variedad de composición."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Implementa el código de producción de la landing con la dirección aprobada."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Audita el contraste y la accesibilidad de mi web actual."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Crea un hero WebGL con Three.js y shaders líquidos para una marca de perfume, con póster de fallback."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Quiero una escena Three.js con partículas GPU y una galería 3D que responda al scroll."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Hazme un modelo 3D realista de este producto y renderízalo para el póster."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Añade reveals y parallax con GSAP sin usar WebGL."
   }
 ]

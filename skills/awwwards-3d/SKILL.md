@@ -1,10 +1,11 @@
 ---
 name: awwwards-3d
-description: "Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web. Do NOT use for real-time WebGL scenes or shaders (use awwwards-webgl), site auditing (use awwwards-audit), or full-site art direction (use awwwards-taste)."
+description: "Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web; también «hazme un modelo 3D realista», «renderiza este producto», «consigue texturas PBR y luz de estudio», «sin Blender». Do NOT use for real-time WebGL scenes or shaders (awwwards-webgl), site auditing (awwwards-audit), or full-site art direction (awwwards-taste)."
 license: MIT
+compatibility: "Node.js 22+ and headless Chrome for shoot.mjs renders; Python 3.10+ for polyhaven.py CC0 downloads. Blender is never required. Network is needed for CC0 assets; code-only modelling works offline."
 metadata:
   author: gssr-toolbelt
-  version: "1.3.1"
+  version: "1.3.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -14,21 +15,41 @@ metadata:
 
 A scene looks cheap for three reasons, in this order: the **light** is invented instead of
 captured, the **surface** is procedural noise instead of a measured material, and the **forms**
-are perfect primitives with sharp edges. Fix them in that order. A custom shader is the last
-tool to reach for, not the first.
+are perfect primitives with sharp edges. Fix them in that order because each earlier layer
+dominates the look of the next. A custom shader is the last tool to reach for, not the first,
+since it cannot rescue bad light or an unconvincing surface.
 
-Blender is never required.
+Blender is never required: every route below runs on code modelling, CC0 downloads and
+headless Chrome, so the skill works without it installed.
 
 ## Route
 
 - **Use this skill** when the work needs a 3D object, realistic material/light, product render,
   still image or GLB/model for the web, or when a Three.js result looks flat, plastic, toy-like
   or like a demo.
-- **Do NOT use for:** real-time WebGL scenes or shaders (`awwwards-webgl`), site scoring or
+- **Outside this scope:** real-time WebGL scenes or shaders (`awwwards-webgl`), site scoring or
   critique (`awwwards-audit`), whole-site art direction and comps (`awwwards-taste`), plain
   HTML/CSS/JS components (`awwwards-components`), or section style frames (`awwwards-visuals`).
   If a real photograph, screenshot or CSS/type composition can carry the image, take that
-  route instead of modelling.
+  route instead of modelling, because a real image is more convincing and cheaper than any
+  model of the same subject.
+
+## Non-negotiables
+
+- **Light before surface before form.** Captured HDRI light, a measured material and bevelled
+  form matter in that order, because invented lighting flattens every object regardless of
+  geometry detail.
+- **The route comes before the model.** Every focal object gets a route from the table below,
+  so that the cheapest convincing source wins; procedural noise pretending to be a material
+  fails the shot and the quality gate.
+- **Honesty over a quiet weak render.** When no route can reach the needed quality, saying so
+  plainly and offering "change the concept" is part of the job, because the user can only make
+  an informed decision from an honest report.
+- **Records travel with the assets.** Every download and user-supplied asset is logged with its
+  licence in `LICENSES.json`, since provenance is part of the deliverable and unlicensed
+  sources create legal risk.
+
+## Workflow
 
 ## Input and output contract
 
@@ -47,27 +68,27 @@ Output { route: "real-image"|"cc0"|"code"|"image-to-3d"|"blender"|"change-concep
 Missing fields: ask only for what changes the route or the shot; otherwise state the
 assumption in one line and continue.
 
-## 1. Choose the route per object
+### 1. Choose the route per object
 
 Take the first route that can reach the quality the shot needs.
 
 | Route | Use for | Notes |
 | --- | --- | --- |
-| Real image | Products, people, places, software UI | A photograph or a real screenshot beats any model of it. Do not model what already exists as a picture. |
-| CC0 library | HDRIs, wood, fabric, stone, plaster, furniture, props | `scripts/polyhaven.py`, no key. Start here for every HDRI and material. |
+| Real image | Products, people, places, software UI | A photograph or a real screenshot beats any model of it; modelling what already exists as a picture adds cost for less fidelity, so a real image wins. |
+| CC0 library | HDRIs, wood, fabric, stone, plaster, furniture, props | `scripts/polyhaven.py`, no key. Start here for every HDRI and material because measured assets beat procedural noise. |
 | Model in code | Man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/modeling-in-code.md`. |
 | Image-to-3D service | A specific organic object with a reference photo | Only if the user already has access; check its output licence. Inspect the mesh. |
 | Blender, if installed | Sculpting, UV work, baking | Optional. Check with `blender --version`; a PATH entry can point to a missing app. |
 | Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range | Without the asset these read as demo. Say so and offer a material you can execute. <!-- rule:3d-change-concept --> |
 
 That last row is a real route. Telling the user a concept cannot be produced well is part of
-the job; a weak render shipped quietly is not.
+the job, because a weak render shipped quietly wastes their time.
 
 For demanding modelling (rigged characters, mechanical assemblies, explainers) the external
 [3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max) skill (MIT) goes further than this
 one. It is optional.
 
-## 2. Get the assets
+### 2. Get the assets
 
 ```bash
 python3 scripts/polyhaven.py search hdri studio
@@ -76,16 +97,16 @@ python3 scripts/polyhaven.py get texture walnut_veneer_02 --out public/assets --
 python3 scripts/polyhaven.py get model ArmChair_01 --out public/assets --res 1k
 ```
 
-Each download is recorded with its licence in `LICENSES.json`. When an `awwwards-taste` build
-is running, declare each one with `gate.py asset`.
+Each download is recorded with its licence in `LICENSES.json`, since provenance has to survive
+into delivery. When an `awwwards-taste` build is running, declare each one with `gate.py asset`.
 
-## 3. Light it on the stage
+### 3. Light it on the stage
 
 Copy `assets/stage/stage.js` into the project (three ≥ 0.180). It provides image-based
 lighting from an HDRI, one shadowed key, ambient occlusion, supersampling, PBR folder loading
 and painted textures. Read `references/materials-and-light.md` before tuning it.
 
-## 4. Look at it
+### 4. Look at it
 
 ```bash
 node scripts/shoot.mjs --dir . --page comp.html --out shots/hero.png --wait-ready
@@ -122,7 +143,8 @@ entry screens; `--no-js`, `--reduced-motion` and `--full` show what other visito
 Gates that ask for a gesture use `--do` (a JSON list, run before the recording): `click`, `hover`,
 `move`, `drag`, `hold`, `key`, `scroll`, `wait`, strokes with the button held (`{"circle":[cx,cy,r]}`
 for "draw a zero", `{"path":[[x,y],...]}`) and text (`{"type":"Luis","into":"input"}`, then
-`{"key":"Enter"}`). A bot wall (captcha) is not a gate: report it and stop, do not solve it.
+`{"key":"Enter"}`). A bot wall (captcha) is not a gate: report it and stop rather than solving
+it, since bypassing it is not the skill's job.
 
 For an app there is no scroll to record; record its **states** instead. `--steps` takes a JSON list
 of actions (`hover`, `click`, `dblclick`, `click_text`, `dblclick_text`, `type`, `key`, `scroll`, `wait`, `shot`; targets are a CSS
@@ -136,20 +158,22 @@ node scripts/shoot.mjs --url http://localhost:5173 --steps .awwwards/states.json
 
 - Export authored models to GLB (`GLTFExporter`); compress with `gltf-transform optimize`
   when available. Target ≤ 3 MB per model, 1–2K textures.
-- HDRI at 1k is enough for lighting. Do not ship 4k textures to phones.
+- HDRI at 1k is enough for lighting; 4k textures waste bandwidth and memory on phones, so
+  1–2K is the delivery ceiling.
 - A still needs no runtime 3D: render once, ship the image. Use real-time only when the
-  visitor changes what they see.
+  visitor changes what they see, since a still with no interaction gains nothing from a live
+  scene and loses load time.
 - Posters for reduced motion and no-WebGL come from the same scene via `shoot.mjs`.
 
 ## On failure
 
 | Failure | Action |
 | --- | --- |
-| No route reaches the quality the shot needs | Say so plainly; offer "change the concept" or a real image/CSS alternative. Never ship a weak render quietly. |
-| Blender missing or not installed | Never required for this skill; use the code/CC0 route. Do not block on it. |
-| CC0 asset download or network unavailable | Use an existing user-owned asset or a code-built/CSS fallback; record what is missing and what changed. |
-| Headless Chrome unavailable or capture fails | Do not claim a capture exists; report the error, give the exact `shoot.mjs` command, or ask the user for a screenshot. |
-| Render still reads plastic/demo after two fixes | Switch the route or simplify the concept; report the revision history and honest limits. |
+| No route reaches the quality the shot needs | Say so plainly; offer "change the concept" or a real image/CSS alternative. A weak render shipped quietly is unacceptable, because the user cannot make an informed decision from it. |
+| Blender missing or not installed | Blender is optional here, so use the code/CC0 route and keep moving rather than blocking on it. |
+| CC0 asset download or network unavailable | Use an existing user-owned asset or a code-built/CSS fallback; record what is missing and what changed so the delivery report stays truthful. |
+| Headless Chrome unavailable or capture fails | Claiming a capture that does not exist would be false evidence, so report the error, give the exact `shoot.mjs` command, or ask the user for a screenshot. |
+| Render still reads plastic/demo after two fixes | Switch the route or simplify the concept; report the revision history and honest limits, since further blind tuning usually compounds the problem. |
 
 ## Quality gate
 

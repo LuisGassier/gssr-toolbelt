@@ -1,0 +1,43 @@
+{
+  "schema": 5,
+  "brief": {
+    "business": {
+      "value": "Norte Luz: estudio de fotografía de arquitectura en Valencia (detalles de oferta pendientes)",
+      "from": "user",
+      "quote": ""
+    },
+    "surface": {
+      "value": "landing",
+      "from": "user",
+      "quote": ""
+    },
+    "material": {
+      "value": "fotos reales de edificios (cantidad, resolución, derechos pendientes); stack Next.js declarado, no encontrado en el repo",
+      "from": "user",
+      "quote": ""
+    },
+    "style": {
+      "value": "delegado: lo decide el director creativo tras deal y página de decisión",
+      "from": "delegated",
+      "quote": "el estilo decídelo tú"
+    }
+  },
+  "designmd": {
+    "found": null
+  },
+  "deal_on": true,
+  "deal": null,
+  "studies": [],
+  "study_skip": null,
+  "direction": null,
+  "mode": "guided",
+  "boldness": null,
+  "static": false,
+  "assets": [],
+  "comps": [],
+  "jury": [],
+  "evidence": {},
+  "approval": null,
+  "recipe": null,
+  "recipe_required": true
+}

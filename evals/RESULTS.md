@@ -866,3 +866,136 @@ Added:
   multi-model matrix still only a 2-prompt sample; `total_tokens` is null for executors that do
   not report usage; CI workflow has not yet executed on GitHub; real-use calibration briefs
   remain pending.
+
+---
+
+# Addendum 12 — December 2026: second audit pass (with/without benchmark, bilingual triggers, reasons, compatibility, lean skill)
+
+Date: 2026-12-20. Follow-up to the second review of the awwwards suite against skill-creator:
+performance proof, description optimization sets, Spanish triggers, orders-vs-reasons, taste
+contradiction, loose files, compatibility and stale global copies.
+
+## With-skill vs without-skill benchmark workspace
+
+Created `evals/workspaces/awwwards-skill-benchmark/` in skill-creator layout:
+`iteration-1/eval-0..4/{with_skill,without_skill}/run-1/{prompt.md,repo,outputs/response.md,grading.json,timing.json}`
+plus root `benchmark.json` and `benchmark.md` generated with
+`~/.agents/skills/skill-creator/scripts/aggregate_benchmark.py` (metadata/model/notes edited
+manually; grading files use `expectations[]` with `text/passed/evidence`). Five evals cover
+recombination (taste 21), app intake (taste 2), motion plan (motion 2), screenshot-only audit
+(audit 2) and WebGL blueprint/budget/fallbacks (webgl 2).
+
+| Arm | Passed / total | Pass rate | Stddev across evals |
+| --- | ---: | ---: | ---: |
+| with_skill | **36 / 37** | **97.1 %** | 6.4 % |
+| without_skill | **24 / 37** | **63.0 %** | 34.7 % |
+| delta | +12 assertions | **+0.34** | — |
+
+Per eval (skill vs baseline): taste 21 **8/8 vs 3/8**; taste 2 **6/6 vs 1/6**; motion 2
+**6/7 vs 6/7** (no lift; both miss offscreen/allocation detail); audit 2 **8/8 vs 8/8** (no
+lift; baseline was honest but omitted the `awwwards-fix` route); webgl 2 **8/8 vs 6/8**.
+Honest reading: verbs with concrete behavioral contracts (intake, recombination, WebGL
+fallbacks) show lift; motion/audit were already strong in the baseline.
+
+Isolation and limits:
+- Baseline runs were executed in an external directory (`/private/.../T/opencode/benchmark-baseline/`)
+  with no skill files; eval-0 pair used Claude CLI (`--disable-slash-commands --strict-mcp-config`)
+  in clean fixture copies, evals 1–4 used isolated subagent runs with the skill path withheld
+  from the baseline. One early baseline-0 run that had explored the skill library was discarded.
+- 1 run per eval (variance not measured); with_skill 36/37 with one miss on motion 2; tokens are `0`
+  because runners did not report usage; timing is wall-clock mtime delta including orchestration
+  queue, not pure execution cost, and must not be read as skill overhead.
+- Grading: subagent grader on 6 runs (eval 1 with_skill, eval 2 both, eval 3 both, eval 4
+  with_skill) and lead grading on the remaining 4; not a blind comparator.
+- `evals/workspaces/awwwards-skill-benchmark/README.md` documents layout/reproduction.
+
+## Triggers: bilingual, 224-query blind test and run_loop eval sets
+
+- `evals/trigger-queries.json`: **224 queries** (113 positive, 111 near-miss). Every
+  `awwwards-*` skill has at least 20 queries including natural Spanish trigger phrases; new
+  Spanish positives/negatives added for all six skills that lacked Spanish wording in their
+  descriptions (audit, fix, components, motion, ux, visuals) and for taste/3d/webgl.
+- **Descriptions** in all 9 skills now declare Spanish triggers (e.g. «hazme animaciones al
+  scroll», «audita mi web», «arregla estos hallazgos», «crea un componente», «replantea este
+  formulario», «hazme mockups por sección», «hazme un modelo 3D realista», «crea un hero
+  WebGL»); all ≤1024 characters (margins 51–239 chars; see frontmatter). `trigger_test.py catalog`
+  regenerated and `--check` passes.
+- **3 blind metadata-only router passes** over the 224 queries: **672/672 (224/224 each pass)**;
+  positives 339/339, near-miss negatives 333/333, all queries 3/3 on 224/224. Saved
+  `evals/trigger-results-10.json` (224 entries), `-11.json`, `-12.json`. Earlier intermediate pass
+  before the final description wording exposed nothing else; final results are the canonical ones.
+- **`run_loop.py`-ready sets**: `evals/trigger-eval-sets/<skill>.json` for all 9 awwwards skills,
+  20 queries each (10 should-trigger / 10 should-not; Spanish + English), exact schema
+  `{"query","should_trigger"}`. `tests/test_trigger_eval_sets.mjs` verifies 20 per file, 10/10
+  split, sync with `trigger-queries.json`, and Spanish coverage in both labels.
+- **Actual `run_loop.py` smoke**: ran with Python 3.12 from the repo root using
+  skill-creator's `scripts.run_loop` on `awwwards-motion.json` (`--max-iterations 1
+  --runs-per-query 1 --holdout 0`). The CLI completed and wrote `/tmp/run-loop-motion2/...`,
+  but `claude -p` in this environment did not invoke the injected project command file for any
+  positive (10/20 correct, precision 100 %, recall 0 %) — a tooling limitation of the upstream
+  command-file trigger proxy here, not a description failure. The blind router harness above is
+  the validated measurement (`evals/README.md` documents how to rerun `run_loop.py`).
+
+## Reasons instead of bare orders
+
+Rewrote the 9 `SKILL.md` bodies (frontmatter/descriptions untouched by this pass) so rules
+state consequences and rationale. Heuristic counts over the full SKILL.md (`must|never|do not|
+don't|always` vs `because|since|so that|reason|why|therefore|as a result`):
+
+| Skill | Orders before → after | Explanations before → after |
+| --- | ---: | ---: |
+| 3d | 10 → 3 | 0 → 14 |
+| audit | 24 → 4 | 7 → 37 |
+| components | 16 → 1 | 2 → 16 |
+| fix | 19 → 4 | 2 → 35 |
+| motion | 11 → 2 | 1 → 21 |
+| taste | 26 → 3 | 2 → 15 |
+| ux | 14 → 1 | 3 → 32 |
+| visuals | 34 → 5 | 4 → 32 |
+| webgl | 12 → 3 | 0 → 12 |
+
+All 9 bodies remain under 500 lines and ≤5000 estimated tokens; `tests/test_skill_hygiene.mjs`
+guards order/reason counts, compatibility, description length, Spanish triggers and absence of
+loose raw files (heuristic, not a proof).
+
+## Taste contradiction, template and body
+
+- Rule 11 now explains the one exception: the pipeline spine (`production-pipeline`) is read
+  once at startup, then only the phase `gate.py next` names; the reference table no longer says
+  "Always, first" and uses a grouped step index (which also saved tokens).
+- The copy-ready Spanish app-plan template no longer lives as a fixed paragraph in `SKILL.md`:
+  `SKILL.md` keeps the required terms/path and points to `asking-and-intake.md` §2b, which owns
+  the template. Body is 19,890 chars (~4,972 tokens), under the 5000 soft cap after trimming.
+
+## Loose files and skill weight
+
+- `DESIGN.md` and `PRODUCT.md` moved from the skill root to `skills/awwwards-taste/assets/`.
+- `.impeccable/review` artifacts moved to `docs/awwwards-taste-design-review/` (not shipped in
+  the skill).
+- 36 raw `ms-prompt-*.md` source prompts (~812 KB, 300–800 lines each) moved to
+  `docs/library-prompts/` outside the distributable skill; `scripts/corpus.py` default prompts
+  dir and `docs/recipe-pilot/INGEST.md` / `library/README.md` updated; manifest resynced
+  (`corpus.py check`: 36 prompts, 23 recipes, 0 errors, 0 warnings).
+- `skills/awwwards-taste` now weighs **1.5 MB** (was 2.9 MB); root contains only `SKILL.md`,
+  `assets/`, `evals/`, `references/`, `scripts/`.
+
+## Compatibility and global copies
+
+- Added `compatibility:` to all 9 `awwwards-*` SKILL.md files (Node/Python/Chrome/Playwright
+  requirements and graceful degradation), ≤500 chars each.
+- Synced `~/.claude/skills/awwwards-*` from the repo (which are what
+  `~/.config/opencode/skills/awwwards-*` symlink to); `diff -rq` repo vs global = 0 differences
+  for all 9. The previous global copies were behind (audit 1.5.0 vs 1.5.1, motion 1.4.2 vs
+  1.4.3, etc.); current versions are 3d 1.3.2, audit 1.5.2, components 1.4.3, fix 1.4.3,
+  motion 1.4.4, taste 3.4.1, ux 1.4.5, visuals 1.4.5, webgl 1.5.3.
+
+## Verification and remaining limits
+
+- `bash tests/run_tests.sh`: **20 passed, 0 failed, 0 skipped** (includes hygiene + eval-set
+  tests).
+- Lint: `skills=9 evals=47 errors=0 warnings=0`, `rules=22 covered=22`; validate: 33 skills,
+  0 errors, 9 pre-existing warnings in unrelated skills; `corpus.py check` clean.
+- Remaining limits: benchmark uses 1 run per eval and mixed runner CLI for eval-0; time is
+  wall-clock including queue, tokens unreported; baseline is strong on motion/audit (honest
+  near-parity/no-lift there); `run_loop.py` smoke needs an environment whose `claude -p` exposes
+  project commands; real briefs/calibration and GitHub CI execution remain pending.

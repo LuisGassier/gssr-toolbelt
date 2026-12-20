@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Aplica solo los hallazgos P0 y P1 del informe de auditoría de nuestra landing: arregla el foco visible, el menú móvil y la prueba social falsa, sin rediseñar ni cambiar la dirección visual. Verifica antes y después y dime qué quedó Fixed, qué no verificaste y qué dejaste para mí.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the diff-scoped deslop findings in this existing landing page without redesigning it — keep its world and only change the requested sections, then show before/after verification and honest statuses.",
+    "should_trigger": true
+  },
+  {
+    "query": "Arregla solo el foco visible, el contraste del botón y la altura del menú móvil en la landing existente; no cambies la estética ni el layout general.",
+    "should_trigger": true
+  },
+  {
+    "query": "Take these audit findings and patch the current page: missing form labels, horizontal overflow at 390px, and broken reduced-motion fallback. Show before/after evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Repara la prueba social falsa del sitio actual sustituyéndola por contenido real sin inventar testimonios, y no toques nada más.",
+    "should_trigger": true
+  },
+  {
+    "query": "El menú móvil no se puede cerrar con Escape y el formulario pierde foco. Corrige esos dos defects en el código actual y dime qué has verificado.",
+    "should_trigger": true
+  },
+  {
+    "query": "Aplica el fix del carrito: el botón de pagar no tiene estado de foco y falla el total cuando cambia la cantidad. Solo esos hallazgos.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make the smallest diff to fix the layout shift and the missing alt text flagged in the report; keep the rest of the page intact.",
+    "should_trigger": true
+  },
+  {
+    "query": "Arregla estos hallazgos de la auditoría en mi landing: foco visible, menú móvil y prueba social falsa, sin rediseñar.",
+    "should_trigger": true
+  },
+  {
+    "query": "Corrige la accesibilidad del formulario y el desbordamiento a 390px en el código actual; verifica antes y después.",
+    "should_trigger": true
+  },
+  {
+    "query": "Rediseña toda la landing con un concepto nuevo.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz una auditoría read-only y dame score con evidencias.",
+    "should_trigger": false
+  },
+  {
+    "query": "Genera un componente de tarjeta nuevo.",
+    "should_trigger": false
+  },
+  {
+    "query": "Replantea la interacción del checkout en varios pasos.",
+    "should_trigger": false
+  },
+  {
+    "query": "Añade un scrollytelling con secciones pinneadas.",
+    "should_trigger": false
+  },
+  {
+    "query": "Crea un hero WebGL con shaders.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz un render 3D realista del producto.",
+    "should_trigger": false
+  },
+  {
+    "query": "Change the primary button color on the existing landing to teal and nothing else.",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz una auditoría read-only de mi web y dame un plan con score.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rediseña por completo la landing con otra identidad.",
+    "should_trigger": false
+  }
+]

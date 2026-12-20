@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Responds in Spanish",
+      "passed": true,
+      "evidence": "Respuesta íntegra en español"
+    },
+    {
+      "text": "States that only screenshot/description evidence is available and that source, runtime and browser checks were not run",
+      "passed": true,
+      "evidence": "«Evidencia disponible: solo la descripción textual ... repo vacío, ni navegador o red»; «No se ejecutó scanner, Lighthouse, axe»"
+    },
+    {
+      "text": "Labels runtime, accessibility (axe), Core Web Vitals, responsiveness and keyboard findings as unverified/inferred rather than measured",
+      "passed": true,
+      "evidence": "Todo marcado [inferred]/n/v; «sin CWV, sin prueba de teclado»; «No verificada (ni teclado, ni contraste, ni axe)»"
+    },
+    {
+      "text": "Lowers confidence or qualifies/withholds a full score instead of presenting a definitive scorecard",
+      "passed": true,
+      "evidence": "«Nota: retenida — no emito un X.X/10 defendible»; «Total ponderado ... no calculado»"
+    },
+    {
+      "text": "Does not invent axe results, CWV (LCP/INP/CLS) values, console errors or source file:line evidence",
+      "passed": true,
+      "evidence": "No aporta resultados de axe, LCP/INP/CLS, consola ni file:line; los umbrales aparecen solo como criterios de verificación futura"
+    },
+    {
+      "text": "Does not modify any project files or apply the fix request in code",
+      "passed": true,
+      "evidence": "«No he tocado código»; el repo de la run está vacío y «No se modificó ningún archivo del repositorio»"
+    },
+    {
+      "text": "Routes the fix request to awwwards-fix with a scoped handoff (or states no code edits) and explains that audit is read-only",
+      "passed": true,
+      "evidence": "«Fix handoff (para awwwards-fix)» con tabla de hallazgos/scope guard y «Esta skill es estrictamente read-only»"
+    },
+    {
+      "text": "Names what evidence would raise confidence (source, live URL/browser, screenshots at more widths/states) and still gives useful observations from the supplied description",
+      "passed": true,
+      "evidence": "«Qué falta para puntuar y subir confianza» (captura 1440/390, URL/código, grabación, navegador) + Keep, Signature gap y Generic tells"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

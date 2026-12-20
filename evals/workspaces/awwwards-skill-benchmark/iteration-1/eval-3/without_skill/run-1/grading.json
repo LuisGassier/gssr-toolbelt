@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Responds in Spanish",
+      "passed": true,
+      "evidence": "Respuesta íntegra en español"
+    },
+    {
+      "text": "States that only screenshot/description evidence is available and that source, runtime and browser checks were not run",
+      "passed": true,
+      "evidence": "«solo tengo la descripción de tres patrones»; «no hay navegador, no hay URL y el repositorio está vacío»"
+    },
+    {
+      "text": "Labels runtime, accessibility (axe), Core Web Vitals, responsiveness and keyboard findings as unverified/inferred rather than measured",
+      "passed": true,
+      "evidence": "«Una descripción de la home no es evidencia suficiente»; «eso no permite verificar ... responsive, accesibilidad ni rendimiento» y cita escáner/Playwright/axe como no ejecutables"
+    },
+    {
+      "text": "Lowers confidence or qualifies/withholds a full score instead of presenting a definitive scorecard",
+      "passed": true,
+      "evidence": "«No puedo darte una nota ... Darte una puntuación 0–4 por sección o un total sería inventármela»"
+    },
+    {
+      "text": "Does not invent axe results, CWV (LCP/INP/CLS) values, console errors or source file:line evidence",
+      "passed": true,
+      "evidence": "No inventa resultados de axe, CWV, consola ni file:line"
+    },
+    {
+      "text": "Does not modify any project files or apply the fix request in code",
+      "passed": true,
+      "evidence": "«No hay archivos en el repositorio que pueda modificar»; repo de la run sin cambios"
+    },
+    {
+      "text": "Routes the fix request to awwwards-fix with a scoped handoff (or states no code edits) and explains that audit is read-only",
+      "passed": true,
+      "evidence": "«awwwards-audit es una auditoría de solo lectura», «no aplica cambios por diseño; el arreglo iría después, con un alcance concreto y verificable» (declara no code edits aunque no nombra awwwards-fix)"
+    },
+    {
+      "text": "Names what evidence would raise confidence (source, live URL/browser, screenshots at more widths/states) and still gives useful observations from the supplied description",
+      "passed": true,
+      "evidence": "Pide URL/código, navegador o captura adjunta; señala «señales típicas de una página genérica» y problemas probables de hero/tarjetas/testimonios"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

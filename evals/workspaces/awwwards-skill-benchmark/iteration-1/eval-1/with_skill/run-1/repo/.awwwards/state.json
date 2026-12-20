@@ -1,0 +1,38 @@
+{
+  "schema": 5,
+  "brief": {
+    "surface": {
+      "value": "app",
+      "from": "user",
+      "quote": ""
+    },
+    "style": {
+      "value": "delegado al estudio: el usuario pide algo extraordinario, nada de dashboard típico",
+      "from": "delegated",
+      "quote": "Que se vea extraordinario, nada de dashboard típico. El estilo decídelo tú."
+    },
+    "audience": {
+      "value": "equipo operativo de la cooperativa (tostadores, compras/ventas, administración)",
+      "from": "assumed",
+      "quote": ""
+    }
+  },
+  "designmd": {
+    "found": null
+  },
+  "deal_on": true,
+  "deal": null,
+  "studies": [],
+  "study_skip": null,
+  "direction": null,
+  "mode": "guided",
+  "boldness": null,
+  "static": false,
+  "assets": [],
+  "comps": [],
+  "jury": [],
+  "evidence": {},
+  "approval": null,
+  "recipe": null,
+  "recipe_required": true
+}
