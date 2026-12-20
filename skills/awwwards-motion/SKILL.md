@@ -167,6 +167,9 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
   timeline tables, seams/edges/placement, scrubbed `<video>` with type behind the subject,
   feasibility ladder)** → `references/decoded-film-scroll-story.md`; runtime recipe
   `assets/recipes/decoded-film-scrub.js` (tested by `tests/test_film_scrub_recipe.mjs`)
+- **Corpus patterns** (wheel-step classifier, fly-to-cart snapshot, ghost-smear clones, video-seek pump,
+  decoded-film variants, plates-with-entrance-clips, reduced-motion gap checklist, house-style warning) →
+  `references/corpus-motion-patterns.md`
 - **House motion defaults, frequency gate, 0.1× frame-step review, state/transition hygiene,
   symptom→cause table** → `references/house-motion-defaults-and-slow-motion-qa.md`
 - **Companion scripts:** `awwwards-audit/scripts/playwright_audit.js` captures scroll-frame

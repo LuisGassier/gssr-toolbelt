@@ -8,6 +8,7 @@
 - Gate 3 — UX and interaction
 - Gate 4 — Motion and scroll
 - Gate 5 — WebGL / 3D / heavy media (if used)
+- Gate 5b — Prompt-derived / heavy-motion pages (corpus omissions)
 - Gate 6 — Performance and resilience
 - Gate 7 — Accessibility (WCAG 2.2 AA baseline)
 - Gate 8 — Responsive and mobile
@@ -129,6 +130,29 @@ the comp. Change the world/concept/layout/type/scroll system, not the gradient c
 - [ ] LCP does not depend on the canvas; no long main-thread block before first content.
 - [ ] Error boundary + context-loss handling; no console errors; cleanup on route change.
 - [ ] Mobile/low-power fallback is explicit and looks intentional, not broken.
+
+## Gate 5b — Prompt-derived / heavy-motion pages (corpus omissions)
+
+The 36-prompt corpus is strong on choreography and weak on the list below (0/36 have a real no-JS
+fallback, 4/36 a QA hook, many leave autoplay or scroll scrubbing on under reduced motion). Any page
+built from a library card, recipe or pasted build prompt must add all of these:
+
+- [ ] **Complete reduced motion, not a token branch:** every autonomous loop stops (autoplay carousel,
+  marquee, float, sparkle, typing, glitch, blinking); scrubbed film/video becomes a still chosen by
+  scroll or a single poster; state changes are instant; content is never hidden behind motion.
+- [ ] **No-JS / WebGL-blocked / decode-failure fallback:** readable content and a finished-looking
+  poster or still; no blank hero, no invisible text waiting for JS classes.
+- [ ] **Contrast measured over your own media:** white/ghost text over bright or moving frames needs a
+  scrim, plate or measured ratio at the brightest frame; never trust placement alone.
+- [ ] **Keyboard path for pointer/drag/custom-cursor controls:** pointer fields, drag dials, turntables,
+  sauce painting and spill zones get buttons, sliders or keyboard handlers plus focus-visible styles.
+- [ ] **Payload caps:** GLB ≤ 3–5 MB after decimation/meshopt (34 MB is the corpus counter-example);
+  decoded-film frame caches state a frame/memory budget and a 720p phone variant; code-built geometry
+  pauses offscreen and lowers DPR on phones.
+- [ ] **Deterministic QA hook where motion exists:** `?still` or `?rec=1` + `window.__recTime` /
+  `window.__render(t)` so audit captures are repeatable.
+- [ ] **Real phone layout:** a 16:9 stage uniformly scaled down is not a mobile layout (Pokepal /
+  small-screen corpus gap); recompose controls and content at 390px.
 
 ## Gate 6 — Performance and resilience
 

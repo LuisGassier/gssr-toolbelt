@@ -218,9 +218,9 @@ never swap it for a dealt card. One-shot skips the page and goes to the comps.
 ### 4. Production designer: make it producible
 
 **Landing or experience: write the page's recipe** (`references/recipes.md`): `scripts/recipes.py new --id <name> --from <nearest>`, fill it for
-the chosen direction, `gate.py recipe --file .awwwards/recipe.json`. It prints the producibility table: ask which media the user can
+this direction, `gate.py recipe --file .awwwards/recipe.json`. It prints the producibility table: ask which media the user can
 produce, declare each with `gate.py asset`. Models, materials, light → `awwwards-3d`; engines → `awwwards-webgl`. What you cannot
-obtain or execute: say its cost, offer the nearest option.
+get or run: say its cost, offer the nearest option.
 
 ### 5. Comps: art, production and motion together
 

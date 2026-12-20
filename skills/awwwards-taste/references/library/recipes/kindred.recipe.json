@@ -1,0 +1,102 @@
+{
+  "id": "kindred",
+  "source": {"prompt": "ms-prompt-kindred.md", "card": "site-kindred-dot-matrix.md"},
+  "tier": "interactive",
+  "premise": "a live canvas samples two poses of a figure into a grid of dots whose radii follow luminance, and dots dissolve between poses at seeded times while the copy stays readable in quiet zones",
+  "genes": {
+    "subject": "two-pose luminance dot-matrix field",
+    "stage_colour": {"mode": "flat-light", "value": "#f7f7f5 warm off-white", "origin": "chosen"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "hands-field",
+      "family": "field",
+      "carrier": "canvas-field",
+      "render": "canvas2d",
+      "placement": "panel",
+      "driver": ["autoplay"],
+      "state": {
+        "primary": {
+          "variable": "t",
+          "kind": "continuous",
+          "extent": "20 s wrapped loop",
+          "inputs": ["none (autonomous)"],
+          "smoothing": "analytic curves only; no smoothing state"
+        },
+        "secondary": []
+      },
+      "field": {
+        "source": "image-luminance",
+        "decay": "pose mix via mixAt(t,on,off,1.6): right hand 2.4-10.4 s, left hand 6.2-14.6 s",
+        "effect": "per-dot seed compares against mix value to choose pose A/B; glitch front within |seed-m|<.12; 5 quantised dot radii from luminance; 7 Hz row glitch; quiet zones suppress dots near centre and headline ellipse"
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "hand-sheet",
+      "kind": "sprite-sheet",
+      "count": 1,
+      "format": "2x2 black-and-white photo sheet of four isolated hands on pure white, 2688x1520 original requested at 1600w (1600x905); CORS required for getImageData",
+      "measure": ["cell boxes as fractions [x,y,w,h]", "luminance range", "best dot grid step and row step"],
+      "brief_inferred": "2x2 grid on pure white, uniform lighting, no props or text: top-left a left forearm entering from the left with index finger pointing right and other fingers curled; top-right a right forearm entering from the right with index pointing left; bottom-left the left hand open, fingers spread, reaching right; bottom-right the right hand open, palm turned up, reaching left."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "dot step = max(5, W/205); row step = step*2.05; cols = ceil(W/step); rows = ceil(H/rowStep); base radius = step*.46; hero is full viewport",
+    "phones": {"max_width": 760, "layout": "same-with-variables", "note": "portrait moves hand band to cy .66H, widens block to .66W, quiet zone moves to .33H with width .44; nav hides links except sign-in; logos wrap to two rows"}
+  },
+  "tokens": {
+    "static": {"bg": "#f7f7f5", "ink": "#111111", "dots": "#0d0d0d", "mute": "#9a9a9a", "sub": "#7b7b7b", "link": "#3a3a3a"},
+    "accent": "six-stop rainbow blurred underglow behind CTA pill (.85 opacity, blur 9px, bottom -6px; hover blur 12px, bottom -9px)"
+  },
+  "type": [
+    {"role": "display+body", "family": "Inter", "weights": [400, 500, 600], "quirk": "headline weight 500, tracking -.035em, line-height 1.04; two-line grey+ink contrast"}
+  ],
+  "chrome": [
+    "centred nav row with inline SVG mark and 5 text links + black Sign In pill",
+    "hero copy block with grey/ink two-line headline and black pill CTA + rainbow underglow",
+    "row of six fictional partner logos with inline SVG marks"
+  ],
+  "intro": {"kind": "none", "note": "loop runs from first frame; no entrance sequence specified"},
+  "ambient": [
+    "20 s analytic hand drift/reach/roll in counter-phase",
+    "per-dot seed shimmer .86-.14*sin(3.2t + seed*40)",
+    "row glitch 7 times per second on hash rows",
+    "CTA underglow eases on hover"
+  ],
+  "signature": [
+    {"module": "luminance-dot-stamp", "params": "two offscreen cols x rows luminance canvases; luminance v=clamp((1-lum-.16)/.42,0,1); LEVELS [0,.26,.52,.78,1], radii R*.38 for .26 else R*level; step max(5,W/205), rowStep step*2.05, R=step*.46"},
+    {"module": "seeded-pose-dissolve", "params": "seed=.55*hash(i,j)+.45*hash(j*3.1,7.7); useB = seed<m; front |seed-m|<.12 scaled and flickered; mixAt smoothstep windows 1.6 s"},
+    {"module": "dot-quiet-zones", "params": "centre fade smooth(.035,.11,|x/W-.5|); headline ellipse ex=cx/.2, ey=((y/H)-.385)/.085, fade smooth(.85,1.25,hypot(ex,ey)); portrait .44/.33H"},
+    {"module": "deterministic-loop-hook", "params": "window.__render(t) renders any t of the 20 s loop"}
+  ],
+  "motion_rules": [
+    "all poses, sizes and glitch positions derive from t and per-dot hashes (no stored physics state)",
+    "dots only draw inside quiet zones cleared around copy",
+    "canvas redraws every frame at DPR min(2,devicePixelRatio)"
+  ],
+  "reduced_motion": "absent in the prompt; recipe requires freezing on one pose (or slow blend) and not running row glitch/shimmer; aria-hidden canvas with a text description or decorative role",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": ["sheet cell boxes LA/RA/LB/RB", "luminance thresholds .16/.42", "grid step/rowStep/radius ratios", "hand block hw .53W landscape /.66W portrait, cy .54H/.66H"],
+    "chosen_on_feature": ["quiet-zone ellipse centre and widths", "seed weights .55/.45"],
+    "design": ["20 s loop timing", "pose windows 2.4-10.4 and 6.2-14.6", "CTA glow values"]
+  },
+  "quirks": [
+    "redraws only dots; each dot samples one of two tiny offscreen luminance canvases",
+    "row glitch moves every ~1/7 s using hash(tick,j)>.965"
+  ],
+  "lessons": [
+    "luminance sampling into a tiny offscreen canvas is a cheap way to get any photo into a generative dot field",
+    "seeded per-dot thresholds turn a simple crossfade into a glitch dissolve"
+  ],
+  "qa_hook": "window.__render(t) renders a deterministic time in the 20 s loop (no URL flag)",
+  "_notes": [
+    {"path": "acts.hands-field", "text": "field family, canvas2d render: second field exemplar after Abyssal/Skytear, no pointer input"},
+    {"path": "media.hand-sheet", "text": "one grayscale sheet only; production burden medium"},
+    {"path": "acceptance", "text": "prompt has no acceptance or reduced-motion section: add both"}
+  ]
+}

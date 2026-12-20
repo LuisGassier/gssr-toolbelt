@@ -1,11 +1,18 @@
 {
   "id": "vasari",
-  "source": {"prompt": "ms-prompt-vasari.md"},
+  "source": {
+    "prompt": "ms-prompt-vasari.md",
+    "card": "site-vasari-archive.md"
+  },
   "tier": "interactive",
   "premise": "a shelf of objects bent into a shallow arc receding into depth; the centre one turns to show its face; selecting one opens a full-screen detail that grows out of it",
   "genes": {
     "subject": "archive-of-objects",
-    "stage_colour": {"mode": "paper", "value": "#ECE8E0", "origin": "chosen"},
+    "stage_colour": {
+      "mode": "paper",
+      "value": "#ECE8E0",
+      "origin": "chosen"
+    },
     "finale": "detail-sheet"
   },
   "acts": [
@@ -15,7 +22,9 @@
       "carrier": "sprite-arc-3d",
       "render": "dom",
       "placement": "fullscreen-fixed",
-      "driver": ["drag-spring"],
+      "driver": [
+        "drag-spring"
+      ],
       "state": {
         "primary": {
           "variable": "s",
@@ -33,7 +42,18 @@
       },
       "items": {
         "count": 12,
-        "fields": ["id", "title", "romaji", "native_title", "year", "genre", "minutes", "synopsis", "spine_crop", "cover_crop"],
+        "fields": [
+          "id",
+          "title",
+          "romaji",
+          "native_title",
+          "year",
+          "genre",
+          "minutes",
+          "synopsis",
+          "spine_crop",
+          "cover_crop"
+        ],
         "geometry": {
           "relative_index": "rel in [-18,18)",
           "arc_length": "F(r) = r*(ws+gap) + (d-ws+1.4gap)*B(r), B smooth step of the open cover so neighbours are pushed apart",
@@ -65,7 +85,12 @@
       "kind": "sprite-sheet",
       "count": 1,
       "format": "1744x2336, 12 covers in 4x3 grid, transparent",
-      "measure": ["12 crop boxes x", "y", "w", "h in sheet pixels"],
+      "measure": [
+        "12 crop boxes x",
+        "y",
+        "w",
+        "h in sheet pixels"
+      ],
       "brief_inferred": "Twelve fictional film-cover illustrations in one sheet, duotone screen-print in ink, cobalt, vermilion and cream; a title in a condensed serif; same layout on every cover; transparent background."
     },
     {
@@ -73,7 +98,9 @@
       "kind": "sprite-sheet",
       "count": 3,
       "format": "2688x1152 row; two 1520x2688 re-draws",
-      "measure": ["crop boxes"],
+      "measure": [
+        "crop boxes"
+      ],
       "brief_inferred": "Twelve matching VHS spines in one row (about 1:6): worn cardboard, a small illustration at the top, the title vertical, a studio name and a boxed format mark.",
       "lesson": "generated lettering failed for three spines: they were redrawn on separate sheets. Plan a redo pass for any text inside generated art."
     }
@@ -90,8 +117,22 @@
     "texture": "SVG feTurbulence paper grain, multiply .6"
   },
   "type": [
-    {"role": "labels+titles", "family": "Inter Tight", "weights": [500, 600]},
-    {"role": "synopsis", "family": "Newsreader", "weights": [400, "400i"]},
+    {
+      "role": "labels+titles",
+      "family": "Inter Tight",
+      "weights": [
+        500,
+        600
+      ]
+    },
+    {
+      "role": "synopsis",
+      "family": "Newsreader",
+      "weights": [
+        400,
+        "400i"
+      ]
+    },
     {
       "role": "native script",
       "family": "Noto Sans JP",
@@ -107,11 +148,23 @@
     "custom cursor with 3 states (open / spine / button)"
   ],
   "intro": "none",
-  "ambient": ["cover tilts toward the pointer (8deg / 5deg) only when on the settled cover", "hover lifts a non-active tape"],
+  "ambient": [
+    "cover tilts toward the pointer (8deg / 5deg) only when on the settled cover",
+    "hover lifts a non-active tape"
+  ],
   "signature": [
-    {"module": "arc-shelf", "params": "functions F, scl, xsc above; perspective 1400; 36 tapes"},
-    {"module": "spring-to-target", "params": "1-exp(-k dt), k 5.2 / 18"},
-    {"module": "sprite-crop", "params": "background-size (W/w*100)%, position (x/(W-w)*100)%"},
+    {
+      "module": "arc-shelf",
+      "params": "functions F, scl, xsc above; perspective 1400; 36 tapes"
+    },
+    {
+      "module": "spring-to-target",
+      "params": "1-exp(-k dt), k 5.2 / 18"
+    },
+    {
+      "module": "sprite-crop",
+      "params": "background-size (W/w*100)%, position (x/(W-w)*100)%"
+    },
     {
       "module": "clip-grow-sheet",
       "params": "inset() from projected cover rect to 0, 1050 ms cubic-bezier(.76,0,.18,1); close 850 ms"
@@ -120,17 +173,35 @@
       "module": "ink-blot-mask",
       "params": "7 circles under feTurbulence + feDisplacementMap scale 120, radii 0->720 over 1250 ms with delays"
     },
-    {"module": "mask-slide-text", "params": "650 ms, text lines rise from 110% with 75 ms steps"},
-    {"module": "halftone-glyph", "params": "background-clip:text over a radial-gradient dot screen 3x3 px"},
-    {"module": "custom-cursor", "params": "follows 1-exp(-16dt), states scale 1.75/.72/.55"}
+    {
+      "module": "mask-slide-text",
+      "params": "650 ms, text lines rise from 110% with 75 ms steps"
+    },
+    {
+      "module": "halftone-glyph",
+      "params": "background-clip:text over a radial-gradient dot screen 3x3 px"
+    },
+    {
+      "module": "custom-cursor",
+      "params": "follows 1-exp(-16dt), states scale 1.75/.72/.55"
+    }
   ],
-  "motion_rules": ["no opacity fades anywhere: every reveal is a mask slide, a clip or a scale"],
+  "motion_rules": [
+    "no opacity fades anywhere: every reveal is a mask slide, a clip or a scale"
+  ],
   "reduced_motion": "spring and lift instant; captions swap without sliding; sheet animations 1 ms; ink starts already filled",
   "acceptance": "absent",
   "numbers": {
-    "measurable": ["24 crop boxes (detect on alpha)", "sheet sizes"],
+    "measurable": [
+      "24 crop boxes (detect on alpha)",
+      "sheet sizes"
+    ],
     "chosen_on_feature": [],
-    "design": ["arc constants U, 1.6 exponent, 26deg", "all type sizes", "all timings"]
+    "design": [
+      "arc constants U, 1.6 exponent, 26deg",
+      "all type sizes",
+      "all timings"
+    ]
   },
   "quirks": [
     "fully self-contained: no libraries, fonts embedded as base64",
@@ -142,10 +213,25 @@
   ],
   "qa_hook": "",
   "_notes": [
-    {"path": "id", "text": "Pilot recipe v1 — distilled from ms-prompt-vasari.md (no URLs, no copy, no brand)"},
-    {"path": "acts.state.primary.variable", "text": "displayed position; T is the integer target"},
-    {"path": "acts.items.geometry", "text": "per tape, per frame"},
-    {"path": "frame.design", "text": "sized from the object height H = min(47vh, 33vw), not a design frame"},
-    {"path": "media.count", "text": "one row of 12 + two redo sheets"}
+    {
+      "path": "id",
+      "text": "Pilot recipe v1 — distilled from ms-prompt-vasari.md (no URLs, no copy, no brand)"
+    },
+    {
+      "path": "acts.state.primary.variable",
+      "text": "displayed position; T is the integer target"
+    },
+    {
+      "path": "acts.items.geometry",
+      "text": "per tape, per frame"
+    },
+    {
+      "path": "frame.design",
+      "text": "sized from the object height H = min(47vh, 33vw), not a design frame"
+    },
+    {
+      "path": "media.count",
+      "text": "one row of 12 + two redo sheets"
+    }
   ]
 }

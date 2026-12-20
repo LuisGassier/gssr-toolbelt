@@ -1,0 +1,129 @@
+{
+  "id": "chainmind",
+  "source": {"prompt": "ms-prompt-chainmind.md", "card": "site-chainmind-code-robot.md"},
+  "tier": "composed",
+  "premise": "a code-built character on a fixed canvas is posed by scroll across three sections and by pointer offset, while DOM loops type prompts, slide tabs and swap reviews around it",
+  "genes": {
+    "subject": "code-built 3D mascot on scroll",
+    "stage_colour": {"mode": "paper", "value": "#EFECE6 warm paper white", "origin": "chosen"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "mascot",
+      "family": "timeline",
+      "carrier": "pinned-model",
+      "render": "webgl",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll", "autoplay", "click"],
+      "state": {
+        "primary": {
+          "variable": "p",
+          "kind": "continuous",
+          "extent": "p = clamp(scrollY/innerHeight, 0, 2) across three 100vh sections (intro, product, reviews)",
+          "inputs": ["scroll", "pointer offset (secondary camera/head parallax)"],
+          "smoothing": "p smoothed 8%/frame; camera/body/head pose blend via cubic ease-in-out between three states; pointer target smoothed 6%/frame"
+        },
+        "secondary": [
+          {"variable": "typing prompt index", "kind": "discrete", "driver": "autoplay", "effect": "4 prompts: 38 ms/char, 2.6 s hold, delete 2 chars/14 ms, 250 ms pause"},
+          {"variable": "tab carousel + review index + face mode", "kind": "discrete", "driver": "autoplay + click", "effect": "10 tabs slide every 2.4 s over .9 s; review arrows swap with .45 s fade/10px drop; face changes eyes->quote mark past p>1.55"},
+          {"variable": "pointer parallax", "kind": "continuous", "driver": "pointer", "effect": "camera +-0.25x/∓.1y, body yaw +.12, head yaw +.45/pitch +.18"}
+        ]
+      },
+      "time_map": {
+        "kind": "anchors",
+        "anchors": {
+          "source": "screen-fraction",
+          "target": "camera",
+          "poses": [
+            {"at": "section 1 intro", "z": 11.6, "y": 1.1, "look_y": 0.55, "yaw": -0.42, "head": [-0.6, 0.16, 0.22]},
+            {"at": "section 2 product", "z": 6.9, "y": 1.95, "look_y": 1.72, "yaw": -0.2, "head": [-0.06, 0.04, 0]},
+            {"at": "section 3 reviews", "z": 7.6, "y": 1.35, "look_y": 1.3, "yaw": 0.18, "head": [0.1, -0.12, -0.05]}
+          ],
+          "window": "blend by cubic ease-in-out on p segments; stack pointer offset on top; camera z x1.25 under 900px"
+        }
+      },
+      "ui_beats": {
+        "anchor": "dom",
+        "items": [
+          {"id": "typing prompt box", "effect": "loops 4 prompts from load"},
+          {"id": "right rail + announcement bar", "effect": "14 dots, floating label slides to section; bar hides after 40 px scroll"},
+          {"id": "reveal elements", "in": "IntersectionObserver at .15, 1 s cubic-bezier(.2,.7,.2,1), stagger .1-.4 s"},
+          {"id": "face quote mode", "at": "p > 1.55"}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "mascot-mesh",
+      "kind": "model",
+      "count": 1,
+      "format": "code-built (three.js primitives: rounded boxes/extrusions, clearcoat physical material, 512px canvas textures for ring and face)",
+      "measure": ["pose framing as viewport fractions per state", "eye/quote face readable at phone size", "triangle/draw-call budget"],
+      "brief_inferred": "A friendly boxy ceramic character built entirely from primitives in code: rounded-box body/limbs, a simple face screen with glowing eyes that can blink and switch to a quote mark, plus a conic-gradient ring texture. No external image, video or GLB."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "responsive CSS with three vertical guides at 17/50/83%; canvas camera z x1.25 on <=900px; poses are in three.js world units",
+    "phones": {"max_width": 900, "layout": "same-with-variables", "note": "hide guides, rail, menu, feature list; nav logo+button; prompt box spans width top 18%; paper backing behind copy; camera pulls back x1.25"}
+  },
+  "tokens": {
+    "static": {"paper": "#EFECE6", "ink": "#1B1A17", "muted": "warm grey", "glow": "soft cool accent on face/ring", "stage": "transparent canvas over paper"}
+  },
+  "type": [
+    {"role": "display+body", "family": "Schibsted Grotesk", "weights": [400, 500, 600]},
+    {"role": "labels+prompt+mono", "family": "IBM Plex Mono", "weights": [400, 500]}
+  ],
+  "chrome": [
+    "thin top nav with logo, links and pill",
+    "3 vertical guide lines, right rail with 14 dots + floating section label",
+    "auto-typing prompt box with block caret and corner brackets",
+    "74px tab strip of 10 tabs with active brackets"
+  ],
+  "intro": {
+    "kind": "load reveal via IntersectionObserver",
+    "reveal": "elements opacity 0 + translateY(26px) -> rest, 1 s cubic-bezier(.2,.7,.2,1), delays staggered .1-.4 s"
+  },
+  "ambient": [
+    "idle body bob +-.02 sin(1.4t), head sway +-.02, arm swing .05/.06",
+    "auto-typing prompt box loop",
+    "tab strip auto-advance every 2.4 s",
+    "glowing face eyes blink every 2.5-5.5 s for .18 s"
+  ],
+  "signature": [
+    {"module": "code-built-mascot", "params": "three.js rounded boxes/extrusions; MeshPhysicalMaterial clearcoat; PMREM RoomEnvironment + hemi/key/rim/point lights; canvas ring+face textures"},
+    {"module": "scroll-pose-blend", "params": "p=clamp(scrollY/innerHeight,0,2); smooth 8%/frame; cubic ease-in-out between intro/product/reviews pose table"},
+    {"module": "pointer-parallax", "params": "pointer target smoothed 6%/frame; camera +-0.25x/∓.1y, body yaw .12, head yaw .45/pitch .18"},
+    {"module": "canvas-face-state", "params": "512px face canvas: ellipse eyes, blink 2.5-5.5 s / .18 s squash; quote mode alpha +.05/frame when p>1.55"},
+    {"module": "typing-prompt-loop", "params": "4 prompts; 38 ms/char, 2.6 s hold, delete 2 chars/14 ms, 250 ms pause"},
+    {"module": "tab-strip-autoplay", "params": "10 tabs 33vw, auto-advance 2.4 s, .9 s slide, passed tabs fade"}
+  ],
+  "motion_rules": [
+    "camera/body/head poses are a pure blend of scroll p plus pointer offset",
+    "face state and DOM loops are independent of scroll; all timers pause when offscreen (add in build)",
+    "no async textures or model loads to wait for: everything except fonts is code"
+  ],
+  "reduced_motion": "absent in the prompt; recipe requires a static readable pose per section without idle bob/typing/tab autoplay/blink and an immediate pose swap on scroll",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": ["camera/pose table values per section", "camera z multiplier 1.25 under 900px", "canvas face/ring texture sizes 512", "face mode threshold p 1.55"],
+    "chosen_on_feature": ["guide positions 17/50/83%", "right-rail dot count 14", "typing cadence"],
+    "design": ["paper/ink palette", "type sizes", "reveal timings"]
+  },
+  "quirks": [
+    "zero external media: the only dependencies are three.js and two fonts",
+    "the same canvas stays fixed behind three DOM sections and the camera pulls back on phones"
+  ],
+  "lessons": [
+    "code-built primitives are the cheapest reproducible 3D carrier: no model pipeline, no image assets",
+    "face/texture state can be a canvas texture driven by scroll progress"
+  ],
+  "qa_hook": "",
+  "_notes": [
+    {"path": "acts.mascot", "text": "pinned-model / code-built path, no media assets; canonical zero-asset 3D recipe"},
+    {"path": "media.mascot-mesh", "text": "code-built model shows as achievable here in the producibility table"},
+    {"path": "acceptance", "text": "none in prompt; add accessibility/reduced motion/no-WebGL poster"}
+  ]
+}

@@ -1,11 +1,18 @@
 {
   "id": "bakery-tour",
-  "source": {"prompt": "ms-prompt-bakery-tour.md"},
+  "source": {
+    "prompt": "ms-prompt-bakery-tour.md",
+    "card": "site-bakery-tour.md"
+  },
   "tier": "composed",
   "premise": "a photoreal dollhouse whose lights, ovens, lamps, bread and door can be toggled live; one click drops the roof and walks the visitor through five rooms at eye level on one fixed canvas",
   "genes": {
     "subject": "place-interior",
-    "stage_colour": {"mode": "paper", "value": "#F4E9CF", "origin": "chosen"},
+    "stage_colour": {
+      "mode": "paper",
+      "value": "#F4E9CF",
+      "origin": "chosen"
+    },
     "finale": "none"
   },
   "acts": [
@@ -15,7 +22,12 @@
       "carrier": "shader-composite",
       "render": "webgl",
       "placement": "fullscreen-fixed",
-      "driver": ["walk", "wheel-step", "drag-spring", "hover"],
+      "driver": [
+        "walk",
+        "wheel-step",
+        "drag-spring",
+        "hover"
+      ],
       "state": {
         "primary": {
           "variable": "position",
@@ -58,15 +70,48 @@
       "time_map": {
         "kind": "segments",
         "segments": [
-          {"s": [0, 1], "film": "clip 0: plan to 3D view (camera tilts and lowers)"},
           {
-            "s": [1, 2],
+            "s": [
+              0,
+              1
+            ],
+            "film": "clip 0: plan to 3D view (camera tilts and lowers)"
+          },
+          {
+            "s": [
+              1,
+              2
+            ],
             "film": "clip 1: roof lowers like a lid, camera swoops to street level, stops square to the door"
           },
-          {"s": [2, 3], "film": "clip 2: through the door to the counter"},
-          {"s": [3, 4], "film": "clip 3: counter to window seat"},
-          {"s": [4, 5], "film": "clip 4: window seat to dough room"},
-          {"s": [5, 6], "film": "clip 5: dough room to ovens"},
+          {
+            "s": [
+              2,
+              3
+            ],
+            "film": "clip 2: through the door to the counter"
+          },
+          {
+            "s": [
+              3,
+              4
+            ],
+            "film": "clip 3: counter to window seat"
+          },
+          {
+            "s": [
+              4,
+              5
+            ],
+            "film": "clip 4: window seat to dough room"
+          },
+          {
+            "s": [
+              5,
+              6
+            ],
+            "film": "clip 5: dough room to ovens"
+          },
           {
             "note": "each clip is played forwards or backwards by position; at a stop the film hands over to the sharp photo over .2 s (same picture, so it reads as focus settling)"
           }
@@ -75,9 +120,18 @@
       "ui_beats": {
         "anchor": "screen",
         "items": [
-          {"id": "heading", "effect": "moves to lower left while walking; bottom edge at 142 + 42*(visible switches)"},
-          {"id": "switch-panel", "effect": "only switches that affect the current view are shown"},
-          {"id": "hint", "effect": "WASD key cap, hidden after 3 drags / keys / wheels"},
+          {
+            "id": "heading",
+            "effect": "moves to lower left while walking; bottom edge at 142 + 42*(visible switches)"
+          },
+          {
+            "id": "switch-panel",
+            "effect": "only switches that affect the current view are shown"
+          },
+          {
+            "id": "hint",
+            "effect": "WASD key cap, hidden after 3 drags / keys / wheels"
+          },
           {
             "id": "minimap",
             "effect": "plan photo cropped x .133 y .065 w .734 h .87; dot follows an 11-point path table with heading"
@@ -94,7 +148,9 @@
       "format": "16:9 model shots (nodes 0, 1) and 21:9 eye-level photos 3840x1648 (rooms), served through a resizer at w=3072 (1920 if the short side < 700 px)",
       "measure": [
         "pixel alignment between each variant and its base (difference image)",
-        {"the centred 16:9 crop of the wide photos": "x .15-.85"},
+        {
+          "the centred 16:9 crop of the wide photos": "x .15-.85"
+        },
         "y .04126-.95876"
       ],
       "brief_inferred": "Image edits, not new pictures: every switch photo is the same photo with ONE thing changed (lights off, ovens off, lamps off, bread removed, door closed), pixel-aligned with its base. Also the combined 'lights off + bread gone / door closed' versions, or the shader leaves ghosts."
@@ -110,12 +166,20 @@
         "whether each clip's first and last frames match the node photos (seam drift)",
         "stage and subject positions"
       ],
-      "variants": [{"when": "short screen side < 700 or small screens", "use": "draw frames at 1120x630 instead of 1600x900"}],
+      "variants": [
+        {
+          "when": "short screen side < 700 or small screens",
+          "use": "draw frames at 1120x630 instead of 1600x900"
+        }
+      ],
       "brief_inferred": "Camera-move clips between two stills: start on the previous node photo, end on the next. Played backwards they walk back, so no motion that only reads forwards."
     }
   ],
   "frame": {
-    "design": [1440, 800],
+    "design": [
+      1440,
+      800
+    ],
     "unit": "clamp(.86px, min(100vw/1440, 100vh/800), 1.35px); at <= 820 px: clamp(.9px, 100vw/400, 1.3px)",
     "phones": {
       "max_width": 820,
@@ -123,15 +187,29 @@
       "note": "chips and switches become scrolling pill rows; tapping a dot pans the photo"
     }
   },
-  "tokens": {"static": {"cream": "#FBF4E2", "butter": "#F1D58A", "paper": "#F4E9CF", "cocoa": "#5A3418", "ink": "#2A1C12"}},
+  "tokens": {
+    "static": {
+      "cream": "#FBF4E2",
+      "butter": "#F1D58A",
+      "paper": "#F4E9CF",
+      "cocoa": "#5A3418",
+      "ink": "#2A1C12"
+    }
+  },
   "type": [
     {
       "role": "display",
       "family": "Archivo",
-      "weights": [800, 900],
+      "weights": [
+        800,
+        900
+      ],
       "quirk": "variable width axis, stretch 65-72%, uppercase"
     },
-    {"role": "body+ui", "family": "Figtree"}
+    {
+      "role": "body+ui",
+      "family": "Figtree"
+    }
   ],
   "chrome": [
     "logo (returns to 3D view)",
@@ -164,9 +242,18 @@
       "module": "walk-path-stops",
       "params": "velocity integrates to a position; stops are integers; rubber-band into the nearest stop"
     },
-    {"module": "playback-tables", "params": "17-point curve per clip to even out apparent speed"},
-    {"module": "minimap-path", "params": "11 points (x, y, heading) interpolated by position"},
-    {"module": "hotspot-dots", "params": "dots anchored on photo coordinates; open a card; box with quantities"}
+    {
+      "module": "playback-tables",
+      "params": "17-point curve per clip to even out apparent speed"
+    },
+    {
+      "module": "minimap-path",
+      "params": "11 points (x, y, heading) interpolated by position"
+    },
+    {
+      "module": "hotspot-dots",
+      "params": "dots anchored on photo coordinates; open a card; box with quantities"
+    }
   ],
   "motion_rules": [
     "draw only when something changed",
@@ -183,8 +270,17 @@
       "wide-photo crop box",
       "first/last frame match between clips and node photos"
     ],
-    "chosen_on_feature": ["hotspot positions on photos", "minimap path (11 points)", "door rectangle x .365-.44, y .60-.83"],
-    "design": ["walk speeds and decay", "playback tables", "darkening colour", "all UI sizes"]
+    "chosen_on_feature": [
+      "hotspot positions on photos",
+      "minimap path (11 points)",
+      "door rectangle x .365-.44, y .60-.83"
+    ],
+    "design": [
+      "walk speeds and decay",
+      "playback tables",
+      "darkening colour",
+      "all UI sizes"
+    ]
   },
   "lessons": [
     "state combos need their own photo (lights off + bread gone) or the blend ghosts",
@@ -200,8 +296,17 @@
       "path": "id",
       "text": "Recipe v2.1 — distilled from ms-prompt-bakery-tour.md (read: intro, assets, layers, interface, scene, movement, phones, fallbacks, acceptance; not the product copy)"
     },
-    {"path": "genes.finale", "text": "an order box that sets items aside (demo)"},
-    {"path": "acts.family", "text": "the walk is one number from 0 to 6 with whole-number stops"},
-    {"path": "acts.render", "text": "WebGL1, one full-screen triangle blending photos and film frames"}
+    {
+      "path": "genes.finale",
+      "text": "an order box that sets items aside (demo)"
+    },
+    {
+      "path": "acts.family",
+      "text": "the walk is one number from 0 to 6 with whole-number stops"
+    },
+    {
+      "path": "acts.render",
+      "text": "WebGL1, one full-screen triangle blending photos and film frames"
+    }
   ]
 }

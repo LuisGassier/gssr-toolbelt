@@ -1,0 +1,119 @@
+{
+  "id": "skytear",
+  "source": {"prompt": "ms-prompt-Skytear.md", "card": "site-skytear-torn-sky.md"},
+  "tier": "composed",
+  "premise": "the cursor tears ragged holes through a printed-sky sheet to reveal a hidden painting beneath, and a second band reuses the same tear to split day from night",
+  "genes": {
+    "subject": "printed-sheet reveal into a hidden image",
+    "stage_colour": {"mode": "paper", "value": "#fbfaf6 torn paper edge on #bdbdbd page backdrop; sky photo stage", "origin": "chosen"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "hero-tear",
+      "family": "field",
+      "carrier": "shader-composite",
+      "render": "webgl",
+      "placement": "inline",
+      "driver": ["pointer-paint", "autoplay", "scroll"],
+      "state": {
+        "primary": {
+          "variable": "tearField",
+          "kind": "field",
+          "extent": "signed field = soft-max union (blend .045) of base hole radius .235*opening + up to 18 cursor tears radius .085-.115 + live cursor circle .075 + click tear .17 lasting 4.2s; new tear every .055 travel units",
+          "inputs": ["pointer move", "touch drag", "click", "autoplay base opening after .35 s"],
+          "smoothing": "tears grow in over first 7% of life, shrink with smoothstep over 2.8s (night band 3.6s); base hole opens 1.5s quartic ease-out with slight overshoot"
+        },
+        "secondary": [
+          {"variable": "feature tab", "kind": "discrete", "driver": "autoplay", "effect": "4 tabs advance every 4.2 s with a sliding slab and progress line; hover pauses, click stops"},
+          {"variable": "chart bars + card tilt", "kind": "continuous", "driver": "hover", "effect": "bars animate .9 s with 45 ms stagger; card shifts up to 14 px and tilts with pointer"}
+        ]
+      },
+      "field": {
+        "source": "pointer-history",
+        "decay": "2.8 s smoothstep shrink (3.6 s in the night band); max 18 stored tears",
+        "effect": "FBM edge noise (amps .05@13, .022@42, .006@120) added to field; threshold splits sky/painting/hand; white torn core .007-.023 with fibre noise, lifted-lip shadow band .05, rim shadow to 42% inside the hole"
+      },
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {"id": "hint", "out": "fades on first pointer move"},
+          {"id": "night-band", "in": "ragged slanted day/stars split at ~60% sweeps in from the right on load; cursor tears last 3.6 s"},
+          {"id": "feature-tabs", "in": "scroll into view; text blurs 6 px, drops 14 px, fades on change"}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "hero-stills",
+      "kind": "still",
+      "count": 6,
+      "format": "generated images: sky 16:9 2400w + small placeholder, painting 16:9 2400w, transparent hand cutout ~900w, collage 5:4 1400w, starry night 16:9 2400w, 2x2 avatar sheet 200w; served as webp through an image proxy",
+      "measure": ["paper/sky stage rgb", "base hole centre and radius in aspect-corrected units", "hand box relative to hole centre", "torn edge core width", "image dimensions"],
+      "brief_inferred": "A cloudy daylight sky photo as the printed top sheet; a baroque oil close-up of an eye and weathered face as the layer underneath; a transparent aged painted hand resting over the torn edge; a classical statue collage in front of the same sky; a starry night version of the sky. All 16:9 except collage and avatar sheet. No text."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "shader works in aspect-corrected units: height spans 1 unit, origin at centre; page sheet max-width 1480 px with 6 px white padding on grey backdrop; hero height clamp(440px, 46.6vw, 100svh - 12px)",
+    "phones": {"max_width": 860, "layout": "same-with-variables", "note": "nav controls shrink, features stack image first, logo cells narrow; shader units stay aspect-corrected so hole/hand/tears hold proportions at any size; touch drag tears"}
+  },
+  "tokens": {
+    "static": {"backdrop": "#bdbdbd", "sheet": "#ffffff", "paper": "#fbfaf6", "blue": "#2b8bf2", "blue-hover": "#1f78dc", "ink": "#14161c", "muted": "#7b7f8a", "hairline": "#e6e7ea"},
+    "motion": "UI easing cubic-bezier(.2,.8,.2,1); no rounded corners on buttons/tabs/images except chart card and avatars"
+  },
+  "type": [
+    {"role": "sans/ui", "family": "Inter Tight", "weights": [400, 500, 600]},
+    {"role": "editorial display", "family": "Newsreader", "weights": ["variable 300-500"], "quirk": "weight 340, optical size 6-72"}
+  ],
+  "chrome": [
+    "white nav box with quarter-arc logo glyph and blue square menu button",
+    "Sign In text link + blue Contact Sales button",
+    "logo marquee strip of invented grey wordmarks",
+    "feature tab bar + glass chart card",
+    "footer row"
+  ],
+  "intro": {
+    "kind": "base hole opening",
+    "timing": "wait .35 s after textures load; open base hole 1.5 s quartic ease-out with slight overshoot; hint fades on first pointer move",
+    "failsafe": "reduced motion opens the hole immediately; no WebGL shows the plain sky photo"
+  },
+  "ambient": [
+    "sky zoomed 6%, drifts +-1.2% on a 120 s sine, warped by slow .6% noise flow and pointer shift .6%",
+    "painting zoomed 10%, shifts up to 1.6% opposite the pointer for parallax",
+    "film-like grain +-0.9% over the composite"
+  ],
+  "signature": [
+    {"module": "signed-hole-field", "params": "soft-max union blend .045; base hole (0,-.03) radius .235*opening squeezed 14% horizontally +-0.08 fbm; up to 18 pointer tears + live .075 circle + click .17/4.2s; new tear every .055 travel"},
+    {"module": "torn-paper-edge", "params": "white core width noise .007-.023 with fibre noise; outer lip darkens sky up to 13% over .05 width with thin highlight; inner rim shadow 42% fading over .075 units"},
+    {"module": "hidden-layer-reveal", "params": "painting under sky, hand drawn last (square .5 units at +.045,+.165 from hole) with inside shade 62%, outer shadow 42%, wrist fade; hand appears at half-open and drops .05"},
+    {"module": "shader-divider-band", "params": "night band height clamp(300px,31vw,460px); same shader, sky on top of starry night, ragged slanted split at ~60% +-0.17 noise, tears 3.6s"}
+  ],
+  "motion_rules": [
+    "tears are stored with position, birth time and radius; all edges derive from the single field so holes merge and split naturally",
+    "grain, edge noise and parallax run only while the canvas is on screen; DPR capped at 1.5",
+    "opening is quartic ease-out; tear growth is first 7% of lifetime; healing is smoothstep"
+  ],
+  "reduced_motion": "hole simply open with no intro, no cursor tears, no drift or parallax; still photo beneath; tab autoplay/marquee should also stop (add in build); no-WebGL shows plain sky photo",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": ["base hole radius .235 opening, centre (0,-.03), squeeze 14%", "tear radii .085-.115, live .075, click .17", "tear cadence .055 travel units, max 18", "white core .007-.023", "edge noise amplitudes/frequencies .05@13/.022@42/.006@120", "DPR cap 1.5"],
+    "chosen_on_feature": ["where the eye sits in the painting", "hand anchor relative to hole", "band split at 60%"],
+    "design": ["hero height clamps", "sheet max width 1480", "tab/chart timings"]
+  },
+  "quirks": [
+    "paper sheet sits on a grey backdrop with 6px white padding so the hero image reads like a framed page",
+    "night band reuses the same shader as a page divider without base hole or hand"
+  ],
+  "lessons": [
+    "a second band can reuse the hero shader so the mechanism echoes down the page",
+    "threshold fields need per-pixel edge noise or they read as a clean mask, not torn material"
+  ],
+  "qa_hook": "",
+  "_notes": [
+    {"path": "acts.hero-tear", "text": "field family exemplar: pointer history + autoplay intro + reusable shader band"},
+    {"path": "media.hero-stills", "text": "6 generated stills, no video/3D; cheapest WebGL field recipe"},
+    {"path": "reduced_motion", "text": "prompt keeps tabs/marquee moving under reduced motion; fix in build"}
+  ]
+}

@@ -1,11 +1,18 @@
 {
   "id": "saltline",
-  "source": {"prompt": "ms-prompt-saltline.md"},
+  "source": {
+    "prompt": "ms-prompt-saltline.md",
+    "card": "site-saltline-build.md"
+  },
   "tier": "composed",
   "premise": "a pencil-and-wash sketch of a half-built villa is constructed and finished by scrolling a film, then four dark sections continue the story: proof, a pinned 3D project gallery, a process with a sticky card, and a fixed-background band",
   "genes": {
     "subject": "architecture-build",
-    "stage_colour": {"mode": "paper", "value": "#EDE3D8", "origin": "chosen"},
+    "stage_colour": {
+      "mode": "paper",
+      "value": "#EDE3D8",
+      "origin": "chosen"
+    },
     "finale": "closing-cta"
   },
   "acts": [
@@ -15,13 +22,17 @@
       "carrier": "decoded-film",
       "render": "canvas2d",
       "placement": "fullscreen-fixed",
-      "driver": ["scroll"],
+      "driver": [
+        "scroll"
+      ],
       "state": {
         "primary": {
           "variable": "heroP",
           "kind": "continuous",
           "extent": "raw = clamp(-top/(height - vh)); heroP = clamp(raw/.82): the last 18% holds on the finished home",
-          "inputs": ["scroll"],
+          "inputs": [
+            "scroll"
+          ],
           "smoothing": "tShow chases tGoal = min(tTarget, tAvail): step = (tGoal - tShow)*(1-exp(-9dt)), capped at 4 clip-seconds per second; lenis lerp .09"
         },
         "secondary": [
@@ -37,12 +48,18 @@
         "kind": "segments",
         "segments": [
           {
-            "s": [0, 0.42],
+            "s": [
+              0,
+              0.42
+            ],
             "film": "clip 0 -> 6.0 s (construction: mist clears, scaffolding, walls, roof, windows light up)",
             "ease": "linear"
           },
           {
-            "s": [0.42, 1],
+            "s": [
+              0.42,
+              1
+            ],
             "film": "clip 6.0 -> 8.6 s (camera glides, villa travels to ~36% of the frame width and grows ~30%, right side left empty)",
             "ease": "linear",
             "note": "clip is 10 s; 8.6 to 10 never played"
@@ -57,8 +74,14 @@
             "out": "a = 1 - clamp((heroP-.47)/.09) with blur (1-a)*6px",
             "in": "characters blur in after the load reveal when heroP < .44, reset above .56"
           },
-          {"id": "copy-B", "in": "heroP > .58 on the right: characters blur in; reverses on scroll up"},
-          {"id": "left-scrim", "effect": "opacity 1 - clamp((tShow-1.2)/2)"}
+          {
+            "id": "copy-B",
+            "in": "heroP > .58 on the right: characters blur in; reverses on scroll up"
+          },
+          {
+            "id": "left-scrim",
+            "effect": "opacity 1 - clamp((tShow-1.2)/2)"
+          }
         ]
       }
     },
@@ -68,13 +91,19 @@
       "carrier": "dom-panels",
       "render": "dom",
       "placement": "inline",
-      "driver": ["scroll", "hover"],
+      "driver": [
+        "scroll",
+        "hover"
+      ],
       "state": {
         "primary": {
           "variable": "p",
           "kind": "continuous",
           "extent": "section height = innerHeight + travel (x1.1 small); pitch = .8*innerWidth; travel = pitch*3; p = clamp(-top/(height - vh))",
-          "inputs": ["scroll", "prev/next arrows: lenis scrollTo 1.1 s"],
+          "inputs": [
+            "scroll",
+            "prev/next arrows: lenis scrollTo 1.1 s"
+          ],
           "smoothing": "lenis"
         },
         "secondary": [
@@ -92,7 +121,10 @@
           "source": "screen-fraction",
           "target": "object",
           "poses": [
-            {"at": "slide i", "x": "translate3d(i*pitch - p*travel, 0, 0)"},
+            {
+              "at": "slide i",
+              "x": "translate3d(i*pitch - p*travel, 0, 0)"
+            },
             {
               "at": "card",
               "x": "rotateY by distance from rest (innerWidth*.63): clamp(d<0 ? d*120 : d*70, -62, 32) deg, perspective innerWidth*.9, origin switches side"
@@ -108,20 +140,32 @@
       "carrier": "dom-panels",
       "render": "dom",
       "placement": "inline",
-      "driver": ["scroll"],
+      "driver": [
+        "scroll"
+      ],
       "state": {
         "primary": {
           "variable": "stage",
           "kind": "discrete",
           "extent": "4 stages, each min-height 100vh; the active one is nearest mid-screen (reference point top + .7*innerHeight on phones)",
-          "inputs": ["scroll"],
+          "inputs": [
+            "scroll"
+          ],
           "smoothing": ""
         },
         "secondary": []
       },
       "items": {
         "count": 4,
-        "fields": ["badge", "label", "heading", "paragraph", "list(3)", "sheet_cell", "caption"],
+        "fields": [
+          "badge",
+          "label",
+          "heading",
+          "paragraph",
+          "list(3)",
+          "sheet_cell",
+          "caption"
+        ],
         "transition": {
           "card_wipe": "a new layer with the stage's cell enters by clip-path inset(0 0 0 100%) -> inset(0) in .36 s cubic-bezier(.65,0,.35,1); older layers removed after 420 ms; caption chip updates"
         }
@@ -133,7 +177,10 @@
       "id": "hero-plate",
       "kind": "still",
       "format": "2688x1520, a sepia pencil-and-wash sketch; first paint and no-JS",
-      "measure": ["stage/paper colour at the borders", "villa box in the plate"]
+      "measure": [
+        "stage/paper colour at the borders",
+        "villa box in the plate"
+      ]
     },
     {
       "id": "build-clip",
@@ -161,12 +208,22 @@
       "kind": "sprite-sheet",
       "count": 2,
       "format": "2048x2048 2x2 sheets with thin gaps: 4 gallery photos, 4 process photos; crop constants CELL .494, PITCH .506",
-      "measure": ["cell boxes", "gaps"]
+      "measure": [
+        "cell boxes",
+        "gaps"
+      ]
     },
-    {"id": "band", "kind": "still", "format": "2688x1152 photo, used as a fixed background"}
+    {
+      "id": "band",
+      "kind": "still",
+      "format": "2688x1152 photo, used as a fixed background"
+    }
   ],
   "frame": {
-    "design": [1440, 900],
+    "design": [
+      1440,
+      900
+    ],
     "unit": "min(100vw/1440, 100vh/900); at <= 820 px: 100vw/760",
     "phones": {
       "max_width": 820,
@@ -188,7 +245,10 @@
     {
       "role": "all",
       "family": "Inter Tight",
-      "weights": [100, 900],
+      "weights": [
+        100,
+        900
+      ],
       "quirk": "variable, headlines weight 300-500 with tight negative tracking"
     }
   ],
@@ -200,10 +260,19 @@
   "intro": {
     "steps": [
       {
-        "t": [0, 0.75],
+        "t": [
+          0,
+          0.75
+        ],
         "what": "load reveal: 10 vertical bars (5 on phones) each sweep from top to bottom in 280 ms, staggered 52 ms (90 ms on phones), easeIO, canvas drawn every frame until done"
       },
-      {"t": [0.6, 1.1], "what": "copy A characters blur in (30 ms per line + 8 ms per character)"}
+      {
+        "t": [
+          0.6,
+          1.1
+        ],
+        "what": "copy A characters blur in (30 ms per line + 8 ms per character)"
+      }
     ]
   },
   "ambient": "none",
@@ -212,12 +281,18 @@
       "module": "film-scrub",
       "params": "blob worker: mp4box -> VideoDecoder -> ImageBitmap round-robin to 4 nested encoder workers (JPEG q.88, 1600x900), back-pressure: not while > 16 outstanding or decodeQueueSize > 6; page cache 96 bitmaps, <= 6 in flight, never close the shown bitmap"
     },
-    {"module": "damped-capped-scrub", "params": "exponential approach with a speed cap, limited by frames available"},
+    {
+      "module": "damped-capped-scrub",
+      "params": "exponential approach with a speed cap, limited by frames available"
+    },
     {
       "module": "character-blur-text",
       "params": "per-character spans, blur 8px -> 0 and opacity, staggered by line and character"
     },
-    {"module": "bar-reveal", "params": "canvas of tall bars sweeping away top to bottom in a staircase"},
+    {
+      "module": "bar-reveal",
+      "params": "canvas of tall bars sweeping away top to bottom in a staircase"
+    },
     {
       "module": "pinned-3d-gallery",
       "params": "horizontal track with perspective; cards turn like pages by distance from rest"
@@ -243,9 +318,22 @@
   "acceptance": "absent",
   "qa_hook": "",
   "numbers": {
-    "measurable": ["clip fps/frames/duration", "villa centre and width at 6.0 s and 8.6 s", "sheet cells and gaps"],
-    "chosen_on_feature": ["tTarget split at heroP .42", "T_END 8.6 s", "copy A/B thresholds .47-.56, .58"],
-    "design": ["damping 9, speed cap 4", "bar timings", "gallery turn constants 120/70/-62/32", "all type"]
+    "measurable": [
+      "clip fps/frames/duration",
+      "villa centre and width at 6.0 s and 8.6 s",
+      "sheet cells and gaps"
+    ],
+    "chosen_on_feature": [
+      "tTarget split at heroP .42",
+      "T_END 8.6 s",
+      "copy A/B thresholds .47-.56, .58"
+    ],
+    "design": [
+      "damping 9, speed cap 4",
+      "bar timings",
+      "gallery turn constants 120/70/-62/32",
+      "all type"
+    ]
   },
   "lessons": [
     "brief the clip's last frame around where the copy will sit: the right side is left empty on purpose",
@@ -253,14 +341,26 @@
     "scrubbing must never outrun decoding: limit the target by frames available",
     "a conventional dark section after the film can still be pinned and 3D"
   ],
-  "quirks": ["five acts, one rAF loop", "history.scrollRestoration = manual and scrollTo(0,0) on load and unload"],
+  "quirks": [
+    "five acts, one rAF loop",
+    "history.scrollRestoration = manual and scrollTo(0,0) on load and unload"
+  ],
   "_notes": [
     {
       "path": "id",
       "text": "Recipe v2.1 — distilled from ms-prompt-saltline.md (read: sections 1-10 and the start of 11; mobile details skimmed)"
     },
-    {"path": "genes.stage_colour", "text": "hero sand, then dark sections \"#15120F\""},
-    {"path": "acts.placement", "text": "sticky 100vh inside a 330vh section"},
-    {"path": "acts.placement", "text": "sticky 100vh with perspective 1400px"}
+    {
+      "path": "genes.stage_colour",
+      "text": "hero sand, then dark sections \"#15120F\""
+    },
+    {
+      "path": "acts.placement",
+      "text": "sticky 100vh inside a 330vh section"
+    },
+    {
+      "path": "acts.placement",
+      "text": "sticky 100vh with perspective 1400px"
+    }
   ]
 }

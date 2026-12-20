@@ -48,7 +48,11 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "field family; shared-threshold ink field; card site-abyssal-ink-reveal added"
   },
   {
    "id": "alpine-tower-ride",
@@ -160,6 +164,7 @@
    },
    "status": "recipe",
    "recipe": "bakery-tour",
+   "card": "site-bakery-tour.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
    "read": "key"
@@ -266,7 +271,9 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "brewnight",
+   "card": "site-brewnight-cold-brew.md",
    "fit": "FITS",
    "fit_schema": "v1.1",
    "read": "skim"
@@ -318,7 +325,9 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "chainmind",
+   "card": "site-chainmind-code-robot.md",
    "fit": "+PARAM",
    "fit_schema": "v2",
    "read": "key"
@@ -426,7 +435,11 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "composed; chroma-keyed decoded film + GLB ring; heavy production; card not added"
   },
   {
    "id": "consentinel",
@@ -691,6 +704,7 @@
    },
    "status": "recipe",
    "recipe": "frostgate",
+   "card": "site-frostgate-dive.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
    "read": "key"
@@ -906,6 +920,7 @@
    },
    "status": "recipe",
    "recipe": "kicklab",
+   "card": "site-kicklab-selector.md",
    "fit": "FITS",
    "fit_schema": "v1.1",
    "read": "full"
@@ -955,7 +970,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "recipe",
+   "recipe": "kindred",
+   "card": "site-kindred-dot-matrix.md",
+   "fit": "+PARAM",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "needed carrier canvas-field + field.source image-luminance (v2.2); recipe kindred + card added"
   },
   {
    "id": "knitwear",
@@ -1165,7 +1186,11 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "single-playhead procedural 3D + HUD; card site-medusa-field-simulator added"
   },
   {
    "id": "mint-tin",
@@ -1271,7 +1296,11 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "composed; code-built carton + CSS ring; derivative-risk note in card"
   },
   {
    "id": "norva",
@@ -1321,7 +1350,9 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "norva",
+   "card": "site-norva-night-city.md",
    "fit": "+PARAM",
    "fit_schema": "v1.1",
    "read": "key"
@@ -1374,7 +1405,11 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "set; chroma-key clip-on-entry deck; card site-ostara-chroma-deck added"
   },
   {
    "id": "pinkrider",
@@ -1471,7 +1506,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "recipe",
+   "recipe": "pokepal",
+   "card": "site-pokepal-bowl-builder.md",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "flow assembly state machine; recipe pokepal + card added"
   },
   {
    "id": "prompt",
@@ -1639,6 +1680,7 @@
    },
    "status": "recipe",
    "recipe": "saltline",
+   "card": "site-saltline-build.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
    "read": "skim"
@@ -1690,7 +1732,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only"
+   "status": "recipe",
+   "recipe": "skytear",
+   "card": "site-skytear-torn-sky.md",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "field shader; recipe skytear + card added"
   },
   {
    "id": "stride",
@@ -1748,6 +1796,7 @@
    },
    "status": "recipe",
    "recipe": "stride",
+   "card": "site-stride-traveller.md",
    "fit": "BREAKS",
    "fit_schema": "v1.1",
    "read": "key"
@@ -1799,6 +1848,7 @@
    },
    "status": "recipe",
    "recipe": "vasari",
+   "card": "site-vasari-archive.md",
    "fit": "FITS",
    "fit_schema": "v1.1",
    "read": "full"

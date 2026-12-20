@@ -1,11 +1,18 @@
 {
   "id": "kicklab",
-  "source": {"prompt": "ms-prompt-kicklab.md"},
+  "source": {
+    "prompt": "ms-prompt-kicklab.md",
+    "card": "site-kicklab-selector.md"
+  },
   "tier": "interactive",
   "premise": "one product is shown big in a non-scrolling stage; a wheel step swaps it for the next colourway and the whole page re-themes",
   "genes": {
     "subject": "product-object-with-variants",
-    "stage_colour": {"mode": "per-item-theme", "value": "15 animated tokens per item", "origin": "chosen"},
+    "stage_colour": {
+      "mode": "per-item-theme",
+      "value": "15 animated tokens per item",
+      "origin": "chosen"
+    },
     "finale": "add-to-cart"
   },
   "acts": [
@@ -15,7 +22,9 @@
       "carrier": "stacked-cutouts",
       "render": "dom",
       "placement": "fullscreen-fixed",
-      "driver": ["wheel-step"],
+      "driver": [
+        "wheel-step"
+      ],
       "state": {
         "primary": {
           "variable": "i",
@@ -68,14 +77,20 @@
             "cancel": "token cancels stale swaps",
             "fit": "scaled so every name equals the width of the reference name"
           },
-          "text_slides": {"out": "260 ms translateY(-100%)", "in": "420 ms from translateY(100%)"},
+          "text_slides": {
+            "out": "260 ms translateY(-100%)",
+            "in": "420 ms from translateY(100%)"
+          },
           "shadow": "dips to 35% opacity and back over 1100 ms"
         }
       }
     }
   ],
   "frame": {
-    "design": [1440, 900],
+    "design": [
+      1440,
+      900
+    ],
     "unit": "min(100vw/1440, 100vh/900); helpers place by frame coordinate (centre/tl/tr/bl/br/bc)",
     "phones": {
       "max_width": 820,
@@ -110,7 +125,10 @@
     {
       "role": "all",
       "family": "Schibsted Grotesk",
-      "weights": [400, 900],
+      "weights": [
+        400,
+        900
+      ],
       "quirk": "giant name 175u, 900, tracking -.05em, white"
     }
   ],
@@ -134,23 +152,51 @@
     "bob = sin(t*2pi/4.2 s), shadow scales 5%"
   ],
   "signature": [
-    {"module": "theme-glide", "params": "15 @property colours, 1.1 s cubic-bezier(.45,0,.25,1)"},
-    {"module": "wheel-step-gesture", "params": "impulse + sustained detection, 1200 ms cooldown, queue depth 1"},
-    {"module": "sprite-crop", "params": "bbox-fit div: img width 100/bw %, left -x0/bw*100 %"},
-    {"module": "mask-slide-text", "params": "per-letter masks, sink then rise"},
-    {"module": "parallax-depth", "params": "data-d table, fine pointers only"},
+    {
+      "module": "theme-glide",
+      "params": "15 @property colours, 1.1 s cubic-bezier(.45,0,.25,1)"
+    },
+    {
+      "module": "wheel-step-gesture",
+      "params": "impulse + sustained detection, 1200 ms cooldown, queue depth 1"
+    },
+    {
+      "module": "sprite-crop",
+      "params": "bbox-fit div: img width 100/bw %, left -x0/bw*100 %"
+    },
+    {
+      "module": "mask-slide-text",
+      "params": "per-letter masks, sink then rise"
+    },
+    {
+      "module": "parallax-depth",
+      "params": "data-d table, fine pointers only"
+    },
     {
       "module": "fly-to-cart",
       "params": "quadratic bezier, 17 keyframes, 950 ms, badge pop, key squish, subtotal counts up"
     }
   ],
-  "motion_rules": ["no cross-fade between items: out finishes before in starts", "latest request wins, one deep"],
+  "motion_rules": [
+    "no cross-fade between items: out finishes before in starts",
+    "latest request wins, one deep"
+  ],
   "reduced_motion": "no transitions, no intro, no float, no autoplay, no parallax; switching swaps instantly",
   "acceptance": "absent",
   "numbers": {
-    "measurable": ["12 alpha bboxes", "sheet and single sizes", "boxAr = max aspect"],
-    "chosen_on_feature": ["15 theme tokens x 12 (could be derived from each shoe's dominant colours: hypothesis)"],
-    "design": ["type sizes in u", "all timings and easings", "hexagon path"]
+    "measurable": [
+      "12 alpha bboxes",
+      "sheet and single sizes",
+      "boxAr = max aspect"
+    ],
+    "chosen_on_feature": [
+      "15 theme tokens x 12 (could be derived from each shoe's dominant colours: hypothesis)"
+    ],
+    "design": [
+      "type sizes in u",
+      "all timings and easings",
+      "hexagon path"
+    ]
   },
   "quirks": [
     "console-game UI skin (hexagons, key circles, rank pill) is style, not mechanism",
@@ -162,8 +208,17 @@
   ],
   "qa_hook": "",
   "_notes": [
-    {"path": "id", "text": "Pilot recipe v1 — distilled from ms-prompt-kicklab.md (no URLs, no copy, no brand)"},
-    {"path": "acts.items.transition", "text": "choreography of one switch"},
-    {"path": "acceptance", "text": "the prompt has none: the skill must add it"}
+    {
+      "path": "id",
+      "text": "Pilot recipe v1 — distilled from ms-prompt-kicklab.md (no URLs, no copy, no brand)"
+    },
+    {
+      "path": "acts.items.transition",
+      "text": "choreography of one switch"
+    },
+    {
+      "path": "acceptance",
+      "text": "the prompt has none: the skill must add it"
+    }
   ]
 }

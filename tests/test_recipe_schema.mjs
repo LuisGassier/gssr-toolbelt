@@ -39,6 +39,11 @@ await main("recipe schema", async () => {
     ["stage colour mode outside the enum", (d) => { d.genes.stage_colour.mode = "rainbow"; }, /stage_colour\.mode.*rainbow/],
     ["acceptance not present/absent", (d) => { d.acceptance = "maybe"; }, /acceptance.*maybe/],
     ["no acts", (d) => { d.acts = []; }, /acts must be a non-empty list/],
+    ["field act without field block", (d) => { d.acts[0].family = "field"; delete d.acts[0].time_map; }, /field act needs a field block/],
+    ["field source outside the enum", (d) => { d.acts[0].family = "field"; delete d.acts[0].time_map; d.acts[0].field = { source: "magic", decay: "", effect: "x" }; }, /field\.source.*magic/],
+    ["lut time_map without lut block", (d) => { d.acts[0].time_map = { kind: "lut" }; }, /no 'lut' block/],
+    ["controls not a list", (d) => { d.acts[0].controls = {}; }, /controls must be a list/],
+    ["fallbacks not a list", (d) => { d.acts[0].fallbacks = "none"; }, /fallbacks must be a list/],
   ];
   await withTemp("recipe-schema-", async (dir) => {
     for (const [name, mutate, expect] of cases) {

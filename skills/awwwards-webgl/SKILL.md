@@ -185,6 +185,9 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
 - **Materials & post-processing** (glass/transmission, iridescence, bloom/DoF/grain taste and
   cost) → `references/materials-and-postprocessing.md`
 - **Performance, fallbacks, a11y, robustness** → `references/performance-and-fallbacks.md`
+- **Field fields, torn-paper/chroma shaders and code-built machines** (signed hole field, metaball ink + hidden
+  layer, chroma-key/despill, luminance dot matrix, code-built mascot/carton/machine + single playhead, budgets) →
+  `references/field-and-procedural-patterns.md`
 - **Signature scene blueprints + code skeletons** → `references/scene-blueprints.md`
 - **Craft floor, primitives/demo ban, asset-vs-shader, art-direction proof, scene review
   rubric, non-3D alternatives** → `references/craft-floor-and-primitives-ban.md`

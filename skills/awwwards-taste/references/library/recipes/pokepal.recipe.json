@@ -1,0 +1,137 @@
+{
+  "id": "pokepal",
+  "source": {"prompt": "ms-prompts-pokepal.md", "card": "site-pokepal-bowl-builder.md"},
+  "tier": "composed",
+  "premise": "a drag-and-drop bowl builder places ingredient sprites inside one scene, lets the pointer paint sauce strokes on a canvas, then prints a receipt and completes a checkout flow with guards and undo",
+  "genes": {
+    "subject": "build-your-own-bowl ordering flow",
+    "stage_colour": {"mode": "flat-light", "value": "brushed steel counter + teal bento + coral accents", "origin": "chosen"},
+    "finale": "add-to-cart"
+  },
+  "acts": [
+    {
+      "id": "builder",
+      "family": "set",
+      "carrier": "layered-cutouts",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["click", "hover", "pointer-paint", "keys"],
+      "state": {
+        "primary": {
+          "variable": "bowl state + flow step",
+          "kind": "discrete",
+          "extent": "intro closed box -> builder steps (rice -> toppings max 8 -> sauce strokes -> one side) -> Top it off -> receipt -> checkout -> confirmation/reset",
+          "inputs": ["press-drag or click-click ingredient pans", "drag sauce bottle inside rice ellipse", "buttons (Top it off, Place order, step tabs)", "Esc drops held item, Cmd/Ctrl-Z pops undo stack"],
+          "smoothing": "spring drop/settle/squash, toast 1.6 s, receipt lines 110 ms apart, checkout card spring"
+        },
+        "secondary": [
+          {"variable": "live total + pickup/delivery", "kind": "discrete", "driver": "click", "effect": "count-up 450 ms; delivery adds fee and recounts"},
+          {"variable": "undo history stack", "kind": "discrete", "driver": "keys", "effect": "Cmd/Ctrl-Z pops one snapshot"},
+          {"variable": "receipt/checkout mode", "kind": "discrete", "driver": "click", "effect": "receipt slides from left, checkout card over backdrop blur 8 px, confirmation tick + order number"}
+        ]
+      },
+      "field": {
+        "source": "stroke-paint",
+        "decay": "persists until undo/reset; strokes with <4 points discarded",
+        "effect": "three-layer sauce stroke (dark under, colour, highlight) painted on canvas clipped to the rice ellipse; bottle tips to -158deg while drawing and springs upright on release"
+      },
+      "items": {
+        "count": 8,
+        "fields": ["ingredient", "normalised x/y inside rice ellipse", "z-order by y", "sauce strokes[]", "side"],
+        "transition": {
+          "drop": "clamp to ellipse, nudge away from existing piles (min gap .38), max 8; squash 1.08/.9 on landing",
+          "guard": "wrong order/target flies item home with a 1.6 s corrective toast; Top it off enabled only with rice + >=1 topping"
+        }
+      },
+      "ui_beats": {
+        "anchor": "dom",
+        "items": [
+          {"id": "intro box", "in": "click adds body.open: box lifts -4deg/fades, copy slides left, builder springs in translateY 30px scale .8 staggered 50 ms"},
+          {"id": "step bar", "effect": "done/current states update per step"},
+          {"id": "garnish rain + receipt + checkout", "in": "after Top it off: ~90 pieces fall, receipt prints 110 ms/line, checkout card opens over blurred page"}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "counter-bg",
+      "kind": "still",
+      "count": 1,
+      "format": "brushed-steel counter background 2688x1520, fixed inset -2% to hide edges",
+      "measure": ["counter colour/grain", "scene safe insets"],
+      "brief_inferred": "Top-down brushed stainless-steel kitchen counter with soft studio light and no props; full-bleed 16:9 background."
+    },
+    {
+      "id": "food-sheets",
+      "kind": "sprite-sheet",
+      "count": 8,
+      "format": "2048x1360 transparent sprite sheets with explicit crop boxes [x0,y0,x1,y1]: pans, bowl portions (4x2), empty/rice bowls, 3 bottles, 3 sides, open/closed box",
+      "measure": ["crop boxes", "rice ellipse cx .5 cy .375 rx .43 ry .31 of bowl", "sprite alpha bboxes"],
+      "brief_inferred": "Playful top-down illustrated food parts on transparent background: steel hotel pans with eight ingredients, bowl portions for each topping, teal bento boxes empty and with rice, three squeeze sauce bottles, three side dishes, open and closed branded takeaway box. One consistent hand-drawn style, even lighting, no text except labels."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "--u = min(100vw, 177.78vh)/100 (1% of a contained 16:9 scene); all scene positions in u; counter fixed inset -2%",
+    "phones": {"max_width": 600, "layout": "same-with-variables", "note": "prompt only uniformly scales the contained 16:9 stage (letterboxed); build must add a real reflow or larger touch targets"}
+  },
+  "tokens": {
+    "static": {"steel": "brushed steel", "teal": "bento teal", "coral": "#f2766a", "coral-outline": "#a8392f", "cream": "receipt paper", "ink": "cocoa ink"}
+  },
+  "type": [
+    {"role": "display", "family": "Lilita One", "weights": [400]},
+    {"role": "ui", "family": "Fredoka", "weights": [400, 500, 600]},
+    {"role": "stickers", "family": "Caveat Brush", "weights": [400]},
+    {"role": "receipt", "family": "Courier Prime", "weights": [400, 700]}
+  ],
+  "chrome": [
+    "scalloped coral nav (repeating radial-gradient half circles)",
+    "step bar, pan labels, bowl glow target, hint toast",
+    "receipt with scalloped bottom mask, pickup/delivery radios, blurred checkout card",
+    "glove cursor fixed 58x62 SVG with open/point/grab states; native cursor hidden"
+  ],
+  "intro": {
+    "kind": "closed-box gate",
+    "note": "closed box + headline; click box or button lifts/tilts box, fades copy, springs builder elements in staggered 50 ms; toast 'Grab some sushi rice to start'"
+  },
+  "ambient": [
+    "pan and bottle hover lift/rotate",
+    "garnish rain ~90 pieces and receipt printing are one-shot finale animations",
+    "glove cursor state follows pointer target"
+  ],
+  "signature": [
+    {"module": "glove-cursor", "params": "fixed 58x62 SVG; open/point/grab; held layer under fingers: ingredient 38% bowl width, bottle rotated -130deg; body cursor:none"},
+    {"module": "drop-geometry", "params": "rice ellipse cx .5 cy .375 rx .43 ry .31; clamp radius<=.62; nudge min gap .38; pile 42% bowl width; max 8; y-sort; squash landing"},
+    {"module": "sauce-paint-layer", "params": "canvas clipped to rice ellipse; 3 strokes (under/colour/highlight), width 4.2% canvas, <4 points discarded; bottle tips -158deg"},
+    {"module": "guard-toasts", "params": "rice-first and side-only-in-right-compartment rules; 1.6 s spring toast on rejection; Top it off enabled only with rice + topping"},
+    {"module": "receipt-checkout", "params": "receipt slides 650 ms rotated -1.2deg, prints one line per 110 ms, total count-up 450 ms, pickup/delivery recount; checkout card over blur 8px; confirmation tick/order id"},
+    {"module": "undo-stack", "params": "snapshot per action; Cmd/Ctrl-Z or Undo pops; Esc drops held item"}
+  ],
+  "motion_rules": [
+    "every valid action updates bowl state and step progress; invalid actions never change state",
+    "sprites use background-size/position crops and drop-shadow, never clip-path",
+    "finale is a strict sequence: rain -> receipt -> checkout -> confirmation"
+  ],
+  "reduced_motion": "absent in the prompt; recipe requires instant state changes without rain/springs/slides, visible receipt immediately, and keyboard/touch alternatives to drag placement and sauce painting",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["rice ellipse fractions cx .5 cy .375 rx .43 ry .31", "sprite crop boxes", "counter background dimensions", "16:9 scene unit"],
+    "chosen_on_feature": ["pile max 8 and gap .38", "guard toast positions", "receipt line spacing"],
+    "design": ["spring parameters", "glove cursor drawing", "fonts and sticker angles"]
+  },
+  "quirks": [
+    "all UI uses a single contained 16:9 u unit; phone is only scaled in the source prompt",
+    "glove cursor uses body cursor:none and drags are pointer-driven; keyboard path must be added"
+  ],
+  "lessons": [
+    "a flow surface can live on one stage as a guarded state machine with undo and corrective toasts",
+    "canvas strokes over sprite DOM is a simple way to combine painted and placed content"
+  ],
+  "qa_hook": "",
+  "_notes": [
+    {"path": "acts.builder", "text": "fills the library's flow/form gap: ordered drag-drop assembly with guards, paint layer, receipt/checkout"},
+    {"path": "media.food-sheets", "text": "8 sprite sheets + 1 counter background; heavy production but no video/WebGL"},
+    {"path": "reduced_motion", "text": "absent in prompt: keyboard/touch/reduced-motion must be added in build"}
+  ]
+}

@@ -254,7 +254,15 @@ footnote in v2.2.
 
 ## 5. What to do with this corpus
 
-Ordered by payoff per unit of effort. Nothing below is implemented yet.
+Ordered by payoff per unit of effort.
+
+> **Implementation status (2026-12-20):** much of this is now wired: schema v2.2 (field carrier/source,
+> click/keys driver, LUT time_map, controls/fallbacks), 14 library recipes (six new: `skytear`, `kindred`,
+> `brewnight`, `norva`, `chainmind`, `pokepal`), 19 new library cards in `INDEX.md` (49 total) each linked
+> from its recipe, recipe step wired into `gate.py` / `recipes.md` / `one-shot-build-spec.md` /
+> `production-pipeline.md`, corpus manifest for all 36 prompts (fixed `ms-prompts-` prefix), and sibling
+> references for motion, webgl, components, ux and quality-gates. Raw-prompt relocation (§5.1 item 1)
+> is still open: the prompts stay in `references/library/` until the user decides where they live.
 
 ### 5.1 First, hygiene (no skill behaviour change)
 

@@ -481,6 +481,18 @@ STEER_CONCEPTS = {
     "cinematic / photographic": (r"cinemat|pel[ií]cula|\bfilm|fotogr|photograph|realista", ("cinematic", "photographic", "film", "video", "realism 3", "realism 4")),
     "3D": (r"\b3d|tridimens|webgl", ("3d", "webgl", "three.js", "glb", "model")),
     "immersive / spatial": (r"inmersiv|immersive|explor|\bworld|\bmundo", ("world", "spatial", "camera", "scene", "explor", "immersive")),
+    "paper / print / tactile": (r"papel|paper|impres|print|engrav|grabado|archivo|archive|sello|stamp|torn|rasg|revista|magazine|editorial",
+                                ("paper", "print", "engraving", "archive", "torn", "ink", "editorial", "poster", "collage", "stamp", "print archive")),
+    "field / pointer / paint": (r"campo|\bfield|puntero|pointer|cursor|pincel|brush|pint|paint|tinta|ink|halftone|trama|punt|dot|part[ií]cul|trail|estela",
+                                ("field", "pointer", "cursor", "ink", "brush", "paint", "dot", "matrix", "trail", "metaball", "reveal", "mask", "stroke", "tear")),
+    "product / commerce": (r"producto|product|tienda|shop|carrito|cart|compra|comprar|botella|bottle|lata|\bcan\b|zapat|sneaker|comida|food|men[uú]|receta|ingrediente|sabor|flavour|flavor",
+                           ("product", "shop", "cart", "flavour", "cutout", "bottle", "food", "ingredient", "menu", "checkout", "pricing", "pack", "label", "bar")),
+    "flow / builder / config": (r"configurador|builder|construir|armar|pedido|order|checkout|formulario|form|flujo|flow|drag|arrastr|soltar|drop",
+                                ("builder", "flow", "order", "checkout", "assembly", "drag", "step", "drop", "guards", "receipt", "quiz", "configurator")),
+    "gesture / drag / wheel": (r"arrastr|drag|rueda|wheel|desliz|swipe|gesto|gesture|t[ae]ctil|pintar|dibuj",
+                               ("drag", "wheel-step", "gesture", "pointer", "paint", "scrub", "brush", "stamp", "swipe")),
+    "scroll / film / video": (r"scroll|desplaz|parallax|scrub|filme?|pel[ií]cula|v[ií]deo|video|secuencia|frame",
+                              ("scroll", "film", "video", "scrub", "parallax", "timeline", "sticky", "frame", "decoded")),
 }
 _NEGATOR = re.compile(r"(?:^|[,;.:]\s*|\s)(?:menos|less|sin|no|nada de|not|without|ni|evita|avoid)\s+([^,;.:]+)", re.I)
 

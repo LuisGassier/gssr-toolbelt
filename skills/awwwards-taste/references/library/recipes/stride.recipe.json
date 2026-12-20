@@ -1,11 +1,18 @@
 {
   "id": "stride",
-  "source": {"prompt": "ms-prompt-stride.md"},
+  "source": {
+    "prompt": "ms-prompt-stride.md",
+    "card": "site-stride-traveller.md"
+  },
   "tier": "composed",
   "premise": "one real-time 3D product wrapper is picked on a hero arc, then travels down the page as the same object: flips through four steps, spins through a storm of its own ingredients and lands on its own card",
   "genes": {
     "subject": "packaged-food-product",
-    "stage_colour": {"mode": "per-item-theme", "value": "one flat colour per flavour (5)", "origin": "chosen"},
+    "stage_colour": {
+      "mode": "per-item-theme",
+      "value": "one flat colour per flavour (5)",
+      "origin": "chosen"
+    },
     "finale": "add-to-cart"
   },
   "acts": [
@@ -15,7 +22,11 @@
       "carrier": "pinned-model",
       "render": "webgl",
       "placement": "fullscreen-fixed",
-      "driver": ["drag-spring", "autoplay", "wheel-step"],
+      "driver": [
+        "drag-spring",
+        "autoplay",
+        "wheel-step"
+      ],
       "state": {
         "primary": {
           "variable": "pos",
@@ -40,14 +51,55 @@
       },
       "items": {
         "count": 5,
-        "fields": ["name", "flavour_colour", "ingredient_sprite", "wrapper_crop_box", "counter_number"],
+        "fields": [
+          "name",
+          "flavour_colour",
+          "ingredient_sprite",
+          "wrapper_crop_box",
+          "counter_number"
+        ],
         "geometry": {
           "arc_slots": [
-            {"k": 0, "dx": 0, "dy": 0, "h": 430, "rz": 0, "ry": 0},
-            {"k": 1, "dx": 245, "dy": 24, "h": 330, "rz": 4, "ry": 16},
-            {"k": 2, "dx": 452, "dy": 44, "h": 312, "rz": 8, "ry": 26},
-            {"k": 3, "dx": 660, "dy": 80, "h": 296, "rz": 12, "ry": 34},
-            {"k": 4, "dx": 860, "dy": 118, "h": 280, "rz": 15, "ry": 40}
+            {
+              "k": 0,
+              "dx": 0,
+              "dy": 0,
+              "h": 430,
+              "rz": 0,
+              "ry": 0
+            },
+            {
+              "k": 1,
+              "dx": 245,
+              "dy": 24,
+              "h": 330,
+              "rz": 4,
+              "ry": 16
+            },
+            {
+              "k": 2,
+              "dx": 452,
+              "dy": 44,
+              "h": 312,
+              "rz": 8,
+              "ry": 26
+            },
+            {
+              "k": 3,
+              "dx": 660,
+              "dy": 80,
+              "h": 296,
+              "rz": 12,
+              "ry": 34
+            },
+            {
+              "k": 4,
+              "dx": 860,
+              "dy": 118,
+              "h": 280,
+              "rz": 15,
+              "ry": 40
+            }
           ],
           "idle_float": "b = sin(now/4600*2pi + 1.37j); y -= (.5b+.5)*9u; rz += .4b"
         },
@@ -63,14 +115,23 @@
             "in": "letters +110% + fade up, 620 ms, delay 120 + 22 ms per letter",
             "direction": "flips when going backwards"
           },
-          "counter": {"out": "up 10px + fade 220 ms", "in": "from 14px below, 380 ms"}
+          "counter": {
+            "out": "up 10px + fade 220 ms",
+            "in": "from 14px below, 380 ms"
+          }
         }
       },
       "ui_beats": {
         "anchor": "screen",
         "items": [
-          {"id": "rings", "effect": "centred concentric ring gradient behind the arc"},
-          {"id": "bits", "effect": "5 floating ingredient sprites"}
+          {
+            "id": "rings",
+            "effect": "centred concentric ring gradient behind the arc"
+          },
+          {
+            "id": "bits",
+            "effect": "5 floating ingredient sprites"
+          }
         ]
       }
     },
@@ -80,13 +141,18 @@
       "carrier": "pinned-model",
       "render": "webgl",
       "placement": "fullscreen-fixed",
-      "driver": ["scroll"],
+      "driver": [
+        "scroll"
+      ],
       "state": {
         "primary": {
           "variable": "p",
           "kind": "continuous",
           "extent": "section 500vh, sticky 100svh; p = clamp(-top/(height - vh)); step = floor(min(p, .759)/.19) gives 4 steps; storm q = clamp((p - .76)/.24)",
-          "inputs": ["scroll", "click a step icon to smooth-scroll to it"],
+          "inputs": [
+            "scroll",
+            "click a step icon to smooth-scroll to it"
+          ],
           "smoothing": "steps are time-based tweens, not scroll-scrubbed"
         },
         "secondary": [
@@ -104,7 +170,10 @@
           "source": "dom-rect",
           "target": "object",
           "poses": [
-            {"at": "hero", "x": "arc state of the selected bar incl. idle float"},
+            {
+              "at": "hero",
+              "x": "arc state of the selected bar incl. idle float"
+            },
             {
               "at": "#inBar",
               "x": "centre and height of the placeholder rect, rz 14 deg, ry = flip + storm spin, bob sin(now/2600*2pi)*6px"
@@ -139,7 +208,9 @@
       "id": "shop",
       "family": "set",
       "carrier": "dom-panels",
-      "driver": ["hover"],
+      "driver": [
+        "hover"
+      ],
       "state": {
         "primary": null,
         "secondary": [
@@ -153,8 +224,14 @@
       },
       "items": {
         "count": 5,
-        "fields": ["name", "colour", "sprite"],
-        "transition": {"live_card": "the selected flavour's card hides its flat sprite because the 3D bar sits there"}
+        "fields": [
+          "name",
+          "colour",
+          "sprite"
+        ],
+        "transition": {
+          "live_card": "the selected flavour's card hides its flat sprite because the 3D bar sits there"
+        }
       }
     }
   ],
@@ -173,17 +250,28 @@
       "id": "bar-model",
       "kind": "model",
       "format": "code-built: two PlaneGeometry(1, 2.085, 30, 64) surfaces pushed into a puffed pillow with crimp seals; no GLB",
-      "measure": [{"none": "geometry is parametric"}]
+      "measure": [
+        {
+          "none": "geometry is parametric"
+        }
+      ]
     },
     {
       "id": "intro-clip",
       "kind": "clip",
       "format": "MP4 1280 px wide, plays .55 s -> 4.6 s, then a logo stamp",
-      "measure": ["fps", "duration", "last frame colour"]
+      "measure": [
+        "fps",
+        "duration",
+        "last frame colour"
+      ]
     }
   ],
   "frame": {
-    "design": [1440, 900],
+    "design": [
+      1440,
+      900
+    ],
     "unit": "u and w units; phones < 820 px use u = min(vw/560, heroHeight/980)",
     "phones": {
       "max_width": 820,
@@ -191,11 +279,26 @@
       "note": "arc centre at 40% of the hero; cards strip scrolls to centre the selected card"
     }
   },
-  "tokens": {"static": {"flavour_colours": "5, one per flavour", "cream": "background of the shop", "intro_bg": "#ab9ac4"}},
+  "tokens": {
+    "static": {
+      "flavour_colours": "5, one per flavour",
+      "cream": "background of the shop",
+      "intro_bg": "#ab9ac4"
+    }
+  },
   "type": [
-    {"role": "display", "family": "Archivo Black"},
-    {"role": "body+labels", "family": "DM Mono"},
-    {"role": "accents", "family": "DM Sans / Inter"}
+    {
+      "role": "display",
+      "family": "Archivo Black"
+    },
+    {
+      "role": "body+labels",
+      "family": "DM Mono"
+    },
+    {
+      "role": "accents",
+      "family": "DM Sans / Inter"
+    }
   ],
   "chrome": [
     "nav slides down 900 ms",
@@ -207,29 +310,60 @@
   ],
   "intro": {
     "steps": [
-      {"t": [0.55, 4.6], "what": "intro clip plays, then a logo stamp on cream (failsafe 9 s, skip pill)"},
       {
-        "t": [4.6, 6.3],
+        "t": [
+          0.55,
+          4.6
+        ],
+        "what": "intro clip plays, then a logo stamp on cream (failsafe 9 s, skip pill)"
+      },
+      {
+        "t": [
+          4.6,
+          6.3
+        ],
         "what": "hero enters: nav slides in, rings fade/scale .85->1, pos tweens -2.6 -> 1 over 1700 ms cubic-bezier(.16,1,.3,1) so the bars sweep in from the right"
       }
     ]
   },
-  "ambient": ["idle float per bar", "ingredient bits drift", "bob in section 2"],
+  "ambient": [
+    "idle float per bar",
+    "ingredient bits drift",
+    "bob in section 2"
+  ],
   "signature": [
     {
       "module": "pillow-wrapper-geometry",
       "params": "puffed pillow with crimped seals from two parametric planes; one geometry pair shared by every flavour"
     },
-    {"module": "arc-carousel-3d", "params": "slot table above; fractional offsets interpolate; pool of 11"},
-    {"module": "colour-circle-reveal", "params": "feathered radial mask from behind the centre object"},
+    {
+      "module": "arc-carousel-3d",
+      "params": "slot table above; fractional offsets interpolate; pool of 11"
+    },
+    {
+      "module": "colour-circle-reveal",
+      "params": "feathered radial mask from behind the centre object"
+    },
     {
       "module": "traveller",
       "params": "one object, three anchors (screen arc, DOM placeholder rect, card rect), blended by scroll-derived p1 and p3"
     },
-    {"module": "flip-steps", "params": "time-based 180 deg flips per step with a text crossfade"},
-    {"module": "ingredient-storm", "params": "20 sprites, one wave, seeded"},
-    {"module": "smooth-wheel", "params": "intercepted wheel, exponential approach, hands back to native on key/press"},
-    {"module": "fly-to-basket", "params": "card '+' and 'add to cart' fly the bars to the basket"}
+    {
+      "module": "flip-steps",
+      "params": "time-based 180 deg flips per step with a text crossfade"
+    },
+    {
+      "module": "ingredient-storm",
+      "params": "20 sprites, one wave, seeded"
+    },
+    {
+      "module": "smooth-wheel",
+      "params": "intercepted wheel, exponential approach, hands back to native on key/press"
+    },
+    {
+      "module": "fly-to-basket",
+      "params": "card '+' and 'add to cart' fly the bars to the basket"
+    }
   ],
   "motion_rules": [
     "the object is drawn by one canvas; DOM boxes only supply rectangles",
@@ -240,9 +374,22 @@
   "acceptance": "present",
   "qa_hook": "",
   "numbers": {
-    "measurable": ["sheet crop boxes", "wrapper aspect", "intro clip duration", "section rectangles (read live from the DOM)"],
-    "chosen_on_feature": ["arc slot table (measured from the reference reel)", "slide curve fitted to the reel"],
-    "design": ["step thresholds .19 / .759 / .76", "storm constants", "tilt 12 deg", "all type"]
+    "measurable": [
+      "sheet crop boxes",
+      "wrapper aspect",
+      "intro clip duration",
+      "section rectangles (read live from the DOM)"
+    ],
+    "chosen_on_feature": [
+      "arc slot table (measured from the reference reel)",
+      "slide curve fitted to the reel"
+    ],
+    "design": [
+      "step thresholds .19 / .759 / .76",
+      "storm constants",
+      "tilt 12 deg",
+      "all type"
+    ]
   },
   "lessons": [
     "the object can be code-built from two parametric planes and a texture sheet: no model service needed",
@@ -258,8 +405,14 @@
       "path": "id",
       "text": "Recipe v2.1 — distilled from ms-prompt-stride.md (read: intro, assets, 3D bar, hero + flavour change, intro, inside, shop, traveller, reduced motion, acceptance; the 3-pack builder and nav only skimmed)"
     },
-    {"path": "genes.finale", "text": "card '+' and the builder fly bars into a basket"},
-    {"path": "acts.placement", "text": "one canvas draws every bar; DOM boxes tell it where to draw"},
+    {
+      "path": "genes.finale",
+      "text": "card '+' and the builder fly bars into a basket"
+    },
+    {
+      "path": "acts.placement",
+      "text": "one canvas draws every bar; DOM boxes tell it where to draw"
+    },
     {
       "path": "acts.state.primary.variable",
       "text": "float bar index at the arc centre; integer target is the selected bar"
@@ -268,6 +421,9 @@
       "path": "acts.items.geometry.arc_slots",
       "text": "|k| : dx, dy, height (u), rz, ry (deg); z = -|k|*34u; fully visible to |k| 3.3, gone at 3.9"
     },
-    {"path": "acts.carrier", "text": "the same model, drawn into the rectangle of a DOM placeholder"}
+    {
+      "path": "acts.carrier",
+      "text": "the same model, drawn into the rectangle of a DOM placeholder"
+    }
   ]
 }

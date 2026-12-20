@@ -83,7 +83,12 @@ Size: these specs run 3–8 k words. That is fine: it is read once, top to botto
   models and stills. They are fine for a private look at the result; for a site that ships, produce your
   own (§2 row 2, `decoded-film-scroll-story` §3, `pinned-product-pose-rail` §2) and change brand, copy and
   palette. Keep the mechanism and the numbers, replace the skin. Never publish a clone of someone's brand.
-- **Add the library card** (`library/README.md`, "Adding a card") for the mechanism, not the copy.
+- **Add the library card** (`library/README.md`, "Adding a card") for the mechanism, not the copy. Check
+  `library/INDEX.md` first: the corpus now has cards and `library/recipes/` entries for many of these
+  mechanisms (`ember-bun`, `matcha-latte`, `skytear`, `kindred`, `brewnight`, `norva`, `chainmind`,
+  `pokepal`, `frostgate`, `kicklab`, `vasari`, `stride`, `saltline`, `bakery-tour`); when the pasted
+  prompt matches a recipe, start the project recipe from it (`recipes.py new --from <id>`) instead of
+  writing from scratch, and reuse the recipe's producibility table.
 - **Pin versions** it names (Lenis 1.1.13, mp4box 0.5.2, three 0.160) unless the suite pins newer ones in
   `stack-and-setup.md`; if you change one, re-test the part that depends on it.
 - **Check it against the gates:** a prompt-derived page still needs the craft floor, accessibility,

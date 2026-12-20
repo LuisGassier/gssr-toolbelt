@@ -1,0 +1,131 @@
+{
+  "id": "brewnight",
+  "source": {"prompt": "ms-prompt-brewnight.md", "card": "site-brewnight-cold-brew.md"},
+  "tier": "composed",
+  "premise": "three product slides switch with acceleration, ghost clones and a stage dissolve; each arrival plays a short clip from a matching before-still to its final plate and holds, and the product flies to the cart",
+  "genes": {
+    "subject": "canned-product slides with entrance clips",
+    "stage_colour": {"mode": "per-item-theme", "value": "three measured studio stage colours, one per slide", "origin": "measured"},
+    "finale": "add-to-cart"
+  },
+  "acts": [
+    {
+      "id": "slides",
+      "family": "set",
+      "carrier": "plates-with-entrance-clips",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["autoplay", "wheel-step", "click", "keys"],
+      "state": {
+        "primary": {
+          "variable": "active slide",
+          "kind": "discrete",
+          "extent": "3 slides, switch END 1.7 s; autoplay every 4500 ms restarted by any input",
+          "inputs": ["wheel: shared wheel-step classifier (180 ms gap reset, impulse/sustained, 1100 ms guard, queue one deep)", "arrows, dashes, ArrowLeft/Right/Up/Down/Page keys, 40 px horizontal swipe"],
+          "smoothing": "measured switch engine: outgoing accelerates, incoming copy settles exponentially; a new switch during settle starts from carry so nothing snaps"
+        },
+        "secondary": [
+          {"variable": "cart count", "kind": "discrete", "driver": "click", "effect": "Shop Now adds 1; cart squish 560 ms, badge pop 420 ms after 60 ms delay"},
+          {"variable": "entrance clip state", "kind": "discrete", "driver": "slide entry", "effect": "before still -> clip plays once at 1.5x from currentTime 0 -> holds last frame"}
+        ]
+      },
+      "items": {
+        "count": 3,
+        "fields": ["headline", "body", "price", "stage_colour", "before_still", "final_plate", "entrance_clip", "alignment(vy,vs)"],
+        "transition": {
+          "constants": "K=2302, P=2.4, oldCopy=1.13, A=214, T0=.533, TAU=.197, CAP=900, inArt=.47, F0=.18, F1=.82, END=1.7",
+          "stage_dissolve": "f=smoothstep((t-.18)/(.82-.18)); incoming opacity max(f,.001) z2, outgoing z1 hidden at f=1; nav/dash flip at f>=.5",
+          "outgoing": "plate x = d*(-K*t^P) + carry*inArt; copy x*1.13",
+          "incoming": "copy ix = A*exp(-(t-T0)/TAU) capped 900 design px; plate 0.47*ix; switch during settle starts from carry = d*ix",
+          "ghost_smear": "L=max(0, speed-750)*.07 cap 220 design px; 3-12 clones (shallow + canvas snapshot of current frame if clip visible) shrinking to retain depth, parked at opacity .001 when L<1.5; no blur filters",
+          "clip_playback": "on entry currentTime=0, playbackRate=1.5, play; show on first decoded frame; 5.2/1.5=3.47 s then holds; preload auto slide 1, metadata others; warm decoders on first play"
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "before-stills",
+      "kind": "still",
+      "count": 3,
+      "format": "2048x1360 PNG/JPEG, first-frame still with moving elements removed",
+      "measure": ["stage rgb", "product box and floor line"],
+      "brief_inferred": "Three studio stills per slide with the product and glass base only, no falling pieces or poured liquid; same framing, lighting and camera as the plates."
+    },
+    {
+      "id": "final-plates",
+      "kind": "still",
+      "count": 3,
+      "format": "2048x1360 still, top 2048x1280 crop shown",
+      "measure": ["product anchor and floor line", "side fill colours for ultra-wide"],
+      "brief_inferred": "Final settled frame for each slide: product and glass in finished state with all pieces landed and liquid settled; exact same framing as the before still; no text."
+    },
+    {
+      "id": "entrance-clips",
+      "kind": "clip-on-entry",
+      "count": 3,
+      "format": "1920x1080 H.264, 25 fps, 130 frames, 5.2 s, no audio; first frame matches before still crop, last frame matches final plate crop; played at 1.5x",
+      "measure": ["fps", "frames", "duration", "first/last frame match against before-still/plate", "alignment offset vy/vs"],
+      "brief_inferred": "Short continuous shot from the before still to the final plate: ice pieces drop into the glass or a liquid stream marbels and settles; locked camera, seamless first and last frame, no text."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "nu=min(W/1440,max(H/900,.8)); u=min(cover,contain*1.12,(H-68*nu)/790); ox=(W-1440u)/2; oy=min((H-900u)/2,H-870u); edge fades 7%/6-9%/6-9-24%",
+    "phones": {"max_width": 820, "layout": "separate", "note": "product crop top, copy flows below; u=min(W/600,(H-navH-dashH-copyH-8)/425); nav links hidden; dashes bottom 24; swipe horizontal or vertical"}
+  },
+  "tokens": {
+    "per-slide": {"count": 3, "fields": ["stage bg", "glow", "ink", "accent", "muted"], "note": "stage colour measured from the plate border and blended behind the slide"}
+  },
+  "type": [
+    {"role": "display", "family": "Archivo variable", "weights": [700, 900], "quirk": "width 100-125"},
+    {"role": "body+ui", "family": "Inter variable", "weights": [400, 500, 600]},
+    {"role": "serif accent", "family": "Newsreader", "weights": [600]}
+  ],
+  "chrome": [
+    "nav: logo/search/cart pill; hidden links on phone",
+    "two round side arrows, 3 slide dashes, counter/copy block",
+    "Shop Now pills; cart pill with updating aria-label and badge"
+  ],
+  "intro": {
+    "kind": "first slide entrance clip",
+    "note": "first slide's clip plays on load after its still; no separate intro sequence"
+  },
+  "ambient": [
+    "none apart from entrance clips holding on their last frame; reduced motion removes all autoplay"
+  ],
+  "signature": [
+    {"module": "entrance-clip-playback", "params": "native video, playbackRate 1.5, rVFC reveal over matching still, hold last frame, pause offscreen, warm decoders once"},
+    {"module": "measured-slide-switch", "params": "K=2302,P=2.4,T0=.533,TAU=.197,END=1.7; stage dissolve smoothstep .18-.82; interruptible carry"},
+    {"module": "ghost-smear-clones", "params": "speed-driven clone count 3-12, shrinking scale, canvas snapshot for playing clip, park opacity .001 when L<1.5"},
+    {"module": "plate-compositing", "params": "per-clip translateY/scale vy/vs; mirrored side plates; seam mask linear-gradient 77.4->90%; four linear-gradient edge fades (no CSS mask over video)"},
+    {"module": "fly-to-cart-snapshot", "params": "product box crop from plate currentSrc, quadratic Bezier to cart (control x +.8dx, y ey-80), 1050 ms easeInOutCubic, rotate 14deg sin, pick-up scale pop, cart squish 560 ms"},
+    {"module": "wheel-step-gesture", "params": "shared classifier; 1100 ms guard, one-deep queue <1600 ms, 40 px touch, keys"}
+  ],
+  "motion_rules": [
+    "switch transforms cleared at 1.7 s; latest request wins one deep",
+    "all slides share one fixed stage; only plate/copy/stage layers move",
+    "clip delays are tied to switch progress so code and UI stay in sync"
+  ],
+  "reduced_motion": "no clips play (static plates), all transitions off, switches swap instantly without smear/dissolve, autoplay off, Shop Now only bumps badge with no flight",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": ["stage rgb per slide", "product box in plate pixels", "clip fps/frames/duration and first/last frame alignment vy/vs", "3 before stills + 3 final plates + 3 clips"],
+    "chosen_on_feature": ["product anchor and copy block offsets per slide", "which 3.3 s of clip is used"],
+    "design": ["switch constants K/P/T0/TAU", "ghost clone opacity/spread", "arc control points"]
+  },
+  "quirks": [
+    "product box in plate defines fly-to-cart crop; video element is native (no WebCodecs)",
+    "edge fades are four linear-gradients because masks over playing video dropped frames in the source"
+  ],
+  "lessons": [
+    "plates-with-entrance-clips is a cheaper alternative to decoded-film: one native video per slide, played once, not scrubbed",
+    "match before-still first frame and final-plate last frame exactly or the swap flashes"
+  ],
+  "qa_hook": "",
+  "_notes": [
+    {"path": "acts.slides", "text": "unique carrier in the library: plates-with-entrance-clips + add-to-cart finale"},
+    {"path": "media", "text": "9 large files: exact continuity between still -> clip -> plate is the production cost"},
+    {"path": "acceptance", "text": "prompt has none: add viewport/step checks in the build spec"}
+  ]
+}

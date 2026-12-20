@@ -138,6 +138,7 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 | Sections & navigation | Hero variants, bento, feature rows, logo/marquee walls, testimonial walls, pricing/configurator, CTA bands, footers, navbars, command menus, fullscreen menu, preloader, timelines | `references/taxonomy-sections-and-navigation.md` |
 | Scroll & WebGL | Sticky stack, horizontal pan, parallax media, clip-path reveals, image sequence, scroll-linked galleries, curved gallery, image-trail cursor, shader hero, image distortion, 3D tilt/title, fluid/ink | `references/taxonomy-scroll-and-webgl.md` |
 | Flagship recipes | Build-ready guides + code for the most requested signature components | `references/flagship-recipes.md` |
+| Corpus craft modules | Cutout-sheet/alpha-bbox crops, design-unit scaling, WAAPI entrance table, measured wipe, GSAP burst/flood, fly-to-cart snapshot, ghost smear, receipt, glove cursor | `references/corpus-component-recipes.md` |
 | Non-React / vanilla | Portable spec format + runnable HTML/CSS/JS recipes | `references/agnostic-specs-and-vanilla.md` |
 | Generation prompts | Compact copy-ready briefs per component family, registry adaptation, port and polish pass | `references/generation-prompts.md` |
 | World fit & anti-slop | Components inherit a world; AI-era tics to refuse; world-fit tests; craft floor; 0–2 rubric; brief contract | `references/world-fit-and-anti-slop.md` |

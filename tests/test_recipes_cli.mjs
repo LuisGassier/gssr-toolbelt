@@ -1,7 +1,7 @@
 // Tests for skills/awwwards-taste/scripts/recipes.py: list, show, new (blanks the brand-specific fields),
 // check --strict (rejects TODO), table (producibility rows), and the card -> recipe lookup the deal uses.
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, assert, main, skip, withTemp } from "./lib.mjs";
 
@@ -78,4 +78,23 @@ await main("recipes cli", async () => {
   // the deal's card -> recipe lookup
   r = spawnSync(PY, ["-c", `import sys; sys.path.insert(0, ${JSON.stringify(join(ROOT, "skills/awwwards-taste/scripts"))}); import recipes; print(recipes.by_card("site-motionsites-ember-bun.md"), recipes.by_card("site-igloo.md"))`], { encoding: "utf8" });
   assert(r.stdout.trim() === "['ember-bun'] []", "by_card lookup: " + r.stdout + r.stderr);
+
+  // every library recipe names a card that exists and is listed in INDEX.md; cards parse and grow the library
+  const libraryDir = join(ROOT, "skills/awwwards-taste/references/library");
+  const index = readFileSync(join(libraryDir, "INDEX.md"), "utf8");
+  const py = `import sys, json; sys.path.insert(0, ${JSON.stringify(join(ROOT, "skills/awwwards-taste/scripts"))}); import gate, recipes; print(json.dumps({"cards": gate.library_cards(), "byCard": {f: recipes.by_card(f) for _, f, _ in [(r, (d.get("source") or {}).get("card"), d) for r, _, d in recipes.library()]}}))`;
+  const info = JSON.parse(spawnSync(PY, ["-c", py], { encoding: "utf8" }).stdout || "{}");
+  const cards = info.cards || [];
+  assert(cards.length >= 49, `expected at least 49 cards after the corpus promotion, got ${cards.length}`);
+  const cardIds = new Set(cards.map((c) => c.id));
+  assert(cardIds.size === cards.length, "card ids must be unique");
+  for (const f of readdirSync(LIB).filter((x) => x.endsWith(".recipe.json") && !x.startsWith("_"))) {
+    const rid = f.replace(".recipe.json", "");
+    const d = JSON.parse(readFileSync(join(LIB, f), "utf8"));
+    const card = (d.source || {}).card;
+    assert(card && index.includes(`(${card})`), `${f}: source.card ${card} must be listed in INDEX.md`);
+    assert(card && existsSync(join(libraryDir, card)), `${f}: card file ${card} must exist`);
+    assert(cardIds.has(card.replace(/\.md$/, "")), `${f}: card id should be in library_cards`);
+    assert((info.byCard || {})[card]?.includes(rid), `${f}: card ${card} should map back to the recipe`);
+  }
 });

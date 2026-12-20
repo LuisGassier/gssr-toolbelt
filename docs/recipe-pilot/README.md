@@ -5,10 +5,12 @@
 > default gate for landings and experiences (`gate.py recipe`). This folder keeps the research notes (this file, `fit-test.md`), the corpus
 > manifest (`corpus.json`) and the ingest guide (`INGEST.md`); the file names below refer to the moved recipes.
 >
-> **Status:** eight recipes now exist in schema v2.1 (`schema-v2.md`): `ember-bun`, `kicklab`, `vasari` (migrated from v1; content
-> checked identical to the originals), and `matcha-latte`, `frostgate`, `bakery-tour`, `stride`, `saltline` (written in v2.1, the last four being
-> the ones that broke v1). All eight pass a structural check (required keys, enums, timeline needs `time_map`, set needs `items`).
-> `fit-test.md` has the fit results for all 28 prompts. Where this file and `fit-test.md` disagree, `fit-test.md` is newer.
+> **Status (2026-12-20):** schema v2.2 (`skills/awwwards-taste/references/library/recipes/SCHEMA.md`, `schema.json`) with **14**
+> library recipes: the original eight plus `skytear` (field + shader), `kindred` (Canvas2D luminance field), `brewnight`
+> (plates-with-entrance-clips), `norva` (video-seek), `chainmind` (code-built pinned model) and `pokepal` (flow assembly).
+> All 36 prompts are typed in `corpus.json` and evaluated in `all-prompts-comparison.md` (30 FITS, 6 `+PARAM`, 0 BREAKS under v2.1;
+> the six additive fields are now in v2.2). Each recipe names its library card, all cards are in `library/INDEX.md`, and `gate.py deal`
+> prints the recipe id under a dealt card. Where this file and `all-prompts-comparison.md` disagree, the comparison is newer.
 
 Date: 2026-12-19. Scope: three prompts distilled by hand (Ember & Bun, Kicklab, Vasari), then a
 structural check on two more that were not used to design the schema (Brewnight, Gym Flythrough).

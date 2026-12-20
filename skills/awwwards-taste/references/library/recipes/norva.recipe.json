@@ -1,0 +1,124 @@
+{
+  "id": "norva",
+  "source": {"prompt": "ms-prompt-norva.md", "card": "site-norva-night-city.md"},
+  "tier": "interactive",
+  "premise": "scroll maps to a seek-pumped city clip while a headline tilts back into the ground and a process list rises to replace it; reversing the scroll reverses everything",
+  "genes": {
+    "subject": "night-city staffing hero",
+    "stage_colour": {"mode": "video-plate", "value": "navy night from clip with top/bottom shade gradients", "origin": "measured"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "hero-seek",
+      "family": "timeline",
+      "carrier": "video-seek",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "p",
+          "kind": "continuous",
+          "extent": "scroll track 420vh; p = clamp(-top/(height - viewportHeight))",
+          "inputs": ["scroll"],
+          "smoothing": "clip time chases target with cur += (target-cur)*.2 per frame; currentTime only set when !seeking and |target-cur|>1/60, re-applied on seeked; target = p*(duration - 1/48)"
+        },
+        "secondary": [
+          {"variable": "active step", "kind": "discrete", "driver": "scroll", "effect": "p<.62 shows step 01 else 02; paragraph opens via grid-template-rows: 0fr->1fr .45 s"}
+        ]
+      },
+      "time_map": {
+        "kind": "segments",
+        "segments": [
+          {"s": [0, 0.38], "film": "target video time 0 -> .38*(duration-1/48); headline eases up/tilts back (h=easeInOutQuad(p/.38)) and fades p .10-.24", "ease": "linear film; easeInOutQuad for headline"},
+          {"s": [0.38, 0.62], "film": "city glides to hub; process list is fully up; step 01 active", "ease": "linear"},
+          {"s": [0.62, 1], "film": "camera at hub; process switches to step 02 and final lines appear; reversed on scroll up", "ease": "linear"}
+        ]
+      },
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {"id": "loader", "in": "fades .6 s, 350 ms after first frame, 3.5 s cap; not present in ?rec mode"},
+          {"id": "headline", "transform": "translateY(-34h vh) rotateX(62h deg) scale(1-.12h), origin bottom, perspective 900u; opacity 1->0 p .10-.24"},
+          {"id": "process-list", "in": [0.08, 0.24], "drift_px": 40},
+          {"id": "scroll-cue", "out": [0.04, 0.12], "note": "underline drains over first 10%"},
+          {"id": "step-swap", "at": 0.62}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "city-clip",
+      "kind": "clip",
+      "count": 1,
+      "format": "1920x1080, 60 fps, 5.04 s, silent; keyframe every 8 frames for quick seeking",
+      "variants": [{"when": "viewport <= 900px", "use": "1280x720 encode"}],
+      "measure": ["duration", "fps", "keyframe interval", "first/last frame stage colour", "hub position in final frame"],
+      "brief_inferred": "Isometric clay night city of graphite buildings with thin glowing cyan route lines; the camera glides smoothly along a route toward a central hub, ending on a clean hold frame with empty space at left for a headline and process list; no text, no logos, loop not required."
+    },
+    {
+      "id": "city-poster",
+      "kind": "still",
+      "format": "first-frame JPEG poster matching the clip framing",
+      "brief_inferred": "First frame of the city clip, used for first paint and fallback."
+    }
+  ],
+  "frame": {
+    "design": [1440, 960],
+    "unit": "u = clamp(.72px, min(100vw/1440, 100vh/960), 1.5px); sticky 100vh inside 420vh track",
+    "phones": {"max_width": 760, "layout": "separate", "note": "<=900px swaps to 720p clip; <=760px u=1px, nav links hidden, headline top 96px clamp(38px,11vw,48px), process list bottom with 22px gutters"}
+  },
+  "tokens": {
+    "static": {"navy-top": "top shade gradient 55% -> 0 over 34vh", "navy-bottom": "bottom shade 50% -> 0 over 30vh", "ink": "#ffffff", "accent": "cyan/lime in clip"}
+  },
+  "type": [
+    {"role": "all", "family": "Inter Tight", "weights": [400, 500, 600], "quirk": "headline 38-48px phone, process titles scale 12.5u->18u active"}
+  ],
+  "chrome": [
+    "left nav wordmark/links, small pill buttons",
+    "numbered process list with active row opening a paragraph",
+    "scroll cue with draining underline"
+  ],
+  "intro": {
+    "kind": "loader overlay",
+    "note": "night panel with dotted ellipses, 6 cyan squares + lime chevron spinner 1.6 s; fades .6 s 350 ms after first frame; 3.5 s cap"
+  },
+  "ambient": [
+    "none beyond scroll-linked clip seeking; loader only on load"
+  ],
+  "signature": [
+    {"module": "video-seek-pump", "params": "target=p*(duration-1/48); cur += (target-cur)*.2; seek when !seeking and delta>1/60; re-apply on seeked; keyframe every 8 frames"},
+    {"module": "tilt-away-headline", "params": "h=easeInOutQuad(p/.38); translateY(-34h vh) rotateX(62h deg) scale(1-.12h), origin bottom, perspective 900u"},
+    {"module": "process-list-rise", "params": "list rises 40 px/fades p .08-.24; active row opens paragraph with 0fr->1fr grid .45 s"},
+    {"module": "recorder-mode", "params": "?rec=1 removes loader, runs WAAPI 6.5 s (hold .55, linear 5.04 at 60 fps, hold) and exposes window.__recTime(video,t)"}
+  ],
+  "motion_rules": [
+    "every beat is a pure function of p so scroll-up restores exactly",
+    "clip time is smoothed separately from scroll to avoid seek thrash",
+    "loader never waits more than 3.5 s"
+  ],
+  "reduced_motion": "loader spinner/transitions off; scroll mapping stays but without smoothing (direct seek); no other autonomous motion",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["420vh track", "clip duration 5.04 s, 60 fps, keyframes every 8 frames", "smoothing .2, seek epsilon 1/60", "headline thresholds p .38/.10/.24"],
+    "chosen_on_feature": ["hub position in final frame", "shade gradient strengths"],
+    "design": ["u clamp values", "process list spacing", "loader timing 1.6 s spin"]
+  },
+  "quirks": [
+    "native video currentTime seeking, no frame cache; poster covers first paint",
+    "navy gradient scrims provide text contrast over arbitrary clip frames",
+    "?rec=1 recorder mode is the QA hook"
+  ],
+  "lessons": [
+    "video-seek is the cheapest scroll-scrubbed carrier when a frame cache is not available; keyframe interval controls seek latency",
+    "scroll can drive CSS-only storytelling beats while one clip glides underneath"
+  ],
+  "qa_hook": "?rec=1 plus window.__recTime(video,t)",
+  "_notes": [
+    {"path": "acts.hero-seek", "text": "canonical video-seek timeline exemplar, 1 clip + poster, low production burden"},
+    {"path": "media.city-clip", "text": "dual encode 1920x1080 + 1280x720 variant"},
+    {"path": "reduced_motion", "text": "direct seek without smoothing; loader still removed"}
+  ]
+}

@@ -194,6 +194,8 @@ Load the reference for the surface you are reinventing:
 - `references/chrome-ux-contracts.md` — masthead active/anchor/hide rules, mobile programme
   overlay focus trap, footer playbill crank/disclosure, scroll-synced tablists/carousels,
   ticket-form errors/receipts, and the chrome state test matrix.
+- `references/corpus-flow-patterns.md` — one-stage assembly/ordering flow (guards, corrective toasts, undo,
+  painted overlay, receipt/checkout), live-scene dashboard controls and instrument a11y gaps from the prompt corpus
 - `references/state-workbench-and-stress.md` — state workbench (`?__state=` dev route),
   cue-gated adversarial stress harness, `Scenario / Observed / Owner` reporting, one-axis
   variant discipline (`Right when / Costs`), and UI/a11y edge cases (IME, chips, live regions,

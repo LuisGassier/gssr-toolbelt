@@ -99,5 +99,8 @@ the old page. With a reused `design.md` the tokens and type come from it unchang
   without their words. Say once what is lost (no producibility table, no build-time media check).
 - Projects started before this step existed have no `recipe_required` flag in their state and are never blocked by it.
 - A recipe is a plan, not proof: it passes `check` without a single medium existing. The `build` gate and the audit are what prove it.
-- Schema and allowed values: `references/library/recipes/SCHEMA.md` and `schema.json`. The library is small (eight worked
-  examples) and every one came from one author's pipeline: if a good direction fits none of them, write the recipe from the template.
+- Schema and allowed values: `references/library/recipes/SCHEMA.md` (v2.2) and `schema.json`. The library has fourteen worked
+  examples: eight from the original research batch plus `skytear`, `kindred`, `brewnight`, `norva`, `chainmind` and `pokepal` (field, video-seek,
+  plates-with-entrance-clips, code-built 3D and flow gaps). If a good direction fits none of them, write the recipe from the template.
+- Field acts declare `field.source` (`pointer-history`, `image-luminance`, `stroke-paint` or `pointer-delta`); dashboard acts may list
+  `controls`; any act may list a `fallbacks` ladder when the source has one.

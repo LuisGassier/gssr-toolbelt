@@ -76,11 +76,18 @@ Proof must be real. A client's work is shown with screenshots or photos of that 
 a white tile is not proof. If there are none, ask for them; meanwhile mark the slot `SAMPLE`.
 
 After the producibility table, run `gate.py deal` (`asking-and-intake` §4): the library assigns the direction to build
-and two challengers, and the directions are written after it.
+and two challengers, and the directions are written after it. A dealt card that has a worked recipe prints `recipe: <id>`: read
+that recipe only when the direction is chosen.
 
-Declare each carrier: `gate.py asset --name … --kind … --file … --license … --source …`
-(`type`, `shader` and `geometry` need no file). For 3D and materials use `awwwards-3d`. Once a
-comp is approved, split every region before producing assets («Region map before assets»).
+After the user picks a direction, a landing or experience writes the page's recipe (`recipes.md`): `recipes.py new --id <name>
+--from <nearest>`, fill it for this project, then `gate.py recipe --file .awwwards/recipe.json`. The command validates it and prints
+its producibility table: one row per medium with what the user needs, whether it can be made in code, the lower rung if not, and the
+media brief to hand over. Ask which media the user can produce **before** the comps; every medium then becomes a declared asset:
+
+Declare each carrier: `gate.py asset --name … --kind … --file … --license … --source …` (use the medium's `id` as `--name`; the
+build gate refuses an undeclared recipe medium). `type`, `shader` and `geometry` need no file. For 3D and materials use `awwwards-3d`.
+Once a comp is approved, split every region before producing assets («Region map before assets»). The user may waive the recipe
+with `gate.py recipe --skip "<reason>" --quote "<their words>"`; never waive it for them.
 
 ## Phase 1 — Comps (no production code yet)
 
