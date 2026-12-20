@@ -25,6 +25,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -467,10 +468,29 @@ def prepare_run(
     }
 
 
+def write_timing(run: Dict[str, Any], started: float, ok: bool, detail: str) -> None:
+    """Record wall-clock timing for the executor run (tokens only when reported)."""
+    elapsed = time.monotonic() - started
+    payload = {
+        "duration_ms": int(round(elapsed * 1000)),
+        "total_duration_seconds": round(elapsed, 3),
+        "total_tokens": None,
+        "executor_ok": ok,
+        "detail": detail,
+    }
+    try:
+        (run["run_dir"] / "timing.json").write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    except OSError:
+        pass
+
+
 def run_executor(
     run: Dict[str, Any], parts: Sequence[str], timeout: float
 ) -> Tuple[bool, str]:
     meta = run["meta"]
+    started = time.monotonic()
     values = {
         "model": meta["model"],
         "slug": meta["model_slug"],
@@ -491,15 +511,21 @@ def run_executor(
             timeout=timeout,
         )
     except FileNotFoundError:
-        return False, "executable not found: {}".format(argv[0])
+        detail = "executable not found: {}".format(argv[0])
+        write_timing(run, started, False, detail)
+        return False, detail
     except subprocess.TimeoutExpired as exc:
         out = exc.stdout if isinstance(exc.stdout, str) else ""
         err = exc.stderr if isinstance(exc.stderr, str) else ""
         (run["outputs_dir"] / "transcript.stdout.txt").write_text(out, encoding="utf-8")
         (run["outputs_dir"] / "transcript.stderr.txt").write_text(err, encoding="utf-8")
-        return False, "timed out after {}s".format(timeout)
+        detail = "timed out after {}s".format(timeout)
+        write_timing(run, started, False, detail)
+        return False, detail
     except OSError as exc:
-        return False, "could not start executor: {}".format(exc)
+        detail = "could not start executor: {}".format(exc)
+        write_timing(run, started, False, detail)
+        return False, detail
     (run["outputs_dir"] / "transcript.stdout.txt").write_text(
         proc.stdout, encoding="utf-8"
     )
@@ -507,7 +533,10 @@ def run_executor(
         proc.stderr, encoding="utf-8"
     )
     if proc.returncode != 0:
-        return False, "executor exited with code {}".format(proc.returncode)
+        detail = "executor exited with code {}".format(proc.returncode)
+        write_timing(run, started, False, detail)
+        return False, detail
+    write_timing(run, started, True, "ok")
     return True, "ok"
 
 

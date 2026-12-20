@@ -1,0 +1,108 @@
+{
+  "id": "iris",
+  "source": {"prompt": "ms-prompt-iris.md", "card": "site-iris-glass-orb-dashboard.md"},
+  "tier": "static",
+  "premise": "a one-screen dark dashboard whose single focal point is a glass orb that turns slowly in a muted looping video melted into the page by a radial mask, over a coloured top glow, with a centred headline, a gradient-bordered composer and quick-action cards that enter in one timeline",
+  "genes": {
+    "subject": "AI assistant chat dashboard with a living glass orb",
+    "stage_colour": {"mode": "flat-dark", "value": "near-black page with one radial blue light from the top centre, a violet lobe right and a faint cyan lobe left", "origin": "chosen"},
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "dashboard",
+      "family": "static",
+      "carrier": "looping-video",
+      "render": "dom",
+      "placement": "inline",
+      "driver": ["none"],
+      "state": {
+        "primary": null,
+        "secondary": []
+      },
+      "fallbacks": [
+        {"when": "prefers-reduced-motion", "use": "no entrance and no video; only the still plate shows"}
+      ],
+      "ui_beats": {
+        "anchor": "dom",
+        "items": [
+          {"id": "entrance timeline", "effect": "one Web Animations timeline: rail tiles and top-bar items rise in; the orb opens with a circular clip and scales .92 to 1; the greeting appears; headline words rise out of masks; subline, composer and cards settle in; then the history"}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "orb-plate",
+      "kind": "still",
+      "format": "a square plate of the orb on black, sits under the video and stays for reduced motion",
+      "measure": ["black level at the plate edge (must match the page so the mask melts it)"],
+      "brief_inferred": "A clear glass sphere with a swirling blue-violet core on pure black, lit from above."
+    },
+    {
+      "id": "orb-loop",
+      "kind": "clip",
+      "format": "4 s loop, no audio, muted inline video; its end crossfades into its start; fades in on loadeddata",
+      "measure": ["fps", "frames", "loop seam: first frame vs last frame"],
+      "brief_inferred": "The same orb slowly rotating, its core pulsing and light refracting through the glass, black background, locked camera, seamless 4 s loop."
+    }
+  ],
+  "frame": {
+    "design": [1440, 1008],
+    "unit": "u = min(vw/1440, vh/1008); every length is in reference px times u; the rail, top bar and hero stretch into any spare space so there are no letterbox bands",
+    "phones": {"max_width": 820, "unit": "fluid", "layout": "same-with-variables", "note": "tablet reflows with fluid units; on phones the top bar wraps into two rows, the quick-action cards stack as full-width rows and the conversation times move under their questions"}
+  },
+  "tokens": {
+    "static": {"page": "#0E0E0E", "surface": "#151515 to #1D1D1D", "text": "#fff", "grey-1": "#8C8C8C", "grey-2": "#6E6E6E", "accent-blue": "#2F6BFF", "accent-violet": "#5A4CF5"},
+    "glow": "radial rgba(64,110,255,.78) above the hero centre, rgba(124,72,240,.42) lobe to its right, a faint cyan lobe to its left",
+    "border": "composer hairline 1.2u gradient blue to indigo to violet to blue"
+  },
+  "type": [
+    {"role": "all", "family": "Inter Tight", "weights": [400, 500, 600], "quirk": "headline 30u uppercase weight 500; greeting 17u grey"}
+  ],
+  "chrome": [
+    "left rail 48u: a white logo tile, grouped 32u icon tiles, user and settings tiles at the bottom",
+    "top bar: back and forward, breadcrumbs, glass search field, bell, avatar",
+    "segmented mode toggle under the bar and a glass status pill with a count badge",
+    "composer 114u tall with chips, a voice button and a gradient send button",
+    "three quick-action cards with coloured icons",
+    "recent conversations as a tree line with times, fading out downwards"
+  ],
+  "intro": {
+    "kind": "one Web Animations timeline, once",
+    "steps": [
+      {"t": [0, 700], "what": "rail tiles and top-bar items rise in"},
+      {"t": [200, 1100], "what": "orb layer opens with a circular clip and scales .92 to 1"},
+      {"t": [500, 900], "what": "greeting appears, then headline words rise out of masks"},
+      {"t": [900, 1400], "what": "subline, composer and cards settle in, then the history"}
+    ],
+    "note": "times are approximate; the prompt gives the order only"
+  },
+  "ambient": ["the looping orb video is the only continuous motion"],
+  "signature": [
+    {"module": "orb-melt-mask", "params": "a 145u square layer with a -30.5u margin so it occupies the same space as an 84u orb; a radial mask solid to 61% and clear at 76% melts the plate's black into the page"},
+    {"module": "top-glow", "params": "three radial lights (blue centre, violet right, cyan left) over a near-black page"},
+    {"module": "gradient-hairline-border", "params": "1.2u gradient stroke on the composer, blue to indigo to violet to blue"},
+    {"module": "plate-under-video", "params": "still plate under a muted inline looping video that fades in on loadeddata"}
+  ],
+  "motion_rules": [
+    "one timeline for the entrance, then only the orb loop moves",
+    "all accents are blue or violet; no warm or red accents"
+  ],
+  "reduced_motion": "no entrance and no video; only the still plate shows",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["orb plate black level vs page", "loop seam: first frame vs last frame", "orb centre and radius in the plate"],
+    "chosen_on_feature": ["orb layer 145u with -30.5u margin", "mask stops 61% and 76%", "hero column 708u wide"],
+    "design": ["colour tokens", "composer 114u and 14u radius", "entrance order"]
+  },
+  "lessons": [
+    "a looping video on a black plate disappears into a dark page when a radial mask fades it and the plate's black matches the page",
+    "one living object plus a coloured top glow is enough motion for a dashboard hero"
+  ],
+  "quirks": [
+    "the video is hosted on a CDN in the source; the recipe records only its shape",
+    "the acceptance text mentions 'warm and red accents are now blue or violet': the source was recoloured from an earlier version"
+  ],
+  "qa_hook": ""
+}

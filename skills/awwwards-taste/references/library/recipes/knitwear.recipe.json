@@ -1,0 +1,172 @@
+{
+  "id": "knitwear",
+  "source": {"prompt": "ms-prompt-knitwear.md", "card": "site-knitwear-one-thread.md"},
+  "tier": "composed",
+  "premise": "a pinned scroll-scrubbed film in which one object travels across a world made of one material and a pull-back reveals the world as the pattern on a garment; five heavy type moments slide in and out over it, a progress marker rides a line at the edge, and below the film a single thread draws itself down the page through the product photos",
+  "genes": {
+    "subject": "knitwear label with one hero object and a pull-back reveal",
+    "stage_colour": {"mode": "video-plate", "value": "warm paper-grey stage behind the film; page background a paper tone; type in near-black with one red accent; the film's own sky colour continues above it on phones", "origin": "measured"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "film",
+      "family": "timeline",
+      "carrier": "decoded-film",
+      "render": "canvas2d",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "s",
+          "kind": "continuous",
+          "extent": "stage is 700svh tall and pinned (sticky 100svh); s = scrollY/stageHeight in screens, 0 to 6; the film is no longer redrawn past 7.1 screens",
+          "inputs": ["scroll"],
+          "smoothing": "s += (goal - s)*(1 - e^(-dt/.1)), snapping within .0003"
+        },
+        "secondary": [
+          {"variable": "frame availability", "kind": "continuous", "driver": "frames arriving from the capture", "effect": "until a frame exists the nearest earlier one is drawn; five stills loaded at once sit at film frames 0, 121, 183, 264 and 360 and a captured frame always replaces a still"},
+          {"variable": "nav background", "kind": "discrete", "driver": "scroll", "effect": "transparent over the film; takes the paper colour (.3 s) once scroll passes 6.5 screens"},
+          {"variable": "rail marker", "kind": "continuous", "driver": "scroll", "effect": "a 22 px ball rides a 34vh line: translateY(p*railHeight) rotate(p*900 deg) with p = clamp(s/6); the rail fades after 6.3 screens, as the thread takes over"}
+        ]
+      },
+      "time_map": {
+        "kind": "keyframes",
+        "keyframes": {
+          "keys": [0, 0.5, 1.4, 2.1, 2.9, 3.6, 4.2, 4.6, 5.25, 6],
+          "curve": "monotone-cubic-hermite",
+          "layers": [
+            {"id": "film time (s) of a 15.04 s, 24 fps, 361-frame film", "y": [0, 0.9, 4.75, 5.2, 6.95, 7.9, 10.7, 11.25, 14.2, 15], "extra": "keys are screens of scroll; tangents are the harmonic mean of neighbouring slopes (zero where signs differ) so it never overshoots; the flat stretches (1.4-2.1, 2.9-3.6, 4.2-4.6, 5.25-6) are where type sits: the film slows into each line and speeds up after it; frame = round(time*24)"}
+          ]
+        }
+      },
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {"id": "s0 headline", "in": [-1, -0.5], "out": [0.3, 0.55], "note": "already in place at the top; two lines plus one sub line, top-left"},
+          {"id": "s1 first colour beat", "in": [1.4, 1.65], "out": [2.05, 2.25], "note": "huge word, one sub line, one text link; left 45%"},
+          {"id": "s2 second colour beat", "in": [2.85, 3.1], "out": [3.55, 3.75], "note": "huge word, one sub line; top-left"},
+          {"id": "s3 pivot word", "in": [4.2, 4.32], "out": [4.55, 4.68], "note": "one short white word at right, lower"},
+          {"id": "s4 closing", "in": [5.15, 5.5], "out": [9, 10], "note": "two heavy words at far left and far right with the faces between them, sub line bottom-left, button bottom-right; stays until the stage unpins"}
+        ],
+        "line_rule": "each line is an overflow-hidden mask holding one sliding span: gap = (in.to-in.from)*.18*n; a = easeOutCubic(seg(s, in.from+gap, in.to+gap)); b = seg(s, out.from, out.to); translateY(((1-a) - b^2)*112%): lines rise one after another and leave upward together; the button fades instead of sliding"
+      }
+    },
+    {
+      "id": "thread",
+      "family": "timeline",
+      "carrier": "dom-panels",
+      "render": "dom",
+      "placement": "inline",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "thread draw",
+          "kind": "continuous",
+          "extent": "one SVG path over the whole shop section; dashoffset = length*(1 - clamp((scrollY + .72*viewport - sectionTop)/sectionHeight)) so it draws itself just ahead of the reader",
+          "inputs": ["scroll"],
+          "smoothing": ""
+        },
+        "secondary": []
+      },
+      "time_map": {
+        "kind": "anchors",
+        "anchors": {
+          "source": "dom-rect",
+          "target": "object",
+          "poses": [
+            {"at": "section top", "x": "W - 26 (directly under the rail marker)"},
+            {"at": "centre of each product photo, in turn", "x": "photo centre x; each leg is a cubic with vertical handles 55% of the leg height"}
+          ],
+          "window": "the path is rebuilt on resize, load and when fonts are ready; on phones it keeps to the right edge (W - 9) and swings in to each photo centre and back out"
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "film",
+      "kind": "clip",
+      "format": "1920x1080, 24 fps, 361 frames, 15.04 s, one continuous shot, no sound; played once out of sight at 2x2 px and captured frame by frame (see quirks)",
+      "measure": ["fps", "frame count", "frames of the five beats", "sky colour of the top edge of every frame (361 values, one hex string)", "object position in the opening frame"],
+      "brief_inferred": "One continuous shot in a world modelled from one material: an object batted across hills, then a wave, then dunes (three colour beats), then a fast camera lift and pull-back that reveals the whole landscape is the pattern on a garment worn by one of three laughing people, the object now a pom-pom; a single trailing line is visible throughout."
+    },
+    {
+      "id": "beat-stills",
+      "kind": "still",
+      "count": 5,
+      "format": "2688x1520 webp at film frames 0, 121, 183, 264 and 360",
+      "measure": ["each still's film frame"],
+      "brief_inferred": "Five stills grabbed from the film at the beats; they carry the page before the film is captured and for reduced motion."
+    },
+    {
+      "id": "product-photos",
+      "kind": "cutout",
+      "count": 2,
+      "format": "1024x1024 transparent png",
+      "measure": ["photo centre (the thread passes through it)"],
+      "brief_inferred": "Two product photos on transparent backgrounds."
+    }
+  ],
+  "frame": {
+    "design": null,
+    "unit": "fluid: type in clamp(min, vw, max); canvas drawn cover-fitted and centred at CSS size x min(dpr, 1.5)",
+    "phones": {
+      "max_width": 760,
+      "unit": "1px with min()/vw type",
+      "layout": "separate",
+      "note": "the film is NOT cropped to cover: it sits bottom-aligned and the frame's own sky colour fills above it (gradient of that colour over the top 13% of the picture so no edge); visible share of the film width zoom(t) and centre pan(t) are monotone-cubic curves over film time: zoom (0,.62) (8.6,.62) (10.2,.3) (11.4,.3) (13.6,.7) (15,.7); pan (0,.6) (2,.58) (4.2,.4) (5.6,.36) (7,.66) (8.6,.68) (10.2,.56) (11.4,.56) (13.6,.5) (15,.5); drawn width = canvasWidth/zoom, x = clamp(canvasWidth/2 - pan*a, canvasWidth - a, 0); capture canvas 1120x630 instead of 1600x900; shop rows become one column and the thread hugs the right edge"
+    }
+  },
+  "tokens": {
+    "static": {"ink": "#100d0c", "paper": "#ece0d8", "accent": "#c8101a", "accent-hover": "#a90c15", "stage": "#e0d4ce"},
+    "per-beat": {"count": 2, "fields": ["colour word fill"], "note": "the two colour words are set in a colour matched to their beat (a cobalt and an ochre)"},
+    "pad": "clamp(20px, 2.8vw, 48px)"
+  },
+  "type": [
+    {"role": "headings and logo", "family": "Hanken Grotesk", "weights": [900], "quirk": "letter-spacing -.055em, line-height .88, sentence case with a full stop; huge words clamp(54px, 12.2vw, 220px)"},
+    {"role": "body", "family": "Hanken Grotesk", "weights": [600], "quirk": "18px/1.4, paragraphs -.015em"}
+  ],
+  "chrome": [
+    "fixed nav: logo and two links; transparent over the film, paper background after 6.5 screens",
+    "fixed rail on the right: a red line and a rolling ball marker",
+    "round button with scale 1.04 hover; 2 px underlined text link",
+    "no footer"
+  ],
+  "intro": {
+    "kind": "none: the first overlay is already in place at s = 0 over the opening frame, and the film is already showing a still",
+    "note": "the five stills make the page work from the first moment"
+  },
+  "ambient": ["the red rail marker rotates as it travels"],
+  "signature": [
+    {"module": "capture-by-playback", "params": "muted inline crossOrigin video at 2x2 px, opacity .01, played at normal speed; requestVideoFrameCallback loop: index = round(mediaTime*24), draw into a 1600x900 canvas, toBlob JPEG .86, keep as image; if fewer than 93% of the frames were caught play a second time; pause when hidden; then remove the video"},
+    {"module": "slow-in-fast-out-time-map", "params": "keys and film-time table above; flat stretches under the type"},
+    {"module": "line-mask-stagger", "params": "gap = (in span)*.18*n, easeOutCubic in, b^2 out, 112% travel"},
+    {"module": "thread-draw", "params": "stroke-dasharray = length, dashoffset from a lead of .72 of the viewport, stroke width max(5px, W*.0065), round caps"},
+    {"module": "phone-zoom-pan-sky", "params": "zoom and pan curves plus a per-frame top-edge colour string used to fill above the bottom-aligned film"}
+  ],
+  "motion_rules": [
+    "film time is a smooth monotone function of scroll; it never overshoots",
+    "a captured frame always replaces a still",
+    "one rAF loop does everything and redraws only when s changed or a frame arrived",
+    "the stage unpins and scrolls away with its last frame at 6-7 screens"
+  ],
+  "reduced_motion": "no easing of s; no film is loaded or captured; the five stills are shown by scroll position (changing at 0.9, 2.5, 4 and 5 screens); the thread is fully drawn; the button transition is off",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["film fps, frame count and duration", "film frames of the five beats", "per-frame top-edge colours for the phone fill", "object position in frame 0"],
+    "chosen_on_feature": ["scroll-to-film table (10 points)", "overlay in/out windows and positions", "phone zoom and pan points"],
+    "design": ["smoothing time constant .1 s", "stage height 700svh", "line stagger factor .18 and 112% travel", "JPEG quality .86 and 93% catch threshold", "capture resolutions 1600x900 and 1120x630"]
+  },
+  "lessons": [
+    "a film with too few keyframes to seek is made scrubbable by playing it once, out of sight, and keeping every frame",
+    "slow the film into each line of type and speed it up after: the table is the art direction",
+    "an unrelated section (the thread) can inherit the film's progress marker at the seam so the page reads as one object's journey"
+  ],
+  "quirks": [
+    "frames are captured by playback, not decoded with a demuxer: it needs requestVideoFrameCallback, and without it the five stills carry the page",
+    "the per-frame sky colour string is 361 six-digit hex values sampled from each frame's top edge; the recipe records only that it exists and how it is used",
+    "the two colour words share one rule: 'big' size and a colour matched to their beat"
+  ],
+  "qa_hook": ""
+}

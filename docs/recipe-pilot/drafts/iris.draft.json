@@ -1,0 +1,72 @@
+{
+ "id": "iris",
+ "source": {
+  "prompt": "ms-prompt-iris.md",
+  "card": ""
+ },
+ "tier": "static",
+ "premise": "TODO one sentence, no style words",
+ "genes": {
+  "subject": "TODO",
+  "stage_colour": {
+   "mode": "TODO",
+   "value": "TODO",
+   "origin": "TODO measured|chosen"
+  },
+  "finale": "TODO"
+ },
+ "acts": [
+  {
+   "id": "TODO",
+   "family": "static",
+   "carrier": "looping-video",
+   "driver": [
+    "none"
+   ],
+   "state": {
+    "primary": null,
+    "secondary": []
+   }
+  }
+ ],
+ "media": [],
+ "frame": {
+  "design": [
+   1440,
+   1008
+  ],
+  "unit": "TODO",
+  "phones": {
+   "max_width": "TODO",
+   "layout": "TODO"
+  }
+ },
+ "tokens": {},
+ "type": [],
+ "chrome": [],
+ "intro": {},
+ "ambient": [],
+ "signature": [],
+ "motion_rules": [],
+ "reduced_motion": "TODO",
+ "acceptance": "present",
+ "numbers": {
+  "measurable": [],
+  "chosen_on_feature": [],
+  "design": []
+ },
+ "qa_hook": "",
+ "_draft": "Mechanical facts only (frame, flags, media counts, a guess of the genes). Distil the rest by reading the prompt; no URLs, copy or brand in a recipe.",
+ "_media_inventory": {},
+ "_libs": [],
+ "_outline": [
+  "Prompt: AI Assistant — Glass Iris chat dashboard",
+  "Scale",
+  "Type and colour",
+  "Shell",
+  "Hero (centred column, 708u wide)",
+  "Motion",
+  "Tablet and phone",
+  "Acceptance check (1440×960)"
+ ]
+}

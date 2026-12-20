@@ -4,6 +4,17 @@ security product called "ConSentinel". No build step, no frameworks, no external
 All CSS in one `<style>` in `<head>`; all JS in `<script>` tags as described. Output the
 complete file, nothing else.
 
+
+## Contents
+
+- 1. CORE CONCEPT — THE DESIGN-UNIT SYSTEM (do not substitute rem/px)
+- 2. THE ABSOLUTE-POSITION HELPER SYSTEM
+- 3. STRUCTURE
+- 4. BACKGROUND VIDEO PLATE — use these URLs verbatim, do NOT localise
+- 5. COMPONENTS — exact measurements
+- 6. RESPONSIVE — three tiers, keyed to frame SHAPE not device width
+- 7. MOTION
+- 8. CONSTRAINTS
 ════════════════════════════════════════════════════════════════════════
 
 1. CORE CONCEPT — THE DESIGN-UNIT SYSTEM (do not substitute rem/px)

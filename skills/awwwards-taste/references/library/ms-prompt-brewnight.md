@@ -1,6 +1,19 @@
 
 # Nocturne: cold brew can slider hero
 
+## Contents
+
+- 1. Fonts
+- 2. Assets (direct Higgsfield result links; never re-host or re-encode them)
+- 3. Layout: the 1440×900 design frame
+- 4. Entrance clips (on every slide entry)
+- 5. Slide switch (measured frame by frame from the reference reel)
+- 6. Inputs
+- 7. Shop Now: the can flies into the cart
+- 8. Mobile / small layout (`max-width:820px` or portrait)
+- 9. Reduced motion (`prefers-reduced-motion: reduce`)
+- 10. Build notes
+
 Build a single-file, full-screen product hero slider for a fictional cold brew brand called **Nocturne**. It has three slides. Each slide shows:
 
 - a tall canned cold brew and a tall iced coffee glass, side by side in the centre of a studio stage;

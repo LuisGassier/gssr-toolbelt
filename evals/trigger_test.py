@@ -9,7 +9,8 @@ against `evals/trigger-queries.json`:
     # run 3 independent router passes over trigger-catalog-neutral.md and
     # trigger-queries-neutral.json, then save each answer array as a results JSON
     # file ([{"id": 0, "choice": "skill-name-or-none"}, ...]).
-    python3 evals/trigger_test.py score evals/trigger-results-7.json evals/trigger-results-8.json evals/trigger-results-9.json
+    python3 evals/trigger_test.py catalog --check
+    python3 evals/trigger_test.py score evals/trigger-results-10.json evals/trigger-results-11.json evals/trigger-results-12.json
 
 Scoring: a positive query passes when the router chooses the labeled skill; a near-miss
 negative query passes when the router chooses anything else (another skill or "none").
@@ -93,10 +94,7 @@ def load_queries() -> list[dict]:
     return queries
 
 
-def cmd_prepare(args: argparse.Namespace) -> int:
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
+def metadata_entries() -> list[tuple[str, str]]:
     entries: list[tuple[str, str]] = []
     for skill_dir in routable_skill_dirs():
         text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
@@ -104,14 +102,14 @@ def cmd_prepare(args: argparse.Namespace) -> int:
         name = unquote(fields.get("name", "")).strip()
         description = single_line(unquote(fields.get("description", "")))
         if not name or not description:
-            print(f"error: {skill_dir / 'SKILL.md'} missing name or description", file=sys.stderr)
-            return 2
+            raise ValueError(f"{skill_dir / 'SKILL.md'} missing name or description")
         entries.append((name, description))
-
     if not entries:
-        print("error: no routable skills found under skills/", file=sys.stderr)
-        return 2
+        raise ValueError("no routable skills found under skills/")
+    return entries
 
+
+def render_catalog(entries: list[tuple[str, str]]) -> str:
     catalog_lines = [
         "# Trigger catalog (metadata only)",
         "",
@@ -120,7 +118,47 @@ def cmd_prepare(args: argparse.Namespace) -> int:
     ]
     for name, description in entries:
         catalog_lines.extend([f"## {name}", "", description, ""])
-    catalog_text = "\n".join(catalog_lines)
+    return "\n".join(catalog_lines)
+
+
+def cmd_catalog(args: argparse.Namespace) -> int:
+    try:
+        entries = metadata_entries()
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    catalog_text = render_catalog(entries)
+    path = Path(args.file)
+    if args.check:
+        try:
+            current = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"error: cannot read {path}: {exc}", file=sys.stderr)
+            return 2
+        if current != catalog_text:
+            print(
+                f"error: {path} is out of date with skills/*/SKILL.md descriptions\n"
+                "HINT: run `python3 evals/trigger_test.py catalog` to regenerate it",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"OK: {path} matches {len(entries)} skill descriptions")
+        return 0
+    path.write_text(catalog_text, encoding="utf-8")
+    print(f"wrote {path} ({len(entries)} skills)")
+    return 0
+
+
+def cmd_prepare(args: argparse.Namespace) -> int:
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    try:
+        entries = metadata_entries()
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    catalog_text = render_catalog(entries)
 
     queries = load_queries()
     neutral = [{"id": index, "prompt": query["prompt"]} for index, query in enumerate(queries)]
@@ -303,8 +341,13 @@ def build_parser() -> argparse.ArgumentParser:
     prepare.add_argument("--out-dir", required=True, help="directory for the neutral files")
     prepare.set_defaults(func=cmd_prepare)
 
+    catalog = sub.add_parser("catalog", help="regenerate or check evals/trigger-catalog.md from frontmatter")
+    catalog.add_argument("--file", default=str(ROOT / "evals" / "trigger-catalog.md"), help="catalog path")
+    catalog.add_argument("--check", action="store_true", help="fail if the catalog is out of date")
+    catalog.set_defaults(func=cmd_catalog)
+
     score = sub.add_parser("score", help="score one or more saved router result arrays")
-    score.add_argument("results", nargs="+", help="results JSON file(s), e.g. evals/trigger-results-7.json")
+    score.add_argument("results", nargs="+", help="results JSON file(s), e.g. evals/trigger-results-10.json")
     score.add_argument("--json", action="store_true", help="emit a machine-readable report")
     score.set_defaults(func=cmd_score)
     return parser

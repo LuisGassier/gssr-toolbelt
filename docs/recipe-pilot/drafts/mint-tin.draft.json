@@ -1,0 +1,92 @@
+{
+ "id": "mint-tin",
+ "source": {
+  "prompt": "ms-prompt-mint-tin.md",
+  "card": ""
+ },
+ "tier": "interactive",
+ "premise": "TODO one sentence, no style words",
+ "genes": {
+  "subject": "TODO",
+  "stage_colour": {
+   "mode": "TODO",
+   "value": "TODO",
+   "origin": "TODO measured|chosen"
+  },
+  "finale": "TODO"
+ },
+ "acts": [
+  {
+   "id": "TODO",
+   "family": "TODO",
+   "carrier": "TODO",
+   "driver": [
+    "hover"
+   ],
+   "state": {
+    "primary": "TODO",
+    "secondary": []
+   }
+  }
+ ],
+ "media": [
+  {
+   "id": "images",
+   "kind": "TODO still|cutout|sprite-sheet",
+   "count": 14,
+   "format": "TODO",
+   "measure": [
+    "TODO"
+   ],
+   "brief_inferred": "TODO"
+  }
+ ],
+ "frame": {
+  "design": null,
+  "unit": "TODO",
+  "phones": {
+   "max_width": "TODO",
+   "layout": "TODO"
+  }
+ },
+ "tokens": {},
+ "type": [],
+ "chrome": [],
+ "intro": {},
+ "ambient": [],
+ "signature": [],
+ "motion_rules": [],
+ "reduced_motion": "TODO",
+ "acceptance": "present",
+ "numbers": {
+  "measurable": [],
+  "chosen_on_feature": [],
+  "design": []
+ },
+ "qa_hook": "",
+ "_draft": "Mechanical facts only (frame, flags, media counts, a guess of the genes). Distil the rest by reading the prompt; no URLs, copy or brand in a recipe.",
+ "_media_inventory": {
+  "image": 14
+ },
+ "_libs": [
+  "gsap"
+ ],
+ "_outline": [
+  "Sugar-free mint tin — five-flavour product hero with burst transitions",
+  "1. Tech and fonts",
+  "2. Colours",
+  "3. Assets (all hosted; use these exact URLs)",
+  "4. Stage and responsive model",
+  "5. UI elements (design px, wide layout)",
+  "6. Product art placement (design px inside the art group)",
+  "7. The five flavours",
+  "8. Animations",
+  "8.1 Burst-in (on load and after every flavour change)",
+  "8.2 Pull-back (first half of a flavour change), default ease `power3.in`",
+  "8.3 Colour flood and lid spin (middle of a flavour change)",
+  "8.4 Idle float and pointer parallax (one rAF loop)",
+  "8.5 Small interactions",
+  "9. Accessibility and reduced motion",
+  "10. Acceptance checks"
+ ]
+}

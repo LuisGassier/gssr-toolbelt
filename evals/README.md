@@ -77,6 +77,15 @@ Ajusta la descripción si hay confusión sistemática.
 
 `evals/trigger_test.py` (Python 3, solo stdlib) hace reproducible el ciclo:
 
+0. Sincroniza o comprueba `evals/trigger-catalog.md` (el catálogo versionado que ve el
+   router) desde los frontmatter actuales; falla si una descripción cambió y el catálogo
+   quedó viejo:
+
+   ```bash
+   python3 evals/trigger_test.py catalog            # regenerar
+   python3 evals/trigger_test.py catalog --check    # CI / test
+   ```
+
 1. Prepara los archivos neutrales a partir de los `SKILL.md` actuales (solo frontmatter
    `name` + `description`, en una línea; incluye los skills enrutables y omite `-workspace`,
    directorios ocultos y skills sin `evals/evals.json`):
@@ -91,14 +100,17 @@ Ajusta la descripción si hay confusión sistemática.
 2. Pasa el catálogo neutral y las preguntas sin etiquetas a **3 routers independientes** (sin
    acceso al cuerpo de los skills ni a las etiquetas) y guarda cada respuesta como un array
    JSON `[{"id": i, "choice": "skill-o-none"}]` en `evals/trigger-results-<n>.json`. Los
-   resultados guardados de la última pasada son `trigger-results-7.json`, `-8.json` y `-9.json`
-   (69 queries: 34 positivas y 35 near-miss).
+   resultados guardados de la última pasada son `trigger-results-10.json`, `-11.json` y
+   `-12.json` (188 queries: 95 positivas y 93 near-miss; las 9 `awwwards-*` tienen 16 cada
+   una —8 positivas y 8 near-miss— más 2 positivas de `awwwards-taste` para buscar en
+   nuestras referencias y combinar secciones/efectos; los near-miss apuntan a skills
+   hermanas o tareas adyacentes, no solo a peticiones triviales).
 
 3. Puntúa las pasadas guardadas:
 
    ```bash
    python3 evals/trigger_test.py score \
-     evals/trigger-results-7.json evals/trigger-results-8.json evals/trigger-results-9.json
+     evals/trigger-results-10.json evals/trigger-results-11.json evals/trigger-results-12.json
    ```
 
    Un positivo pasa solo si elige el skill etiquetado; un near-miss pasa si elige cualquier
@@ -237,4 +249,23 @@ de OpenCode (distinto de `opencode-go/deepseek-v4.1-flash`). Muestra segura, sol
   un único mensaje y dejó `repo/` vacío.
 
 Total de la muestra: **13/13** (2 prompts, un modelo y un arm; no sustituye la matriz completa
-skill vs baseline ni la suite de 45 evals).
+skill vs baseline ni la suite de 47 evals).
+
+### Métricas de benchmark (grading / timing)
+
+`evals/run_model_sample.py` escribe `timing.json` por corrida al ejecutar un executor
+(`duration_ms`, `total_duration_seconds`, `total_tokens: null` si el executor no reporta
+tokens, más `executor_ok`/`detail`). `evals/benchmark_metrics.py` (Python 3, solo stdlib)
+agrega un árbol de corridas que contenga `grading.json` con `expectations[]` (`text`,
+`passed`, `evidence`) y `timing.json`; acepta `run.json` para `skill`/`eval_id`/`eval_name`/
+`arm` y deriva la configuración (`with_skill`/`without_skill`/`old_skill`):
+
+```bash
+python3 evals/benchmark_metrics.py evals/runs/model-matrix \
+  --out evals/runs/model-matrix/benchmark.json --md-out evals/runs/model-matrix/benchmark.md
+python3 evals/benchmark_metrics.py evals/runs/model-matrix --json
+```
+
+Produce medias y desviación estándar de pass rate, tiempo y tokens por configuración, delta
+`with_skill − without_skill`, y una tabla por corrida. Si una corrida no tiene `grading.json`
+no se inventa: hay que calificar primero sus aserciones con evidencia.

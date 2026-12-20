@@ -210,6 +210,406 @@
     "prompt": "Diseña un dashboard para una app de investigación de campo desde cero."
   },
   {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Necesito un modelo 3D de una caja de producto para el hero de la web, con materiales realistas, pero no quiero instalar Blender."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Quiero que el render del frasco de crema se vea realista, con luz de estudio y materiales que no parezcan plástico de demo. No tengo Blender ni fotos del producto."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "El modelo glTF de mi producto se ve plano y las texturas parecen ruido procedural; consigue HDRI, PBR y una escena de luz decente para un still del hero."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Necesito un still 3D de unos auriculares hechos en código, con biseles y una sombra de contacto creíble, para usarlo como póster de la web."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "¿Puedes modelar una pieza mecánica sencilla en código y exportarla a GLB y PNG para mi landing sin herramientas de pago?"
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "Haz una reconstrucción 3D a partir de esta foto de producto y prepárala para usarla como imagen del hero en web."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "I need a realistic 3D render of a wooden chair for a furniture site, no Blender, with CC0 lighting and textures."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": true,
+    "prompt": "The product image on our site looks like a cheap Three.js demo: can you build a better 3D model, material and studio light for a still image?"
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Crea un hero WebGL en tiempo real con un toroide que gire con el scroll y shaders líquidos."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Añade un parallax en scroll con GSAP a la sección de producto."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Genera un style frame por sección para la landing de la cafetería, sin código aún."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Haz una tarjeta con tilt 3D y borde spotlight en React, con estados de foco."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Audita el rendimiento y la accesibilidad de esta página y dame un plan priorizado."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Quiero rediseñar mi landing entera a nivel Awwwards: propón direcciones y constrúyela."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Arregla el contraste del botón y el menú móvil de esta landing sin rediseñar."
+  },
+  {
+    "skill": "awwwards-3d",
+    "should_trigger": false,
+    "prompt": "Find a studio photo of a ceramic mug for the hero; we already have product shots."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Audita nuestra landing y dime por qué se ve genérica y cómo llegar a nivel Awwwards, con score y plan priorizado."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Review this live site like an Awwwards jury: score the art direction, motion, UX and accessibility with evidence, and give a prioritized improvement plan. Don't edit anything."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Necesito un diagnóstico honesto de por qué mi portfolio no se siente premium, con hallazgos concretos y un plan."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Haz una crítica de la home y del checkout de esta tienda: qué funciona, qué la delata como plantilla y qué arreglarías primero."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Tengo solo capturas de esta página, sin URL ni código. ¿Qué puedes decir de su diseño y accesibilidad, y qué nota merece?"
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Compara el nivel de nuestro sitio con referencias actuales de Awwwards y dime qué nos falta para competir."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "Evalúa la experiencia de esta app: jerarquía, estados, motion, rendimiento y accesibilidad; entrega evidencias y un plan por impacto."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": true,
+    "prompt": "¿Es esta web digna de un premio? Sé severo y justifica cada punto con evidencia, sin tocar archivos."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Aplica ese plan de mejoras a la landing y verifica antes y después."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Rediseña la landing entera con una dirección nueva."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Cambia el color del botón principal a verde salvia y nada más."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Haz un style frame por sección para validar la dirección visual."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Implementa el hero en WebGL con shaders."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Añade scroll storytelling y animaciones GSAP a la landing."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Crea un componente de navegación tipo command palette."
+  },
+  {
+    "skill": "awwwards-audit",
+    "should_trigger": false,
+    "prompt": "Corrige el contraste y el foco visible del menú móvil en el código actual."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Genera un componente original estilo React Bits/21st.dev: una tarjeta con borde spotlight y un botón magnético, con su receta vanilla."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Diseña un masthead para una marca de perfumes que no sea logo + links + botón; que sea un objeto del mundo, accesible y con versión móvil."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Build a marquee headline component and a magnetic CTA button in React with semantic tokens, reduced-motion fallback and no external deps."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Necesito un formulario de contacto con estética de boleto de teatro y validación accesible; solo ese componente."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Reemplaza nuestras tabs de producto por un mecanismo más original, con teclado y estados; entrega código y spec vanilla."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Haz un footer fusionado con la última sección, tipo colofón, para el rebranding; no toques la página entera."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Crea un menú móvil a pantalla completa que se sienta parte del mundo de la marca y no un listado genérico."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": true,
+    "prompt": "Generate an original pricing toggle / plan selector component with hover, focus, loading and disabled states."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Rediseña toda la landing y todas sus secciones."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Añade scroll storytelling con secciones pinneadas y galería horizontal."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Crea un hero WebGL con shaders líquidos."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Audita la página y dime por qué se ve genérica."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Replantea el flujo de reserva completo: varios pasos, estados y recuperación."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Modela un producto 3D realista y renderízalo para el hero."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Aplica los hallazgos de la auditoría sin rediseñar."
+  },
+  {
+    "skill": "awwwards-components",
+    "should_trigger": false,
+    "prompt": "Antes de programar, genera los style frames por sección y el Direction Lock."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Aplica solo los hallazgos P0 y P1 del informe de auditoría de nuestra landing: arregla el foco visible, el menú móvil y la prueba social falsa, sin rediseñar ni cambiar la dirección visual. Verifica antes y después y dime qué quedó Fixed, qué no verificaste y qué dejaste para mí."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Fix the diff-scoped deslop findings in this existing landing page without redesigning it — keep its world and only change the requested sections, then show before/after verification and honest statuses."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Arregla solo el foco visible, el contraste del botón y la altura del menú móvil en la landing existente; no cambies la estética ni el layout general."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Take these audit findings and patch the current page: missing form labels, horizontal overflow at 390px, and broken reduced-motion fallback. Show before/after evidence."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Repara la prueba social falsa del sitio actual sustituyéndola por contenido real sin inventar testimonios, y no toques nada más."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "El menú móvil no se puede cerrar con Escape y el formulario pierde foco. Corrige esos dos defects en el código actual y dime qué has verificado."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Aplica el fix del carrito: el botón de pagar no tiene estado de foco y falla el total cuando cambia la cantidad. Solo esos hallazgos."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": true,
+    "prompt": "Make the smallest diff to fix the layout shift and the missing alt text flagged in the report; keep the rest of the page intact."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Rediseña toda la landing con un concepto nuevo."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Haz una auditoría read-only y dame score con evidencias."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Genera un componente de tarjeta nuevo."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Replantea la interacción del checkout en varios pasos."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Añade un scrollytelling con secciones pinneadas."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Crea un hero WebGL con shaders."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Haz un render 3D realista del producto."
+  },
+  {
+    "skill": "awwwards-fix",
+    "should_trigger": false,
+    "prompt": "Change the primary button color on the existing landing to teal and nothing else."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Añade scrollytelling con GSAP y Lenis a la landing: una sección pinneada, reveals de texto y una galería horizontal, sin romper reduced motion."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "La landing funciona pero se siente muerta al hacer scroll; diseña un motion score con dos momentos fuertes y transiciones, y dime con qué stack."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "We need a page transition and a preloader that hands off into the hero, plus subtle reveals. Keep reduced-motion and no-JS content readable."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Add pinned sections, a horizontal gallery driven by scroll, and text reveals to the product page with GSAP ScrollTrigger. Show cleanup and performance notes."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Make the scroll experience feel cinematic: sticky stack, parallax layers and a scroll-linked frame sequence, but don't make it janky on mobile."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Crea un cursor personalizado y microinteracciones de hover en la landing, asegurando que en táctil y reduced-motion haya alternativa."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "El scroll de esta web va a tirones y las animaciones se acumulan. Propón un plan de motion más sobrio, con duraciones, easings y cleanup."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": true,
+    "prompt": "Añade una transición entre páginas y reveals escalonados para el sitio; la página ya existe, no rediseñar la dirección."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Renombra la variable `motion` a `animDuration` y cambia el color del botón."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Crea un hero WebGL con Three.js y cámara por scroll."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Rediseña toda la web desde cero con una dirección nueva."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Diseña un componente de botón magnético y una tarjeta spotlight."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Reinventa el flujo de reserva y sus estados."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Audita la página y dame un plan priorizado."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Genera un pack de style frames por sección para la landing."
+  },
+  {
+    "skill": "awwwards-motion",
+    "should_trigger": false,
+    "prompt": "Modela y renderiza una silla en 3D realista."
+  },
+  {
     "skill": "awwwards-taste",
     "should_trigger": true,
     "prompt": "Quiero rediseñar la web de mi estudio de arquitectura para que se sienta a nivel Awwwards; propón direcciones creativas y constrúyela."
@@ -225,94 +625,149 @@
     "prompt": "Quiero que mi sitio sea como https://gsap.com: sácale la estructura y la interacción y adáptalo a mi marca."
   },
   {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Tengo una marca de café de especialidad y necesito una landing completa que no parezca plantilla: decide una dirección visual, muéstrame opciones y luego constrúyela."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "We're launching a boutique hotel booking site. Give it an award-level art direction and build the whole experience from scratch, not a template."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Our SaaS dashboard works fine but looks like every other admin panel. Reimagine the whole product interface and implement the new direction."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Haz una web completa para mi galería de cerámica: puede ser atrevida, pero necesito que se vea seria y que se pueda usar en móvil."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "No sé qué estilo me queda para mi tienda de plantas; quiero algo memorable y propio, no una plantilla de Shopify, con el sitio entero construido."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "El hero de nuestra web ya está aprobado; solo añade un scrollytelling con GSAP y Lenis en la sección de producto."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "En la landing actual, cambia solo el formulario de contacto por algo más original sin tocar el resto."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Genera una tarjeta de proyecto con tilt 3D y foco visible para el design system."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Antes de tocar código, necesito solo el style frame horizontal de cada sección y el Direction Lock."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Audita nuestra landing actual y dime por qué parece genérica, con score y plan priorizado."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Aplica estos tres hallazgos de la auditoría a la landing existente sin rediseñar nada."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Crea un hero Three.js con shaders líquidos para la marca de perfume."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": false,
+    "prompt": "Necesito un render 3D realista de la botella para el póster, sin instalar Blender."
+  },
+  {
     "skill": "awwwards-ux",
     "should_trigger": true,
     "prompt": "Nuestro formulario de contacto y la sección de precios funcionan pero son genéricos; replantea la interacción para que sea original sin perder conversión."
   },
   {
-    "skill": "awwwards-motion",
+    "skill": "awwwards-ux",
     "should_trigger": true,
-    "prompt": "Añade scrollytelling con GSAP y Lenis a la landing: una sección pinneada, reveals de texto y una galería horizontal, sin romper reduced motion."
+    "prompt": "Nuestro checkout funciona pero es el típico formulario paso a paso; rediseña el modelo de interacción para que sea memorable sin perder conversión."
   },
   {
-    "skill": "awwwards-webgl",
+    "skill": "awwwards-ux",
     "should_trigger": true,
-    "prompt": "Crea un hero protagonista con Three.js/R3F y shaders líquidos que parezca de Awwwards para una marca de perfume, con fallback estático."
+    "prompt": "The onboarding flow for our SaaS is usable but forgettable. Propose an interaction model that replaces the standard wizard while keeping every state and error clear."
   },
   {
-    "skill": "awwwards-components",
+    "skill": "awwwards-ux",
     "should_trigger": true,
-    "prompt": "Genera un componente original estilo React Bits/21st.dev: una tarjeta con borde spotlight y un botón magnético, con su receta vanilla."
+    "prompt": "Rediseña la navegación y el filtro del catálogo: en vez de sidebar + cards genéricas, plantea una forma más original de explorar y comparar productos."
   },
   {
-    "skill": "awwwards-audit",
+    "skill": "awwwards-ux",
     "should_trigger": true,
-    "prompt": "Audita nuestra landing y dime por qué se ve genérica y cómo llegar a nivel Awwwards, con score y plan priorizado."
+    "prompt": "Quiero repensar la tabla de precios para que no sean tres tarjetas aburridas; que el usuario entienda y compare sin fricción."
   },
   {
-    "skill": "awwwards-taste",
-    "should_trigger": false,
-    "prompt": "Fix a typo in the pricing section heading."
+    "skill": "awwwards-ux",
+    "should_trigger": true,
+    "prompt": "Nuestro formulario de reserva de pistas de pádel necesita una interacción más propia y rápida en móvil, sin romper accesibilidad."
   },
   {
-    "skill": "awwwards-taste",
-    "should_trigger": false,
-    "prompt": "Add a loading spinner to the orders table in the existing dashboard."
+    "skill": "awwwards-ux",
+    "should_trigger": true,
+    "prompt": "Rethink the dashboard's data table and filters so they feel authored and not like a stock admin template, while keeping keyboard and screen-reader use."
+  },
+  {
+    "skill": "awwwards-ux",
+    "should_trigger": true,
+    "prompt": "El quiz de nuestra web funciona pero es un listado de radios; conviértelo en una experiencia de decisión con estados claros y accesible."
   },
   {
     "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Make this button rounded and change its color to brand orange."
+    "prompt": "Cambia el color del botón de contacto y redondea las tarjetas."
   },
   {
-    "skill": "awwwards-motion",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Rename the `motion` variable in this utility function."
+    "prompt": "Rediseña toda la web con nueva dirección visual."
   },
   {
-    "skill": "awwwards-webgl",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Add a favicon and update the meta description."
+    "prompt": "Crea el componente de formulario en React con su receta vanilla."
   },
   {
-    "skill": "awwwards-components",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Upgrade lucide-react to the latest version and fix the lockfile."
+    "prompt": "Añade un scrollytelling con scroll horizontal y pinned."
   },
   {
-    "skill": "awwwards-audit",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Add a dark mode toggle to the navbar."
+    "prompt": "Audita la usabilidad y accesibilidad con score."
   },
   {
-    "skill": "awwwards-audit",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Aplica el plan de mejoras a la landing existente: arregla el contraste, el foco visible y el menú móvil sin rediseñar."
+    "prompt": "Haz un hero WebGL con shaders."
   },
   {
-    "skill": "awwwards-fix",
-    "should_trigger": true,
-    "prompt": "Aplica solo los hallazgos P0 y P1 del informe de auditoría de nuestra landing: arregla el foco visible, el menú móvil y la prueba social falsa, sin rediseñar ni cambiar la dirección visual. Verifica antes y después y dime qué quedó Fixed, qué no verificaste y qué dejaste para mí."
-  },
-  {
-    "skill": "awwwards-fix",
-    "should_trigger": true,
-    "prompt": "Fix the diff-scoped deslop findings in this existing landing page without redesigning it — keep its world and only change the requested sections, then show before/after verification and honest statuses."
-  },
-  {
-    "skill": "awwwards-fix",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Rediseña toda la landing con un concepto nuevo, otra paleta y otra tipografía."
+    "prompt": "Genera style frames por sección."
   },
   {
-    "skill": "awwwards-fix",
+    "skill": "awwwards-ux",
     "should_trigger": false,
-    "prompt": "Haz una auditoría read-only de esta página y dame el score con evidencias y un plan priorizado, sin tocar archivos."
-  },
-  {
-    "skill": "awwwards-fix",
-    "should_trigger": false,
-    "prompt": "Genera un componente nuevo de tarjeta con spotlight y receta vanilla para mi sitio."
+    "prompt": "Aplica el fix del foco visible y la altura del menú móvil."
   },
   {
     "skill": "awwwards-visuals",
@@ -326,22 +781,162 @@
   },
   {
     "skill": "awwwards-visuals",
-    "should_trigger": false,
-    "prompt": "Implementa el componente de tarjeta con foco visible y receta vanilla; no necesito imágenes ni style frames."
+    "should_trigger": true,
+    "prompt": "Necesito 7 style frames horizontales, uno por sección, para una landing de hotel boutique, con Direction Lock y revisión al 50%."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "The renders for our product page are inconsistent; define one Style Anchor, regenerate the failed sections fresh and tell me what doesn't pass the variety check."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "Haz los mockups de la página de inicio de mi estudio de arquitectura: una imagen horizontal por sección, con prompts listos para regenerar y criterios de legibilidad."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "Before coding, create an image-first direction pack for a fintech app landing: frames per section, palette and type extracted, and a static HTML/CSS fallback if image generation is unavailable."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "Tenemos un moodboard pero no frames por sección. Convierte la dirección en un section pack y critícalo con la Composition Variety Check."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": true,
+    "prompt": "Regenera estos frames inconsistentes sin recortar ni reutilizar recortes; mantén el Direction Lock y revisa cada render al 50%."
   },
   {
     "skill": "awwwards-visuals",
     "should_trigger": false,
-    "prompt": "Audita el contraste y los problemas de accesibilidad de esta página ya construida y dame un score con evidencias."
+    "prompt": "Implementa el componente de tarjeta con foco visible y receta vanilla."
   },
   {
-    "skill": "awwwards-3d",
-    "should_trigger": true,
-    "prompt": "Necesito un modelo 3D de una caja de producto para el hero de la web, con materiales realistas, pero no quiero instalar Blender."
-  },
-  {
-    "skill": "awwwards-3d",
+    "skill": "awwwards-visuals",
     "should_trigger": false,
-    "prompt": "Fix the N+1 query in the orders endpoint."
+    "prompt": "Construye toda la landing con la dirección que elijamos."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Audita el contraste y la accesibilidad de esta página."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Añade scroll storytelling y animaciones GSAP."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Crea un hero WebGL con shaders."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Rediseña la interacción del checkout."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Arregla el foco y el overflow del menú móvil."
+  },
+  {
+    "skill": "awwwards-visuals",
+    "should_trigger": false,
+    "prompt": "Haz un render 3D realista de la lámpara del hero."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Crea un hero protagonista con Three.js/R3F y shaders líquidos que parezca de Awwwards para una marca de perfume, con fallback estático."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Necesito un escenario WebGL de varias escenas para una marca de relojes: cámara por scroll, shader de fluidos y póster estático de fallback."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Build an art-directed Three.js hero with custom GLSL distortion for a fashion launch; it should work on mobile with a static poster and reduced-motion path."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Crea un shader de tinta que reaccione al puntero y un campo de partículas GPU para la cabecera de la web; nada de Three.js de demo con esferas."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Queremos una galería 3D interactiva con R3F y scroll-linked camera en la página de producto."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "The current WebGL scene is a generic torus; make it an authored experience tied to our brand and add runtime cleanup plus fallbacks."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Haz una escena Three.js con modelo GLB, iluminación y postprocesado, integrada en el hero, con presupuesto de rendimiento y contexto perdido controlado."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": true,
+    "prompt": "Crea una transición WebGL entre dos secciones y un fondo de shader líquido que no secuestre el scroll."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Necesito un render PNG realista de un producto para el hero, no Blender."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Añade parallax y reveals con GSAP a la landing sin 3D."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Rediseña toda la web con una dirección nueva."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Genera los style frames por sección para la landing."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Crea un componente de tarjeta 3D tilt con foco."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Haz una auditoría read-only del rendimiento WebGL de esta página y dame un informe con score, sin tocar código ni implementar nada."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Arregla el fallback no-JS y el contexto WebGL perdido en el código actual sin rediseñar."
+  },
+  {
+    "skill": "awwwards-webgl",
+    "should_trigger": false,
+    "prompt": "Replantea el flujo de configuración del producto."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Busca en nuestras referencias de diseño las que mejor encajan con mi marca de cerámica y dime cómo combinar sus secciones y efectos en una landing adaptada a mí."
+  },
+  {
+    "skill": "awwwards-taste",
+    "should_trigger": true,
+    "prompt": "Tengo tres referencias guardadas en la biblioteca; ayúdame a elegir qué mecanismos combinan entre sí y cómo adaptarlos a mi identidad antes de programar."
   }
 ]

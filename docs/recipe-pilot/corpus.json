@@ -219,10 +219,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "blendy",
+   "card": "site-blendy-flavour-wipe.md",
    "fit": "FITS",
-   "fit_schema": "v1.1",
-   "read": "skim"
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "set; layered-cutouts slider; measured 16-point coverage LUT wipe + per-layer parallax factors; recipe blendy"
   },
   {
    "id": "brewnight",
@@ -764,10 +767,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "gym-flythrough",
+   "card": "site-gym-flythrough-reel.md",
    "fit": "FITS",
-   "fit_schema": "v1.1",
-   "read": "skim"
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "composed; decoded-film via worker WebCodecs, reel-to-film LUT, one-clock UI beats; recipe gym-flythrough"
   },
   {
    "id": "haven",
@@ -867,10 +873,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "iris",
+   "card": "site-iris-glass-orb-dashboard.md",
    "fit": "FITS",
    "fit_schema": "v2",
-   "read": "skim"
+   "read": "full",
+   "note": "static; looping-video orb melted by radial mask; covers looping-video x none; recipe iris"
   },
   {
    "id": "kicklab",
@@ -1028,10 +1037,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "knitwear",
+   "card": "site-knitwear-one-thread.md",
    "fit": "FITS",
-   "fit_schema": "v1.1",
-   "read": "skim"
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "composed; decoded-film by playback capture (rVFC, not demux) + thread-draw act; phone zoom/pan keyframes; recipe knitwear"
   },
   {
    "id": "Lauberhorn",
@@ -1078,10 +1090,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "lauberhorn",
+   "card": "site-lauberhorn-trail-widgets.md",
    "fit": "FITS",
    "fit_schema": "v2",
-   "read": "key"
+   "read": "full",
+   "note": "static; looping-video plate + glass dashboard widgets, forward-reverse loop; recipe lauberhorn"
   },
   {
    "id": "matcha-latte",
@@ -1246,10 +1261,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
+   "status": "recipe",
+   "recipe": "mint-tin",
+   "card": "site-mint-tin-burst-flood.md",
    "fit": "FITS",
-   "fit_schema": "v1.1",
-   "read": "skim"
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "composed; set of 5 layered-cutouts with tin-mouth origin burst, circle flood, add-to-cart lob; recipe mint-tin"
   },
   {
    "id": "Moomoo",

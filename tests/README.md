@@ -108,6 +108,13 @@ and kills its own headless Chrome profile.
   row, recipes link by `source.prompt`, verdicts are seeded from `fit-test.md`, `draft` writes mechanical facts only (no URLs, TODO elsewhere, no
   overwrite), and `check` fails on a recipe with a URL or one that points at nothing (an unsynced prompt is only a warning). Also runs `check`
   on the real corpus.
+- `test_trigger_catalog.mjs` — `evals/trigger_test.py catalog`: fails when
+  `evals/trigger-catalog.md` drifts from the current `skills/*/SKILL.md` frontmatter and
+  regenerates a byte-identical catalog from a temp file.
+- `test_benchmark_metrics.mjs` — `evals/benchmark_metrics.py`: aggregates
+  `grading.json` + `timing.json` + `run.json` into `benchmark.json`/`benchmark.md`,
+  computing per-config mean/stddev for pass rate, time and tokens plus the with-vs-without
+  delta, and failing cleanly when no `grading.json` exists.
 - `lib.mjs` — shared spawn/temp-dir/assert helpers.
 
 ## Skip policy

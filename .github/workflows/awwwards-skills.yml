@@ -19,6 +19,8 @@ jobs:
         run: python3 scripts/lint-awwwards-suite.py
       - name: Validate skills
         run: python3 scripts/validate-skills.py
+      - name: Verify trigger catalog sync
+        run: python3 evals/trigger_test.py catalog --check
       - name: Verify evals catalog sync
         run: |
           python3 evals/build-evals.py
@@ -26,4 +28,4 @@ jobs:
       - name: Run script tests
         run: bash tests/run_tests.sh
       - name: Score saved trigger runs
-        run: python3 evals/trigger_test.py score evals/trigger-results-7.json evals/trigger-results-8.json evals/trigger-results-9.json
+        run: python3 evals/trigger_test.py score evals/trigger-results-10.json evals/trigger-results-11.json evals/trigger-results-12.json

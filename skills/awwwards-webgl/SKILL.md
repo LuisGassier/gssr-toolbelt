@@ -1,10 +1,10 @@
 ---
 name: awwwards-webgl
-description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level websites: dynamic multi-act 3D systems, shader hero backgrounds, asset-first engraving/cut-out worlds, custom hardware geometry, GLB/HDRI pipelines, real-time scroll camera rails, scroll-cinema frame sequences baked from your own 3D scene, rotary scenes, image/video displacement, curved galleries, kinetic 3D type, fluid/ink and GPU particles, shader transitions and post-processing — with strict performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, a living 3D-heavy landing page, or when WebGL is meant to be the protagonist of a site. Do NOT use for static 3D models and renders (use awwwards-3d), site scoring (use awwwards-audit), or plain scroll/page motion without 3D (use awwwards-motion)."
+description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL experiences for award-level sites: dynamic multi-act 3D systems, shader hero backgrounds, asset-first engraving/cut-out worlds, custom geometry, GLB/HDRI pipelines, real-time scroll camera rails, scroll-cinema frame sequences baked from your own 3D scene, rotary scenes, image/video displacement, curved galleries, kinetic 3D type, fluid/ink and GPU particles, shader transitions and post-processing — with performance budgets, lazy loading, static poster capture, accessibility and reduced-motion handling. Use when asked for a 3D hero, Three.js/R3F scene, shader effect, liquid/glass/chrome visual, WebGL gallery, scroll-driven 3D, a living 3D-heavy landing, or when WebGL is the protagonist. Do NOT use for static 3D models/renders (awwwards-3d), site scoring (awwwards-audit), or plain page motion without 3D (awwwards-motion)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.5.1"
+  version: "1.5.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

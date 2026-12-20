@@ -1,0 +1,127 @@
+{
+  "id": "blendy",
+  "source": {"prompt": "ms-prompt-blendy.md", "card": "site-blendy-flavour-wipe.md"},
+  "tier": "interactive",
+  "premise": "a four-slide product slider where each slide is one flat pastel with a giant word behind a centred bottle and floating fruit cut from a sprite sheet; changing slide wipes the old slide away from its right edge on a measured coverage curve while the new layers slide in at different parallax factors",
+  "genes": {
+    "subject": "bottled-drink with fruit cutouts",
+    "stage_colour": {"mode": "per-item-theme", "value": "four flat pastels, one per slide (lilac, mint, butter, pink); the viewport outside the 1440x900 frame is filled with the same colour", "origin": "chosen"},
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "slider",
+      "family": "set",
+      "carrier": "layered-cutouts",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["autoplay", "click", "keys"],
+      "state": {
+        "primary": {
+          "variable": "active slide",
+          "kind": "discrete",
+          "extent": "4 slides, wraps; transition 970 ms; autoplay every 2600 ms when the page is visible and nobody interacted in the last 6000 ms",
+          "inputs": [
+            "tab buttons (direction = target right of current tab ? forward : back)",
+            "previous/next arrow buttons",
+            "ArrowLeft/ArrowRight",
+            "swipe: horizontal travel > 45 px and larger than vertical on pointerup (swipe left = forward)"
+          ],
+          "smoothing": "none on the state; transition progress t is a wall-clock 0-1 over 970 ms; clicks during a transition are ignored"
+        },
+        "secondary": [
+          {"variable": "tab underline", "kind": "continuous", "driver": "slide change", "effect": "one 2 px bar takes the active tab's width and offsetLeft, 600 ms cubic-bezier(.65,0,.35,1), starts the moment a change begins"},
+          {"variable": "autoplay pause", "kind": "discrete", "driver": "any user action", "effect": "pauses autoplay for 6000 ms"},
+          {"variable": "fruit idle bob", "kind": "continuous", "driver": "autoplay", "effect": "every fruit piece (not the bottle) bobs forever, alternate ease-in-out, translateY -7u to +7u and rotate base -3 to +3 deg; duration random 3.2-5.0 s, delay random 0 to -4 s"}
+        ]
+      },
+      "items": {
+        "count": 4,
+        "fields": ["backdrop colour", "word", "bottle crop box and placement (x, y, w)", "7 fruit pieces (item, x, y, w, rotation, mirror, layer)", "word font size and tracking (computed)"],
+        "transition": {
+          "layers": "five full-frame layers per slide, back to front: word, shadow, bottle, fruit, corner; each layer moves as one unit",
+          "cover_lut": "t -> c over 970 ms, smoothstep between points: 0->0, .031->.006, .134->.012, .206->.023, .278->.047, .34->.07, .412->.105, .485->.158, .546->.246, .583->.55, .62->.825, .69->.9, .79->.94, .85->.956, .93->.975, 1->1 (slow start, rush through the middle, long soft settle)",
+          "outgoing": "forward: clip-path inset(0 c*100% 0 0) so the right edge sweeps right to left; back: inset(0 0 0 c*100%); all five layers translate x by -dir*c*.14*frameWidth; stays on top (z 2)",
+          "incoming": "underneath (z 1); layer offset = dir*(1-k)*factor*frameWidth with k = easeOutQuad((t-.5)/.42) clamped, t keeps counting past 1 until k=1 (content lands about 0.9 s after the click); factors word .40, shadow .30, bottle .15, fruit .55, corner .75",
+          "finish": "incoming becomes current, every clip and transform cleared, others hidden",
+          "wrap": "next from the last slide goes to the first and still plays the forward direction"
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "cutout-sheets",
+      "kind": "sprite-sheet",
+      "count": 4,
+      "format": "2048x2048 transparent, one per slide, invisible 2x2 grid: top-left cell the bottle, the other three cells three different fruit pieces; served as WebP; every piece is a CSS background crop, never sliced into files",
+      "measure": ["item box [x, y, w, h] of the bottle and of each fruit in every sheet (bottle about 580-610 x 870-920)", "crop maths: scale s = W/bw, background-size 2048s, background-position (-bx*s, -by*s)"],
+      "brief_inferred": "Four transparent sheets, one per flavour: a bottle with its two leaves attached top-left, three distinct fruit pieces in the remaining cells, studio-lit, no shadows, generous gaps so crops never touch."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "u = min(vw/1440, vh/900) set by script; frame centred (left 50% - 720u, top 50% - 450u + fy); nav and bottom controls use their own n = clamp(.5px, min(vw/1440, vh/900), 1.3px) and are pinned to the viewport edges",
+    "phones": {"max_width": 820, "unit": "u = min(width/640, (height-200)/620), frame nudged 8 px down; n = 1px", "layout": "separate", "note": "also applies when taller than wide; shows only the middle of the frame (bottle, inner fruit, word), the two blurred corner pieces fall outside; nav tabs move to a second row; short landscape phones keep the desktop layout"}
+  },
+  "tokens": {
+    "stage": {"colours": ["#C2B0DC", "#B4D58A", "#F3DA8A", "#F2AFC0"], "text": "#FFFFFF everywhere"},
+    "shadow": "every small UI text carries text-shadow 0 1px 6px rgba(90,70,40,.18) so white reads on the yellow and pink",
+    "floor_shadows": "four radial ellipses rgba(60,40,80,.22) to transparent, blur 4u, the same on every slide"
+  },
+  "type": [
+    {"role": "giant word", "family": "Poppins", "weights": [700], "quirk": "445 design px default; if ink width at 445 would exceed 1330, tracking goes to -.035em and size is the largest that gives ink width 1400 (measured with canvas measureText actualBoundingBox left+right); cap line centred on one baseline across slides (baseline = 403.5 + .698F/2)"},
+    {"role": "nav and labels", "family": "Poppins", "weights": [500, 600]},
+    {"role": "logo", "family": "Baloo 2", "weights": [800]}
+  ],
+  "chrome": [
+    "logo left, four flavour tabs centred with one gliding underline, two account links right",
+    "tracked call-to-action label bottom centre",
+    "thin previous and next arrows in the bottom corners",
+    "no scroll: the page never scrolls"
+  ],
+  "intro": {
+    "kind": "layers of the first slide slide in from the right, UI rises in staggered",
+    "steps": [
+      {"t": [0, 900], "what": "first slide's five layers travel from +factor*frameWidth to 0 with the same factors as a transition, cubic-bezier(.22,.8,.3,1)"},
+      {"t": [250, 1000], "what": "logo opacity and translate 0 14px -> 0"},
+      {"t": [330, 1000], "what": "tabs, same rise"},
+      {"t": [410, 1000], "what": "account links, same rise"},
+      {"t": [490, 1000], "what": "previous arrow"},
+      {"t": [570, 1000], "what": "call-to-action label"},
+      {"t": [650, 1000], "what": "next arrow"}
+    ],
+    "note": "UI rise uses the separate translate property so the centring transforms are untouched; a 3 s failsafe finishes any pending reveal"
+  },
+  "ambient": ["fruit idle bob with random durations and negative delays so no two move in step", "autoplay cycles the slides"],
+  "signature": [
+    {"module": "sprite-crop-pieces", "params": "outer element carries position, size and optional scaleX(-1); inner element carries the background crop and the bob so mirror and rotation never fight"},
+    {"module": "coverage-lut-wipe", "params": "970 ms; measured 16-point coverage table with smoothstep between points; old slide clipped from its right edge while drifting left .14 of the frame width"},
+    {"module": "parallax-layer-factors", "params": "word .40, shadow .30, bottle .15, fruit .55, corner .75; incoming easeOutQuad over (t-.5)/.42"},
+    {"module": "fit-word-by-ink", "params": "canvas measureText ink width, 1330 threshold, 1400 target, 445 cap, -.035em tracking for long words"},
+    {"module": "blurred-foreground-corners", "params": "two large pieces per slide in the corner layer, blur 9u, bottom-left and top-right, for depth"}
+  ],
+  "motion_rules": [
+    "only one slide is visible at rest; the others are hidden",
+    "the bottle never bobs; only the fruit does",
+    "the word is the farthest-back layer and moves least of the three big ones; fruit and corner pieces travel farthest",
+    "autoplay still advances under reduced motion"
+  ],
+  "reduced_motion": "fruit stops bobbing and holds its base rotation; changes swap instantly with no wipe or parallax; the underline jumps; no opening sequence; autoplay still advances",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["every crop box in the four sheets", "backdrop colour per slide", "word ink width per word at 100 px"],
+    "chosen_on_feature": ["placement of the bottle and the seven pieces per slide (x, y, w, rotation, mirror)", "corner piece sizes 190-260 design px"],
+    "design": ["970 ms duration and the cover table", "parallax factors", "autoplay 2600 ms and 6000 ms pause", "bob amplitude 7u and tilt 3 deg", "swipe threshold 45 px"]
+  },
+  "lessons": [
+    "a set of slides can feel like one film if the old slide is wiped on a measured curve while the new content lands later with per-layer parallax",
+    "cutting every sprite from one sheet by CSS crop keeps the asset count to one image per slide",
+    "the same layout table per slide (seven pieces in fixed slots) means swapping the art, not redesigning, per flavour"
+  ],
+  "quirks": [
+    "the transition keeps counting t past 1 so the incoming layers land after the wipe finishes",
+    "the 2 px underline moves before the slide change completes, so the tab feels instant"
+  ],
+  "qa_hook": ""
+}

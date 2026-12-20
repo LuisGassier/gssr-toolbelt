@@ -1,0 +1,103 @@
+{
+ "id": "blendy",
+ "source": {
+  "prompt": "ms-prompt-blendy.md",
+  "card": ""
+ },
+ "tier": "interactive",
+ "premise": "TODO one sentence, no style words",
+ "genes": {
+  "subject": "TODO",
+  "stage_colour": {
+   "mode": "TODO",
+   "value": "TODO",
+   "origin": "TODO measured|chosen"
+  },
+  "finale": "TODO"
+ },
+ "acts": [
+  {
+   "id": "TODO",
+   "family": "set",
+   "carrier": "TODO",
+   "driver": [
+    "scroll",
+    "drag-spring",
+    "autoplay"
+   ],
+   "state": {
+    "primary": "TODO",
+    "secondary": []
+   },
+   "items": {
+    "count": "TODO",
+    "fields": [],
+    "transition": {}
+   }
+  }
+ ],
+ "media": [
+  {
+   "id": "images",
+   "kind": "TODO still|cutout|sprite-sheet",
+   "count": 5,
+   "format": "TODO",
+   "measure": [
+    "TODO"
+   ],
+   "brief_inferred": "TODO"
+  }
+ ],
+ "frame": {
+  "design": [
+   1440,
+   900
+  ],
+  "unit": "TODO",
+  "phones": {
+   "max_width": "TODO",
+   "layout": "TODO"
+  }
+ },
+ "tokens": {},
+ "type": [],
+ "chrome": [],
+ "intro": {},
+ "ambient": [],
+ "signature": [],
+ "motion_rules": [],
+ "reduced_motion": "TODO",
+ "acceptance": "present",
+ "numbers": {
+  "measurable": [],
+  "chosen_on_feature": [],
+  "design": []
+ },
+ "qa_hook": "",
+ "_draft": "Mechanical facts only (frame, flags, media counts, a guess of the genes). Distil the rest by reading the prompt; no URLs, copy or brand in a recipe.",
+ "_media_inventory": {
+  "image": 5
+ },
+ "_libs": [],
+ "_outline": [
+  "Blendy — smoothie flavour slider hero: exact recreation prompt",
+  "1. Assets",
+  "2. Fonts",
+  "3. Head and colour tokens",
+  "4. Scaling system",
+  "5. DOM and desktop measurements",
+  "5.1 The flavour word (word layer)",
+  "5.2 Floor shadows (shadow layer)",
+  "5.3 Bottle (bottle layer)",
+  "5.4 Fruit pieces (fruit and corner layers)",
+  "5.5 Nav (fixed UI, --n units)",
+  "5.6 Bottom controls (fixed UI)",
+  "6. Idle motion",
+  "7. Flavour change (measured from the reference)",
+  "8. Opening sequence",
+  "9. Controls",
+  "10. Tablet and mobile",
+  "11. Reduced motion",
+  "12. Acceptance checklist"
+ ]
+}

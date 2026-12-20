@@ -1,0 +1,124 @@
+{
+  "id": "lauberhorn",
+  "source": {"prompt": "ms-prompt-Lauberhorn.md", "card": "site-lauberhorn-trail-widgets.md"},
+  "tier": "static",
+  "premise": "a one-screen dashboard hero where one photo plate and a silent forward-then-reversed looping drone video are the whole scene and never animate in code, while a title, chips and soft glass widgets (search, map, photo, chart, gauge, stat panels) float over it and enter in one timeline",
+  "genes": {
+    "subject": "outdoor trail guide dashboard over a landscape plate",
+    "stage_colour": {"mode": "video-plate", "value": "the landscape photo itself fills the frame (golden foliage, turquoise water, snow peaks, clear blue sky); widgets are cream glass", "origin": "chosen"},
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "hero",
+      "family": "static",
+      "carrier": "looping-video",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["click", "hover"],
+      "state": {
+        "primary": null,
+        "secondary": [
+          {"variable": "chart tab", "kind": "discrete", "driver": "click", "effect": "four tabs under the chart (one active, highlighted in light amber with a glyph) switch the chart view"},
+          {"variable": "play button", "kind": "discrete", "driver": "hover", "effect": "grows to 1.08"}
+        ]
+      },
+      "controls": [
+        {"id": "chart tabs", "kind": "segmented tab bar", "driver": "click", "effect": "switches what the line chart shows"}
+      ],
+      "fallbacks": [
+        {"when": "prefers-reduced-motion", "use": "no entrance and no video; only the still plate shows"}
+      ],
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {"id": "entrance timeline", "effect": "one Web Animations timeline of about 2.8 s: logo and user pill drop in; breadcrumb fades; the title rises out of a 10 px blur; chips follow; the right-hand cards slide in staggered; the bottom cards rise in turn; the gauge's progress arc, the map route and the chart line draw on; the temperature counts up from 0"}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "plate",
+      "kind": "still",
+      "format": "1728x1080 (16:10) photo stretched to the frame",
+      "measure": ["frame fit", "colour at the edges (for the phone hero crop)"],
+      "brief_inferred": "A single golden-foliage valley photo: forest on both slopes, a turquoise winding lake, snowy peaks, clear blue sky at the top; clear space on the left for the title and on the right for the widget column."
+    },
+    {
+      "id": "drone-loop",
+      "kind": "clip",
+      "format": "1280x720 (16:9), 10 s, muted, loops seamlessly because it plays forward then reversed; laid at 111.11% width and left -5.556% so its middle sits exactly on the plate; faded in over .8 s once its first frame is ready",
+      "measure": ["fps", "frames", "loop seam", "mirror-padding of the plate (96 of 1728 px on each side)"],
+      "brief_inferred": "A drone glide forward over the foliage toward the lake with a slow push-in and slight parallax, rendered from the plate mirror-padded to 16:9."
+    },
+    {
+      "id": "card-photo",
+      "kind": "still",
+      "format": "cover-filled in a 336x215 card, position 72% 50%",
+      "measure": [],
+      "brief_inferred": "A hiker in an orange jacket looking over the valley and lake."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "u = max(vw/1440, vh/900) (cover, not contain), frame centred; every element is placed in frame units",
+    "phones": {"max_width": 820, "unit": "fluid", "layout": "separate", "note": "photo and video fill the top 62% of the screen; logo and user pill share row one, then breadcrumb, a 46-64px title and wrapped chips over the photo; below, full-width stacked cards: search, map, photo, chart, weather, trail info"}
+  },
+  "tokens": {
+    "static": {"glass": "rgba(244,240,233,.94) with a 14px backdrop blur", "panel": "#EAE6DE", "ink": "#2E2D2A", "amber": "#F6B733", "amber-light": "#FBD06A", "pin-orange": "#F59E0B", "pin-violet": "#7C6CF2"},
+    "shadows": "none on cards or the photo; only a faint text shadow on the white title and breadcrumb"
+  },
+  "type": [
+    {"role": "title and body", "family": "Inter Tight", "weights": [300, 400], "quirk": "title 96px at weight 300, tracking -.045em"},
+    {"role": "labels, chips, tabs, values", "family": "JetBrains Mono", "weights": [500], "quirk": "uppercase, tracking .06em; card labels start with a tight '::' prefix"}
+  ],
+  "chrome": [
+    "logo tile and user pill top-left",
+    "breadcrumb, big title and two chips",
+    "search card with a field",
+    "topographic map card: 16 thin wavy contour lines, a dark winding route, two pins",
+    "photo card with a play button and a count chip",
+    "altitude chart card: thick line for the covered part, dotted grey for the rest, amber waypoint dots, axis labels, four tabs",
+    "weather card: semicircle gauge with a gradient arc, white knobs and a progress arc, a big temperature, two tiles",
+    "trail info card: three stacked panels with an icon square, a big value and a caption"
+  ],
+  "intro": {
+    "kind": "one Web Animations timeline, about 2.8 s, once",
+    "steps": [
+      {"t": [0, 700], "what": "logo and user pill drop in; breadcrumb fades"},
+      {"t": [150, 1100], "what": "title rises out of a 10 px blur; chips follow"},
+      {"t": [300, 1400], "what": "weather then trail info cards slide in from the right, staggered"},
+      {"t": [600, 1800], "what": "bottom cards rise in turn: search, map, photo, chart"},
+      {"t": [900, 2200], "what": "gauge progress arc, map route and chart line draw on; temperature counts up from 0"}
+    ],
+    "note": "times are approximate; the prompt gives only 'about 2.8 s' and the order"
+  },
+  "ambient": ["the looping drone video is the only thing that moves outside the entrance"],
+  "signature": [
+    {"module": "plate-plus-loop", "params": "a still plate under a muted looping video laid wider than the frame by the mirror padding so the video's middle sits on the plate; video fades in .8 s when ready"},
+    {"module": "cover-frame-widgets", "params": "everything placed in 1440x900 frame units under a cover scale, so widgets crop with the photo rather than reflow"},
+    {"module": "draw-on-svg", "params": "gauge progress arc, map route and chart line draw on in the entrance; temperature counter 0 to final"},
+    {"module": "cream-glass-widget", "params": "94% cream with 14px blur, no shadows, mono '::' labels"}
+  ],
+  "motion_rules": [
+    "nothing in the scene is drawn or animated in code; only the UI animates",
+    "no drop shadows on the cards"
+  ],
+  "reduced_motion": "no entrance and no video; only the still plate shows",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["plate fit and clear zones", "video loop seam", "mirror padding 96/1728"],
+    "chosen_on_feature": ["widget coordinates and sizes in the 1440x900 frame", "title 96px at (20, 86)"],
+    "design": ["video width 111.11% and left -5.556%", "entrance about 2.8 s", "glass 94% and 14px blur", "hover scale 1.08"]
+  },
+  "lessons": [
+    "a photographic plate plus a short looping drone shot gives life without any code-drawn scene; the video is laid wider than the frame to hide a padded rendering",
+    "play a loop forward then reversed so the loop seam disappears without a crossfade"
+  ],
+  "quirks": [
+    "the frame is covered, not contained, so on narrow windows the widgets crop with the plate",
+    "the prompt contains no animation timing beyond the total and the order of the entrance"
+  ],
+  "qa_hook": ""
+}

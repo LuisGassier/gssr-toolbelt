@@ -1,0 +1,137 @@
+{
+  "id": "gym-flythrough",
+  "source": {"prompt": "ms-prompt-Gym-Flythrough.md", "card": "site-gym-flythrough-reel.md"},
+  "tier": "composed",
+  "premise": "a 900vh pinned hero where scroll scrubs a six-second camera film through a long interior, turns to one station, holds there while glass cards arrive, then rises to an overhead cutaway; hanging signs, a wall slogan, a zone card, three plan cards and two overview slides are all driven by one reel-time value, so every beat reverses on scroll up",
+  "genes": {
+    "subject": "gym interior fly-through with hanging signs and glass cards",
+    "stage_colour": {"mode": "video-plate", "value": "warm espresso: near-black brown stage, timber wall brown, copper and apricot accents, frosted dark-copper glass", "origin": "measured"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "reel",
+      "family": "timeline",
+      "carrier": "decoded-film",
+      "render": "canvas2d",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "T (reel time, 0 to 9.8 s)",
+          "kind": "continuous",
+          "extent": "track 900vh; target = scrollY/(scrollHeight - innerHeight); T = p*9.8",
+          "inputs": ["scroll (passive listener)", "overview arrows and dots set the manual slide only"],
+          "smoothing": "in rAF p += (target - p)*(1 - exp(-dt*7)), dt capped at .05 s; reduced motion: p = target"
+        },
+        "secondary": [
+          {"variable": "turn", "kind": "continuous", "driver": "scroll", "effect": "easeInOut over T 2.8-4.3; slides the signs' vanishing point right by turn*900 scene px as the camera turns left"},
+          {"variable": "slideManual", "kind": "discrete", "driver": "click", "effect": "overview arrows set slide 1 or 2 manually (null below T 8.8); slideMix chases the goal at .12 per frame once manual, otherwise follows autoSlide = lin(T, 8.85, 9.3)"},
+          {"variable": "elite card lift", "kind": "discrete", "driver": "hover", "effect": "the third plan card lifts (perspective rotateY -6 deg, translateY -20, scale 1.4, origin 30% 100%); the lift class is removed when T leaves 6.4-7.4"},
+          {"variable": "zone card expand", "kind": "discrete", "driver": "hover", "effect": "a collapsed row opens by grid-template-rows 0fr to 1fr over .45 s and a second outline button appears"},
+          {"variable": "decode availability", "kind": "continuous", "driver": "frames arriving from the worker", "effect": "poster plate shown until the first frame is drawn, then the canvas fades in .4 s and the plate is hidden; without VideoDecoder the plate stays"}
+        ]
+      },
+      "time_map": {
+        "kind": "lut",
+        "lut": [[0, 0], [4.3, 3.62], [6.0, 3.95], [7.0, 4.3], [7.6, 4.45], [8.6, 5.96], [9.8, 6.12]],
+        "note": "reel seconds to film seconds, piecewise linear: 0-4.3 fly down the aisle; 4.3-6.0 zone card (film nearly holds); 6.0-7.0 plans arrive; 7.0-7.6 elite moment; 7.6-8.6 rise to overhead; 8.6-9.8 overview slides on a held frame. Film is 6.16 s, 25 fps, 154 frames, used as is."
+      },
+      "ui_beats": {
+        "anchor": ["screen", "film"],
+        "items": [
+          {"id": "sign A (hangs at the end of the aisle)", "t": "easeIn(lin(T,0,1.65))*.93 as fraction of distance travelled; passes overhead about 1.6 s in", "effect": "perspective fly-past: s = 1/max(.06, 1-q); position VP + off*s; blur max(0, s-2.6)*1.6; opacity fades 5.5 to 9 scale"},
+          {"id": "sign B", "t": "mix(-1.4, .93, easeIn(lin(T,1.5,3.4))), fade in over 1.5-1.9", "effect": "same placement function, passes overhead about 3.4 s"},
+          {"id": "wall slogan", "in": [3.3, 4.2], "out": [6.0, 6.6], "effect": "easeOut in / easeIn out; slides from +260 px with a blur 6 px; perspective rotateY -10 deg; sits on the timber wall beside the station"},
+          {"id": "zone card (glass)", "in": [3.95, 4.3], "out": [5.95, 6.3], "effect": "perspective rotateY 16 deg, scale .94 to 1, blur 10; pointer events only while visible"},
+          {"id": "plan cards x3 (receding fan)", "in": [[6.15, 6.45], [6.35, 6.65], [6.75, 7.05]], "out": [7.6, 7.95], "effect": "each rotateY -16 deg, scale .78/.89/1, translateY 30 to 0, blur 12 to 0; the whole fan then shrinks and drifts (pOut over 7.35-7.95); pointer events only 6.4-7.4"},
+          {"id": "overview slide 1 (big headline + outline button)", "in": [7.7, 8.1], "effect": "scale 1.25 to 1, blur 14 to 0, cross-fades to slide 2"},
+          {"id": "overview slide 2 (lead + huge line + button)", "in": [8.85, 9.3], "effect": "cross-fade, arrows opacity lin(T,8.75,9.0), dots opacity oIn"}
+        ],
+        "visible_frame_clamp": "on tall screens the 16:9 film is cropped at the sides: VW = innerWidth/S, VX0 = 800 - VW/2, fx(x,w,pad) = min(max(x, VX0+pad), VX0+VW-w-pad) keeps every card on screen; narrow = VW < 760 drops the zone card to y 390; plans fit by pfit = min(1, (VW-100)/pw), tight (VW < 560) tightens the fan"
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "plate",
+      "kind": "still",
+      "format": "2688x1520 16:9, served at 1920 wide; poster until the film is decoded",
+      "measure": ["vanishing point (the signs use 800, 455 in a 1600x900 scene)", "stage colour at the border"],
+      "brief_inferred": "A long dark interior aisle, timber ceiling with copper strip lights, equipment on both sides, a dark runway down the middle, camera at one end."
+    },
+    {
+      "id": "film",
+      "kind": "clip",
+      "format": "1920x1080, 25 fps, 6.16 s, 154 frames, H.264; measured motion: ease-in 0-.6 s, fly down the aisle .6-2.7, turn left to a station 2.5-3.6, hold 3.6-4.45, rise and pull back to an overhead cutaway 4.45-5.95, hold",
+      "measure": ["fps", "frame count", "film time of each beat", "where the hold frame leaves room for cards on the left and wall on the right"],
+      "brief_inferred": "One continuous camera move: forward down the aisle under hanging signs, a left turn to a rack, a still hold, then a lift to a top-down view of the whole floor; no text in the film."
+    },
+    {
+      "id": "athletes-sheet",
+      "kind": "sprite-sheet",
+      "count": 1,
+      "format": "900 px wide 2x2 sheet of four portrait photos, used as background-size 200% 200% crops in the plan cards",
+      "measure": ["cell positions (0 0, 100% 0, 0 100%, 100% 100%)"],
+      "brief_inferred": "Four people in different workout clothing, same warm light as the film."
+    }
+  ],
+  "frame": {
+    "design": [1440, 900],
+    "unit": "UI: u = min(vw/1440, vh/900) (small screens: min(vw/390, vh/844)); scene: s = max(vw/1600, vh/900), a 1600x900 layer scaled with the same cover-fit as the film so scene x/y line up with film pixels",
+    "phones": {"max_width": 820, "unit": "u over a 390x844 frame; also max-aspect-ratio 3/4", "layout": "same-with-variables", "note": "nav shrinks to 70u with the links hidden; hero type 52u; zone card drops to y 390; plan fan tightens; overview type 50/19/34u; arrows 36u"}
+  },
+  "tokens": {
+    "static": {"stage": "#150B04", "wall": "#311508", "wood": "#774424", "copper": "#C06B35", "accent": "#E8B48A", "text": "#fff"},
+    "glass": "linear-gradient 160deg rgba(60,32,16,.55) to rgba(22,11,5,.62), 1px border accent at 28%, backdrop blur 14px saturate 1.2, radius 16, shadow 0 30px 60px rgba(0,0,0,.35)",
+    "ease": "cubic-bezier(.22,1,.36,1)"
+  },
+  "type": [
+    {"role": "headlines, signs, card titles, logo", "family": "Montserrat", "weights": [700, 800], "quirk": "uppercase, letter-spacing -.01em; hero headline set flat with perspective(1400u) rotateY(16deg) rotateZ(-3deg), origin 0 100%, one word per line"},
+    {"role": "body, links, buttons, labels", "family": "Outfit", "weights": [400, 500, 600]}
+  ],
+  "chrome": [
+    "fixed nav: two-line logo (second line in the accent colour), links with carets, login, search icon, accent pill",
+    "fixed hero headline bottom-left in skewed flat type",
+    "bottom-right accent dot",
+    "vertical-middle arrows and a two-bar dot indicator for the overview slides",
+    "glass cards (zone, three plans) placed in film pixels over the hold frame"
+  ],
+  "intro": {
+    "kind": "none: sign A is visible from the first frame and the poster is on screen until the film is decoded",
+    "note": "the hero headline is already in place at T = 0"
+  },
+  "ambient": ["none apart from the scrubbed film"],
+  "signature": [
+    {"module": "one-reel-time", "params": "every beat is a function of T alone, written with lin(t,a,b), mix, easeIn, easeOut, easeIO and show(el, opacity, transform, blur) so everything reverses on scroll up"},
+    {"module": "perspective-sign-flypast", "params": "placeSign(el, q, off, basePx, fadeIn): scale s = 1/max(.06,1-q) from a vanishing point; blur and fade as s grows; sign VP slides right during the turn"},
+    {"module": "worker-frame-decode", "params": "Blob worker: MP4Box demux, avcC description, VideoDecoder, every frame to a 1280x720 OffscreenCanvas then JPEG .86 blob; main thread keeps blobs and an LRU of 36 ImageBitmaps, prefetches i0-2 to i0+6 in the scroll direction, draws the frame and the next one at globalAlpha = fractional part"},
+    {"module": "reel-to-film-lut", "params": "seven-point piecewise-linear table; card stops play while the film holds"},
+    {"module": "visible-frame-clamp", "params": "fx() keeps cards inside the cropped 16:9 frame; pfit and tight scale the plan fan"},
+    {"module": "glass-card", "params": "dark-copper gradient, hairline accent border, backdrop blur"}
+  ],
+  "motion_rules": [
+    "scene layer shares the film's cover transform so UI coordinates are film pixels",
+    "pointer events on a card only while it is visible enough (zone > .5; plans 6.4-7.4)",
+    "the hover lift is removed when the beat ends",
+    "smoothing time constant 1/7 s; no smoothing under reduced motion"
+  ],
+  "reduced_motion": "all CSS transitions off and p = target with no smoothing; the film still scrubs",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": ["film fps, frame count and duration", "film time of each camera beat", "vanishing point and card anchor points in 1600x900 scene pixels", "stage colour at the border"],
+    "chosen_on_feature": ["reel to film table", "every beat window in reel seconds", "card positions, widths and rotations", "track 900vh"],
+    "design": ["smoothing 7 per second", "LRU 36 and prefetch window", "JPEG quality .86 and 1280x720 decode size", "hero skew 16 deg and -3 deg"]
+  },
+  "lessons": [
+    "a film that holds on its last meaningful frame lets whole sets of UI cards arrive over a still camera",
+    "one clock for the whole page is what makes a UI-heavy scroll film reversible",
+    "clamp cards to the visible part of a cover-fitted frame instead of designing for one aspect ratio"
+  ],
+  "quirks": [
+    "the only checks are three viewport sizes and 'every card stays fully on screen'; there is no step list",
+    "the demux and decode run in a Blob worker that imports the demuxer from a CDN",
+    "if VideoDecoder is missing the poster stays on screen"
+  ],
+  "qa_hook": ""
+}

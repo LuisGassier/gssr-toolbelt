@@ -26,6 +26,8 @@ evals/
   runs/              # salidas de pruebas (ignorado por git)
   build-evals.py
   setup_runs.py
+  trigger_test.py        # prepare/score trigger router tests + catalog sync
+  benchmark_metrics.py   # grading/timing -> benchmark.json / benchmark.md
 skill.sh
 ```
 

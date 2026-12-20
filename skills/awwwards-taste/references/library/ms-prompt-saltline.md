@@ -1,6 +1,21 @@
 
 # Cliff House Build: exact recreation prompt
 
+## Contents
+
+- 1. Fonts
+- 2. Colours and tokens
+- 3. Assets (direct Higgsfield result links)
+- 4. Navigation
+- 5. Hero (`#hero`)
+- 6. Proof (`#proof`, dark)
+- 7. Gallery (`#gallery`, dark, pinned horizontal track)
+- 8. Process (`#process`, dark)
+- 9. Strip and band
+- 10. Main loop and smooth scroll
+- 11. Small screens (`max-width:820px` or portrait)
+- 12. Reduced motion
+
 Build a single self-contained `index.html` landing page for a fictional coastal homebuilder, **"Saltline Builders"**. The page tells one story: a pencil-and-wash sketch of a half-built concrete villa on a sea cliff. As you scroll, it is constructed and finished into a warm, lit modern villa that glides to the left of the frame. Below it are four dark sections: a proof heading with stats, a pinned 3D project gallery, a four-stage process with a photo wipe, and a full-width photo band.
 
 The page tag uses `lang="en"`, the viewport meta is `width=device-width, initial-scale=1`, and the `<title>` is `Saltline Builders — Cliff House`.

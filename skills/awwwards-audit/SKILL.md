@@ -1,10 +1,10 @@
 ---
 name: awwwards-audit
-description: "Critique, score, and plan improvements for modern websites at Awwwards level: audit art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft, dynamic life, UX originality, accessibility, performance, responsive behavior and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions and a fix handoff brief. Ships a static scanner and Playwright evidence tools (axe, overflow, payload, reduced/no-JS, contact sheet), design.md exemptions and "What is NOT slop" filter. Read-only: no code edits. Use when asked to review, critique, score or audit a website or UI, explain why a page feels generic or "not Awwwards enough", judge a redesign, or get a concrete improvement plan. Do NOT use for applying fixes (use awwwards-fix), building or redesigning a site (use awwwards-taste), one component (use awwwards-components), or implementing motion/WebGL/3D (use awwwards-motion, awwwards-webgl or awwwards-3d)."
+description: "Critique, score and plan improvements for modern websites at Awwwards level: art direction, typography, color, layout, motion/scroll, scroll cinema, WebGL/3D, chrome craft, dynamic life, UX originality, accessibility, performance, responsive behavior and copy with evidence-based 0–4 scoring, generic-signal detection, prioritized findings, redesign directions and a fix handoff. Ships a static scanner and Playwright evidence tools (axe, overflow, payload, reduced/no-JS, contact sheet). Read-only: no code edits. Use when asked to review, critique, score or audit a website or UI, explain why a page feels generic or not Awwwards enough, judge a redesign, or get an improvement plan. Do NOT use for applying fixes (awwwards-fix), building or redesigning a site (awwwards-taste), one component (awwwards-components), or motion/WebGL/3D implementation (awwwards-motion, awwwards-webgl, awwwards-3d)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.5.0"
+  version: "1.5.1"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

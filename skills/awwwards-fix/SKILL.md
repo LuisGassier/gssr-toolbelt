@@ -1,10 +1,10 @@
 ---
 name: awwwards-fix
-description: "Apply diff-scoped, repair-never-redesign fixes to existing websites and UIs from an audit report, prioritized plan or explicit fix request: change only the requested scope, keep the world, owned chrome and working fallbacks, prefer systemic token/primitive repairs, and verify before/after with honest statuses (Fixed / Left for you / Fixed, not verified) plus a re-audit delta for affected dimensions. Reuses the sibling awwwards-audit scanner and Playwright/axe/contact-sheet scripts when installed. Use when asked to fix, apply an audit plan, deslop a diff, resolve specific P0/P1 findings, or repair accessibility, performance, responsive, copy or state defects in existing code. Do NOT use for a read-only critique, score or improvement plan (use awwwards-audit), a full redesign or new site direction (use awwwards-taste), new components (use awwwards-components), or new motion/WebGL/3D (use awwwards-motion, awwwards-webgl or awwwards-3d)."
+description: "Apply diff-scoped, repair-never-redesign fixes to existing websites and UIs from an audit report, prioritized plan or explicit fix request: change only the requested scope, keep the world, owned chrome and working fallbacks, prefer systemic token/primitive repairs, and verify before/after with honest statuses (Fixed / Left for you / Fixed, not verified) plus a re-audit delta. Reuses the sibling awwwards-audit scanner and Playwright/axe/contact-sheet scripts when installed. Use when asked to fix, apply an audit plan, deslop a diff, resolve P0/P1 findings, or repair accessibility, performance, responsive, copy or state defects in existing code. Do NOT use for a read-only critique, score or plan (awwwards-audit), a full redesign or new direction (awwwards-taste), new components (awwwards-components), or new motion/WebGL/3D (awwwards-motion, awwwards-webgl, awwwards-3d)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.1"
+  version: "1.4.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

@@ -1,6 +1,18 @@
 
 # Robot Jellyfish — Medusa JF-4 3D Field Simulator Hero (exact recreation prompt)
 
+## Contents
+
+- 1. Page basics
+- 2. Layout
+- 3. The tour
+- 4. The model
+- 5. Interaction
+- 6. CSS (use verbatim)
+- 7. Markup (use verbatim, as the contents of body before the script)
+- 8. Script (use verbatim, as `<script type="module">`)
+- 9. Feel
+
 Build a single-file, full-viewport interactive page called **Medusa JF-4**. It is a live three.js field simulator of a robotic jellyfish that you can take apart piece by piece. A huge procedural 3D machine floats in the centre of a pale aqua-white instrument dashboard, and a 25-second looping tour opens each assembly in turn while every gauge on the page reacts.
 
 There are no images, no video and no model files. Every petal, gear, link and rivet is three.js code. Plain HTML, CSS and one vanilla ES module in one file. The only external resources are the two Google Fonts and three.js 0.170.0 from jsDelivr. Reproduce every value, string and timing below exactly. The CSS, markup and script are given verbatim, so copy them without changes.

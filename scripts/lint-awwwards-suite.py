@@ -37,7 +37,7 @@ SKILL_NEEDLES = {
     "awwwards-taste": [
         "design.md", "chrome", "tokens", "Quality gate",
         "teardown", "--explore", "--do", "registries", "superlative", "bounded passes", "decision page",
-        "micro-change", "fabricate", "invent", "larger change", "hover",
+        "micro-change", "fabricate", "invent", "larger change", "hover", "reference-recombination", "recombination-map", "one host"
     ],
     "awwwards-visuals": ["Direction Lock", "Composition", "Quality gate", "one horizontal frame", "borrowed", "source + licence", "language", "exact language"],
     "awwwards-ux": ["keyboard", "anti-gimmick", "Quality gate", "direct-input", "prefers-reduced-motion", "restyle", "state workbench", "micro-change", "real interaction redesign"],

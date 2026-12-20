@@ -1,5 +1,14 @@
 # Backlog de mejora de las skills awwwards-*
 
+> **Actualización 2026-12-20 (Addendum 11 de `evals/RESULTS.md`):** cerrados los huecos de la
+> revisión contra `skill-creator`: fixes de prosa y re-runs de los evals fuera de muestra 16–18,
+> eval 21 nuevo de búsqueda/recombinación de referencias, controles extra de varianza de `taste 2`,
+> suite de trigger ampliada a 188 queries (3 pasadas), descripciones recortadas, sincronización
+> automática de `trigger-catalog.md`, métricas `grading/timing` (`benchmark_metrics.py`), TOCs en
+> referencias largas y `reference-recombination.md` + plantilla para el objetivo de cinco pasos.
+> Siguen abiertos: briefs reales de calibración, ejecución del workflow en GitHub y matriz
+> multi-modelo completa. El detalle y los números están en `evals/RESULTS.md` Addendum 11.
+
 Origen: revisión de diciembre 2026 contra el repo de Impeccable (instalado en
 `~/.claude/plugins/marketplaces/impeccable`) y la guía de Trae
 (`docs.trae.ai/ide/best-practice-for-how-to-write-a-good-skill`). Escrito para quien mantenga la

@@ -1,6 +1,23 @@
 
 # Oat & Ember: Pour in Spirals (exact rebuild brief)
 
+## Contents
+
+- 1. Assets (use these exact links)
+- 2. Colour tokens
+- 3. Units
+- 4. Nav (fixed, z-index 20, height 150n, pointer-events only on children)
+- 5. Splash (on load, 2.05 s; plays reel seconds 1.94 → 3.94, measured at 0.08 s steps)
+- 6. Section 1: scroll film (`.film`, height 500vh)
+- 7. Dive and circle reveal (an extra 100vh, after the film)
+- 8. Section 2: 3D ring carousel (`.ring`, 100vh, min-height 560px)
+- 9. Landing (reel 9.00 → 10.83, 1.53 s in real time once the circle covers the screen)
+- 10. Switching (0.6 s, as the original)
+- 11. Entrance (once, after the splash hands off)
+- 12. Loop and resize
+- 13. Reduced motion
+- 14. Responsive checks
+
 Build one HTML page, `index.html`, for a fictional coffee roastery called **OAT & EMBER**. It has three parts that play in order:
 
 1. A **2.05 s splash on load**: an amber coffee drop on a dark screen, a glossy stream spiralling in around it into a tight ring, then the ring bursting outward with the page inside it.

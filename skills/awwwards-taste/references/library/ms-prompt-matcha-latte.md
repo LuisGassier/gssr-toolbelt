@@ -1,6 +1,21 @@
 
 # Kumo — spinning 3D matcha-strawberry latte scroll page: exact recreation prompt
 
+## Contents
+
+- 1. Assets
+- 2. Fonts (self-hosted latin woff2 from Google Fonts)
+- 3. Colour tokens
+- 4. Scaling system
+- 5. Section backgrounds (vertically seamless)
+- 6. DOM and desktop layout (1440×900)
+- 7. The 3D cup (three.js 0.160.0, from jsDelivr through an import map)
+- 8. Opening animation (once on load, after the GLB is ready; failsafe start after 6 s)
+- 9. Other motion and interactions
+- 10. Small-screen layout (below 820 px wide, or portrait aspect below 4/5; units in u of the 390×844 frame)
+- 11. Reduced motion (prefers-reduced-motion: reduce)
+- 12. Acceptance checklist
+
 Build a single-file landing page (one index.html with inline CSS and JS, plus an assets folder) for a fictional matcha-strawberry latte brand called Kumo. It is a four-section scroll story on a saturated single-colour stage (#F4A3B8). One real 3D object, a clear iced-latte cup of strawberry milk topped with a tall matcha cream cloud and a striped straw, is rendered with three.js in a fixed full-screen transparent canvas. It turns continuously like a turntable and glides between four poses as the page scrolls, so the same cup is the hero of every section. Everything below must be matched exactly.
 
 ## 1. Assets

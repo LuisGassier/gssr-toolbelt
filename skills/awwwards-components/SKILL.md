@@ -1,10 +1,10 @@
 ---
 name: awwwards-components
-description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, especially anti-generic chrome (mastheads/nav rails, mobile overlays, fused footers, ticket CTAs, tabs/drawers, form stationery) — with production code, a small typed API, design tokens (computed contrast preview), accessibility, reduced motion, stack-agnostic spec + vanilla recipe. Use when asked to build, invent or beautify a component, section, navigation, footer, menu, CTA or interactive element in showcase style, when stock components feel generic, when adapting shadcn/21st.dev/React Bits to a brand, or when a non-React stack needs the same effect. Do NOT use to audit a page (use awwwards-audit), whole-site direction or comps (use awwwards-taste), or page-wide scroll choreography/3D scenes (use awwwards-motion/awwwards-webgl)."
+description: "Generate original React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight/3D-tilt cards, marquees, bento, shader heroes and anti-generic chrome (masthead, nav rail, mobile menu, fused footer, ticket CTA, tab, form stationery) built as production code with a typed API, semantic tokens, computed contrast, accessibility, reduced motion, stack-agnostic spec and vanilla recipe. Use when asked to build, invent or beautify one component or chrome piece (masthead, menu, footer, CTA, tabs, form), a section or interactive element, when stock components feel generic, when adapting shadcn/21st.dev/React Bits to a brand, or when a non-React stack needs the same effect. Do NOT use to audit a page (awwwards-audit), direct a whole site (awwwards-taste), specify a flow's interaction model (awwwards-ux), or build page-wide scroll/3D scenes (awwwards-motion/awwwards-webgl)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.1"
+  version: "1.4.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

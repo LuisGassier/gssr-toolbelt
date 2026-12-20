@@ -1,6 +1,16 @@
 
 # Alpine Tower Ride: exact recreation prompt
 
+## Contents
+
+- 1. Fonts
+- 2. Colours, units and reset
+- 3. Assets (direct Higgsfield result links)
+- 4. DOM, in order
+- 5. The ride engine
+- 6. Small screens
+- 7. Acceptance checklist
+
 Build a single self-contained `index.html` landing hero for a fictional alpine residence tower, **"Halden Peaks"**. The whole page is one scroll-driven elevator ride.
 
 - It opens on a glass-and-timber tower at dusk among snowy pines.

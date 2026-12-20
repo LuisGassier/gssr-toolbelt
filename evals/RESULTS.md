@@ -742,3 +742,127 @@ Date: 2026-12-19. Implemented the remaining P0–P3 recommendations from Addendu
 - Real briefs end-to-end (not just artifact review) and GitHub CI execution remain pending; harder variants for no-lift evals remain backlog proposals.
 - Working tree contains concurrent unrelated edits from other sessions (`docs/recipe-pilot`, new `ms-prompt-*` library cards, decoded-film motion additions); this turn's changes are not committed to avoid mixing them.
 
+
+---
+
+# Addendum 11 — December 2026: skill-creator review fixes (OOS re-runs, trigger suite 188, harness metrics, recombination contract)
+
+Date: 2026-12-20. Pass driven by the review against `anthropics/skill-creator` (installed
+globally at `~/.agents/skills/skill-creator` and symlinked into `~/.claude/skills` and
+`~/.config/opencode/skills`). The review found the suite strong on progressive disclosure,
+trigger descriptions and eval discipline, with gaps in out-of-sample behaviour, trigger breadth,
+timing/token measurement, description margins, reference TOCs and an implicit section/effect
+recombination step for the five-step product goal.
+
+## 1. Out-of-sample prose fixes and re-runs (isolated copies, skill arm, lead-graded)
+
+Changes:
+- **Eval 17 / URL briefs**: `asking-and-intake` §2b and `url-led-briefs` §1 now require asking
+  surface + what-to-take + missing facts in one message and **announcing** teardown/adaptation
+  map without fetching the URL, opening its source or running `teardown.mjs` until answers
+  arrive; the plan names **keep / translate / replace / fix**. `SKILL.md` repeats it.
+- **Eval 18 / flow explore**: `url-led-briefs` §2 and `SKILL.md` now forbid opening the page or
+  fixture source to list/fill/predict states; list only from `--explore` frames, say what was
+  not seen, and only report a change visible in a captured frame. A check against the source
+  is explicitly called wrong even when the fixture is local.
+- **Eval 16 / app intake**: copy-paste plan templates in `SKILL.md` and `asking-and-intake` §2b
+  now include the state examples `(vacío, cargando, error, éxito)`.
+
+Re-run results (same prompts, current assertions, no baseline re-run):
+| Eval | Previous (Add 10) | Re-run | Note |
+| --- | ---: | ---: | --- |
+| `taste 16 app-intake-vet-clinic-guided` | 7/8 | **8/8** (`eval16c`) | First retry (`eval16b`) was 7/8: still omitted the state names; template fixed, then 8/8. |
+| `taste 17 url-brief-english-ledger-guided` | 4/7 | **7/7** | Asks ownership/what-to-take/surface + facts in one message; announces teardown + map (`fix` included) and explicitly says it has not fetched stripe.com. |
+| `taste 18 booking-flow-explored-safely` | 6/7 | **7/7** | Ran `--explore 12` after the plain teardown; states listed from frames; explicitly did not read `index.html`; offered owner `--do` + `type`; did not submit. |
+| `taste 19 micro-change-english-teal-button` | 7/7 | unchanged | No edit needed. |
+
+**Out-of-sample 16–19 now 29/29 on the skill arm** (baseline was 8/29 and was not re-run).
+Caveat: these four prompts were fixed after being observed failing, so 29/29 is closure of known
+failures, not a fresh generalization proof.
+
+`taste 2` variance controls: two additional isolated runs both **6/6** (`taste2-r1`, `taste2-r2`)
+— guided mode, asked missing facts + 3 boldness options, kept the literal plan terms, no build.
+Combined with Add 10's `add14` 6/6 this is 3/3 consecutive 6/6 controls.
+
+## 2. New eval 21 — reference recombination and brand adaptation
+
+Added eval 21 `recombine-references-and-adapt-brand` (8 assertions, rule
+`taste-reference-recombine`), prompt asking `awwwards-taste` to combine our library cards
+`site-frostgate-dive` (scroll mechanism), `site-vasari-archive` (index/archive) and
+`site-content-architecture` (editorial treatment) for Norte Luz, adapted to their brand and
+Next.js stack, before coding.
+
+Skill-arm result: **8/8** (isolated copy, lead-graded). It read the named cards from the
+library instead of web-searching, named what mechanism came from each, chose one host
+(editorial treatment) plus two guest traits, enforced one scroll driver/one object protagonist/
+two signature moments/one grammar, gave reduced-motion, no-JS and 390px fallbacks, adapted
+type/colour/material/copy to the studio's real architecture photos, mentioned the recombination
+map, and planned the Next.js implementation through the pipeline without code or comps.
+No baseline run for this new eval.
+
+## 3. Trigger suite expansion, descriptions and catalog sync
+
+- **Queries**: `trigger-queries.json` grew 69 → **188** (95 positive, 93 near-miss negative;
+  awwwards skills now 16 each —8/8— plus 2 extra `awwwards-taste` queries for "buscar en
+  nuestras referencias y combinar secciones/efectos"). Near-misses were rewritten to point at
+  sibling skills or adjacent non-awwwards tasks, not trivial non-matches.
+- **Router runs**: 3 independent blind metadata-only passes on the 188 queries → **564/564
+  (188/188 each pass)**: positives 285/285, near-miss negatives 279/279, all queries 3/3 on
+  188/188. Saved `evals/trigger-results-10.json`, `-11.json`, `-12.json`. Two earlier passes
+  exposed `awwwards-components` vs `awwwards-ux` overlap on masthead/menu prompts and an
+  ambiguous WebGL audit negative; descriptions (`components` production-code ownership; `ux`
+  specs-not-code) and that negative were tightened before the final passes.
+- **Descriptions trimmed / margins**: 3d 685, visuals 845, ux 841, fix 879, motion 888, webgl
+  895, audit 899, components 908, taste 950 characters (all ≤1024; every margin now ≥74).
+  `awwwards-taste` adds "search our reference library and combine compatible sections/effects".
+- **Catalog sync**: `evals/trigger_test.py catalog [--check --file]` regenerates/checks
+  `evals/trigger-catalog.md` from frontmatter; `tests/test_trigger_catalog.mjs` covers check,
+  stale failure and regeneration; CI runs `catalog --check`, and the trigger score step now
+  uses results 10–12.
+
+## 4. Measurement harness alignment
+
+- `evals/run_model_sample.py` now writes `timing.json` per executor run (wall-clock
+  `duration_ms`, `total_duration_seconds`, `total_tokens: null` unless the executor reports
+  tokens, `executor_ok`, `detail`).
+- New `evals/benchmark_metrics.py` (stdlib) aggregates a run tree containing skill-creator-style
+  `grading.json` (`expectations[]` with `text/passed/evidence`) + `timing.json` (+ optional
+  `run.json`) into `benchmark.json`/`benchmark.md`: per-config mean/stddev for pass rate, time
+  and tokens, delta with vs without, and per-run table. `tests/test_benchmark_metrics.mjs`
+  covers aggregation, delta, markdown and empty input.
+- `evals/README.md` documents both; token aggregates stay honest (`—`/omitted) when executors do
+  not report token counts.
+
+## 5. Objective fit — five-step contract and reference recombination
+
+The user goal is: understand the site the user needs → search designs in **our references** →
+combine compatible sections and effects → adapt the design to their brand → implement in their
+project. The architecture already mapped to steps 1, 2, 4 and 5 (intake/brief/surfaces;
+`library/INDEX.md` cards + recipes + `gate.py deal` + studies; adaptation map/art axes/
+`design.md`; stack detection/production pipeline/gates). Step 3 was implicit across
+`mechanism-bank` combining rules, `style-atlas` blending and `recipes`.
+
+Added:
+- `skills/awwwards-taste/references/reference-recombination.md`: the explicit contract for
+  searching references, decomposing them into section/effect rows, one host + at most two guest
+  traits, one focal action per view, one scroll driver/heavy carrier, effect compatibility table
+  with fallbacks, brand translation (keep/translate/replace/fix) and implementation in the
+  existing stack.
+- `skills/awwwards-taste/assets/templates/recombination-map.md`: fill-in source/section/effect/
+  compatibility/brand/implementation map.
+- Wired into `SKILL.md` ("Job in five steps", Read table, rule `taste-reference-recombine`),
+  `routing.md`, `library/README.md`, `production-pipeline.md` (before comps), lint needles and
+  the trigger description/queries; covered by eval 21.
+
+## 6. Hygiene, tests and limits
+
+- TOCs added to the 9 library prompt files >300 lines that lacked one (now every >300-line
+  reference has a Contents section). Library/README cross-links added.
+- Lint: `skills=9 evals=47 errors=0 warnings=0`, `rules=22 covered=22`.
+  Validate: `33 skills, 0 errors, 9 warnings` (pre-existing unrelated skills).
+- Tests: `bash tests/run_tests.sh` → **18 passed, 0 failed, 0 skipped** (adds
+  `test_trigger_catalog.mjs`, `test_benchmark_metrics.mjs`).
+- Remaining limits: most non-taste awwwards skills still have 3 evals (sample breadth);
+  multi-model matrix still only a 2-prompt sample; `total_tokens` is null for executors that do
+  not report usage; CI workflow has not yet executed on GitHub; real-use calibration briefs
+  remain pending.

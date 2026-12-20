@@ -15,6 +15,7 @@ Open one reference at a time, at the step that needs it. Names are the file name
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | Whole new site, app or tool, brief still vague                                 | `asking-and-intake` §2 and §2b, then `production-pipeline`                        |
 | The user gave a URL ("quiero que sea como esta")                               | `url-led-briefs`, then `asking-and-intake` §2b                                     |
+| Combining sections/effects from references, or adapting a reference to the brand | `reference-recombination` (fill the recombination map), `url-led-briefs` §3       |
 | A design.md already exists                                                     | `asking-and-intake` §3 (reuse or replace; only the user decides)                     |
 | Surface is `app`, `flow`, `component` or `read`                               | `surfaces`, then `asking-and-intake` §2b                                           |
 | Writing directions for the decision page                                       | `art-axes`, `asking-and-intake` §4, then `library/INDEX.md`                      |
@@ -39,7 +40,7 @@ Open one reference at a time, at the step that needs it. Names are the file name
 | --------------------- | --------------------------------------------------------------------------------------------------- |
 | 0 Route               | `workflow-and-modes` §1                                                                          |
 | 1 Intake              | `asking-and-intake` (§2, §2b, §3), `url-led-briefs` if there is a URL                        |
-| 2 Study, worlds, deal | `library/INDEX.md`, `world-building`, `mechanism-bank`, `url-led-briefs`                    |
+| 2 Study, worlds, deal | `library/INDEX.md`, `world-building`, `mechanism-bank`, `reference-recombination`, `url-led-briefs` |
 | 3 Directions          | `art-axes`, `asking-and-intake` §4                                                             |
 | 4 Production          | `production-pipeline` (phase 0), `awwwards-3d`, `awwwards-webgl`                              |
 | 5 Comps               | `production-pipeline` (phase 1), `surfaces`, `blind-jury` in one-shot                         |

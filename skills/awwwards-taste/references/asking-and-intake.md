@@ -83,14 +83,18 @@ The user should see what happens next, not only questions. Add the block that ap
   **Copia esta plantilla en el mismo mensaje que las preguntas, en el idioma del usuario; no
   omitas `jurado` ni `tira de estados`:**
   «Este es un [app/flow]. El plan: **metáfora de interfaz** (no efectos de scroll), **datos como objeto protagonista**,
-  **mapa de estados** y **tira de estados** (comps como working screens con datos sintéticos
+  **mapa de estados** (vacío, cargando, error, éxito) y **tira de estados** (comps como working screens con datos sintéticos
   etiquetados), **chrome del mundo** y **registries** (React Bits, 21st.dev, shadcn) solo como
   referencia de comportamiento, reconstruidos con los tokens del proyecto. El camino: *siete
   mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → **jurado***.»
-- **A reference URL**: ask *whose site it is* (mine → fidelity is fine; someone else's → mechanism
-  and feel only) and *what to take* (mechanism, structure, feel, motion, all), say the limit once,
-  and say the plan: `teardown.mjs` first, then an adaptation map, then two directions on how close
-  to stay (`url-led-briefs` §1).
+- **A reference URL**: in the same message ask *whose site it is* (mine → fidelity is fine;
+  someone else's → mechanism and feel only), *what to take* (mechanism, structure, feel, motion,
+  all) and the missing **surface** (`landing` · `experience` · `app` · `flow` · `component`),
+  plus the other missing brief fields. Say the limit once, then **announce** (do not run yet) the
+  plan: after their answers, `teardown.mjs` first, then an adaptation map (**keep / translate /
+  replace / fix**), then two directions on how close to stay (`url-led-briefs` §1). **Do not
+  fetch the URL, open its source or run `teardown.mjs` before the answers arrive** — end the turn
+  and wait for the user.
 - **`read`** (essays, docs, guides, changelogs): one line — typography, reading flow and the
   archive/TOC carry the site; no forced landing hero, scroll gimmick or fake proof (`surfaces`).
   The surface value is `read` (`gate.py brief --field surface --value read --from user`).

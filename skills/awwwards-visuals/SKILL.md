@@ -1,10 +1,10 @@
 ---
 name: awwwards-visuals
-description: "Image-first visual direction pipeline for Awwwards-level websites: lock a Direction Lock and reusable Style Anchor, plan a section pack (one horizontal style frame per section, 6–8 frames) with a falsifiable Composition Variety Check, write copy-paste section prompts, review every render at 50% legibility, regenerate failed frames fresh (never crop), and extract layout, type, palette, objects and motion into design.md or code. Use when asked for style frames, mockups, visual direction, creative concepts or image-first comps; one-frame-per-section or visual section packs; prompt packs for section visuals; an art-direction review or re-generating inconsistent comps; an image-first or image-to-code handoff; or static HTML/CSS style frames when image generation is unavailable. Do NOT use for site scoring (use awwwards-audit), production code or one component (use awwwards-components), or whole-site concept choice and comps (use awwwards-taste)."
+description: "Image-first visual direction for Awwwards-level sites: lock a Direction Lock and reusable Style Anchor, plan a section pack (one horizontal style frame per section, 6–8 frames) with a falsifiable Composition Variety Check, write section prompts, review every render at 50% legibility, regenerate failures fresh (never crop), and extract layout, type, palette, objects and motion into design.md or code. Use when asked for style frames, mockups, visual direction, concepts or image-first comps; one-frame-per-section or section packs; prompt packs; art-direction review or regenerating inconsistent comps; image-to-code handoff; or static HTML/CSS frames when image generation is unavailable. Do NOT use for site scoring (awwwards-audit), production code or one component (awwwards-components), or whole-site direction and comps (awwwards-taste)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.3"
+  version: "1.4.4"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

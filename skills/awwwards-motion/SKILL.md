@@ -1,10 +1,10 @@
 ---
 name: awwwards-motion
-description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, scroll cinema/frame-sequence film, rotary scroll scenes, velocity effects), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion (motion/react), CSS scroll-driven animations and View Transitions when each is the right tool. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive or inaccessible. Do NOT use for site scoring (use awwwards-audit), whole-site visual direction (use awwwards-taste), or 3D scenes and shaders (use awwwards-webgl)."
+description: "Direct award-level motion and scrollytelling for modern websites: scroll choreography (pinned stories, sticky stacks, horizontal pans, parallax, scrub timelines, image sequences, scroll cinema, rotary scenes, velocity effects), continuous ambient life, reveals, text animation, preloader handoffs, page transitions, magnetic/cursor micro-interactions, plus performance, cleanup and reduced-motion discipline. Uses Lenis + GSAP ScrollTrigger/SplitText, Motion, CSS scroll-driven animations and View Transitions when each is right. Use when asked to add or fix scroll animations, smooth scrolling, scroll storytelling, reveals, transitions, a preloader, a custom cursor, or an Awwwards-style motion experience, or when motion is janky, excessive or inaccessible. Do NOT use for site scoring (awwwards-audit), whole-site direction (awwwards-taste), or 3D scenes and shaders (awwwards-webgl)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.2"
+  version: "1.4.3"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

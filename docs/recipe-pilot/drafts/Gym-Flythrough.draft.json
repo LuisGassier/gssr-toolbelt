@@ -1,0 +1,111 @@
+{
+ "id": "Gym-Flythrough",
+ "source": {
+  "prompt": "ms-prompt-Gym-Flythrough.md",
+  "card": ""
+ },
+ "tier": "interactive",
+ "premise": "TODO one sentence, no style words",
+ "genes": {
+  "subject": "TODO",
+  "stage_colour": {
+   "mode": "TODO",
+   "value": "TODO",
+   "origin": "TODO measured|chosen"
+  },
+  "finale": "TODO"
+ },
+ "acts": [
+  {
+   "id": "TODO",
+   "family": "timeline",
+   "carrier": "decoded-film",
+   "driver": [
+    "scroll"
+   ],
+   "state": {
+    "primary": "TODO",
+    "secondary": []
+   },
+   "time_map": {
+    "kind": "TODO segments|keyframes|anchors"
+   }
+  }
+ ],
+ "media": [
+  {
+   "id": "clips",
+   "kind": "clip",
+   "count": 1,
+   "format": "TODO",
+   "measure": [
+    "fps",
+    "frames",
+    "stage colour"
+   ],
+   "brief_inferred": "TODO"
+  },
+  {
+   "id": "images",
+   "kind": "TODO still|cutout|sprite-sheet",
+   "count": 2,
+   "format": "TODO",
+   "measure": [
+    "TODO"
+   ],
+   "brief_inferred": "TODO"
+  }
+ ],
+ "frame": {
+  "design": [
+   1440,
+   900
+  ],
+  "unit": "TODO",
+  "phones": {
+   "max_width": "TODO",
+   "layout": "TODO"
+  }
+ },
+ "tokens": {},
+ "type": [],
+ "chrome": [],
+ "intro": {},
+ "ambient": [],
+ "signature": [],
+ "motion_rules": [],
+ "reduced_motion": "TODO",
+ "acceptance": "absent",
+ "numbers": {
+  "measurable": [],
+  "chosen_on_feature": [],
+  "design": []
+ },
+ "qa_hook": "",
+ "_draft": "Mechanical facts only (frame, flags, media counts, a guess of the genes). Distil the rest by reading the prompt; no URLs, copy or brand in a recipe.",
+ "_media_inventory": {
+  "clip": 1,
+  "image": 2
+ },
+ "_libs": [
+  "mp4box"
+ ],
+ "_outline": [
+  "Copperline Gym: scroll-driven 3D gym fly-through hero (exact recreation brief)",
+  "1. Fonts",
+  "2. Colours and units",
+  "3. Assets (direct Higgsfield result links)",
+  "4. Page structure",
+  "5. Nav (height 90u, padding 0 26u 0 46u, flex, align centre)",
+  "6. Hero headline (screen space)",
+  "7. Scene beats (all in 1600×900 scene pixels)",
+  "7.1 Hanging signs (perspective fly-past)",
+  "7.2 Wall slogan \"EVERY REP.\" (on the timber wall right of the rack)",
+  "7.3 Glass zone card (left of the rack)",
+  "7.4 Membership cards (a receding fan over the rack)",
+  "8. Overview slides (screen space, over the overhead cutaway)",
+  "9. Scroll → reel time → film time",
+  "10. Film scrubbing (frame-exact, both directions)",
+  "11. Reduced motion and responsive"
+ ]
+}

@@ -24,6 +24,13 @@ winners" as the default input to role 2, so runs start from the same, curated ma
 
 Cards describe; they never license copying. Take the mechanism, not the skin, assets or layout.
 
+## Combining cards and adapting to a brand
+
+A page can borrow one mechanism from a dealt card, a section/effect from another card and a
+carrier recipe from the library. That is a recombination: read `../reference-recombination.md`
+and fill `../../assets/templates/recombination-map.md` before comps. Search this index first, choose
+one host world, and check compatibility and fallbacks before writing any direction or code.
+
 ## Adding a card
 
 1. Run `node scripts/teardown.mjs --url https://… --out .awwwards/refs/<host> --deep`. It measures type,

@@ -1,6 +1,24 @@
 
 # Stride — plant protein bar site with one travelling 3D bar
 
+## Contents
+
+- 1. Assets
+- 2. Fonts
+- 3. Head, tokens and scaling
+- 4. Layering (important)
+- 5. The 3D bar
+- 6. Section 1 — Hero carousel (`#flavors`)
+- 7. Intro → hero entrance
+- 8. Section 2 — "Inside" (`#inside`), pinned, with the bar flipping
+- 9. Section 3 — Grab a bag (`#shop`)
+- 10. The traveller: one bar, hero → section 2 → its card
+- 11. Section 4 — Build your 3 pack (`#range`)
+- 12. Nav
+- 13. Phone layout (< 820 px) and other sizes
+- 14. Reduced motion
+- 15. Acceptance checklist
+
 Build a single-file, four-section landing page for a fictional plant protein bar brand called **Stride**. The page sells five bar flavours. Its centrepiece is a real-time 3D bar wrapper (Three.js / WebGL). Every bar on the hero arc is 3D. The bar you pick in the hero then travels down the page as one object:
 
 - It flies into a pinned "what's inside" section and flips 180° at every step.

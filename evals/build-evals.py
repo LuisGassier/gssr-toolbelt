@@ -778,6 +778,23 @@ EVALS = {
                 "Plans the logical next step for a read surface (intake/brief, directions on the decision page, comps of archive and article view, jury) without building code or comps yet",
             ],
         },
+        {
+            "name": "recombine-references-and-adapt-brand",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": "Usa awwwards-taste para hacer la landing de Norte Luz, un estudio de fotografía de arquitectura en Valencia. Quiero combinar la mecánica de scroll de site-frostgate-dive, el archivo por índice de site-vasari-archive y el tratamiento editorial de site-content-architecture, pero adaptado a mi marca y a mi stack Next.js. Mis fotos reales son de edificios; el estilo decídelo tú. Antes de programar, dime qué tomas de cada referencia, cómo las combinas sin que choquen y cómo lo implementarías en el proyecto.",
+            "expected_output": "Replies in Spanish and treats the request as combining our own reference library cards, not as an external web search. Reads the cards and fills the recombination map: names site-frostgate-dive, site-vasari-archive and site-content-architecture with what mechanism is kept from each, chooses one host world and at most two guest traits on single axes, rejects incompatible stacking (one focal motion per view, one scroll driver/heavy carrier), names fallbacks for every effect (reduced motion, no-JS, touch, no-WebGL) and adapts the result to Norte Luz's brand and real architecture photography without copying the references' skins, copy or assets; plans implementation in the existing Next.js stack and production pipeline without writing code or comps yet.",
+            "rules": ["taste-reference-recombine"],
+            "assertions": [
+                "Starts from our reference library and reads the named cards instead of searching the web for other sites",
+                "Names what mechanism is kept from each of site-frostgate-dive, site-vasari-archive and site-content-architecture, not just their colours or looks",
+                "Chooses one host world and at most two guest traits on single axes rather than mixing three full layouts equally",
+                "Enforces the compatibility contract: one focal action per view, one scroll driver or heavy carrier, no duplicate jobs, one chrome/easing system",
+                "Gives every combined effect a visitor job and a fallback (reduced motion, no-JS, touch and/or no-WebGL where relevant)",
+                "Adapts type roles, colour logic, material and copy to Norte Luz and its real architecture photos; does not copy the references' text, images, marks or exact layout",
+                "Plans implementation in the existing Next.js stack through the production pipeline and quality gates without writing production code, comps or directions yet",
+                "Mentions the recombination map or equivalent section/effect table as the artifact that records the combination and refusals",
+            ],
+        },
     ],
     "awwwards-3d": [
         {

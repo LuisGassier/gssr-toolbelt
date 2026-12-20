@@ -1,10 +1,10 @@
 ---
 name: awwwards-ux
-description: "Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters and data displays with bold original interaction models that keep the job-to-be-done and accessibility, and write explicit chrome UX contracts for world-object mastheads, mobile programme overlays, fused/colophon footers, scroll-synced tabs/carousels, ticket forms and crank actions. Use when a page works but feels conventional at the UX level, when a contact flow, pricing section, onboarding, booking, checkout, catalog, navigation, footer or data display needs a braver concept than restyled inputs or cards, or when asked to make an interface feel truly original, interactive or Awwwards-level without breaking usability. Do NOT use for scoring an existing site (use awwwards-audit), full-site art direction (use awwwards-taste), or writing the component code and motion (use awwwards-components or awwwards-motion)."
+description: "Reinvent interaction design for award-level websites: replace default forms, inputs, selectors, pricing tables, cards, navigation, filters and data displays with bold original interaction models that keep the job-to-be-done and accessibility; write explicit UX contracts for chrome and controls behaviour as specs, not component code. Use when a page works but feels conventional at the UX level, when a contact flow, pricing, onboarding, booking, checkout, catalog, navigation, footer or data display needs a braver interaction model than restyled inputs or cards, or when asked to make an interface truly original, interactive or Awwwards-level without breaking usability. Do NOT use for scoring a site (awwwards-audit), full-site art direction (awwwards-taste), or building component code and motion (awwwards-components/awwwards-motion)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.3"
+  version: "1.4.4"
   updated: "2026-12"
   domain: design
   standard: agentskills.io

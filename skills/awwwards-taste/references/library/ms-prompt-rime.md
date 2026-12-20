@@ -1,6 +1,20 @@
 
 # N07: outdoor-store dashboard with a live 3D parka
 
+## Contents
+
+- 1. Fonts
+- 2. Colours
+- 3. Scale unit and layout
+- 4. The 3D model
+- 5. Thumbnails rendered from the model
+- 6. Motion and interaction (one rAF loop)
+- 7. Add to bag: the parka flies into the cart
+- 8. New collection video loop (seamless)
+- 9. Entrance
+- 10. Responsive
+- 11. Reduced motion and `?still`
+
 Give me the superdetailed exact prompt to recreate this page exactly as it is, including the correct asset URL, all elements, animations, and fonts.
 
 Build a single-file, full-screen e-commerce **dashboard** for a fictional alpine-apparel marketplace called **N07**. The page has no scroll on desktop. It fills the viewport with a rounded-card grid on a deep glacier-blue background:

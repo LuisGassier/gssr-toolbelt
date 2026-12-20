@@ -1,0 +1,95 @@
+{
+ "id": "Lauberhorn",
+ "source": {
+  "prompt": "ms-prompt-Lauberhorn.md",
+  "card": ""
+ },
+ "tier": "static",
+ "premise": "TODO one sentence, no style words",
+ "genes": {
+  "subject": "TODO",
+  "stage_colour": {
+   "mode": "TODO",
+   "value": "TODO",
+   "origin": "TODO measured|chosen"
+  },
+  "finale": "TODO"
+ },
+ "acts": [
+  {
+   "id": "TODO",
+   "family": "static",
+   "carrier": "TODO",
+   "driver": [
+    "none"
+   ],
+   "state": {
+    "primary": null,
+    "secondary": []
+   }
+  }
+ ],
+ "media": [
+  {
+   "id": "clips",
+   "kind": "clip",
+   "count": 1,
+   "format": "TODO",
+   "measure": [
+    "fps",
+    "frames",
+    "stage colour"
+   ],
+   "brief_inferred": "TODO"
+  },
+  {
+   "id": "images",
+   "kind": "TODO still|cutout|sprite-sheet",
+   "count": 2,
+   "format": "TODO",
+   "measure": [
+    "TODO"
+   ],
+   "brief_inferred": "TODO"
+  }
+ ],
+ "frame": {
+  "design": null,
+  "unit": "TODO",
+  "phones": {
+   "max_width": "TODO",
+   "layout": "TODO"
+  }
+ },
+ "tokens": {},
+ "type": [],
+ "chrome": [],
+ "intro": {},
+ "ambient": [],
+ "signature": [],
+ "motion_rules": [],
+ "reduced_motion": "TODO",
+ "acceptance": "present",
+ "numbers": {
+  "measurable": [],
+  "chosen_on_feature": [],
+  "design": []
+ },
+ "qa_hook": "",
+ "_draft": "Mechanical facts only (frame, flags, media counts, a guess of the genes). Distil the rest by reading the prompt; no URLs, copy or brand in a recipe.",
+ "_media_inventory": {
+  "clip": 1,
+  "image": 2
+ },
+ "_libs": [],
+ "_outline": [
+  "Prompt: Lauberhorn Ridge trail dashboard hero",
+  "Scene",
+  "Frame and scaling",
+  "Type and colour",
+  "Layout (1440×900 frame)",
+  "Motion (UI)",
+  "Phones (≤ 820px)",
+  "Acceptance check (1440×900)"
+ ]
+}

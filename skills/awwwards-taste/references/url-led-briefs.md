@@ -21,13 +21,19 @@ world, with their brand, content and assets. Not to clone a page.
 | --- | --- |
 | What do you want from it? | the **mechanism** (what it does as you use it) · the **structure** (layout, navigation, pacing) · the **feel** (type, colour, material, light) · the **motion and interaction** (easing, cursor, hover) · **all of it, as close as is fair** |
 | Whose site is it? | **mine** (a migration or redesign of my own site: fidelity is fine, with my own assets) · **someone else's** (I transplant the mechanism and the feel; I do not copy its code, copy, images, brand or exact layout) |
-| What changes? | their brand, content, audience and goal: the usual brief (`asking-and-intake` §2), plus anything that must stay |
+| What changes? | their brand, content, audience and goal: the usual brief (`asking-and-intake` §2), plus anything that must stay, **and the surface** (`landing` · `experience` · `app` · `flow` · `component`) |
 
 Say the limit once, plainly: you will learn how it is made and make it theirs; you will not copy
 another site's text, images, marks or source. If it is their own site, the limit does not apply to
 their own assets.
 
 Record the link: `gate.py brief --field reference --value https://… --from user`.
+
+**Ask first, fetch later.** Ask all of the above (whose site, what to take, surface and the other
+missing brief fields) in **one message** and end the turn. Do not fetch the URL, read its source
+or run `teardown.mjs` until the user answers — announce that teardown is the next step after
+their reply, do not start it. Test: if a tool call touches the reference before the reply, the
+order is wrong.
 
 ## 2. Take it apart
 
@@ -65,11 +71,14 @@ way in.
 **Flows and apps: `--explore 12`.** Quizzes, configurators, onboarding and apps have no scroll to record. `--explore`
 presses the most likely next control, keeps a frame of every state that changes (`explore/NN-*.png`) and tabulates them in
 `teardown.md`. It only clicks: it never types, never submits a form, never leaves the site, and it skips delete, pay and
-log-out controls. List the states **from those frames, in order**, not from the page's source (for a site that is not
-the person's own you cannot read it anyway, and the source says what the code could do, not what a visitor meets). Say
-what it did not do (form fields seen but not filled, buttons it never pressed) and what you therefore did not see; the order
-it presses in is a heuristic, so another branch may exist. To go further on a form the person owns, offer `--do` with
-`type`; do not submit anything yourself.
+log-out controls. List the states **from those frames, in order**, not from the page's source: **never open `index.html`,
+the fixture source or the page's HTML/JS to list, fill or predict states** — even when the file sits in the repo and is
+readable. The source says what the code could do; the frames say what a visitor meets, and the two answers (and their
+order) can differ. Say what it did not do (form fields seen but not filled, buttons it never pressed) and what you
+therefore did not see; a change visible in the last captured frame (for example a title change) may be reported as
+observed, but anything beyond it is unseen — do not infer the post-submit screen from source. The order it presses in is a
+heuristic, so another branch may exist. To go further on a form the person owns, offer `--do` with `type`; do not submit
+anything yourself.
 
 Open
 `hero-*.png` first: if it shows a loader or a gate, re-run with these. The card lists pop-ups it saw

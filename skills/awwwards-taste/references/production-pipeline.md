@@ -89,6 +89,12 @@ build gate refuses an undeclared recipe medium). `type`, `shader` and `geometry`
 Once a comp is approved, split every region before producing assets («Region map before assets»). The user may waive the recipe
 with `gate.py recipe --skip "<reason>" --quote "<their words>"`; never waive it for them.
 
+Before the comps, when the direction combines sections or effects from more than one reference (or
+adapts a pinned reference), fill `assets/templates/recombination-map.md` per
+`references/reference-recombination.md`: one host world, at most two guest traits, one focal
+action per view, one scroll driver/heavy carrier, fallbacks and brand adaptation. It is a working
+document, not a gate file.
+
 ## Phase 1 — Comps (no production code yet)
 
 Make 3 first-viewport comps (2 minimum) as 1440×900 captures, each a **different world**:

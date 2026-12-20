@@ -1,0 +1,106 @@
+{
+ "id": "knitwear",
+ "source": {
+  "prompt": "ms-prompt-knitwear.md",
+  "card": ""
+ },
+ "tier": "interactive",
+ "premise": "TODO one sentence, no style words",
+ "genes": {
+  "subject": "TODO",
+  "stage_colour": {
+   "mode": "TODO",
+   "value": "TODO",
+   "origin": "TODO measured|chosen"
+  },
+  "finale": "TODO"
+ },
+ "acts": [
+  {
+   "id": "TODO",
+   "family": "timeline",
+   "carrier": "TODO",
+   "driver": [
+    "scroll"
+   ],
+   "state": {
+    "primary": "TODO",
+    "secondary": []
+   },
+   "time_map": {
+    "kind": "TODO segments|keyframes|anchors"
+   }
+  }
+ ],
+ "media": [
+  {
+   "id": "clips",
+   "kind": "clip",
+   "count": 1,
+   "format": "TODO",
+   "measure": [
+    "fps",
+    "frames",
+    "stage colour"
+   ],
+   "brief_inferred": "TODO"
+  },
+  {
+   "id": "images",
+   "kind": "TODO still|cutout|sprite-sheet",
+   "count": 7,
+   "format": "TODO",
+   "measure": [
+    "TODO"
+   ],
+   "brief_inferred": "TODO"
+  }
+ ],
+ "frame": {
+  "design": null,
+  "unit": "TODO",
+  "phones": {
+   "max_width": "TODO",
+   "layout": "TODO"
+  }
+ },
+ "tokens": {},
+ "type": [],
+ "chrome": [],
+ "intro": {},
+ "ambient": [],
+ "signature": [],
+ "motion_rules": [],
+ "reduced_motion": "TODO",
+ "acceptance": "present",
+ "numbers": {
+  "measurable": [],
+  "chosen_on_feature": [],
+  "design": []
+ },
+ "qa_hook": "",
+ "_draft": "Mechanical facts only (frame, flags, media counts, a guess of the genes). Distil the rest by reading the prompt; no URLs, copy or brand in a recipe.",
+ "_media_inventory": {
+  "clip": 1,
+  "image": 7
+ },
+ "_libs": [],
+ "_outline": [
+  "Ravel: knitwear scroll film (rebuild prompt)",
+  "1. Font",
+  "2. Colours",
+  "3. Assets (use these exact URLs)",
+  "4. Navigation and rail",
+  "5. The film (`#top`, height 700svh)",
+  "5.1 Reading the film",
+  "5.2 Scroll to film time",
+  "5.3 The type",
+  "6. Shop (`section#knits`)",
+  "7. Phones (760px and narrower, or portrait)",
+  "8. Reduced motion",
+  "9. Acceptance checks",
+  "10. Page structure",
+  "11. Storyboard (desktop)",
+  "12. Implementation notes"
+ ]
+}

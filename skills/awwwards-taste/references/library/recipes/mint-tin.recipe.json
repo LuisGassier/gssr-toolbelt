@@ -1,0 +1,140 @@
+{
+  "id": "mint-tin",
+  "source": {"prompt": "ms-prompt-mint-tin.md", "card": "site-mint-tin-burst-flood.md"},
+  "tier": "composed",
+  "premise": "a five-flavour product carousel on one fixed stage: an open tin bottom-right erupts a splash with ten loose pieces and a fruit under a giant tilted two-line headline; changing flavour pulls everything back into the tin, shuts the lid, floods the new background colour out of the tin as an expanding circle and bursts the new flavour out again",
+  "genes": {
+    "subject": "pocket tin of mints with fruit and a splash",
+    "stage_colour": {"mode": "per-item-theme", "value": "five two-stop radial gradients, one per flavour, over a fixed full-screen layer with a multiply grain tile at 6% opacity", "origin": "chosen"},
+    "finale": "add-to-cart"
+  },
+  "acts": [
+    {
+      "id": "carousel",
+      "family": "set",
+      "carrier": "layered-cutouts",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["click", "wheel-step", "keys", "hover"],
+      "state": {
+        "primary": {
+          "variable": "active flavour",
+          "kind": "discrete",
+          "extent": "5 flavours, wraps; one change = pull-back (about .5 s) + colour flood and lid spin (.85 s) + burst-in (about 1.3 s); input is ignored while a change runs",
+          "inputs": [
+            "five small selector tins in a column (order fixed)",
+            "up/down round arrows",
+            "ArrowDown/Right next, ArrowUp/Left previous",
+            "wheel: accumulate deltaY, trigger past 60, reset after 300 ms of silence",
+            "touch swipe > 50 px on either axis (left/up = next), ignored when it starts on a button"
+          ],
+          "smoothing": "GSAP timelines; the art for all five flavours is prepared up front so a change only swaps ready elements"
+        },
+        "secondary": [
+          {"variable": "pointer parallax", "kind": "continuous", "driver": "hover", "effect": "pointer normalised to -.5..+.5, eased value += (target-value)*.06 per frame; each art layer is translated by (-mx*d*2, -my*d*1.4) px with depth d: sticker 22, fruit 18, lid 14, seeds 12, mint i = 10+2.6i, tin 9, splash 6, headline -5 (opposite way)"},
+          {"variable": "idle float", "kind": "continuous", "driver": "none", "effect": "an inner wrapper per floating piece (so GSAP never fights it): translate(cos(.8a)*amp/2, sin(a)*amp) rotate(sin(.7a)*rot), a = t*speed + phase; mints amp 5-10, seeds amp 7 rot 14, fruit amp 8 rot 3.5, sticker amp 3, splash amp 2.5; tin and lid do not float"},
+          {"variable": "quantity and cart count", "kind": "discrete", "driver": "click", "effect": "quantity 1-9 with a number pop; price = quantity x unit price; Add sends up to five mint sprites in a lob arc to the cart pill (rotate 540 deg, shrink to .35, stagger .07 s), then the counter rises, the pill bounces elastic and quantity resets to 1"},
+          {"variable": "letter squash", "kind": "discrete", "driver": "hover", "effect": "entering a headline letter squashes scaleY .78 scaleX 1.12 to 1,1 over .9 s elastic.out(1,.35), origin bottom centre; not while a change runs"},
+          {"variable": "lid rattle", "kind": "discrete", "driver": "click", "effect": "lid rotation -5 to 0 over 1 s elastic and every mint hops up with alternating tilt, delay .02 s apart"}
+        ]
+      },
+      "items": {
+        "count": 5,
+        "fields": ["two headline lines", "gradient stops c1 c2", "sticker two-line text", "description", "counter", "lid image", "fruit image (one flavour's comes from its own sheet)", "splash + tin + ten mints (cut from that flavour's sheet)", "seeds (first flavour only)"],
+        "transition": {
+          "burst_in": "lid x -118,y -22 (shut) to 0 over .9 back.out(1.6); splash clip-path circle(0% at 97% 88%) scale .86 to circle(150%) scale 1 over 1.05 power2.out from t .08 (origin = tin mouth); mint i from the tin mouth (scale .25, rotation -160-30i, opacity 0) to home, start .14+.045i, duration .95+.03i back.out(1.25); fruit from scale 0 rot -70 x 120 y 190, t .22, 1.0 back.out(1.5); seeds scale 0 rot -200 stagger .06 from t .35; headline letters yPercent 115 rot 9 to 0, stagger .035, t .12, power4.out (rising out of line masks); sticker scale 0 rot -200 at t .55 back.out(2.2); copy y 14 opacity 0 stagger .06 at t .3",
+          "pull_back": "mints fly back farthest first (start (9-i)*.022, .42 s, to scale .25 rot 140); seeds shrink in .25; splash retracts at .05 over .5; fruit at .02; headline letters leave upward (yPercent -115, stagger .018); sticker spins away in .35; copy y -12 in .25; lid slides to the shut pose at .16, .42 s power3.inOut",
+          "colour_flood": "a second full-screen gradient layer above the first, clip-path circle(0) at the centre of the shut lid (converted through the stage and art transforms) expanding to the farthest viewport corner + 40 px over .85 power2.inOut; base layer and html background take the new colours on completion",
+          "lid_spin": "rotates 0 to 180 and scales to .94 in .28 power2.in; at that instant all art is swapped; then 180 to 360 and back to scale 1 in .34 power2.out; rotation reset to 0"
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "flavour-sheets",
+      "kind": "sprite-sheet",
+      "count": 5,
+      "format": "1818 px wide transparent, one per flavour, identical crop table: splash 1818x1130, open tin 963x1188, ten loose mints (167-264 x 195-515); the first flavour's sheet is taller and also holds its fruit, the brand logo, five seeds and five small selector tins; each sprite is cut into its own canvas once with drawImage",
+      "measure": ["crop rectangle of every sprite (x, y, w, h)", "tin mouth point (the one place mints leave from and return to)"],
+      "brief_inferred": "Per flavour: one transparent sheet with a juice splash coloured for the flavour, an open tin filled with mints, ten different loose mint tablets; plus on one sheet a fruit slice, logo, seeds and five small closed tins as selector icons."
+    },
+    {
+      "id": "lids",
+      "kind": "cutout",
+      "count": 5,
+      "format": "1000x1000 transparent, a round tin lid seen slightly from the side with printed brand, fruit illustration, flavour name and water droplets",
+      "measure": ["lid centre and radius (for the flood origin)"],
+      "brief_inferred": "One lid per flavour, same angle and lighting."
+    },
+    {
+      "id": "fruits",
+      "kind": "cutout",
+      "count": 4,
+      "format": "900x900 transparent: a wedge, a sprig, a cluster, a wedge; the fifth fruit comes from the first sheet",
+      "measure": ["fruit centre and size per flavour"],
+      "brief_inferred": "One fruit or herb per remaining flavour, soft studio light, no shadow."
+    }
+  ],
+  "frame": {
+    "design": [1344, 752],
+    "unit": "stage in design px scaled by script: wide layout when W/H >= .8 and W >= 560: scale = min(H/752, W/max(900, 752W/H)); stage width capped at 1560; art group has its own translate+scale artS = min(1, (Ws-527)/592) so the tin keeps its bottom-right anchor and never covers the controls",
+    "phones": {"max_width": 560, "unit": "Dw = max(430, 760W/H); scale = W/Dw; artS = clamp(.44, (bottom-395)/466, .62)", "layout": "separate", "note": "also when portrait (W/H < .8); selector becomes a horizontal row, the up/down arrows and the nav links are hidden, the controls row sits at the bottom with a fixed-width quantity pill and a fill-width add button; headline font fitted per flavour (widest line incl. indent) up to 122 px; safe-area-inset-bottom measured with a probe"}
+  },
+  "tokens": {
+    "static": {"cream": "#fff5ea", "ink": "#2b1014", "sticker": "#3a0b10"},
+    "per-flavour": {"count": 5, "fields": ["gradient c1", "gradient c2"], "note": "background radial-gradient(120% 120% at 8% 0%, c1 0%, c2 78%); headline colour cream for all (one flavour a touch warmer)"}
+  },
+  "type": [
+    {"role": "headline and sticker", "family": "Archivo italic", "weights": [900], "quirk": "variable width axis 62-125: headline at width 74, sticker at width 100; headline 166 px, line-height .88, uppercase, rotated -9.5 deg about its top-left, each letter its own inline-block, each line an overflow-hidden mask with padding that spares the italic overhang, second line indented .26em"},
+    {"role": "ui", "family": "DM Sans", "weights": [500, 700, 800]}
+  ],
+  "chrome": [
+    "logo top-left cut from the first sheet",
+    "nav of three links with a hand-drawn squiggle underline on hover and on the active link",
+    "cart pill top-right with an outlined-box icon and a counter chip",
+    "label row with a star icon, a rule and a 01 / 05 counter",
+    "description with a small underlined link",
+    "quantity pill and add pill (hover inverts to ink, lifts 2 px)",
+    "selector column of five tins with a dot that marks the active one",
+    "two round outlined arrows"
+  ],
+  "intro": {
+    "kind": "the burst-in is also the first load: the art group stays hidden until the first flavour's art and the fonts are ready, then it plays (the lid also rotates -40 deg on first load)",
+    "note": "no separate intro sequence"
+  },
+  "ambient": ["idle float on every piece except tin and lid", "pointer parallax", "grain layer"],
+  "signature": [
+    {"module": "tin-mouth-origin", "params": "one point (a fraction of the splash box, 97% 88%) is the origin of the splash clip circle, of every mint's departure and return, and the apex of the colour flood"},
+    {"module": "sprite-sheet-to-canvases", "params": "each sprite drawn once into its own canvas, all five flavours prepared up front, swap with replaceChildren, nothing decoded mid-animation"},
+    {"module": "letter-mask-rise", "params": "headline split to inline-block letters inside overflow-hidden lines; rise yPercent 115 rot 9, leave yPercent -115 rot -6; squash on hover"},
+    {"module": "lid-spin-swap", "params": "180 degrees to the swap instant at scale .94, then 360 degrees back to scale 1; art swaps while the lid is edge-on"},
+    {"module": "circle-flood", "params": "second background layer clipped by circle() from the lid centre to the farthest corner + 40 px over .85 power2.inOut"},
+    {"module": "parallax-plus-float", "params": "outer wrapper for pointer parallax, inner wrapper for float, GSAP tweens on the piece itself: three transforms that never collide"},
+    {"module": "fly-to-cart-lob", "params": "five sprites, stagger .07 s, x power1.inOut, y back.in(1.1), rotate 540, scale to .35, counter bounce elastic"}
+  ],
+  "motion_rules": [
+    "input is ignored while a change runs",
+    "floating pieces live in an extra inner wrapper so the float never fights the tween",
+    "all five flavours are decoded before the first change",
+    "layer order back to front: fruit, splash, seeds, headline, mints, tin, lid, sticker, then the UI"
+  ],
+  "reduced_motion": "no burst-in, no float, no flood layer; a change swaps art, copy and colours instantly; pointer parallax stays",
+  "acceptance": "present",
+  "numbers": {
+    "measurable": ["crop rectangles of every sprite", "tin mouth point", "home position and size of the ten mints, seeds, tin, lid, sticker, splash and each fruit", "gradient stops per flavour"],
+    "chosen_on_feature": ["art placement table in the 1344x752 frame", "headline position (60, 158) and size 166", "phone offsets"],
+    "design": ["every timeline start, duration and ease in the burst-in, pull-back and flood", "parallax depths and float amplitudes", "wheel threshold 60 and silence 300 ms", "swipe 50 px"]
+  },
+  "lessons": [
+    "one fixed point (the tin mouth) that everything leaves and returns to makes a transition read as one object breathing",
+    "a colour flood from the product itself ties the background change to the thing the user selected",
+    "keep GSAP tweens, pointer parallax and float on three separate wrappers"
+  ],
+  "quirks": [
+    "the lid deliberately overflows the bottom of the stage by about a fifth",
+    "the headline lives inside the art group, so its position and size are divided by the art scale and offset by the art translate to stay fixed",
+    "the first flavour's sheet is the only one with the fruit, logo, seeds and selector tins"
+  ],
+  "qa_hook": ""
+}
