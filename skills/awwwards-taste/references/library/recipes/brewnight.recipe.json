@@ -111,7 +111,7 @@
   "acceptance": "absent",
   "numbers": {
     "measurable": ["stage rgb per slide", "product box in plate pixels", "clip fps/frames/duration and first/last frame alignment vy/vs", "3 before stills + 3 final plates + 3 clips"],
-    "chosen_on_feature": ["product anchor and copy block offsets per slide", "which 3.3 s of clip is used"],
+    "chosen_on_feature": ["product anchor and copy block offsets per slide", "clip playback rate 1.5x (a 5.2 s clip plays in 3.47 s)"],
     "design": ["switch constants K/P/T0/TAU", "ghost clone opacity/spread", "arc control points"]
   },
   "quirks": [

@@ -11,7 +11,7 @@
 A flat facade hides a street scene; on load it splits and slides off while eight vertical strips of the picture fan from the centre to their places, then scrolling drives a shader crossfade from day to night and lifts each column along a curve like a tilting camera, while a ledge and title rise from below.
 
 ## First viewport
-Sticky full-screen hero: a cream colonial facade with a centred wordmark; after a .4s hold it opens over ~1.7s revealing the dark interior of the street, then the strips settle and the page is ready to scroll.
+Sticky full-screen hero: a cream colonial facade with a centred wordmark; after a .4s hold it opens over ~1.2s (the pieces land at 1.17s) revealing the dark interior of the street, then the strips settle and the page is ready to scroll.
 
 ## Journey or states
 Act 1 timed intro (facade halves slide, eight strips fan out with inner pieces leading up to .1s). Act 2 scroll over 260svh: progress drives `nightAmount`, `pan` column lift and ledge/title rise; scrolling up reverses exactly. No other states.

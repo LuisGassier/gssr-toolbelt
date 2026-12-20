@@ -17,7 +17,7 @@ A closed branded takeaway box on a brushed-steel counter with a headline; clicki
 Ordered state machine: intro → builder (rice → toppings max 8 → sauce strokes → one side) → "Top it off" → ~90 garnish pieces → receipt slides in with line-by-line print and live total/pickup-delivery (+fee) → checkout card over blurred page → confirmation tick, order number, reset. Undo/Cmd-Z pops a snapshot; Esc returns a held item; wrong item/target flies back with a corrective toast.
 
 ## Layout and navigation
-Fixed contained 16:9 scene: `--u = min(100vw, 177.78vh)/100`, 1440×900 desktop, uniform scale on phone (no reflow). Scalloped coral nav; gloves fixed to pointer; step bar tracks progress; receipt and checkout card are floating overlays.
+Fixed contained 16:9 scene: `--u = min(100vw, 177.78vh)/100`, a 1440-wide window shows 1440×810, uniform scale on phone (no reflow). Scalloped coral nav; gloves fixed to pointer; step bar tracks progress; receipt and checkout card are floating overlays.
 
 ## Type, colour, material
 Lilita One display, Fredoka UI, Caveat Brush stickers, Courier Prime receipt; teal bento, coral gloves, steel/cream palette; sprites get `drop-shadow` (never `clip-path`, so shadows never crop).

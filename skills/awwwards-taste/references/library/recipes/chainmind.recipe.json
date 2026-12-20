@@ -70,7 +70,7 @@
     "phones": {"max_width": 900, "layout": "same-with-variables", "note": "hide guides, rail, menu, feature list; nav logo+button; prompt box spans width top 18%; paper backing behind copy; camera pulls back x1.25"}
   },
   "tokens": {
-    "static": {"paper": "#EFECE6", "ink": "#1B1A17", "muted": "warm grey", "glow": "soft cool accent on face/ring", "stage": "transparent canvas over paper"}
+    "static": {"paper": "#EFECE6", "ink": "#141414", "muted": "warm grey", "glow": "soft cool accent on face/ring", "stage": "transparent canvas over paper"}
   },
   "type": [
     {"role": "display+body", "family": "Schibsted Grotesk", "weights": [400, 500, 600]},
