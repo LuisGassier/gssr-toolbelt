@@ -1,4 +1,4 @@
-# Surfaces: landing, experience, app, flow, component
+# Surfaces: landing, experience, app, flow, component, read
 
 The `surface` brief field decides the spine. The roles stay the same; what changes is what role 5
 produces, what the jury sees, and what "bold" means.
@@ -10,6 +10,7 @@ produces, what the jury sees, and what "bold" means.
 | `app` (product UI, dashboard, tool) | **state map**: idle, hover, focus, select, open, error, empty, loading, success | the working screen with data + two states | hero + **states** | reduced-motion (no-JS is blank by design) |
 | `flow` (form, checkout, onboarding, booking) | step map + recovery paths (`awwwards-ux`) | first step + the hardest step | hero + states | reduced-motion |
 | `component` (a piece inside a system) | its states and pointer behaviour | the component in context, not on white | hero | no-JS, reduced-motion |
+| `read` (essays, docs, guides, changelogs) | reading structure: measure, hierarchy, TOC/archive, progress and reading states | the archive/index and a real article view | hero + journey (unless `sober`/`--static`) | no-JS, reduced-motion |
 
 A `component` request that is only one thing goes straight to `awwwards-components`; use this skill
 when the component must be designed together with the system around it.
@@ -84,6 +85,39 @@ writes the origin the gate needs). Round name: `states`.
 Hand the interaction model to `awwwards-ux` (reinvention framework, forms, selectors, commerce).
 This skill keeps the world, the system and the gates; the flow must still be completable without a
 pointer and with a screen reader, and the plain path stays reachable at high-stakes steps.
+
+## Reading surfaces (`read`: essays, docs, guides, changelogs)
+
+A `read` surface is judged by how well a person can read, find and finish a text, not by a
+first-viewport trick. The archive, the article and the way between them are the product.
+
+Criteria:
+
+- **Measure and rhythm:** body text 45–75ch, comfortable line-height, clear typographic
+  hierarchy (title → standfirst → headings → body → captions/code) and a consistent vertical
+  rhythm. Typography carries the world; it is not a neutral wrapper around a hero.
+- **Finding the text:** TOC, archive/index, series or tag navigation, and search when the
+  archive is large; prev/next and related links that follow the real structure. Docs and
+  changelogs get a stable sidebar, version switcher or date index instead of a marketing menu.
+- **Reading states:** progress (how far in, read/unread), the current section marked in the
+  TOC, deep-linkable anchors, copy-link and back-to-top. Reading time only if computed from
+  the real text; no fake counters or progress.
+- **Code, media and references:** readable code blocks (horizontal overflow, language label,
+  copy button), figures with captions and credit, footnotes and links with visible focus and a
+  return path, alt text on editorial images.
+- **Contrast, zoom, motion, no-JS:** AA contrast on the real paper/surface, 200% zoom and
+  reflow without horizontal scroll, keyboard-navigable TOC and menus, reduced-motion and a
+  complete reading path with JavaScript disabled.
+- **Refused on `read`:** a forced landing hero, a CTA that interrupts the article, a
+  scroll-jacket or reveal-on-scroll that hides text, auto-advancing carousels, and fake proof
+  (invented metrics, quotes or logos). A `read` surface can still own a world and a signature
+  moment — in its type, index, diagrams or chapter transitions — but it serves reading.
+
+**Comps and jury for `read`:** a comp shows a real article view (plus the archive/TOC when the
+site is an archive) at 1440×900 with real copy, never a poster. The jury judges typography,
+hierarchy, measure, reading flow, navigation and reading states; a generic landing hero, a
+scroll gimmick or a grid of cards is a tell. Boldness lives in editorial voice, type, diagrams
+and navigation structure, not in covering the text.
 
 ## Reusing an existing system
 

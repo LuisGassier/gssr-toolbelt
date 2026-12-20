@@ -177,6 +177,11 @@ _reg("webgl-no-fallback", "Canvas/WebGL experience has no context-loss or no-Web
      ["webgl_media_craft", "usability_accessibility"], "medium", "medium",
      "Add a webglcontextlost/restored handler, a try/catch around renderer creation, and a static image/poster "
      "or reduced-motion fallback for unsupported or slow devices.", [], ["webgl", "robustness"])
+_reg("webgl-no-context-loss-handler", "WebGL context is never handled when lost (webglcontextlost)",
+     ["webgl_media_craft", "usability_accessibility"], "medium", "medium",
+     "Listen for `webglcontextlost` on the canvas (e.preventDefault(); pause the loop) and `webglcontextrestored` "
+     "(rebuild buffers/textures), or use R3F/three context-loss hooks plus an error boundary/poster fallback. "
+     "GPU resets, tab switches and mobile backgrounding can lose the context.", [], ["webgl", "robustness"])
 _reg("heavy-3d-lib-eager-import", "Heavy 3D/animation library imported statically",
      ["performance", "webgl_media_craft"], "medium", "medium",
      "Lazy-load with next/dynamic or import() behind a loading fallback; mount the experience only when visible "
@@ -373,6 +378,7 @@ SKIP_DIRS = {
     "dist", "build", "out", "coverage", "vendor", "bower_components", "storybook-static",
     ".git", ".hg", ".svn", ".turbo", ".cache", ".parcel-cache", ".astro", ".docusaurus",
     "__pycache__", ".venv", "venv", ".idea", ".vscode", ".pytest_cache", "tmp", ".tmp",
+    "raw",
 }
 SKIP_FILENAMES = {
     "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "composer.lock",
@@ -961,8 +967,9 @@ class Scanner:
         webgl_recs = list({r["rel"]: r for r in (three_recs + gl_recs)}.values())
         if not webgl_recs and not canvas_html:
             self._na["webgl-no-dpr-clamp"] = "no WebGL/three usage detected"
+            self._na["webgl-no-context-loss-handler"] = "no WebGL/three usage detected"
             return
-        # DPR clamp
+        # DPR clamp / pause checks need a JS WebGL record; HTML-only <canvas> still gets fallback checks.
         dpr_seen = False
         dpr_bad = False
         for rec in webgl_recs:
@@ -988,7 +995,7 @@ class Scanner:
                 if "Math.min" not in line and "clamp" not in line:
                     dpr_bad = True
                     self.add("webgl-no-dpr-clamp", rec, m.start(), message="Canvas backing-store size is scaled by devicePixelRatio without a cap.")
-        if not dpr_seen and not dpr_bad:
+        if webgl_recs and not dpr_seen and not dpr_bad:
             rec = webgl_recs[0]
             self.add("webgl-no-dpr-clamp", rec, self.webgl_anchor(rec),
                      message="No DPR clamp found anywhere (no setPixelRatio / dpr / Math.min(devicePixelRatio, ...)). "
@@ -1005,7 +1012,7 @@ class Scanner:
                              message="`%s = getContext('webgl...')` is never null-checked; getContext returns null when WebGL is unavailable." % m.group(1))
 
         # pause offscreen / visibility (project-wide)
-        if not re.search(r"IntersectionObserver|visibilitychange|document\.hidden|document\.visibilityState|Page Visibility", self.js_joined):
+        if webgl_recs and not re.search(r"IntersectionObserver|visibilitychange|document\.hidden|document\.visibilityState|Page Visibility", self.js_joined):
             rec = webgl_recs[0]
             self.add("webgl-no-pause-offscreen", rec, self.webgl_anchor(rec),
                      message="No IntersectionObserver / visibilitychange / document.hidden anywhere: the render loop and GPU work "
@@ -1049,6 +1056,28 @@ class Scanner:
             self.add("webgl-no-fallback", anchor_rec, anchor_pos,
                      message="No webglcontextlost handler, try/catch around renderer creation, or textual/fallback content for the canvas was found. "
                              "Users without WebGL or after GPU reset may see an empty block.", confidence="medium")
+
+        # explicit context-loss handling (webglcontextlost / onContextLost / restore path)
+        webgl_use_re = (r"getContext\s*\(\s*['\"](?:webgl2?|experimental-webgl)['\"]|WebGLRenderer\s*\(|"
+                        r"from\s+['\"](?:three|@react-three/fiber|@react-three/drei|ogl|pixi\.js)['\"]")
+        has_webgl_usage = bool(webgl_recs) or bool(re.search(webgl_use_re, self.markup_joined, re.I))
+        if has_webgl_usage:
+            loss_handler_re = r"webglcontextlost|webglcontextrestored|\boncontextlost\b|\bcontextlost\b|\bcontextrestored\b"
+            if not re.search(loss_handler_re, self.js_joined + "\n" + self.markup_joined, re.I):
+                anchor_rec, anchor_pos = None, 0
+                for cand in self.html_files + self.jsx_files + webgl_recs:
+                    mm = re.search(r"<canvas\b|getContext\s*\(\s*['\"](?:webgl2?|experimental-webgl)|WebGLRenderer\s*\(", cand["text"])
+                    if mm:
+                        anchor_rec, anchor_pos = cand, mm.start()
+                        break
+                if anchor_rec is None:
+                    anchor_rec = webgl_recs[0] if webgl_recs else canvas_html[0]
+                    anchor_pos = self.webgl_anchor(anchor_rec)
+                self.add("webgl-no-context-loss-handler", anchor_rec, anchor_pos,
+                         message="WebGL/Three/R3F usage found but no webglcontextlost/onContextLost handler or "
+                                 "context-restore path anywhere in the project; GPU resets or backgrounding can leave a frozen/blank canvas.")
+        else:
+            self._na["webgl-no-context-loss-handler"] = "no WebGL context/three usage detected"
 
         # heavy libs imported statically
         for rec in self.js_files:
@@ -1340,12 +1369,15 @@ class Scanner:
                 vals.append((int(m.group(1)), m.start(), m.group(0)))
             if vals:
                 maxv = max(v for v, _, _ in vals)
-                if maxv > 100 or len(vals) > 20:
-                    sev = "medium" if (maxv >= 1000 or len(vals) > 30) else "low"
+                # Conservative: coherent layering stacks (e.g. canvas/chrome/modal up to ~999, a few dozen
+                # layers) are common authored systems. Flag only clearly extreme outliers or heavy sprawl.
+                if maxv >= 1000 or len(vals) > 40:
+                    sev = "medium" if (maxv >= 1000 or len(vals) > 60) else "low"
+                    conf = "high" if maxv >= 1000 else "medium"
                     pos = max(vals, key=lambda t: t[1])[1]
-                    if maxv > 100:
+                    if maxv >= 1000:
                         pos = next(p for v, p, _ in vals if v == maxv)
-                    self.add("z-index-abuse", rec, pos, severity=sev,
+                    self.add("z-index-abuse", rec, pos, severity=sev, confidence=conf,
                              message="%d z-index declarations in file, max %d. Use a small token-based stacking scale." % (len(vals), maxv))
         for rec in self.markup_files:
             if rec["ext"] in (".md", ".mdx"):
@@ -1354,9 +1386,9 @@ class Scanner:
             if vals:
                 maxv = max(v for v, _ in vals)
                 all_z = re.findall(r"\bz-(?:\[(\d+)\]|(\d+))", rec["text"])
-                if maxv > 100:
+                if maxv >= 1000:
                     self.add("z-index-abuse", rec, next(p for v, p in vals if v == maxv),
-                             severity="medium" if maxv >= 1000 else "low",
+                             severity="medium" if maxv >= 5000 else "low",
                              message="Arbitrary z-index %d in className; use the Tailwind scale/tokens." % maxv)
 
         # will-change count
@@ -1472,7 +1504,31 @@ class Scanner:
 
     def check_layout_semantics(self):
         root_sel_re = re.compile(r"(?<![.#\w-])(html|body)(?![\w-])")
-        control_sel_re = re.compile(r"btn|button|icon|close|social|arrow|toggle|chip|tag|hamburger")
+        control_sel_re = re.compile(r"btn|button|close|social|toggle|chip|tag|hamburger")
+        control_tag_re = re.compile(r"^(?:button|a|summary|input|select|textarea)(?![\w-])|\[role\s*=\s*[\"']?(?:button|link|menuitem|tab)\b")
+        non_interactive_tag_re = re.compile(r"^(?:span|svg|i|em|strong|b|small|div|p|img|canvas|path|use)\b")
+        pseudo_element_re = re.compile(r"::|:(?:before|after|first-line|first-letter|marker|placeholder|selection|backdrop)\b")
+
+        def selector_sets_target(sel):
+            """True only when the rule sizes the interactive target itself, not a child/pseudo inside it."""
+            if pseudo_element_re.search(sel):
+                return False
+            # Split on combinators (descendant, child, sibling) to inspect the final compound.
+            compounds = [c for c in re.split(r"\s*[>+~]\s*|\s+", sel.strip()) if c]
+            if not compounds:
+                return False
+            target = compounds[-1]
+            if control_tag_re.search(target):
+                return True
+            if non_interactive_tag_re.match(target):
+                return False
+            # A class/id/attr on a child element only counts when the target itself looks like a control.
+            class_tokens = re.findall(r"[.#]([a-zA-Z0-9_-]+)", target)
+            for tok in class_tokens:
+                if control_sel_re.search(tok):
+                    return True
+            return False
+
         for rec in self.css_files:
             css = rec["css"]
             has_dvh = bool(re.search(r"\b[dsl]vh\b", css))
@@ -1488,7 +1544,7 @@ class Scanner:
                     if prop in ("height", "min-height") and re.search(r"\b100vh\b", v) and not has_dvh:
                         self.add("viewport-height-100vh-no-dvh", rec, b_start + off,
                                  message="`%s: %s` on `%s` with no dvh/svh/lvh anywhere in this CSS file; mobile browser chrome makes 100vh overflow or jump. Add a 100dvh/svh rule." % (prop, v, s_clean[:36]))
-                    if prop in ("width", "height", "min-width", "min-height") and control_sel_re.search(s_clean):
+                    if prop in ("width", "height", "min-width", "min-height") and control_sel_re.search(s_clean) and selector_sets_target(s_clean):
                         vm = re.match(r"^([\d.]+)(px|rem|em)$", v)
                         if vm:
                             px = float(vm.group(1)) * (16 if vm.group(2) in ("rem", "em") else 1)

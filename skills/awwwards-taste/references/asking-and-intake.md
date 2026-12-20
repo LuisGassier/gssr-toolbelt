@@ -50,7 +50,9 @@ user's words (`--from delegated --quote "…"`), per field: they may delegate th
 answer the business. A delegated field is not a licence to be quick: run the internal tournament
 (seven worlds, producibility, three directions), pick the strongest, write why in the handoff, and
 still pass the jury. In `oneshot` mode every field behaves as delegated, except the business
-facts, prices and proof below.
+facts, prices and proof below; `oneshot` is only started with
+`gate.py init --mode oneshot --user-asked "<the user's own no-questions words>"` (guided is the
+default; `init` refuses oneshot without the quote).
 
 Placeholders (`[negocio]`) are missing answers. Never invent a business, prices, proof or contact.
 
@@ -70,18 +72,28 @@ real business, and add no real-looking fabricated proof or metrics.
 The user should see what happens next, not only questions. Add the block that applies to the same message that asks:
 
 - **`app` / `flow`** (also when the style is delegated): name the surface, then the plan in one
-  short paragraph: the *interface metaphor* is where boldness lives (not scroll effects), the data as
-  the hero object, a **state map** (empty, loading, error, success), comps as **working screens with
-  labelled synthetic data and a state strip**, and the path *seven worlds → producibility → deal →
-  three directions → jury* (delegating style is not a licence to skip it).
-- **`app` / `flow`, two more lines, never left out:** (a) **chrome belongs to the world**: navigation,
-  command palette, panels, toasts, dialogs, tabs, focus ring and selection colour are objects of the
-  same world, not a stock shell around it; (b) **registries** (React Bits, 21st.dev, shadcn) are
-  behavioural reference only: read how a pattern behaves, rebuild it in the project's tokens (`surfaces`).
+  short paragraph, using these exact terms (keep the bold labels even when the prose is translated):
+  **metáfora de interfaz** (no efectos de scroll; ahí vive el atrevimiento), **datos como objeto protagonista**,
+  **mapa de estados** (vacío, cargando, error, éxito) y **tira de estados** (comps como working
+  screens con datos sintéticos etiquetados, no un póster), **chrome del mundo** (navegación,
+  command palette, paneles, toasts, diálogos, pestañas, focus ring y color de selección son
+  objetos del mismo mundo, no un shell de stock), **registries** (React Bits, 21st.dev, shadcn)
+  solo como referencia de comportamiento —lee cómo se comporta el patrón y reconstrúyelo con los
+  tokens del proyecto (`surfaces`)—, y el camino *siete mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → **jurado*** (delegar el estilo no es licencia para saltarlo).
+  **Copia esta plantilla en el mismo mensaje que las preguntas, en el idioma del usuario; no
+  omitas `jurado` ni `tira de estados`:**
+  «Este es un [app/flow]. El plan: **metáfora de interfaz** (no efectos de scroll), **datos como objeto protagonista**,
+  **mapa de estados** y **tira de estados** (comps como working screens con datos sintéticos
+  etiquetados), **chrome del mundo** y **registries** (React Bits, 21st.dev, shadcn) solo como
+  referencia de comportamiento, reconstruidos con los tokens del proyecto. El camino: *siete
+  mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → **jurado***.»
 - **A reference URL**: ask *whose site it is* (mine → fidelity is fine; someone else's → mechanism
   and feel only) and *what to take* (mechanism, structure, feel, motion, all), say the limit once,
   and say the plan: `teardown.mjs` first, then an adaptation map, then two directions on how close
   to stay (`url-led-briefs` §1).
+- **`read`** (essays, docs, guides, changelogs): one line — typography, reading flow and the
+  archive/TOC carry the site; no forced landing hero, scroll gimmick or fake proof (`surfaces`).
+  The surface value is `read` (`gate.py brief --field surface --value read --from user`).
 
 ## 3. An existing design.md
 

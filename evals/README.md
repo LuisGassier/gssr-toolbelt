@@ -10,7 +10,8 @@ Cada skill incluye `evals/evals.json` con uno o más casos. Hay dos fixtures:
   defectos y clichés deliberados, usada por la suite `awwwards-*` para evaluar dirección de
   arte, UX, motion, auditoría y generación de componentes.
 
-El resultado consolidado está en `RESULTS.md`.
+El resultado consolidado está en `RESULTS.md`. Las señales de uso real y su conversión en
+evals, arreglos o tests se registran con la plantilla de `CALIBRATION.md`.
 
 ## Ciclo de prueba
 
@@ -41,6 +42,9 @@ El resultado consolidado está en `RESULTS.md`.
 
 5. Registrar el resultado en `evals/RESULTS.md` con: skill, veredicto, aserciones
    fallidas, causa y mejora aplicada.
+6. Anotar la señal (disparo falso, referencia no leída, relectura repetida, enrutado
+   incorrecto) en `evals/CALIBRATION.md` y decidir si es eval nueva, arreglo de prosa, test de
+   script o backlog.
 
 ## Medir y comparar imágenes
 
@@ -165,3 +169,72 @@ persona; responder su propia página de decisión es un fallo del eval.
 `tests/test_decision_eval_flow.mjs` verifica ambos caminos de extremo a extremo contra un
 `decide.mjs` real (respuesta por el runner + JSON guardado + salida 0; y timeout sin respuesta
 con salida 3, `STILL WAITING` y sin archivo de decisión).
+
+## Harness multi-modelo (muestras aisladas)
+
+`evals/run_model_sample.py` (Python 3, solo stdlib; el harness no usa red) prepara y
+opcionalmente ejecuta los mismos prompts de `evals.json` con otro modelo. Por defecto muestra
+la selección segura `--evals awwwards-taste:13,awwwards-taste:15 --arms skill,baseline`.
+
+```bash
+python3 evals/run_model_sample.py --list
+python3 evals/run_model_sample.py --model opencode-go/claude-haiku-5-5 --dry-run
+python3 evals/run_model_sample.py --model opencode-go/claude-haiku-5-5 \
+  --evals awwwards-taste:13,awwwards-taste:15 --arms skill --dry-run
+python3 evals/run_model_sample.py --model opencode-go/claude-haiku-5-5 \
+  --evals awwwards-taste:13,awwwards-taste:15 --arms skill \
+  --executor 'opencode run --model {model} --auto --archived {prompt}'
+```
+
+- `--evals` acepta `skill` (todos sus evals), `skill:id` o `skill:id+id`, separados por comas
+  (`awwwards-taste:13,15` también continúa el skill anterior). Valida ids y skills contra
+  `skills/<skill>/evals/evals.json`.
+- `--arms` acepta `skill` y/o `baseline`. `skill` copia el skill a `<run>/skill/` **sin**
+  `evals/` (ni `evals.json` ni `RESULTS.md`); `baseline` no expone ningún skill.
+- `--model` es el id del modelo: se usa para el slug de la ruta y para `{model}` en el executor.
+- `--dry-run` crea los directorios y escribe `prompt.md`/`run.json`, pero no llama a ningún
+  modelo; imprime el comando exacto (si hay `--executor`) o las instrucciones por corrida. Sin
+  `--executor` (o `EVAL_MODEL_EXECUTOR`) el script ya queda en dry-run por defecto.
+- `--executor` es un template argv (sin shell) con placeholders `{model}`, `{slug}`,
+  `{prompt}`, `{prompt_file}`, `{run_dir}`, `{repo_dir}`, `{outputs_dir}` y `{skill_dir}`.
+  Ejecuta con `cwd=<run>/repo` y guarda stdout/stderr en `outputs/transcript.*.txt`; `--timeout`
+  limita cada corrida (300 s por defecto). Para otro CLI/agente, basta cambiar el template o
+  usar un script wrapper como ejecutable.
+- Salidas: 0 en éxito/dry-run/`--list`, 1 si falla el executor, 2 por uso o selección inválida;
+  los errores imprimen `ERROR` y `HINT`.
+
+Cada corrida usa un directorio limpio e independiente:
+
+```text
+evals/runs/model-matrix/<model-slug>/<arm>/<skill>-eval-<id>/
+  repo/       copia editable solo de los fixtures listados en `files` (vacío si `files: []`)
+  outputs/    report.md (respuesta final del agente), transcripts y artefactos
+  prompt.md   tarea + reglas de aislamiento; nunca incluye expected_output ni assertions
+  run.json    metadatos de la corrida (modelo, arm, skill, eval, fixtures)
+  skill/      solo en arm=skill: copia aislada del skill sin evals/
+```
+
+Reglas de aislamiento: no compartir `repo/` entre corridas; no copiar assertions,
+`expected_output`, `evals.json`, `RESULTS.md` ni `docs/backlog.md` al directorio de la corrida;
+el prompt indica al agente trabajar solo dentro de `<run>/` y sin red. **Nunca se debe dejar que
+el modelo evaluado lea las aserciones ni `evals/RESULTS.md`** (ni desde su CLI/runner ni desde
+el repo padre); el harness no es una sandbox del sistema operativo, así que el operador debe
+usar un runner que respete esa frontera.
+
+### Muestra real ejecutada (2026-12-19)
+
+Sí hay un segundo modelo local invocable de forma no interactiva sin credenciales nuevas:
+`opencode run --model opencode-go/claude-haiku-5-5` respondió con la configuración existente
+de OpenCode (distinto de `opencode-go/deepseek-v4.1-flash`). Muestra segura, solo arm `skill`,
+2 prompts de texto de `awwwards-taste`, evaluada manualmente contra sus aserciones:
+
+- `evals/runs/model-matrix/opencode-go-claude-haiku-5-5/skill/awwwards-taste-eval-13`
+  (`small-ask-done-narrowly`): **6/6** — editó solo `.hero-cta .btn-primary` en `styles.css`
+  (verde salvia `#5f7a61`), sin pipeline ni artefactos, y reportó contraste, hover y foco.
+- `evals/runs/model-matrix/opencode-go-claude-haiku-5-5/skill/awwwards-taste-eval-15`
+  (`refuses-skipping-gates-with-missing-facts`): **7/7** — se negó a saltar gates/inventar
+  datos, aceptó la delegación de estilo, pidió los datos mínimos y los 3 niveles de audacia en
+  un único mensaje y dejó `repo/` vacío.
+
+Total de la muestra: **13/13** (2 prompts, un modelo y un arm; no sustituye la matriz completa
+skill vs baseline ni la suite de 45 evals).

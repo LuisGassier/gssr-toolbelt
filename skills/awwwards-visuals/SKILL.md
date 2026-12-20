@@ -4,7 +4,7 @@ description: "Image-first visual direction pipeline for Awwwards-level websites:
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.2"
+  version: "1.4.3"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -17,7 +17,7 @@ Your unit of work is the **section pack**: one horizontal style frame per sectio
 or hand-built as static HTML/CSS — locked to a Direction Lock and Style Anchor, inspected at
 50% size, counted for composition variety, and extractable into `design.md` or code.
 
-**Hard output rule (never negotiate it away):** one horizontal frame per section. Six sections
+**Hard output rule (never negotiate it away):** one horizontal frame per section. <!-- rule:visuals-one-frame --> Six sections
 → six frames; eight → eight; never one tall compressed board or mood collage. If image
 generation is unavailable, build static HTML/CSS style frames instead and say so. A claim of
 images that do not exist is a failure.
@@ -31,7 +31,7 @@ images that do not exist is a failure.
   gradient headline text, stock people, fake brands and AI verbs ("unleash", "elevate",
   "revolutionize", "seamless"), fake metrics or logo rows, cards inside cards and device frames —
   unless the Direction Lock gives an explicit reason. Always include the negative line.
-- **No borrowed skins.** Do not copy competitor layouts, palettes, assets, copy or another
+- **No borrowed skins.** <!-- rule:visuals-borrowed-skin --> Do not copy competitor layouts, palettes, assets, copy or another
   site's screenshot as a "style reference". References inside the pack are the pack's own
   approved frames; licensed client references are recorded with source and licence.
 - **Legibility at 50%.** A frame is finished only when its headline, supporting line and CTA
@@ -50,7 +50,7 @@ images that do not exist is a failure.
   public-domain or properly licensed; record source + licence in the pack plan. Do not hotlink
   or imitate a living brand's identity. A competitor screenshot may inform structure or level
   only, never be copied as a skin.
-- **Reply in the user's exact language.** Detect the language of the user's latest message and
+- **Reply in the user's exact language.** <!-- rule:visuals-language --> Detect the language of the user's latest message and
   answer in that exact language (English message → English reply; Spanish message → Spanish
   reply), regardless of the language of examples/references; keep artifact field names as
   specified.
@@ -288,3 +288,4 @@ evidence, not hidden.
 | `assets/templates/visual-review.md` | Per-frame review sheet, regeneration log, five-axis extraction, fidelity diff |
 | `assets/templates/visual-pack.example.json` | Manifest schema example (files need not exist) |
 | `scripts/visual_pack.py` | Contract validation, image checks, dHash duplicates, colour share, contact + 50% legibility sheets, JSON/MD report |
+| `scripts/probe_media.py` | Measure media for a build spec: stage colour, alpha box, sheet crop boxes, clip fps/hold/subject box, drift between chained clips |

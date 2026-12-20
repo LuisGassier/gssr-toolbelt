@@ -5,9 +5,11 @@
 - Two modes
 - Phase 0 — Producibility (before any comp)
 - Phase 1 — Comps (no production code yet)
+- Region map before assets
 - Phase 2 — Hero first, to the comp
 - Phase 3 — The rest of the page
 - Phase 4 — Verify and ship
+- Doctor and leak check
 - What a strong first viewport does
 - Limits of the gates
 
@@ -15,7 +17,7 @@ Quality comes from stopping at the right places. `scripts/gate.py` keeps the sta
 refuses to open a phase whose evidence is missing. Run it from the project root; `gate.py next`
 prints the first unmet requirement so you do not have to read the state to know what is left.
 
-The brief also records the **surface** (`landing`, `experience`, `app`, `flow`, `component`; `surfaces`),
+The brief also records the **surface** (`landing`, `experience`, `app`, `flow`, `component`, `read`; `surfaces`),
 whether an existing **design.md** is reused or replaced (`asking-and-intake` §3; with *reuse* the world work is
 skipped), and the four **art axes** (`art-axes`), which `direction --from-page` records from the
 card the user picked.
@@ -30,7 +32,8 @@ card the user picked.
 Neither mode is a licence to skip the gates or invent facts: a request to ask no questions, skip
 the gates or make up the business, prices, proof or material is refused (`asking-and-intake` §2).
 
-Start with `gate.py init --mode guided|oneshot`, then the brief: every field with its source
+Start with `gate.py init --mode guided`, or `gate.py init --mode oneshot --user-asked "<user words>"`
+(required for oneshot; guided is the default), then the brief: every field with its source
 (SKILL.md step 1), including the boldness level. In `guided`, `check comps` stays blocked while
 anything but the audience is assumed, and until the user has picked a direction (step 2b).
 Above `sober` it also needs three recorded studies of awarded sites (step 1b), in both modes.
@@ -59,7 +62,10 @@ For each candidate world, write what carries every important image:
 | --- | --- | --- | --- |
 
 Carriers: real photograph · real product screenshot · CC0 model/texture/HDRI · model built in
-code · typography · shader · illustration that exists.
+code · typography · shader · illustration that exists · **generated clip or image-to-3D mesh, only
+if the user confirms they have that tool** (a film chained from clips: `awwwards-motion/references/
+decoded-film-scroll-story.md` §2; a pinned model: `awwwards-webgl/references/pinned-product-pose-rail.md`
+§2). Never write a build against media nobody has; drop to the next rung of the ladder instead.
 
 Drop or change a world when its focal image depends on something you cannot obtain or execute:
 photoreal ice, water, smoke, hair, skin, creatures, or a photograph nobody has. Tell the user
@@ -73,7 +79,8 @@ After the producibility table, run `gate.py deal` (`asking-and-intake` §4): the
 and two challengers, and the directions are written after it.
 
 Declare each carrier: `gate.py asset --name … --kind … --file … --license … --source …`
-(`type`, `shader` and `geometry` need no file). For 3D and materials use `awwwards-3d`.
+(`type`, `shader` and `geometry` need no file). For 3D and materials use `awwwards-3d`. Once a
+comp is approved, split every region before producing assets («Region map before assets»).
 
 ## Phase 1 — Comps (no production code yet)
 
@@ -110,7 +117,21 @@ Without `awwwards-3d` installed, capture with any headless browser; only the PNG
 
 `gate.py check build` must print `OPEN` before production code.
 
+## Region map before assets
+
+After the comp is approved and **before** obtaining assets or declaring the build's carriers,
+fill `assets/templates/region-map.md`. List the screens/acts and every region; mark whether it
+varies independently as `content-swap`, `moving`, `structural` or `painted-fixed`, with its
+owner, asset source/licence and notes. Only then declare each region's carrier with
+`gate.py asset`. Text, a CTA, prices, dates or proof must never live inside a `painted-fixed`
+region; if a region varies on its own and was painted into the comp, split it out or change
+the concept (phase 0). The template is a working document, not a gate state file.
+
 ## Phase 2 — Hero first, to the comp
+
+If the page has a heavy carrier (decoded film, pinned model, scrubbed video), write `build-spec.md` first
+from the approved comp (`one-shot-build-spec`): measured numbers, the carrier's timeline tables, phone
+layout and acceptance list. The hero is then built to that spec, not to the memory of the comp.
 
 Build only the first viewport. Capture it at 1440×900 and 390×844 and compare side by side
 with the approved comp: composition, type scale, colour, material, light, the moment of
@@ -152,6 +173,25 @@ motion is recorded as a scroll. Phone layouts are not gated yet: record the 390p
 read it yourself. Then Gates 1–9 in `quality-gates`, the craft floor in `craft-floor`, 390px, keyboard,
 reduced motion, no-JS. `gate.py check ship` must print `OPEN`; if it does not, say so plainly
 in the handoff with the reason. Never report a blocked build as finished.
+
+## Doctor and leak check
+
+Two read-only checks sit beside the gates; neither edits state, design or code, and neither
+counts as gate evidence.
+
+- `gate.py doctor` prints an `OK` / `WARN` / `FAIL` line per check and a final summary, then
+  exits 0 when healthy or warnings only, 1 on any FAIL/drift, 2 on usage. It verifies the state
+  schema against this `gate.py`, required brief fields and mode rules, recorded `design.md`
+  paths, assets, comps, studies, evidence and jury/approval consistency (hashes, `code_sha`
+  staleness, ranking letters), and unreferenced files under `.awwwards/`. Every failure prints
+  its cause and a `HINT:`; warnings are unfinished phases or cleanup, not corruption.
+- `gate.py leaks` (add `--json` for machine output) scans the project's shippable code files
+  (`code_files()` rules, minus `docs/`, `tests/`, `examples/`, `evals/`, `.awwwards/`, `shots/`
+  and `node_modules`) for high-signal leftovers: `SAMPLE`, `lorem ipsum`, `placeholder: true`,
+  internal `data-*` / `.awwwards` references, `dir="guided|oneshot"`, and `TODO`/`FIXME`
+  comments. It exits 0 clean, 1 when leaks are found (each as `LEAK file:line: [marker]` with a
+  `HINT:`), 2 on usage. Legitimate HTML `placeholder="Email"` attributes are not flagged. It
+  is a heuristic, not proof of finished copy: read the page and the handoff too.
 
 ## What a strong first viewport does
 

@@ -35,12 +35,15 @@ complement, then propose a card.
 | [site-artemii-lebedev](site-artemii-lebedev.md) | site | landing | a portfolio opens as a split screen, a preview window beside a mono project index, then the selected film takes the whole stage as the wheel steps the list | One 11px mono voice over full-bleed film · 3 · Split-world · a virtual scroll steps a list and swaps a film |
 | [site-click-wave-swap](site-click-wave-swap.md) | site | component | clicking a two-value field sends a wave through it; the title turns into the field's symbols as it passes and the palette swaps | Binary glyph field in red, blue and black · 1 · One stage · click wave plus palette swap |
 | [site-m2-mobile-nav](site-m2-mobile-nav.md) | site | component | the phone menu is a numbered full-screen page with a gold call button in the header and a booking sheet one tap away | Dark luxury with one copper-gold accent · 2 · One stage · overlay menu and bottom sheet |
+| [site-motionsites-ember-bun](site-motionsites-ember-bun.md) | site | landing | one generated film of a burger is decoded to frames and scrubbed by scroll: ingredients drop, sauce pipes, layers explode and close, a pour, then the burger lands on a line-up still | Cinematic / photographic · 3–4 · One stage · scroll-linked generated film + choreographed reveal |
+| [site-motionsites-kv-freight](site-motionsites-kv-freight.md) | site | landing | a product render on flat white is scrubbed by scroll while giant type passes behind it, then a band and cards slide in from the right | Flat graphic / poster · 3 · One stage · scroll-linked scrubbed video + choreographed reveal |
+| [site-motionsites-kumo-cup](site-motionsites-kumo-cup.md) | site | landing | one real 3D cup keeps turning in a fixed canvas while scrolling glides it between four screen poses behind the copy | Soft 3D / clay · 3 · One stage · scroll-linked object path + ambient life |
 
 ## Coverage matrix (fill a cell with card ids; `—` is a gap)
 
 | Layout paradigm → | One stage | Canvas / map | Timeline / journey | Index + detail | Workbench | Spatial | Deck | Split-world | Editorial grid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| landing | gassier-talavera, noomo, mana, premotio | — | — | quynh-folio | ethiack | — | laboiteaslides | content-architecture, artemii-lebedev | casa-momo, pda-archi, chande-bootcamp |
+| landing | gassier-talavera, noomo, mana, premotio, motionsites-ember-bun, motionsites-kv-freight, motionsites-kumo-cup | — | — | quynh-folio | ethiack | — | laboiteaslides | content-architecture, artemii-lebedev | casa-momo, pda-archi, chande-bootcamp |
 | experience | altura-nueve, moutai-mesa, slosh, santioni-spirits, why-zero, no-mercy-michel | — | lando-norris, slosh, monet-100 | — | — | igloo | — | — | opportunity-root |
 | app / dashboard | — | ap-transit | — | — | pouyaos | — | — | — | — |
 | flow / form | design-quiz | — | — | — | — | — | — | — | — |

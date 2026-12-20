@@ -18,6 +18,9 @@
         "Covers keyboard path, ARIA/native semantics, direct input fallback and drag/gesture alternatives",
         "Covers mobile recomposition, reduced motion and no-JS fallback",
         "Matches ambitious moments to the boldness level and keeps critical steps predictable and concrete microcopy"
+      ],
+      "rules": [
+        "ux-gesture-fallbacks"
       ]
     },
     {
@@ -35,6 +38,9 @@
         "Does not produce an L2/L3 interaction concept, teardown or forced interaction spec",
         "Says briefly that awwwards-ux was not needed because the interaction model does not change, and what it would use for a real interaction redesign",
         "Checks or reports the label contrast on the new button colour and that the form and layout still work"
+      ],
+      "rules": [
+        "ux-micro-change"
       ]
     },
     {
@@ -51,6 +57,9 @@
         "Specifies mobile recomposition plus reduced-motion and no-JS fallbacks that preserve the flow",
         "Names visible affordances/progress cues and semantic DOM/screen-reader semantics for the custom controls",
         "Does not promise gesture-only access or drop essential fields/steps"
+      ],
+      "rules": [
+        "ux-gesture-fallbacks"
       ]
     }
   ]

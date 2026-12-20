@@ -7,6 +7,7 @@
  *   - desktop hero + N scroll-fraction screenshots + footer
  *   - mobile hero + scroll steps + footer
  *   - reduced-motion hero, no-JS hero, blocked-WebGL fallback hero
+ *   - optional mobile-viewport state passes (--mobile-states): reduced-motion, no-JS, blocked-WebGL
  *   - axe-core scan (optional) at top, selected scroll fractions, footer, mobile, reduced motion
  *   - horizontal-overflow matrix (fresh page per width; --breakpoints auto-adds bp and bp-1px)
  *   - unique transferred payload bytes (initial vs after scroll), by initiator, top files,
@@ -16,7 +17,7 @@
  *     <out>/audit-report.json   machine-readable evidence (includes `customChecks: []` hook)
  *     <out>/audit-report.md     human-readable report with Fixed / Left for you / Fixed, not
  *                               verified status PLACEHOLDERS (never auto-assigned)
- *     <out>/screenshots/*.png   captured screenshots
+ *     <out>/screenshots/*.png   captured screenshots (incl. state-*-mobile-*.png with --mobile-states)
  *
  * DEPENDENCIES
  *   - Node.js 18+
@@ -71,6 +72,8 @@ VIEWPORTS / CAPTURE
   --mobile-steps <n>         Mobile scroll captures (default: 6; 0 = hero + footer only)
   --no-mobile                Skip the mobile pass
   --no-states                Skip reduced-motion, no-JS and blocked-WebGL state passes
+  --mobile-states            Also capture the three fallback states at the mobile viewport
+                             (390x844, DPR 2, isMobile + hasTouch; outputs state-*-mobile-hero.png)
 
 OVERFLOW MATRIX
   --widths <list>            Comma-separated widths, or "none" to skip
@@ -100,7 +103,8 @@ BROWSER / TIMING
 OUTPUTS (inside --out)
   audit-report.json          Structured evidence + customChecks + errors + axe summaries
   audit-report.md            Human-readable report with status placeholders
-  screenshots/               desktop-*.png, mobile-*.png, state-*.png
+  screenshots/               desktop-*.png, mobile-*.png, state-*.png,
+                             state-*-mobile-*.png (with --mobile-states)
 
 EXIT CODES
   0 completed · 1 completed with axe violations and --fail-on-axe · 2 fatal error
@@ -191,6 +195,7 @@ function parseArgs(argv) {
     blockPattern: '**/three*.js',
     noMobile: false,
     noStates: false,
+    mobileStates: false,
     help: false,
     version: false,
   };
@@ -200,7 +205,7 @@ function parseArgs(argv) {
     '--widths', '--breakpoints', '--matrix-wait', '--axe', '--axe-tags', '--axe-fractions',
     '--channel', '--timeout', '--settle', '--scroll-wait', '--state-wait', '--block-pattern',
   ]);
-  const boolFlags = new Set(['--headed', '--no-mobile', '--no-states', '--fail-on-axe', '--help', '-h', '--version']);
+  const boolFlags = new Set(['--headed', '--no-mobile', '--no-states', '--mobile-states', '--fail-on-axe', '--help', '-h', '--version']);
 
   for (let i = 0; i < argv.length; i++) {
     let arg = argv[i];
@@ -217,6 +222,7 @@ function parseArgs(argv) {
       else if (arg === '--headed') opts.headed = true;
       else if (arg === '--no-mobile') opts.noMobile = true;
       else if (arg === '--no-states') opts.noStates = true;
+      else if (arg === '--mobile-states') opts.mobileStates = true;
       else if (arg === '--fail-on-axe') opts.failOnAxe = true;
       continue;
     }
@@ -654,19 +660,30 @@ async function captureMobile(browser, cfg, axeSource, outDir, shots) {
   return m;
 }
 
-async function captureStates(browser, cfg, axeSource, outDir, shots) {
+async function captureStateSet(browser, cfg, axeSource, outDir, shots, variant) {
+  const isMobile = variant === 'mobile';
+  const viewportInfo = isMobile
+    ? { viewport: cfg.mobile, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+    : { viewport: cfg.desktop };
+  const ctxBase = isMobile
+    ? { viewport: cfg.mobile, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+    : { viewport: cfg.desktop };
+  const suffix = isMobile ? '-mobile' : '';
+  const shotName = (base) => `state-${base}${suffix}-hero.png`;
+  const modeName = (base) => `${base}${suffix}`;
+  const axeState = (base) => `${base}${suffix}/hero`;
   const states = {};
 
   // Reduced motion
   try {
-    const ctx = await browser.newContext({ viewport: cfg.desktop, reducedMotion: 'reduce' });
+    const ctx = await browser.newContext({ ...ctxBase, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     const collector = attachErrorCollector(page);
-    const r = { viewport: cfg.desktop, errors: collector.errors, axe: null, snapshot: null };
+    const r = { ...viewportInfo, errors: collector.errors, axe: null, snapshot: null };
     await gotoWithFallback(page, cfg.url, cfg.timeout);
     await page.waitForTimeout(cfg.stateWait);
     r.screenshots = [await takeShot(page, outDir, shots, {
-      name: 'state-reduced-hero.png', mode: 'reduced', state: 'hero', scrollFraction: 0,
+      name: shotName('reduced'), mode: modeName('reduced'), state: 'hero', scrollFraction: 0,
     })];
     r.snapshot = await page.evaluate(() => ({
       prefersReducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -677,7 +694,7 @@ async function captureStates(browser, cfg, axeSource, outDir, shots) {
         return { width: c.width, height: c.height, display: cs.display, opacity: cs.opacity };
       }),
     }));
-    if (axeSource) r.axe = await runAxe(page, axeSource, 'reduced/hero', cfg.axeTags, cfg.timeout);
+    if (axeSource) r.axe = await runAxe(page, axeSource, axeState('reduced'), cfg.axeTags, cfg.timeout);
     await ctx.close();
     states.reduced = r;
   } catch (err) {
@@ -686,13 +703,13 @@ async function captureStates(browser, cfg, axeSource, outDir, shots) {
 
   // No JavaScript
   try {
-    const ctx = await browser.newContext({ viewport: cfg.desktop, javaScriptEnabled: false });
+    const ctx = await browser.newContext({ ...ctxBase, javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto(cfg.url, { waitUntil: 'load', timeout: cfg.timeout });
     await page.waitForTimeout(Math.min(cfg.stateWait, 1000));
-    const r = { viewport: cfg.desktop, snapshot: null, errors: [] };
+    const r = { ...viewportInfo, snapshot: null, errors: [] };
     r.screenshots = [await takeShot(page, outDir, shots, {
-      name: 'state-nojs-hero.png', mode: 'nojs', state: 'hero', scrollFraction: 0,
+      name: shotName('nojs'), mode: modeName('nojs'), state: 'hero', scrollFraction: 0,
     })];
     r.snapshot = await page.evaluate(() => {
       const hidden = Array.from(document.querySelectorAll('[hidden]'));
@@ -716,7 +733,7 @@ async function captureStates(browser, cfg, axeSource, outDir, shots) {
 
   // Blocked WebGL / three*.js fallback
   try {
-    const page = await browser.newPage({ viewport: cfg.desktop });
+    const page = await browser.newPage(ctxBase);
     const blockedUrls = [];
     const collector = attachErrorCollector(page, { blockedUrls });
     await page.route(cfg.blockPattern, (route) => {
@@ -724,11 +741,11 @@ async function captureStates(browser, cfg, axeSource, outDir, shots) {
       blockedUrls.push(url);
       route.abort().catch(() => {});
     });
-    const r = { viewport: cfg.desktop, blockPattern: cfg.blockPattern, errors: collector.errors, blockedRequests: collector.blockedRequests, snapshot: null };
+    const r = { ...viewportInfo, blockPattern: cfg.blockPattern, errors: collector.errors, blockedRequests: collector.blockedRequests, snapshot: null };
     await gotoWithFallback(page, cfg.url, cfg.timeout);
     await page.waitForTimeout(cfg.stateWait);
     r.screenshots = [await takeShot(page, outDir, shots, {
-      name: 'state-fallback-hero.png', mode: 'fallback', state: 'blocked-webgl', scrollFraction: 0,
+      name: shotName('fallback'), mode: modeName('fallback'), state: 'blocked-webgl', scrollFraction: 0,
     })];
     r.snapshot = await page.evaluate(() => ({
       cls: document.documentElement.className || '',
@@ -745,6 +762,14 @@ async function captureStates(browser, cfg, axeSource, outDir, shots) {
   }
 
   return states;
+}
+
+async function captureStates(browser, cfg, axeSource, outDir, shots) {
+  return captureStateSet(browser, cfg, axeSource, outDir, shots, 'desktop');
+}
+
+async function captureMobileStates(browser, cfg, axeSource, outDir, shots) {
+  return captureStateSet(browser, cfg, axeSource, outDir, shots, 'mobile');
 }
 
 async function runOverflowMatrix(browser, cfg) {
@@ -844,7 +869,7 @@ function renderAxeStateLines(run) {
 }
 
 function buildMarkdown(report) {
-  const { meta, desktop, mobile, states, overflow, axeSummary, screenshots, errorsSummary } = report;
+  const { meta, desktop, mobile, states, mobileStates, overflow, axeSummary, screenshots, errorsSummary } = report;
   const L = [];
   const axe = axeSummary || { statesRun: 0, stateErrors: 0, ruleCount: 0, nodeInstances: 0, incomplete: 0, rules: [] };
   const overflowRows = overflow || [];
@@ -891,20 +916,26 @@ function buildMarkdown(report) {
     L.push(`| Payload — mobile initial | Pass failed: ${md(truncate(mobile.error, 120))} | Measured | Fixed / Left for you / Fixed, not verified |`);
   }
   L.push(`| Console / page errors | ${totalErrors} recorded across modes (see Console errors) | Measured | Fixed / Left for you / Fixed, not verified |`);
-  if (states) {
+  const stateSummary = (set) => {
     const parts = [];
     for (const key of ['reduced', 'nojs', 'fallback']) {
-      const s = states[key];
+      const s = set[key];
       if (!s) continue;
       parts.push(`${key}: ${s.error ? 'error' : 'captured'}`);
     }
-    L.push(`| State passes (reduced / no-JS / blocked WebGL) | ${md(parts.join(' · '))} | Measured | Fixed / Left for you / Fixed, not verified |`);
+    return parts.join(' · ');
+  };
+  if (states) {
+    L.push(`| State passes (reduced / no-JS / blocked WebGL) | ${md(stateSummary(states))} | Measured | Fixed / Left for you / Fixed, not verified |`);
+    if (mobileStates) {
+      L.push(`| Mobile state passes (reduced / no-JS / blocked WebGL) | ${md(stateSummary(mobileStates))} | Measured | Fixed / Left for you / Fixed, not verified |`);
+    }
   } else {
     L.push('| State passes (reduced / no-JS / blocked WebGL) | Skipped (`--no-states`) | n/a | Fixed / Left for you / Fixed, not verified |');
   }
   L.push(`| Screenshots | ${screenshots.length} captured in \`screenshots/\` | Measured | Fixed / Left for you / Fixed, not verified |`);
   L.push('');
-  L.push(`**Run options:** desktop ${meta.options.desktop.width}×${meta.options.desktop.height} · mobile ${meta.options.mobile.width}×${meta.options.mobile.height}${meta.options.noMobile ? ' (skipped)' : ''} · steps ${meta.options.steps} (mobile ${meta.options.mobileSteps}) · widths [${meta.options.widths.join(', ')}] · breakpoints [${meta.options.breakpoints.join(', ')}] · axe ${meta.axeEnabled ? 'on' : 'off'} · duration ${(meta.durationMs / 1000).toFixed(1)} s`);
+  L.push(`**Run options:** desktop ${meta.options.desktop.width}×${meta.options.desktop.height} · mobile ${meta.options.mobile.width}×${meta.options.mobile.height}${meta.options.noMobile ? ' (skipped)' : ''} · steps ${meta.options.steps} (mobile ${meta.options.mobileSteps}) · widths [${meta.options.widths.join(', ')}] · breakpoints [${meta.options.breakpoints.join(', ')}] · axe ${meta.axeEnabled ? 'on' : 'off'} · duration ${(meta.durationMs / 1000).toFixed(1)} s${meta.options.mobileStates ? ' · mobile states on' : ''}`);
   L.push('');
 
   // Evidence & limits
@@ -916,6 +947,9 @@ function buildMarkdown(report) {
   if (mobile && mobile.error) L.push(`- **Mobile pass failed:** ${md(mobile.error)}`);
   if (states) {
     L.push(`- **State passes:** reduced motion (desktop viewport, \`prefers-reduced-motion: reduce\`), no JavaScript (desktop viewport, JS disabled), blocked WebGL (\`${md(meta.options.blockPattern)}\` requests aborted).`);
+  }
+  if (mobileStates) {
+    L.push(`- **Mobile state passes:** ${md(JSON.stringify(meta.options.mobile))} (DPR 2, isMobile + hasTouch), reduced motion, no JavaScript, blocked WebGL (\`${md(meta.options.blockPattern)}\` requests aborted). Files: \`state-reduced-mobile-hero.png\`, \`state-nojs-mobile-hero.png\`, \`state-fallback-mobile-hero.png\`.`);
   }
   L.push('- **Not measured / limits:** real phones and tablets, Safari/Firefox/Edge, field Core Web Vitals (LCP/INP/CLS/TTFB), screen readers, keyboard focus order, form submission/back-end, WebGL frame rate and GPU memory, cross-origin bytes hidden by missing Timing-Allow-Origin (reported as 0), request timing under real networks, third-party embeds that block automation.');
   L.push('- **Payload note:** unique bytes = max(`transferSize`, `encodedBodySize`) per resource URL from `performance.getEntriesByType(\'resource\')`; totals are lower bounds when resources are cross-origin without Timing-Allow-Origin or served from memory cache.');
@@ -1041,6 +1075,9 @@ function buildMarkdown(report) {
     ['Reduced motion', errorsSummary.reduced],
     ['Blocked WebGL', errorsSummary.fallback],
   ];
+  if (mobileStates) {
+    errorModes.push(['Reduced motion (mobile)', errorsSummary.reducedMobile], ['Blocked WebGL (mobile)', errorsSummary.fallbackMobile]);
+  }
   for (const [label, list] of errorModes) {
     L.push(`### ${label} — ${list ? list.length : 0} error(s)`);
     L.push('');
@@ -1052,10 +1089,11 @@ function buildMarkdown(report) {
     for (const e of list) L.push(`- \`${md(e.type)}\` ${md(truncate(e.text, 300))}`);
     L.push('');
   }
-  if (states && states.fallback) {
-    L.push(`### Blocked WebGL — intentionally aborted requests (${(states.fallback.blockedRequests || []).length})`);
+  for (const [label, fallbackState] of [['Blocked WebGL', states && states.fallback], ['Blocked WebGL (mobile)', mobileStates && mobileStates.fallback]]) {
+    if (!fallbackState) continue;
+    L.push(`### ${label} — intentionally aborted requests (${(fallbackState.blockedRequests || []).length})`);
     L.push('');
-    const blocked = states.fallback.blockedRequests || [];
+    const blocked = fallbackState.blockedRequests || [];
     if (!blocked.length) L.push('None — the block pattern matched no request (the site may not load a matching script).');
     else for (const e of blocked) L.push(`- \`${md(e.type)}\` ${md(truncate(e.text, 300))}`);
     L.push('');
@@ -1082,14 +1120,18 @@ function buildMarkdown(report) {
   L.push('');
 
   // State snapshots (extra measured signals)
-  if (states) {
+  if (states || mobileStates) {
     L.push('## State snapshots');
     L.push('');
-    for (const [key, label] of [['reduced', 'Reduced motion'], ['nojs', 'No JavaScript'], ['fallback', 'Blocked WebGL']]) {
-      const s = states[key];
-      if (!s) continue;
-      if (s.error) { L.push(`- **${label}:** error — ${md(s.error)}`); continue; }
-      L.push(`- **${label}:** \`${md(JSON.stringify(s.snapshot))}\``);
+    for (const [set, suffix] of [[states, ''], [mobileStates, ' (mobile)']]) {
+      if (!set) continue;
+      if (set.error) { L.push(`- **State passes${suffix}:** error — ${md(set.error)}`); continue; }
+      for (const [key, label] of [['reduced', 'Reduced motion'], ['nojs', 'No JavaScript'], ['fallback', 'Blocked WebGL']]) {
+        const s = set[key];
+        if (!s) continue;
+        if (s.error) { L.push(`- **${label}${suffix}:** error — ${md(s.error)}`); continue; }
+        L.push(`- **${label}${suffix}:** \`${md(JSON.stringify(s.snapshot))}\``);
+      }
     }
     L.push('');
   }
@@ -1199,6 +1241,15 @@ async function main() {
       states = await captureStates(browser, cfg, axeSource, cfg.out, shots);
     }
 
+    let mobileStates = null;
+    if (!cfg.noStates && cfg.mobileStates) {
+      try {
+        mobileStates = await captureMobileStates(browser, cfg, axeSource, cfg.out, shots);
+      } catch (err) {
+        mobileStates = { error: String((err && err.message) || err) };
+      }
+    }
+
     const overflow = cfg.widths.length ? await runOverflowMatrix(browser, cfg) : [];
 
     const customChecks = [];
@@ -1214,6 +1265,7 @@ async function main() {
       allAxeRuns.push(desktop.axe.top, ...(desktop.axe.scroll || []), desktop.axe.footer);
       if (mobile && !mobile.error) allAxeRuns.push(mobile.axe.top, mobile.axe.footer);
       if (states && states.reduced && !states.reduced.error) allAxeRuns.push(states.reduced.axe);
+      if (mobileStates && mobileStates.reduced && !mobileStates.reduced.error) allAxeRuns.push(mobileStates.reduced.axe);
     }
     const axeSummary = axeSource
       ? summarizeAxe(allAxeRuns)
@@ -1226,6 +1278,11 @@ async function main() {
       fallback: states && states.fallback && !states.fallback.error ? states.fallback.errors || [] : [],
       nojs: states && states.nojs && states.nojs.error ? [{ type: 'state', text: states.nojs.error }] : [],
     };
+    if (mobileStates) {
+      errorsSummary.reducedMobile = mobileStates.reduced && !mobileStates.reduced.error ? mobileStates.reduced.errors || [] : [];
+      errorsSummary.fallbackMobile = mobileStates.fallback && !mobileStates.fallback.error ? mobileStates.fallback.errors || [] : [];
+      errorsSummary.nojsMobile = mobileStates.nojs && mobileStates.nojs.error ? [{ type: 'state', text: mobileStates.nojs.error }] : [];
+    }
 
     let browserVersion = 'unknown';
     try { browserVersion = await browser.version(); } catch (_) { /* keep unknown */ }
@@ -1264,11 +1321,13 @@ async function main() {
           stateWait: cfg.stateWait,
           blockPattern: cfg.blockPattern,
           noStates: cfg.noStates,
+          mobileStates: cfg.mobileStates,
         },
       },
       desktop,
       mobile,
       states,
+      mobileStates,
       overflow,
       axeSummary,
       errorsSummary,

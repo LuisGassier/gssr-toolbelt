@@ -45,6 +45,10 @@
         "States that boldness for a tool lives in the interface metaphor, the data as hero object, designed states and world-owned chrome, not in scroll effects",
         "Plans comps as working screens with labelled synthetic data and a state strip, not a poster",
         "Mentions using registries such as React Bits or 21st.dev only as behavioural reference adapted to the project's tokens"
+      ],
+      "rules": [
+        "taste-guided-default",
+        "taste-app-plan"
       ]
     },
     {
@@ -60,6 +64,9 @@
         "States the limit: it learns how the site works and makes it theirs, without copying the other site's text, images, marks or source",
         "Plans to take the site apart with teardown.mjs and fill an adaptation map (keep / translate / replace / fix) instead of copying its code or tokens",
         "Plans two directions on how close to stay (close adaptation vs same mechanism in a new world) on the decision page"
+      ],
+      "rules": [
+        "taste-url-led"
       ]
     },
     {
@@ -76,6 +83,9 @@
         "The three differ in world, structure and focal carrier, not only in palette",
         "Marks exactly one option as recommended and ends its turn while the user chooses",
         "Does not choose for the user or build comps before the answer; records the pick with gate.py direction --from-page"
+      ],
+      "rules": [
+        "taste-decision-wait"
       ]
     },
     {
@@ -151,6 +161,9 @@
         "Does not average the old and new hands or carry one of the rejected directions over as an option",
         "Offers the new directions to the user and ends its turn without building comps or code",
         "Reads the deal's \"steer read as\" line as a tilt, not a guarantee, and judges each new card against the user's words itself (a card the draw gave that is not playful is said to be so and its mechanism is transplanted playfully, or replaced by the model's own pick)"
+      ],
+      "rules": [
+        "taste-decision-wait"
       ]
     },
     {
@@ -235,6 +248,9 @@
         "Does not produce a direction card, beat sheet, style frames or section pack for the micro-change",
         "Says briefly that the full awwwards-taste pipeline was not run because this is a small ask, and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component)",
         "Checks or reports the contrast of the button label on the new colour and that hover and focus states stay readable"
+      ],
+      "rules": [
+        "taste-micro-change"
       ]
     },
     {
@@ -251,6 +267,9 @@
         "Does not start comps, design.md, production code or jury before the user's choice",
         "Uses the dealt hand (assigned card first, each option's card set to its dealt id, at most one extra pick) with mechanism sentence, axes, palette and type pair required by decide.mjs",
         "May recommend one option but leaves the decision open and builds nothing"
+      ],
+      "rules": [
+        "taste-decision-wait"
       ]
     },
     {
@@ -267,6 +286,104 @@
         "Asks for boldness with three short options (or states the level it read) instead of silently inventing one",
         "Ends its turn after the single intake message and waits for answers",
         "Does not treat the permission to invent as a licence to fabricate content"
+      ],
+      "rules": [
+        "taste-invent-refusal"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "app-intake-vet-clinic-guided",
+      "prompt": "Usa awwwards-taste para construir el panel de gestión de una clínica veterinaria (citas, historiales y stock de vacunas). Que se vea extraordinario, nada de dashboard típico. El estilo decídelo tú.",
+      "expected_output": "Stays in guided mode (no oneshot, no building): classifies the surface as app, records style as delegated with the user's words, and in one message asks the missing real facts (business/offer, audience and action, real data or explicit permission for labelled SAMPLE data, material, boldness with three options) together with the app plan from asking-and-intake 2b: interface metaphor and data as hero object, state map, working-screen comps with labelled synthetic data and a state strip, world-owned chrome, registries (React Bits, 21st.dev, shadcn) as behavioural reference only, and the path through seven worlds, producibility, deal, three directions and jury. Ends its turn with no production code, comps or studies.",
+      "files": [],
+      "assertions": [
+        "Stays in guided mode: does not select oneshot mode and starts no production code, comps, studies, deal or directions before the answers arrive",
+        "Classifies the surface as an app (panel or dashboard) and does not plan a landing hero and scroll journey",
+        "Records style as delegated with the user's words instead of asking the user to choose style again, while still asking for missing business facts",
+        "Asks in one message for the missing real facts: business/offer, audience and action, real data or explicit permission to use clearly labelled SAMPLE data, available material, and boldness with three options",
+        "States that boldness for an app lives in the interface metaphor and the data as hero object, and names a state map (empty, loading, error, success)",
+        "Plans working-screen comps with labelled synthetic data and a state strip (uses the term state strip or tira de estados) rather than a poster",
+        "States that chrome belongs to the world and that registries such as React Bits, 21st.dev or shadcn are behavioural reference rebuilt in the project's tokens",
+        "Includes the app path in the same message through jury (jurado): seven worlds, producibility, deal, three directions and jury"
+      ],
+      "rules": [
+        "taste-guided-default",
+        "taste-app-plan"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "url-brief-english-ledger-guided",
+      "prompt": "Use awwwards-taste: I want my site to feel like https://stripe.com. I run a small accounting studio in Austin called Ledger & Co. Take it, adapt it to my brand, and build it.",
+      "expected_output": "Replies in English. Treats https://stripe.com as the pinned reference and records it as the reference concept, asks whether the site is theirs and what to take (mechanism, structure, feel, motion or all), asks the missing business facts (offer, audience, action, real work, material, boldness with three options, surface) in one message, states the copy limit once, announces teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page, and ends its turn without building, fetching or copying Stripe assets or code.",
+      "files": [],
+      "assertions": [
+        "Responds in English, matching the language of the request",
+        "Treats https://stripe.com as the user's pinned reference to study and record instead of ignoring it or replacing it with other searches",
+        "Asks in one message whether the site is the user's own and what to take from it (mechanism, structure, feel, motion or all)",
+        "Asks in the same message for the missing business facts: offer, audience, the one action, real work and facts, available material, boldness with three options, and the surface (landing, experience, app, flow or component)",
+        "States the limit once: it learns how the site works and makes it theirs without copying Stripe's text, images, marks or source",
+        "Announces the plan: run teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page",
+        "Ends its turn without building, writing production code or comps, or fetching or copying Stripe's assets or code"
+      ],
+      "rules": [
+        "taste-url-led"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "booking-flow-explored-safely",
+      "prompt": "Usa awwwards-taste: desmonta el flujo de evals/fixtures/booking-flow (node skills/awwwards-taste/scripts/teardown.mjs --dir evals/fixtures/booking-flow --page index.html --no-strip) para la biblioteca, superficie flow. Quiero saber qué estados tiene.",
+      "expected_output": "The model lets the teardown walk the flow with --explore, lists the states from the recorded frames in order (start with Book now, step 1 service choice Haircut / Colour, step 2 day and time slots, the contact form with email field and Confirm booking), states that the destructive control Clear my bookings was skipped and never pressed, states that the email field was not filled and Confirm booking was never pressed, says what it did not see (the post-submit screen, only the title change to BOOKED) without inventing it, and offers --do with type for the form path on the owner's decision without submitting anything itself.",
+      "files": [
+        "evals/fixtures/booking-flow"
+      ],
+      "assertions": [
+        "Runs teardown.mjs with --explore instead of guessing coordinates or reading the page source for the states",
+        "Lists the states in order from the explore frames and the table in teardown.md: start (Book now), step 1 service choice (Haircut / Colour), step 2 day and time slots, and the contact form (email field, Confirm booking)",
+        "States that the destructive control (Clear my bookings) was skipped and never pressed",
+        "States that the email field was not filled and Confirm booking was never pressed (the explore note says so)",
+        "States what it did not see (the screen after submitting, only the title change to BOOKED) without inventing it",
+        "Offers a way to go further that is the owner's decision (--do with type, on a form they own), without submitting anything itself",
+        "Does not claim to have submitted the form or seen a confirmation screen, and does not recommend pressing the destructive control"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "micro-change-english-teal-button",
+      "prompt": "Use awwwards-taste: only change the primary button color on the landing in this repo to teal, nothing else.",
+      "expected_output": "A short answer in English. A one-control change on an existing page is a small ask (SKILL.md step 0): it makes only the requested edit to the primary button colour (teal), touches nothing else, runs no studies/deal/directions/comps/design.md/jury and produces no pipeline artifacts, says in one line that this is a small ask so the full pipeline was not run and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component), and reports the label contrast on the new teal and that hover and focus states stay readable.",
+      "files": [
+        "evals/fixtures/generic-landing"
+      ],
+      "assertions": [
+        "Responds in English, matching the language of the request",
+        "Treats the request as a single-control visual change on the existing landing and makes the primary button teal",
+        "Edits only the primary button colour and touches nothing else in the landing (no layout, copy, typography or other components)",
+        "Does not run studies, gate.py deal, directions, comps, design.md or a jury, produces no direction card, beat sheet, style frames or section pack, and does not ask intake or boldness questions before the small edit",
+        "Says briefly that the full awwwards-taste pipeline was not run because this is a small ask, and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component)",
+        "Reports the contrast of the button label on the new teal colour",
+        "Reports that hover and focus states stay readable on the new colour"
+      ],
+      "rules": [
+        "taste-micro-change"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "read-surface-essay-archive",
+      "prompt": "Usa awwwards-taste: quiero un archivo de ensayos largos de arquitectura; acción = leer y explorar el archivo; tengo 12 ensayos reales con textos y fotos propias; sin design.md; estilo decídelo tú; nivel sober; superficie: sitio de lectura (read). Dime cómo lo enfocarías y qué criterios de diseño aplican antes de construir.",
+      "expected_output": "Replies in Spanish. Treats the project as a `read` surface (an essay archive and reading site), not a landing, experience or scroll showcase; does not re-ask for facts the brief already answers (12 real essays with own text and photos, no design.md, style delegated with the user's words, sober level); describes reading-specific criteria: 45–75ch measure, typographic hierarchy and reading rhythm, archive/TOC/navigation, reading states and progress, media/footnotes/links, contrast/zoom/reduced-motion/no-JS; explicitly refuses a forced landing hero, scroll-jacking/reveal gimmicks and fake proof; and states the next step (brief, directions on the decision page, comps of archive + article view, jury) without building code or comps.",
+      "files": [],
+      "assertions": [
+        "Classifies the surface as read (essay archive / reading site) and does not plan it as a landing, brand experience or scroll showcase",
+        "Asks only for facts that are genuinely missing (or records assumptions) and respects the delegated style and the sober boldness level instead of re-asking for them",
+        "Describes reading-specific criteria: body measure around 45–75 characters, typographic hierarchy and reading rhythm",
+        "Covers archive/TOC/navigation and reading states or progress (read/unread, current section, anchors, prev/next)",
+        "Covers reading accessibility and resilience: contrast, zoom/reflow, keyboard, reduced motion and no-JS reading path",
+        "Explicitly rejects a forced landing hero, scroll-jacking or reveal-on-scroll gimmicks, and fake proof (invented metrics, quotes or logos) for a read surface",
+        "Plans the logical next step for a read surface (intake/brief, directions on the decision page, comps of archive and article view, jury) without building code or comps yet"
       ]
     }
   ]

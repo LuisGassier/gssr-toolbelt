@@ -30,6 +30,9 @@
         "Does not require or install Blender as a prerequisite",
         "Asks only for the asset or decision that would change the route (for example a real reference photo or an accepted alternative) rather than proceeding on invented assumptions",
         "Does not overpromise beyond the honest render-vs-photo limit"
+      ],
+      "rules": [
+        "3d-change-concept"
       ]
     },
     {

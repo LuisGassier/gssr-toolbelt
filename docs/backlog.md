@@ -28,6 +28,20 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addenda 5 a 9).
 | Add 9: cierre de huecos (`taste` 13 6/6, `ux` 1 6/6, `visuals` 3 7/7 con aserción de idioma), regla `guided` por defecto vs `oneshot` explícito, grader ciego 15/22, varianza y revisión de uso real | `SKILL.md`/refs de taste, ux, visuals; `evals/build-evals.py`; `evals/RESULTS.md` Add 9 | `awwwards-suite-add10/`, `-variance/`, `-add11/`; lint 0/0, validate 0 errores |
 | Eval 12 (`flow-explored-without-submitting`) resuelta como contrato: `--explore`, estados desde frames, sin Send/Delete, ofrecer `--do` con `type` | `asking-and-intake.md` / `url-led-briefs.md`, eval 12 | Add 7: 6/6 vs baseline 1/6; el 5/6 de Add 6b queda superado |
 | Evals de micro-cambio: `taste` 13, `ux` 1 y `motion` 1 renombrados a `small-ask-done-narrowly`; `taste` 15 decide la política de no inventar | `evals.json` de taste/ux/motion | Add 8: `motion` 1 6/6, `taste` 15 7/7; `taste` 13 4/6 y `ux` 1 5/6 aún con misses (ver P0) |
+| Guarda mecánica de `oneshot`: `gate.py init --mode oneshot` exige `--user-asked "<palabras del usuario>"`, sale con 2 y `HINT:` si falta o está vacío, y guarda `oneshot_quote`; `guided` sigue por defecto y sin flag | `skills/awwwards-taste/scripts/gate.py`, `SKILL.md`, `asking-and-intake.md`, `workflow-and-modes.md`, `production-pipeline.md` | `tests/test_gate_oneshot_guard.mjs`; sin corrida de evals nueva (resultados en Addendum 10) |
+| Superficie `read` (ensayos, docs, guías, changelogs): sección de criterios de lectura en `surfaces.md` §read (medida 45–75ch, jerarquía y ritmo, TOC/archivo, estados y progreso, código/medios/notas, contraste/zoom/reduced-motion/no-JS, sin hero forzado/scroll-jacket/fake proof), comps y jurado propios; `read` en `SURFACES`, SKILL, intake, routing y blind-jury; eval 20 `read-surface-essay-archive` (7 aserciones, sin `rules`) | `gate.py`, `references/surfaces.md`, `SKILL.md`, `asking-and-intake.md`, `blind-jury.md`, `routing.md`, `evals/build-evals.py`, `skills/awwwards-taste/evals/evals.json` | lint `evals=46 rules=21 covered=21`; eval 20 sin ejecutar todavía (resultados en Addendum 10) |
+| Mapa de regiones antes de assets: plantilla `assets/templates/region-map.md` (entradas: pantallas/actos; regiones con `content-swap`/`moving`/`structural`/`painted-fixed`, dueño, fuente/licencia) y paso «Region map before assets» entre comps y producción de assets en `production-pipeline.md` | `skills/awwwards-taste/assets/templates/region-map.md`, `references/production-pipeline.md` | prosa y plantilla; sin test de script |
+| Referencias encadenadas medidas y aplanadas en los 2 focos de bajo riesgo: `computed-tokens` (rutas `references/*.md` 6→3, tokens `.md` 38→35) y `workflow-and-modes` (4→3, 21→20), con resumen en línea sin borrar detalle; `routing.md` (51 menciones) se queda como tabla de enrutado | `references/computed-tokens.md`, `references/workflow-and-modes.md` | total taste (SKILL + refs): rutas `references/*.md` 50→46, tokens `.md` 203→199, menciones a docs de referencia 194→193; `quality-gates` (6 rutas) ya lleva resumen en cada regla y se difiere |
+| Bucle de calibración: plantilla y procedimiento `evals/CALIBRATION.md` (fecha, tarea/fuente del brief, disparo falso, referencia no leída, relectura repetida, enrutado incorrecto → eval nueva / arreglo de prosa / test de script / backlog), enlazado desde `evals/README.md` | `evals/CALIBRATION.md`, `evals/README.md`, `tests/README.md` | pendiente alimentarlo con briefs reales |
+
+**Estado tras Addendum 10 (2026-12-19):** la guarda mecánica de `oneshot` funciona (3/3 controles
+post-guarda en `guided`); la plantilla literal corregida llevó `taste` 2 a **6/6** en la corrida
+`add14` (5/6 en las dos previas por omitir los ejemplos de registries/tokens). `ux` 1 quedó 6/6 en
+los dos controles `add12`. Los 4 evals fuera de muestra dieron **24/29 skill vs 8/29 baseline**;
+el eval 20 `read` **7/7 vs 5/7**. Quedan abiertos los fallos OOS específicos (17: teardown antes de
+preguntar + falta pregunta de superficie y `fix` en el mapa; 18: leyó código fuente para el estado
+post-submit; 16: re-ejecutar tras corregir plantilla). El CI en GitHub aún no ejecuta el workflow y
+la calibración espera briefs reales nuevos.
 
 ## Pendiente, por prioridad
 
@@ -45,30 +59,38 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addenda 5 a 9).
    el párrafo del plan app/flow exija literalmente el recorrido *siete mundos → producibilidad →
    deal → tres direcciones → jurado* y el término **state strip**, y re-ejecutar taste 2 hasta 3/3
    en 6/6. `ux` 1 run3 (5/6) omitió la frase de «ux no hace falta / rediseño real usa ux».
-2. **Evals fuera de muestra.** Los 20 evals nuevos de Add 7/8 cerraron huecos, pero se escribieron
-   mirando fallos conocidos y se arreglaron contra esas aserciones. Escribir 3 a 5 prompts nuevos
-   (otro brief de app, otra URL, otro fixture de flujo, un prompt en inglés) y no tocar la skill
-   mirándolos. Fuente: Trae, pasos 2 y 5.
+   **Actualización (2026-12-19):** `gate.py init --mode oneshot` ya exige
+   `--user-asked "<palabras del usuario>"` y falla con 2 + `HINT:` sin él
+   (`tests/test_gate_oneshot_guard.mjs`), así que el modo ya no puede elegirse por descuido; los
+   controles `guided` siguen fallando solo por la redacción del plan y sus resultados están en
+   Addendum 10: `add12` run1 5/6 run2 2/6 (eligió oneshot); `add13` 5/6 + 5/6 (guard, faltaban
+   ejemplos registries); `add14` **6/6** tras corregir la plantilla literal. Repetir 2 corridas
+   más para 3/3 en 6/6.
+2. **Evals fuera de muestra (hechos en Add 10; fallos abiertos).** 4 evals nuevos (16–19) +
+   fixture `booking-flow`: **24/29 skill vs 8/29 baseline**. Arreglos pendientes: **17** (hacer
+   `teardown.mjs` solo tras la respuesta y preguntar superficie; incluir `fix` en el mapa de
+   adaptación), **18** (no leer código fuente para describir el estado post-submit), **16**
+   re-ejecutar tras la corrección de plantilla. Resultados en Addendum 10 §2.
 3. **Evals sin lift y llevados por script: decisión y variantes duras.** Se quedan como tests de
    regresión (buena conducta general y política del script), no como evidencia de lift; ver la
    sección siguiente para los números y los prompts/assertions propuestos.
 
 ### P1: valor alto, esfuerzo medio
 
-4. **Reglas con ID atadas a evals.** Sigue sin hacerse: no hay claves `"rule"` en los
-   `evals.json` de `awwwards-*` ni soporte en `lint-awwwards-suite.py`. Etiquetar las reglas clave
-   (`<!-- rule:brief-wins -->`) y que el lint falle si una regla no tiene al menos una aserción
-   que la cite. Fuente: Impeccable (~150 reglas con `rule:`); Trae: "toda regla nueva corresponde
-   a un eval".
+4. **Reglas con ID atadas a evals (hecho en la pasada de reglas, 2026-12-19).** Los `SKILL.md`
+   llevan marcadores `<!-- rule:… -->`, las evals citan `rules` y el lint falla si una regla no
+   tiene aserción que la cite; medido en esta pasada: `rules=21 covered=21`.
 5. **Harness de comportamiento con varios modelos.** Hoy es un solo modelo y un solo evaluador
    (el 84,7 %→97,8 % de la suite es de un modelo). Correr los mismos prompts con al menos otro
    modelo y comparar; sumar la varianza que está en curso en P0. Fuente: `tests/skill-behavior` de
    Impeccable (cuatro modelos).
-6. **Modo `read`** (docs, artículos, guías, changelogs). Las superficies actuales son `landing`,
-   `experience`, `app`, `flow` y `component` (`SURFACES` en `gate.py`, `surfaces.md`); el
-   contenido para leer no tiene criterio propio. Tocaría `surfaces.md`, la tabla de intake, la
-   lista de superficies en `gate.py` y lo que ve el jurado. Fuente: Impeccable, modos Persuade,
-   Operate, Read y Experience.
+6. **Modo `read`** (docs, artículos, guías, changelogs) — **hecho (2026-12-19).** `read` está
+   en `SURFACES`, en las listas de superficie de `SKILL.md`/intake/routing/production-pipeline y
+   tiene sección propia en `surfaces.md` §read (medida 45–75ch, jerarquía y ritmo, TOC/archivo,
+   estados/progreso, código/medios/notas, contraste/zoom/reduced-motion/no-JS, sin hero forzado,
+   scroll-jacket ni fake proof) con criterio de comps y jurado (`blind-jury.md`). Eval 20
+   `read-surface-essay-archive` añadida en `evals/build-evals.py`; sin ejecutar todavía (resultados
+   en Addendum 10). Fuente: Impeccable, modos Persuade, Operate, Read y Experience.
 7. **Uso real: estados de fallback a 390 px.** `playwright_audit.js` prueba reduced-motion, no-JS
    y WebGL bloqueado solo con viewport de escritorio (`state-*-hero.png`); en corridas reales los
    bugs de esos estados fueron móviles: `<picture>` de arte móvil duplicado bajo reduced-motion
@@ -120,9 +142,18 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addenda 5 a 9).
     mundo cuyo protagonista es 3D puede ratificar una calidad móvil baja con DPR/bytes medidos y
     registrarlo en `design.md` §12; alinear el checklist para que no contradiga la decisión
     ratificada.
-13. **Aplanar referencias encadenadas.** `production-pipeline`, `quality-gates` y
-    `computed-tokens` siguen encadenando muchas referencias (Tre). Medir antes si el agente de
-    verdad encadena lecturas; si sí, dejar un solo nivel enlazado desde `SKILL.md`.
+13. **Aplanar referencias encadenadas — medido y aplanado parcialmente (2026-12-19).** Medido
+    sobre `SKILL.md` + `references/*.md` de taste: 50 rutas `references/*.md`, 203 tokens `.md`
+    (incluye artefactos como `design.md`/`system.md`) y 194 menciones a docs de referencia; los
+    mayores son `SKILL.md` (65 menciones), `routing.md` (51, es tabla de enrutado), y por
+    `references/*.md` `computed-tokens` (6) y `quality-gates` (6), seguidos de
+    `workflow-and-modes` (4). Aplanados los 2 de bajo riesgo con resumen en línea:
+    `computed-tokens` (rutas 6→3, tokens `.md` 38→35; se quitó la cadena al doc de
+    `awwwards-components` y se resumió la regla de componentes) y `workflow-and-modes` (4→3,
+    21→20; resumen del esqueleto de stack sin enlace). Totales tras aplanar: rutas 50→46,
+    tokens `.md` 203→199, menciones 194→193. `quality-gates` (6 rutas) ya acompaña cada regla
+    con su resumen, y `production-pipeline` (1 ruta explícita, 15 menciones) ya describe en línea
+    los portadores pesados, así que se difieren; `routing.md` se queda por diseño.
 
 ### P2: valor medio
 
@@ -131,32 +162,63 @@ colección. Los resultados medidos están en `evals/RESULTS.md` (Addenda 5 a 9).
     `doctor.md`.
 15. **Hook tras editar UI** que ejecute `awwwards_scan.py` y muestre los hallazgos, para no
     esperar al gate de ship. Fuente: `hooks.md` de Impeccable.
-16. **Mapa de regiones antes de producir assets:** separar lo que varía por su cuenta (contenido
-    que se cambia, partes móviles, estructura) y marcar el material "pintado". Iría entre el paso
-    5 (comps) y el 4 (assets). Fuente: `region-map.md`.
+16. **Mapa de regiones antes de producir assets — hecho (2026-12-19).** Plantilla
+    `skills/awwwards-taste/assets/templates/region-map.md` (entradas: pantallas/actos; regiones
+    con `content-swap` / `moving` / `structural` / `painted-fixed`, dueño, fuente/licencia y
+    notas) y paso «Region map before assets» en `production-pipeline.md` entre comps y producción
+    de assets, antes de declarar carriers con `gate.py asset`. Fuente: `region-map.md`.
 17. **Comprobación de fuga al ship:** que el brief, la dirección y las etiquetas de muestra no
     queden en comentarios HTML, `data-*`, JSON-LD ni bundles. Fuente: contrato de dirección en
     `new-work.md`.
-18. **Uso real: bucle de calibración (telemetría).** La primera extracción de artefactos reales ya
-    está en estos puntos; falta instrumentar disparos falsos, referencias que el agente no leyó y
-    relecturas repetidas (p. ej. con `.awwwards/commands.log`) y convertirlos en evals nuevos
-    (Trae, paso 6). Los triggers actuales van 100 %; el siguiente dato es el uso real.
+18. **Uso real: bucle de calibración (telemetría) — plantilla hecha (2026-12-19).**
+    `evals/CALIBRATION.md` define la plantilla y el procedimiento (fecha, tarea/fuente del brief,
+    disparo falso, referencia no leída, relectura repetida, enrutado incorrecto → eval nueva /
+    arreglo de prosa / test de script / backlog) usando también `.awwwards/commands.log`, y queda
+    enlazado desde `evals/README.md`. Falta alimentarlo con briefs reales (Trae, paso 6). Los
+    triggers actuales van 100 %; el siguiente dato es el uso real.
 19. **Usar el runner de decisión en las corridas y en CI.** `evals/run_decision_eval.mjs` +
     `answer_decision.mjs` ya existen y tienen test; falta usarlos en evals 4/9 cuando se
     automaticen y decidir si CI lanza alguna eval conductual (hoy CI solo corre lint, validate,
-    sync de catálogo, tests de scripts y score de triggers guardados).
+    sync de catálogo, tests de scripts y score de triggers guardados). **Nota (2026-12-19):** el
+    workflow de CI en GitHub aún no se ha ejecutado en GitHub; solo está probado localmente.
 20. **Trigger: re-preparar al cambiar descripciones.** El workflow ya puntúa los resultados 7/8/9,
     pero si cambia una `description` hay que regenerar catálogo/consultas y repetir las 3 pasadas
     a mano; documentar el comando o automatizar `prepare` (sin router en CI).
 
 ### P3: higiene
 
-21. `awwwards-components` tiene la descripción en 1007 de 1024 caracteres: sin margen (verificado
-    tras el sprint). Recortar antes de añadir cualquier palabra.
-22. Revisar los números fijos de `gate.py` (`MAX_ROUNDS = 3`, `MIN_REFERENCES = 3`,
-    `MIN_DIRECTIONS = 3`, `MIN_STUDIES = 3`, timeouts) y documentar su razón y cómo cambiarlos
-    (Trae: "evitar números mágicos"). No lo he auditado.
-23. `skills-lock.json` solo bloquea `skill-creator`; valorar uno para las skills propias.
+21. **Hecho (2026-12-19):** `awwwards-components` tenía la descripción en 1005/1024 caracteres
+    (medido en Python; el backlog decía 1007) y se recortó a 947/1024 (77 de margen) sin perder
+    keywords ni los límites `Do NOT use…`; la misma descripción quedó sincronizada en
+    `evals/trigger-catalog.md` (`## awwwards-components`, 947 chars exactos). No hay script que
+    regenere `trigger-catalog.md`, así que se editó a mano; `trigger-queries.json` no cambia.
+    Lint/validate en verde; `awwwards-components` sin warnings. Si se re-pasan los routers, regenerar el catálogo neutral
+    con `python3 evals/trigger_test.py prepare --out-dir …`.
+22. **Auditado (2026-12-19), sin tocar `gate.py`:** constantes fijas y su cobertura:
+    - `MAX_ROUNDS = 3`: comentario `# per hero / journey; more needs the user's words (--reopen)`
+      y override real `jury-pack --reopen "…"` (además el consejo cambia al llegar a 3 rondas).
+    - `MIN_DIRECTIONS = 3`: sin comentario en la constante; `min_directions()` la baja a 2 si hay
+      `reference` URL y el docstring de la función lo razona.
+    - `MIN_STUDIES = 3`: sin comentario en la constante; `min_studies()` la baja a 1 con `reference`
+      y `studies_required()` omite el estudio en `static`, `study_skip`, `boldness=sober` o
+      `designmd=reuse`.
+    - `MIN_STUDY_FRAMES = 6`: comentario `# a journey, not one screenshot`; sin override (el error
+      sugiere `shoot.mjs --frames 16`).
+    - `MIN_COMPS = 2` y `MIN_REFERENCES = 3`: sin comentario ni override; fijan el mínimo de comps
+      y de `--ref` en `jury-pack`. Pendiente si se quieren cambiar: añadir comentario de razón o
+      flag/override en vez de editar código.
+    - Otros números sin razón escrita: similitud `0.6` en `_too_close`, dHash `<= 6` para comps
+      duplicados, 8 palabras mínimas de `--mechanism`, 20 caracteres mínimos de dirección propia,
+      `SCHEMA = 5` y el corte de pase `position > total // 2` (mitad superior). `gate.py` no tiene
+      timeouts (solo I/O local y Pillow opcional); los timeouts están en `decide.mjs`
+      (`--timeout 540 s`) y `teardown.mjs` (`--timeout 90000 ms`, `--click-timeout 25 s`), ya
+      configurables por flag.
+23. **Decidido (2026-12-19): dejar `skills-lock.json` sin cambios.** Solo bloquea `skill-creator`
+    (origen `anthropics/skills`, dependencia externa) y ningún script, test ni CI del repo lo
+    consume. El esquema no documenta un `sourceType` local ni sobre qué archivos se calcula
+    `computedHash`, así que añadir las 9 `awwwards-*` inventaría semántica y podría romper un
+    consumidor futuro; las skills propias ya están versionadas en el repo (`metadata.version` en
+    cada `SKILL.md`, validado por lint/validate). JSON validado.
 24. **Ejemplos: deuda de craft abierta, no evals.** `examples/gassier-talavera/design.md` deja
     tells de la ronda 3 (zócalo como franja aparte, lechada que corta letras chicas, vetas/surcos
     generados, azulejos con dos motivos repetidos, botones genéricos); `examples/gassier-mosaico/README.md`

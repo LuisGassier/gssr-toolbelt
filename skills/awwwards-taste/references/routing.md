@@ -16,7 +16,7 @@ Open one reference at a time, at the step that needs it. Names are the file name
 | Whole new site, app or tool, brief still vague                                 | `asking-and-intake` §2 and §2b, then `production-pipeline`                        |
 | The user gave a URL ("quiero que sea como esta")                               | `url-led-briefs`, then `asking-and-intake` §2b                                     |
 | A design.md already exists                                                     | `asking-and-intake` §3 (reuse or replace; only the user decides)                     |
-| Surface is `app`, `flow` or `component`                                  | `surfaces`, then `asking-and-intake` §2b                                           |
+| Surface is `app`, `flow`, `component` or `read`                               | `surfaces`, then `asking-and-intake` §2b                                           |
 | Writing directions for the decision page                                       | `art-axes`, `asking-and-intake` §4, then `library/INDEX.md`                      |
 | The user rejected the hand, or wrote their own direction                       | `asking-and-intake` §4                                                               |
 | Choosing what to study, or making the worlds                                   | `library/INDEX.md`, `world-building`, `mechanism-bank`                            |
@@ -24,6 +24,7 @@ Open one reference at a time, at the step that needs it. Names are the file name
 | Deciding how bold and how scrolly                                              | `boldness-and-scrollytelling`                                                         |
 | Typography, colour, layout, copy decisions                                     | `typography`, `color-and-surface`, `composition-and-layout`, `copy-and-content` |
 | Before any UI edit                                                             | `craft-floor`                                                                         |
+| The user pastes a ready-made build prompt (motionsites-style), or the page's hero is a film, a pinned model or a scrubbed video | `one-shot-build-spec` §4, then `awwwards-motion/references/decoded-film-scroll-story` or `awwwards-webgl/references/pinned-product-pose-rail`; add a library card |
 | Comps, assets, what can be produced                                            | `production-pipeline`, then `awwwards-3d` for models and light                      |
 | Writing design.md or tokens                                                    | `design-md-and-teardown`, `computed-tokens`                                         |
 | Judging your own build                                                         | `blind-jury`, `quality-gates`                                                       |

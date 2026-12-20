@@ -162,6 +162,13 @@ Detection is a hint, never truth. Evaluate on the client after hydration or via
 - `failed / no WebGL2` → poster forever (with optional retry on error, not on missing WebGL).
 - Coarse pointer: disable hover-only effects; keep touch drag/keyboard alternatives.
 
+**Mobile live-Three exception (ratified, not default).** The default on phones is the
+poster/plate without downloading Three.js or heavy textures. When the 3D world is the
+protagonist, a live-Three mobile tier is allowed only as an explicit ratified decision in
+`design.md` (§12) / state that records a measured device/DPR cap (e.g. DPR ≤ 1.25–1.3, no
+shadows/Bloom), a byte budget, and the fallback (poster on failure, reduced motion or
+Save-Data). Never present it as the default; report the measured mobile bytes.
+
 ---
 
 ## 6. Context loss, disposal, StrictMode, resize
@@ -263,7 +270,9 @@ Detection is a hint, never truth. Evaluate on the client after hydration or via
 - [ ] `highp float` for noise/UV/time; cost reduced via octaves/DPR/segments, not mediump.
 
 **Resilience & accessibility**
-- [ ] Reduced motion + Save-Data: poster/static immediately, opt-in works live.
+- [ ] Reduced motion + Save-Data: poster/static immediately, opt-in works live; phones default
+      to poster/no Three unless a ratified mobile live-Three exception documents device/DPR
+      cap, byte budget and fallback.
 - [ ] WebGL blocked/context lost/missing asset/decoder 404 → poster, content intact, retry works.
 - [ ] Keyboard path complete; focus visible; no scroll trap; arrow/slider equivalents exist.
 - [ ] Screen reader: canvas hidden, headings/links/labels announce; video captions/transcript if needed.

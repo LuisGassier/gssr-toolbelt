@@ -18,8 +18,8 @@ decisions as owned, and hand off fixes without turning them into a redesign.
 
 | Script | Job | Typical call |
 | --- | --- | --- |
-| `scripts/awwwards_scan.py` | Dependency-free static heuristic scan (source only) | `python3 scripts/awwwards_scan.py <project> --profile showcase --json scan.json --md scan.md` |
-| `scripts/playwright_audit.js` | Live browser audit: desktop/mobile screenshots, scroll frames, axe states, overflow matrix, payload bytes, reduced/no-JS/blocked-WebGL, reports JSON+MD | `node scripts/playwright_audit.js --url http://127.0.0.1:4173 --out qa/ --slug client --axe /path/axe.min.js --breakpoints 1024,768,860` |
+| `scripts/awwwards_scan.py` | Dependency-free static heuristic scan (source only; includes WebGL `webglcontextlost` lead, skips `raw/`) | `python3 scripts/awwwards_scan.py <project> --profile showcase --json scan.json --md scan.md` |
+| `scripts/playwright_audit.js` | Live browser audit: desktop/mobile screenshots, scroll frames, axe states, overflow matrix, payload bytes, reduced/no-JS/blocked-WebGL, optional mobile-viewport states, reports JSON+MD | `node scripts/playwright_audit.js --url http://127.0.0.1:4173 --out qa/ --slug client --axe /path/axe.min.js --breakpoints 1024,768,860 [--mobile-states]` |
 | `scripts/contact_sheet.py` | Labeled contact sheet + 50%-legibility sheet from screenshots | `python3 scripts/contact_sheet.py --dir qa/ --pattern "*.png" --out qa/contact.jpg --cols 4` |
 
 Dependencies/limits: scanner is stdlib Python; Playwright script needs Node 18+, `playwright`
@@ -38,7 +38,9 @@ verified** — never fabricate results.
   by initiator, top files, scripts list, frame-image counts, scroll height;
 - console errors / pageerrors / failed requests per mode;
 - reduced-motion (`reducedMotion: reduce`), JS-off context, blocked Three.js (`**/three*.js`
-  abort) fallback state.
+  abort) fallback state (desktop viewport by default; add `--mobile-states` to also capture
+  all three states at 390×844 as `state-*-mobile-hero.png` and record them in JSON
+  `mobileStates` + Markdown).
 
 The script does **not** know product-specific interactions (menu, tabs, forms, dials). Those
 remain manual checks listed in `audit-report.md` / handoff — the fix handoff carries the status

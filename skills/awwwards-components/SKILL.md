@@ -1,10 +1,10 @@
 ---
 name: awwwards-components
-description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, and especially anti-generic chrome (mastheads/nav rails, mobile overlays, fused footers, ticket CTAs, tabs/drawers, form stationery) — with production code, a small typed API, design tokens (computed contrast preview), accessibility, reduced motion, and a stack-agnostic spec plus vanilla recipe. Use when asked to build, invent or beautify a specific component, section, navigation, footer, menu, CTA or interactive element in modern showcase style, when a stock component feels generic, when adapting shadcn/21st.dev/React Bits items to a brand, or when a non-React stack needs the same effect. Do NOT use for auditing an existing page (use awwwards-audit), whole-site direction or comps (use awwwards-taste), or page-wide scroll choreography and 3D scenes (use awwwards-motion or awwwards-webgl)."
+description: "Generate original, React Bits / 21st.dev / Awwwards-grade UI components — text effects, magnetic buttons, spotlight or 3D-tilt cards, infinite marquees, bento sections, scroll-linked blocks, shader heroes, especially anti-generic chrome (mastheads/nav rails, mobile overlays, fused footers, ticket CTAs, tabs/drawers, form stationery) — with production code, a small typed API, design tokens (computed contrast preview), accessibility, reduced motion, stack-agnostic spec + vanilla recipe. Use when asked to build, invent or beautify a component, section, navigation, footer, menu, CTA or interactive element in showcase style, when stock components feel generic, when adapting shadcn/21st.dev/React Bits to a brand, or when a non-React stack needs the same effect. Do NOT use to audit a page (use awwwards-audit), whole-site direction or comps (use awwwards-taste), or page-wide scroll choreography/3D scenes (use awwwards-motion/awwwards-webgl)."
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.0"
+  version: "1.4.1"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -69,7 +69,7 @@ in one line — don't interrogate.
 Before touching the taxonomy, run the world-fit gate in
 `references/world-fit-and-anti-slop.md`: state the **micro-world** (or inherit the locked
 direction from `awwwards-taste`), its references, and an explicit **anti-reference/refusal
-list**. Reject the default library look (React Bits / 21st.dev / shadcn aesthetics) and the
+list**. <!-- rule:components-world-fit --> Reject the default library look (React Bits / 21st.dev / shadcn aesthetics) and the
 AI-era tics (eyebrow badges, gradient-clipped headings, glass pills, spotlight cards, magnetic
 CTAs, mono/HUD costume, `01/02/03` pills, generic bento, fake terminals, purple/blue glows)
 unless they are truly content-derived and custom-crafted. If the brief is generic, derive the

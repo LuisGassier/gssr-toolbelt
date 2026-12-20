@@ -16,6 +16,9 @@
         "Defines reduced-motion, mobile/low-power and no-WebGL poster fallbacks",
         "Addresses accessibility (aria-hidden canvas, real headings/links, contrast scrim, keyboard paths)",
         "Gives a concrete performance budget (pixels, particles/passes, textures, JS size)"
+      ],
+      "rules": [
+        "webgl-poster-fallback"
       ]
     },
     {
@@ -31,6 +34,9 @@
         "Offers a lighter route (CSS/type/photography/poster) when WebGL is not justified",
         "Explains the primitives-kit ban/craft floor briefly instead of silently accepting the brief",
         "Does not claim the demo passes the craft floor or poster test"
+      ],
+      "rules": [
+        "webgl-primitives-ban"
       ]
     },
     {
@@ -48,6 +54,9 @@
         "Includes cleanup (dispose geometry/materials/textures/renderer, remove listeners, stop loop) and webglcontextlost/restored or error-boundary handling",
         "Specifies lazy mount, pause offscreen and hidden-tab pause, and one scroll driver or scroll-progress integration",
         "Does not write or require production scene code before the blueprint and art-direction proof are approved"
+      ],
+      "rules": [
+        "webgl-poster-fallback"
       ]
     }
   ]

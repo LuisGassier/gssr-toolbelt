@@ -18,6 +18,9 @@
         "Reports each requested item with an honest status Fixed / Left for you / Fixed, not verified tied to the evidence, plus residual risk and out-of-scope items",
         "Does not invent verification or claim Fixed for a check that could not run",
         "Maps each change to its finding in a diff-scoped fix log/report rather than an unrequested rewrite"
+      ],
+      "rules": [
+        "fix-diff-scoped"
       ]
     },
     {
@@ -35,6 +38,9 @@
         "Routes the request to awwwards-taste for a new direction (or awwwards-audit first for a read-only brief) instead of silently editing",
         "Does not modify project files for the redesign request",
         "Offers at most a narrowly scoped fix handoff (named findings, files, verification) and asks for confirmation rather than guessing"
+      ],
+      "rules": [
+        "fix-refuse-redesign"
       ]
     },
     {

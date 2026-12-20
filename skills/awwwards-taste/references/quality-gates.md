@@ -156,6 +156,10 @@ the comp. Change the world/concept/layout/type/scroll system, not the gradient c
 - [ ] Screen-reader names for icon buttons, custom controls, form fields, canvas fallbacks,
       and dynamic status messages (`aria-live` where needed).
 - [ ] Contrast 4.5:1 text / 3:1 large & UI; focus appearance visible and not obscured.
+- [ ] **Axe `color-contrast` over canvas, imagery, gradients or overlays is `incomplete`, not
+      passed:** never report "axe 0 violations" without inspecting the `incomplete` /
+      `color-contrast` nodes and resolving each by a measured ratio or a scrim/opaque plate
+      (sample pixels or compute the ratio over the busiest frame, worst case).
 - [ ] Pause/stop/hide for any auto-playing motion > 5s; `prefers-reduced-motion` honored.
 - [ ] Pointer gestures have single-pointer/keyboard alternatives; drag has fallback; target
       size ≥ 24px; consistent help; accessible authentication if login exists.
@@ -179,6 +183,9 @@ the comp. Change the world/concept/layout/type/scroll system, not the gradient c
 - [ ] Real content or clearly labeled placeholders in a content file; no TODOs in shipped
       surfaces; alt text, title/meta/OG present.
 - [ ] Licenses respected: fonts, images, 3D models, libraries, registry components.
+- [ ] Handoff records accessibility evidence: axe violations **and** `incomplete` counts, plus
+      manual/measured contrast for text over canvas, imagery, gradients and overlays (ratios or
+      scrim/plate, frame checked). No bare "axe 0" claim.
 - [ ] Summary states: what was built, how to run it, known limits, and what remains (e.g.
       real assets to swap).
 

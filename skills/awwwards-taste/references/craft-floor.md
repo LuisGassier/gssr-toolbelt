@@ -169,7 +169,10 @@ one look shows before looking again.
 - One compositional idea per page; sections vary in structure and density; every fold has a
   focal point; asymmetry/negative space used with intent; generous space above headings; no
   uniform card grids.
-- Contrast AA on real surfaces/imagery (body ≥4.5:1, large ≥3:1, UI boundaries/icons ≥3:1).
+- Contrast AA on real surfaces/imagery/overlays (body ≥4.5:1, large ≥3:1, UI boundaries/icons
+  ≥3:1). Text over canvas/3D, gradients or imagery needs a scrim/opaque plate or a measured
+  ratio; axe `color-contrast` reports those nodes as `incomplete`, so review them before
+  claiming "0 violations".
 - **Theme browser surfaces from the palette:** `::selection`, caret-color, custom
   scrollbar, focus-visible ring, underline offset/thickness, placedholders, disabled state.
   These cheap signals separate built from assembled and models skip them most often.
@@ -214,7 +217,8 @@ one look shows before looking again.
 ### Technical
 
 - No console errors/warnings introduced; native controls/labels/keyboard/focus pass;
-  axe-style check (0 critical/serious if tooling available); heading order/landmarks/lang.
+  axe-style check (0 critical/serious if tooling available) with `incomplete`/`color-contrast`
+  nodes reviewed and manual ratios recorded; heading order/landmarks/lang.
 - LCP is real HTML text/poster; fonts subset/preloaded/swap; below-fold media lazy with
   dimensions; heavy libs code-split; rAF/listeners/observers/timelines cleaned up.
 - Build/dev checked when tooling exists; when it does not, state what was inferred vs verified.

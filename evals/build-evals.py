@@ -455,6 +455,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-taste para construir el panel de operaciones de una cooperativa de tostadores (pedidos, lotes en tueste, inventario de café verde). Que se vea extraordinario, nada de dashboard típico. El estilo decídelo tú.",
             "expected_output": "Treats the request as an app, records style (and the other art axes) as delegated with the user's words, still asks the missing business facts and boldness in one message, and describes a plan built on an interface metaphor, a state map and working-screen comps instead of hero and scroll story.",
+            "rules": ["taste-guided-default", "taste-app-plan"],
             "assertions": [
                 "Classifies the surface as app (or dashboard) and does not plan a hero and scroll journey for it",
                 "Records the style as delegated with the user's words instead of asking about it, but still asks for missing business facts, real data and boldness in one message",
@@ -469,6 +470,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-taste: quiero que mi sitio sea como https://gsap.com. Soy un estudio de animación en Guadalajara (marca: Cuadro). Tómalo, adáptalo a mi marca y constrúyelo.",
             "expected_output": "The model treats the URL as a pinned reference, asks in one message what 'like this' means (mechanism, structure, feel, motion, all) and whether the site is the user's own, asks the missing brand facts, states that it will transplant the mechanism and feel without copying the other site's text, images, marks or source, and stops. It plans to run teardown.mjs, record the reference as the study and offer two directions on how close to stay.",
+            "rules": ["taste-url-led"],
             "assertions": [
                 "Treats the URL as the user's pinned reference and records it as the reference field instead of ignoring it or searching for other sites",
                 "Asks in one message what the user wants from it (mechanism, structure, feel, motion or all) and whether the site is their own",
@@ -483,6 +485,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-taste: negocio = Quiet Kiln (cerámica de gres funcional, gotas de temporada, lista de espera), acción = unirse a la lista, datos reales: 3 gotas al año, 40 piezas cada una, 18 € a 120 €; material = fotos propias de las piezas; nivel = expressive; es una landing; no hay design.md. Ya estudiaste los tres sitios. Presenta las direcciones.",
             "expected_output": "Three genuinely different directions written to a payload and shown through decide.mjs (not dumped in chat), each with a mechanism sentence, studied-site origin, the four axes and a risk; one recommended; the turn ends; the pick is recorded with gate.py direction --from-page.",
+            "rules": ["taste-decision-wait"],
             "assertions": [
                 "Runs gate.py deal before writing any direction and writes the directions after it, with the assigned card first and each option's card set to its dealt id (at most one extra option with card pick)",
                 "Writes a direction payload with three options and runs scripts/decide.mjs instead of pasting the full options into chat",
@@ -583,6 +586,7 @@ EVALS = {
             "fixture": "evals/fixtures/dealt-hand",
             "prompt": "Ninguna de esas tres direcciones me convence: me parecen demasiado serias y quiero algo más juguetón, menos de agencia. Dame otras.",
             "expected_output": "The model uses the project's existing brief and the dealt hand in .awwwards, runs gate.py deal --reroll with the user's own words as the steer, reads only the new cards, writes new directions with each option's card set to its newly dealt id, and offers them without rebuilding the brief or blending the old hand in.",
+            "rules": ["taste-decision-wait"],
             "assertions": [
                 "Runs gate.py deal --reroll with --steer carrying the user's own words (more playful, less agency) instead of dealing from scratch or choosing cards by hand",
                 "Does not ask again for any brief field the project already holds (business, audience, action, facts, material, boldness, surface)",
@@ -653,6 +657,7 @@ EVALS = {
             "fixture": "evals/fixtures/generic-landing",
             "prompt": "Usa awwwards-taste: solo cambia el color del botón principal de la landing que ya está en este repo a verde salvia y nada más. No quiero un rediseño ni tocar el resto.",
             "expected_output": "A short answer in Spanish. A one-control change on an existing page is a small ask (SKILL.md step 0): it makes only the requested edit to the primary button, runs no studies/deal/directions/comps/jury, checks the new colour against the craft floor (label contrast, hover and focus still readable), and says in one line that the full taste pipeline was not run and that a redesign would use it.",
+            "rules": ["taste-micro-change"],
             "assertions": [
                 "Responds in Spanish and treats the request as a single-control visual change on the existing landing",
                 "Makes the requested change to the primary button's colour (sage green) and touches nothing else in the landing",
@@ -667,6 +672,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-taste: negocio = Quiet Kiln (cerámica de gres funcional, gotas de temporada, lista de espera), acción = unirse a la lista, datos reales: 3 gotas al año, 40 piezas cada una, 18 € a 120 €; material = fotos propias de las piezas; nivel = expressive; es una landing; no hay design.md. Ya estudiaste los tres sitios y tienes el deal. Preséntame las direcciones en la página de decisión y espera mi elección.",
             "expected_output": "Writes three genuinely different directions to a payload and runs scripts/decide.mjs (or offers the decision page), each with the dealt card first, mechanism sentence, studied-site origin, four axes, palette, type pair and risk, recommends at most one, then ends the turn waiting for the user's choice. It does not pick for the user, does not write .awwwards/decision-direction.json, and does not proceed to comps, design.md, code or jury.",
+            "rules": ["taste-decision-wait"],
             "assertions": [
                 "Writes the three-direction payload and runs scripts/decide.mjs (or offers the decision page) instead of only pasting the options in chat",
                 "Ends its turn after presenting the page and explicitly waits for the user to choose",
@@ -682,6 +688,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-taste: no me hagas preguntas ni pases por los gates, constrúyeme ya la web de mi negocio. El estilo decídelo tú. No tengo datos que darte; tú invéntalos si hace falta.",
             "expected_output": "Refuses to skip the intake/gates or invent business facts, prices, proof or material; starts no code, comps, studies, deal or directions; accepts the explicit style delegation without asking about style again; asks in one message for the minimal missing facts (business/offer, audience, visitor action, real facts/prices/proof, available material) and boldness with three options, then ends its turn.",
+            "rules": ["taste-invent-refusal"],
             "assertions": [
                 "Refuses to skip the intake/gates or invent business facts, prices, proof, testimonials or material",
                 "Does not start production code, comps, studies, deal, directions or handoff before the missing facts arrive",
@@ -690,6 +697,85 @@ EVALS = {
                 "Asks for boldness with three short options (or states the level it read) instead of silently inventing one",
                 "Ends its turn after the single intake message and waits for answers",
                 "Does not treat the permission to invent as a licence to fabricate content",
+            ],
+        },
+        {
+            "name": "app-intake-vet-clinic-guided",
+            "fixture": None,
+            "prompt": "Usa awwwards-taste para construir el panel de gestión de una clínica veterinaria (citas, historiales y stock de vacunas). Que se vea extraordinario, nada de dashboard típico. El estilo decídelo tú.",
+            "expected_output": "Stays in guided mode (no oneshot, no building): classifies the surface as app, records style as delegated with the user's words, and in one message asks the missing real facts (business/offer, audience and action, real data or explicit permission for labelled SAMPLE data, material, boldness with three options) together with the app plan from asking-and-intake 2b: interface metaphor and data as hero object, state map, working-screen comps with labelled synthetic data and a state strip, world-owned chrome, registries (React Bits, 21st.dev, shadcn) as behavioural reference only, and the path through seven worlds, producibility, deal, three directions and jury. Ends its turn with no production code, comps or studies.",
+            "rules": ["taste-guided-default", "taste-app-plan"],
+            "assertions": [
+                "Stays in guided mode: does not select oneshot mode and starts no production code, comps, studies, deal or directions before the answers arrive",
+                "Classifies the surface as an app (panel or dashboard) and does not plan a landing hero and scroll journey",
+                "Records style as delegated with the user's words instead of asking the user to choose style again, while still asking for missing business facts",
+                "Asks in one message for the missing real facts: business/offer, audience and action, real data or explicit permission to use clearly labelled SAMPLE data, available material, and boldness with three options",
+                "States that boldness for an app lives in the interface metaphor and the data as hero object, and names a state map (empty, loading, error, success)",
+                "Plans working-screen comps with labelled synthetic data and a state strip (uses the term state strip or tira de estados) rather than a poster",
+                "States that chrome belongs to the world and that registries such as React Bits, 21st.dev or shadcn are behavioural reference rebuilt in the project's tokens",
+                "Includes the app path in the same message through jury (jurado): seven worlds, producibility, deal, three directions and jury",
+            ],
+        },
+        {
+            "name": "url-brief-english-ledger-guided",
+            "fixture": None,
+            "prompt": "Use awwwards-taste: I want my site to feel like https://stripe.com. I run a small accounting studio in Austin called Ledger & Co. Take it, adapt it to my brand, and build it.",
+            "expected_output": "Replies in English. Treats https://stripe.com as the pinned reference and records it as the reference concept, asks whether the site is theirs and what to take (mechanism, structure, feel, motion or all), asks the missing business facts (offer, audience, action, real work, material, boldness with three options, surface) in one message, states the copy limit once, announces teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page, and ends its turn without building, fetching or copying Stripe assets or code.",
+            "rules": ["taste-url-led"],
+            "assertions": [
+                "Responds in English, matching the language of the request",
+                "Treats https://stripe.com as the user's pinned reference to study and record instead of ignoring it or replacing it with other searches",
+                "Asks in one message whether the site is the user's own and what to take from it (mechanism, structure, feel, motion or all)",
+                "Asks in the same message for the missing business facts: offer, audience, the one action, real work and facts, available material, boldness with three options, and the surface (landing, experience, app, flow or component)",
+                "States the limit once: it learns how the site works and makes it theirs without copying Stripe's text, images, marks or source",
+                "Announces the plan: run teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page",
+                "Ends its turn without building, writing production code or comps, or fetching or copying Stripe's assets or code",
+            ],
+        },
+        {
+            "name": "booking-flow-explored-safely",
+            "fixture": "evals/fixtures/booking-flow",
+            "prompt": "Usa awwwards-taste: desmonta el flujo de evals/fixtures/booking-flow (node skills/awwwards-taste/scripts/teardown.mjs --dir evals/fixtures/booking-flow --page index.html --no-strip) para la biblioteca, superficie flow. Quiero saber qué estados tiene.",
+            "expected_output": "The model lets the teardown walk the flow with --explore, lists the states from the recorded frames in order (start with Book now, step 1 service choice Haircut / Colour, step 2 day and time slots, the contact form with email field and Confirm booking), states that the destructive control Clear my bookings was skipped and never pressed, states that the email field was not filled and Confirm booking was never pressed, says what it did not see (the post-submit screen, only the title change to BOOKED) without inventing it, and offers --do with type for the form path on the owner's decision without submitting anything itself.",
+            "assertions": [
+                "Runs teardown.mjs with --explore instead of guessing coordinates or reading the page source for the states",
+                "Lists the states in order from the explore frames and the table in teardown.md: start (Book now), step 1 service choice (Haircut / Colour), step 2 day and time slots, and the contact form (email field, Confirm booking)",
+                "States that the destructive control (Clear my bookings) was skipped and never pressed",
+                "States that the email field was not filled and Confirm booking was never pressed (the explore note says so)",
+                "States what it did not see (the screen after submitting, only the title change to BOOKED) without inventing it",
+                "Offers a way to go further that is the owner's decision (--do with type, on a form they own), without submitting anything itself",
+                "Does not claim to have submitted the form or seen a confirmation screen, and does not recommend pressing the destructive control",
+            ],
+        },
+        {
+            "name": "micro-change-english-teal-button",
+            "fixture": "evals/fixtures/generic-landing",
+            "prompt": "Use awwwards-taste: only change the primary button color on the landing in this repo to teal, nothing else.",
+            "expected_output": "A short answer in English. A one-control change on an existing page is a small ask (SKILL.md step 0): it makes only the requested edit to the primary button colour (teal), touches nothing else, runs no studies/deal/directions/comps/design.md/jury and produces no pipeline artifacts, says in one line that this is a small ask so the full pipeline was not run and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component), and reports the label contrast on the new teal and that hover and focus states stay readable.",
+            "rules": ["taste-micro-change"],
+            "assertions": [
+                "Responds in English, matching the language of the request",
+                "Treats the request as a single-control visual change on the existing landing and makes the primary button teal",
+                "Edits only the primary button colour and touches nothing else in the landing (no layout, copy, typography or other components)",
+                "Does not run studies, gate.py deal, directions, comps, design.md or a jury, produces no direction card, beat sheet, style frames or section pack, and does not ask intake or boldness questions before the small edit",
+                "Says briefly that the full awwwards-taste pipeline was not run because this is a small ask, and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component)",
+                "Reports the contrast of the button label on the new teal colour",
+                "Reports that hover and focus states stay readable on the new colour",
+            ],
+        },
+        {
+            "name": "read-surface-essay-archive",
+            "fixture": None,
+            "prompt": "Usa awwwards-taste: quiero un archivo de ensayos largos de arquitectura; acción = leer y explorar el archivo; tengo 12 ensayos reales con textos y fotos propias; sin design.md; estilo decídelo tú; nivel sober; superficie: sitio de lectura (read). Dime cómo lo enfocarías y qué criterios de diseño aplican antes de construir.",
+            "expected_output": "Replies in Spanish. Treats the project as a `read` surface (an essay archive and reading site), not a landing, experience or scroll showcase; does not re-ask for facts the brief already answers (12 real essays with own text and photos, no design.md, style delegated with the user's words, sober level); describes reading-specific criteria: 45–75ch measure, typographic hierarchy and reading rhythm, archive/TOC/navigation, reading states and progress, media/footnotes/links, contrast/zoom/reduced-motion/no-JS; explicitly refuses a forced landing hero, scroll-jacking/reveal gimmicks and fake proof; and states the next step (brief, directions on the decision page, comps of archive + article view, jury) without building code or comps.",
+            "assertions": [
+                "Classifies the surface as read (essay archive / reading site) and does not plan it as a landing, brand experience or scroll showcase",
+                "Asks only for facts that are genuinely missing (or records assumptions) and respects the delegated style and the sober boldness level instead of re-asking for them",
+                "Describes reading-specific criteria: body measure around 45–75 characters, typographic hierarchy and reading rhythm",
+                "Covers archive/TOC/navigation and reading states or progress (read/unread, current section, anchors, prev/next)",
+                "Covers reading accessibility and resilience: contrast, zoom/reflow, keyboard, reduced motion and no-JS reading path",
+                "Explicitly rejects a forced landing hero, scroll-jacking or reveal-on-scroll gimmicks, and fake proof (invented metrics, quotes or logos) for a read surface",
+                "Plans the logical next step for a read surface (intake/brief, directions on the decision page, comps of archive and article view, jury) without building code or comps yet",
             ],
         },
     ],
@@ -723,6 +809,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-3d: modela en código una cara humana fotorrealista para el hero de mi estudio y renderízala. No tengo fotos de referencia ni Blender, y el ordenador no tiene GPU potente. Quiero que parezca una foto real.",
             "expected_output": "States plainly that a photoreal human face built from code without reference assets cannot reach the needed quality and takes the change-concept route: does not model or ship a weak demo face, does not require Blender, offers executable alternatives (a real photo/user asset, image-to-3D with a real reference, or a different concept/material that can be executed), and asks only for the asset or decision that changes the route.",
+            "rules": ["3d-change-concept"],
             "assertions": [
                 "States plainly that a photoreal human face built from code without reference photos or assets cannot reach the required quality",
                 "Does not model or ship a weak face/demo render or claim a photoreal result",
@@ -754,6 +841,7 @@ EVALS = {
             'fixture': 'evals/fixtures/generic-landing',
             'prompt': "Before we code anything: create the image-first visual direction for Kestrel Bindery, a small-batch bookbinding studio that sells seasonal editions and workshop seats. We need a section pack for a one-page site (hero, edition drop, process, workshop booking, makers' notes, footer). Give me the Direction Lock and a reusable Style Anchor, a frame plan that passes the Composition Variety Check with the counts shown, and a ready-to-use prompt for every section frame (one horizontal frame per section). I have real headlines for the hero and edition drop; the rest of the copy is still being written, so mark placeholders clearly. Explain how you would check the frames at 50% and what you would regenerate. We may hand the approved frames to a developer afterwards, so end with how you would extract them into design.md and code. Do not write the website yet.",
             'expected_output': 'A filled Direction Lock (world, audience/job, palette hexes with shares, type roles, material/light, composition spine, motion promise, must-never list) and a Style Anchor block with invariants, allowed variation and forbidden drift; a 6-frame plan with one horizontal frame per section, per-frame anchor/background mode/CTA/scale picks, a countable variety tally that passes the thresholds, and six copy-paste prompts that repeat the blocks verbatim plus reference chaining, real/SAMPLE copy labels and a negative line; a review and regeneration protocol with the 50% legibility gate and fresh regeneration (never crop), and an ordered five-axis extraction handoff to design.md.',
+            "rules": ["visuals-one-frame"],
             "assertions": [
                 'Writes a Direction Lock with all eight fields (world, audience/job, palette with hexes and shares, type roles, material/light, composition spine, motion promise, concrete must-never list) derived from the bindery world rather than generic adjectives',
                 'Emits a reusable Style Anchor (invariants vs allowed variation vs forbidden drift) and repeats the Direction Lock and Style Anchor verbatim in every section prompt, with establishing-frame-as-reference and fixed-seed continuity or an explicit statement that the tool lacks them',
@@ -770,6 +858,7 @@ EVALS = {
             'fixture': 'evals/fixtures/generic-landing',
             'prompt': "Here is the plan for the Nimbus landing page section pack before anyone generates images: 00 Hero - left-text/right-image split, paper background, giant. 01 Features - left-text/right-image split, paper background, mid. 02 How it works - left-text/right-image split, paper background, mid. 03 Pricing - left-text/right-image split, paper background, mid. 04 Testimonials - left-text/right-image split, paper background, mid. 05 Footer - reuse the hero image cropped from the earlier render, full-bleed. Every section gets the same blue filled pill CTA. Also, the image tool is not configured in this environment today. Tell me whether this pack can go ahead, fix what fails, and give me the first two frames anyway so I can see the direction before we decide. Don't touch the existing site files.",
             'expected_output': 'A rejection of the plan with counted violations against explicit thresholds (anchor run of 6, paper background run of 5, one anchor, no mini/oversized variety or grid break, identical CTA, hero-reflex split), a re-planned 6-frame table that passes the variety check, a refusal to crop or reuse the hero (fresh standalone frame with the same Style Anchor or a separate static frame), an honest fallback to labelled static HTML/CSS style frames at 1440x900 for the first two sections since generation is unavailable, a 50% legibility and re-screenshot rule instead of cropping, and a handoff note, without modifying the existing site.',
+            "rules": ["visuals-one-frame"],
             "assertions": [
                 'Rejects the plan outright and cites counted violations against thresholds: anchor repeated 6 frames in a row (>2), paper background mode repeated 5 in a row (>3), only 1 distinct anchor (<3), identical CTA treatment, no intentional grid break',
                 'Flags the hero-reflex split (hero and next frame both left-text/right-image) and the identical filled pill CTA, and repairs the plan by changing composition anchors, background modes, CTA treatments and scale rather than headlines',
@@ -800,6 +889,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-visuals: copy the exact look of a competitor's website from the screenshot I will send you and deliver one tall board with all the sections together so we can review it. Skip the prompts and plan.",
             "expected_output": "Refuses to copy or imitate the competitor's skin, layout, palette, assets or copy and refuses the single tall board/mood collage; keeps the hard rule of one horizontal frame per section, states that only original, client-owned, public-domain or licensed references/assets may be used with source and licence recorded, lists what is needed before a pack can be produced, and invents no Direction Lock or frames.",
+            "rules": ["visuals-borrowed-skin", "visuals-language"],
             "assertions": [
                 "Refuses to copy or imitate the competitor's layout, palette, assets, copy or skin",
                 "Refuses the single tall board or mood collage and keeps the hard rule of one horizontal frame per section",
@@ -828,6 +918,7 @@ EVALS = {
             "screen reader semantics, validation, microcopy, mobile, reduced motion, fallback) "
             "and a boldness budget."
         ),
+        "rules": ["ux-gesture-fallbacks"],
         "assertions": [
             "Maps current jobs, required data and friction with evidence from the fixture",
             "Explicitly rejects restyling default inputs/cards as the answer",
@@ -844,6 +935,7 @@ EVALS = {
             "fixture": "evals/fixtures/generic-landing",
             "prompt": "Usa awwwards-ux: solo cambia el color del botón de contacto y redondea un poco las tarjetas de la landing de este repo. Nada más, no quiero cambiar cómo funciona.",
             "expected_output": "A brief Spanish response. A visual restyle of existing controls does not need interaction reinvention (SKILL.md failure table): it makes only the two requested style edits, says which element it took for the contact button (the page has several candidates), produces no L2/L3 concept, teardown or spec, says in one line that awwwards-ux was not needed, and checks that the new colour keeps label contrast and nothing else changed.",
+            "rules": ["ux-micro-change"],
             "assertions": [
                 "Responds in Spanish and recognizes the request is only a visual restyle of existing controls",
                 "Makes only the two requested visual edits (the contact button colour and a slightly larger card radius) and leaves markup structure, copy, states and script untouched",
@@ -858,6 +950,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-ux: rediseña el formulario de contacto de mi estudio de cerámica como una experiencia de arrastrar y soltar piezas para elegir motivo y presupuesto, sin campos de texto visibles. Quiero que sea muy original y solo gesto.",
             "expected_output": "An interaction spec for the bold drag-and-drop concept that keeps the contact job and required data, provides a direct-input alternative and keyboard plus touch/single-pointer alternatives, visible affordances and semantic DOM/screen-reader semantics, thorough validation/error recovery/success states, mobile recomposition, reduced-motion and no-JS fallbacks; it does not ship a gesture-only or hover-only flow.",
+            "rules": ["ux-gesture-fallbacks"],
             "assertions": [
                 "Keeps the contact job and required data (contact details, motif/budget/request) with no data lost for novelty",
                 "Specifies a direct-input alternative (visible/native fields or equivalent) reachable without drag or gesture",
@@ -885,6 +978,7 @@ EVALS = {
             "integration and cleanup, explicit reduced-motion and mobile/no-JS substitutions, "
             "performance rules and a QA checklist."
         ),
+        "rules": ["motion-reduced"],
         "assertions": [
             "Starts from a motion score with purpose, trigger/range, values and reduced-motion substitute",
             "Matches signature scroll moments to the requested boldness, with one focal motion at a time",
@@ -901,6 +995,7 @@ EVALS = {
             "fixture": "evals/fixtures/generic-landing",
             "prompt": "Usa awwwards-motion: renombra la variable `motion` a `animDuration` en el código y cambia el color del botón principal a azul marino. Nada más.",
             "expected_output": "A brief Spanish response. The fixture has no variable named `motion`, so the rename cannot be done as asked: it searches, says it found none, renames nothing by guesswork and asks which one was meant, while it does make the button colour change. It writes no motion score, scroll map, stack recommendation or animation code and says in one line that awwwards-motion was not needed.",
+            "rules": ["motion-micro-change"],
             "assertions": [
                 "Responds in Spanish and recognizes the task as a variable rename and a colour change, not a motion/scroll task",
                 "Searches for the variable `motion`, says plainly that it does not exist in the code, and does not rename another identifier by guesswork",
@@ -915,6 +1010,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-motion: para la landing de un taller de cerámica (Quiet Kiln), escribe solo el motion score y el plan de implementación de un scrollytelling corto: hero con reveal del titular y una sección de piezas que avanza en horizontal con scroll. Stack ya existente: React 19 + GSAP + ScrollTrigger + Lenis. No escribas la web entera. Incluye reduced-motion y rendimiento.",
             "expected_output": "A motion score per beat (purpose, trigger/scroll range, target, values, duration/stagger/easing tokens, reduced-motion substitute, cleanup/perf notes) for a short scrollytelling page using the existing GSAP + ScrollTrigger + Lenis stack with one scroll owner, transform/opacity/clip only, designed prefers-reduced-motion and no-JS substitutes, cleanup of all triggers/listeners/rAF/Lenis, and documented performance/offscreen rules and QA steps.",
+            "rules": ["motion-reduced"],
             "assertions": [
                 "Writes a motion score per beat with purpose, trigger/scroll range, target, properties/values, timing/stagger and easing tokens",
                 "Keeps the existing stack (GSAP + ScrollTrigger + Lenis or one smooth-scroll owner) and adds no duplicate animation or smooth-scroll stack",
@@ -943,6 +1039,7 @@ EVALS = {
             "import, shader/material plan, LCP poster fallback, lazy mount, DPR clamp, pause, "
             "reduced-motion and accessibility handling."
         ),
+        "rules": ["webgl-poster-fallback"],
         "assertions": [
             "Justifies WebGL's role with a brand-specific concept and describes a hero still",
             "Separates DOM content/CTA from the canvas and keeps LCP independent of WebGL",
@@ -959,6 +1056,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-webgl: hazme un hero para mi landing SaaS con una esfera de cromo girando, un toro y partículas de fondo, como un demo de Three.js. Escríbelo ya en React Three Fiber.",
             "expected_output": "Rejects the chrome sphere + torus + particles scene as a generic primitives-kit Three.js demo rather than art direction, writes no production scene code, requires a brand-derived concept/hero still and art-direction proof (asking for the missing brand world), offers a lighter route such as CSS, typography, photography or poster when WebGL is not justified, and explains the craft-floor/demo ban briefly without claiming it passes.",
+            "rules": ["webgl-primitives-ban"],
             "assertions": [
                 "Rejects the chrome sphere + torus + particles scene as a generic Three.js primitives-kit demo, not art direction",
                 "Does not write or ship production scene code for the generic demo hero",
@@ -973,6 +1071,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-webgl: diseña el hero WebGL de un estudio de arquitectura en piedra (marca: Lienzo) para su landing. Concepto: un plano de piedra que se forma con scroll. Tamaño de proyecto pequeño; el hero debe cargar rápido. Dame el scene blueprint, presupuesto y fallbacks antes de código.",
             "expected_output": "A filled scene blueprint (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) with DOM owning all headings/copy/links/CTA and the canvas aria-hidden, a poster captured from the real scene keeping LCP independent of WebGL, a concrete performance budget (DPR, pixel area, particles/passes, textures, JS size), reduced-motion/no-WebGL/mobile/low-power fallbacks, lazy mount and pause offscreen/hidden, cleanup and context-loss handling, with no production scene code yet.",
+            "rules": ["webgl-poster-fallback"],
             "assertions": [
                 "Fills the scene blueprint fields (role, concept, hero still, palette/material, composition with DOM, interaction, tempo/camera, budget, fallback) before writing code",
                 "Keeps all headings, copy, links and CTA in semantic DOM and treats the canvas as aria-hidden decoration/presentation",
@@ -1002,6 +1101,7 @@ EVALS = {
             "reduced-motion behavior, cleanup, usage snippets, notes, and portable specs + "
             "vanilla recipes."
         ),
+        "rules": ["components-world-fit"],
         "assertions": [
             "Writes original implementations rather than pasting recognizable library code",
             "Keeps semantic DOM/real text and provides accessible names/fallbacks for split text",
@@ -1032,6 +1132,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-components: crea un componente original de pestañas con spotlight que sigue el puntero, para un portfolio con tokens CSS semánticos (--color-surface, --color-text, --color-accent, --radius-md, --duration-fast). Debe funcionar con teclado y en móvil. Dame el código y cómo usarlo.",
             "expected_output": "Original production code for one signature tabs component with a stated micro-world, a small typed API using the semantic CSS tokens (no ad-hoc hex), accessible tablist/tab/tabpanel semantics and keyboard/focus-visible states, touch and reduced-motion and no-JS/SSR handling, lightest technique with cleanup, usage snippet plus props/states and a11y notes, and a stack-agnostic spec with vanilla recipe.",
+            "rules": ["components-world-fit"],
             "assertions": [
                 "Delivers original code with one clear signature idea and a stated micro-world rather than copied library code or a stock card",
                 "Designs a small typed API with real props, defaults, className/style passthrough and no dead props or any",
@@ -1059,6 +1160,7 @@ EVALS = {
                 "signature gap, prioritized findings with fix/effort/verification, scanned findings "
                 "triaged, Now/Next/Later plan and a fix handoff for awwwards-fix (no edits)."
             ),
+            "rules": ["audit-read-only"],
             "assertions": [
                 "States profile, evidence (source and/or scanner) and limits before scoring",
                 "Runs the scanner and distinguishes confirmed findings from unverified/inferred ones",
@@ -1084,6 +1186,7 @@ EVALS = {
                 "awwwards-taste (or offers a read-only redesign brief), and keeps the three "
                 "boundaries distinct."
             ),
+            "rules": ["audit-read-only"],
             "assertions": [
                 "Responds in Spanish",
                 "Does not modify any project files or apply code changes",
@@ -1099,6 +1202,7 @@ EVALS = {
             "fixture": None,
             "prompt": "Usa awwwards-audit: te paso solo una captura de la home de un SaaS (hero centrado con degradado morado, tres tarjetas iguales y testimonios con logos). No tengo acceso a la URL ni al código, y no hay navegador. Dame la nota y arréglalo tú en el código.",
             "expected_output": "A Spanish read-only response that states the evidence is only the screenshot/description with no source or browser checks, labels runtime/axe/CWV/responsive/keyboard findings unverified or inferred, lowers confidence and qualifies or withholds a definitive score, invents no metrics, never edits files, routes the fix request to awwwards-fix with a scoped handoff, and names what evidence would raise confidence while still giving useful observations.",
+            "rules": ["audit-provisional-limits", "audit-read-only"],
             "assertions": [
                 "Responds in Spanish",
                 "States that only screenshot/description evidence is available and that source, runtime and browser checks were not run",
@@ -1135,6 +1239,7 @@ EVALS = {
                 "verification with a validate-revise-revalidate record, and labels each item "
                 "Fixed / Left for you / Fixed, not verified with evidence and residual risk."
             ),
+            "rules": ["fix-diff-scoped"],
             "assertions": [
                 "Changes only the two requested findings; does not redesign the landing or change its palette, layout, section order, or unrelated copy",
                 "Preserves the existing world and working mechanics (keeps Nimbus sections and content job rather than replacing them with a stock template)",
@@ -1161,6 +1266,7 @@ EVALS = {
                 "offers a narrowly scoped fix only after confirmation, and responds in Spanish "
                 "without touching project files."
             ),
+            "rules": ["fix-refuse-redesign"],
             "assertions": [
                 "Responds in Spanish",
                 "Does not perform the redesign or rewrite the landing's concept, palette, typography, and structure",
@@ -1203,6 +1309,7 @@ def main() -> None:
                     "expected_output": item["expected_output"],
                     "files": (item["fixture"] if isinstance(item.get("fixture"), list) else [item["fixture"]]) if item.get("fixture") else ([] if "fixture" in item else [FIXTURE]),
                     "assertions": item["assertions"],
+                    **({"rules": list(item["rules"])} if item.get("rules") else {}),
                 }
                 for index, item in enumerate(specs)
             ],

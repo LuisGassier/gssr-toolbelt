@@ -1,0 +1,85 @@
+# Pilot recipe v1 — distilled from ms-prompt-vasari.md (no URLs, no copy, no brand)
+id: vasari
+source: { prompt: ms-prompt-vasari.md }
+premise: a shelf of objects bent into a shallow arc receding into depth; the centre one turns to show its face; selecting one opens a full-screen detail that grows out of it
+
+genes:
+  subject: archive-of-objects
+  family: set
+  carrier: sprite-arc-3d      # DOM 3D transforms of cropped sprite faces, one rAF loop
+  driver: drag-spring         # continuous position chasing an integer target; wheel, arrows, keys, click, timeline click
+  stage_colour: { mode: paper, value: "#ECE8E0", origin: chosen }
+  finale: detail-sheet        # clip-path grows from the projected cover rect to full screen
+
+frame:
+  design: null                # sized from the object height H = min(47vh, 33vw), not a design frame
+  unit: "every dimension derives from H (ws=H*142/840, d=H*474/900, gap=.035H, U=1.3H, perspective 1400)"
+  phones: { max_width: 767, unit: "H = min(68vw, 40svh)", layout: same-layout-with-variables, input: "finger drag scrubs the shelf, no custom cursor, detail is one scrolling column" }
+
+state:
+  variable: s                 # displayed position; T is the integer target
+  kind: continuous-snapping
+  extent: "12 items rendered 3 times (36 tapes) so the shelf loops; shift s and T by whole loops past +-4"
+  inputs:
+    - "click: active opens detail, other glides to round(T + rel)"
+    - "drag: T = T0 - dx/(ws+gap) after 5 px; release snaps to the nearest integer"
+    - "wheel: T += delta/(ws+gap)*.5, snap after 160 ms idle, ignored while detail open"
+    - "arrows, left/right keys, Enter opens, Escape closes, timeline click jumps by year"
+  smoothing: "s += (T-s)*(1-exp(-k*dt)), k=5.2 (18 while dragging), dt capped 50 ms"
+
+items:
+  count: 12
+  fields: [id, title, romaji, native_title, year, genre, minutes, synopsis, spine_crop, cover_crop]
+  geometry:                   # per tape, per frame
+    relative_index: "rel in [-18,18)"
+    arc_length: "F(r) = r*(ws+gap) + (d-ws+1.4gap)*B(r), B smooth step of the open cover so neighbours are pushed apart"
+    scale_by_arc: "scl(u) = 1/(1+(|u|/U)^1.6); screen x = integral of scl, precomputed"
+    depth: "z = P*(1-1/sc) + open*H*.1; x = xsc(u)/sc; y sinks far tapes into a bowl"
+    rotation: "rotateY = sign(u)*min(1,|u|/U)*26deg*(1-open) - 90deg*open + tilt"
+    shade: "spine darkens with distance, cover face shade (1-open)*.82"
+  transition: { caption_swap: "new span slides in from translateY(dir*105%), old out, 650 ms cubic-bezier(.2,.8,.2,1)", timeline_dot: "year interpolation, ease 1-exp(-14dt), jumps if > 6 years away" }
+
+media:
+  - id: cover-sheet
+    kind: sprite-sheet
+    count: 1
+    format: "1744x2336, 12 covers in 4x3 grid, transparent"
+    measure: [12 crop boxes x,y,w,h in sheet pixels]
+    brief_inferred: "Twelve fictional film-cover illustrations in one sheet, duotone screen-print in ink, cobalt, vermilion and cream; a title in a condensed serif; same layout on every cover; transparent background."
+  - id: spine-sheet
+    kind: sprite-sheet
+    count: 3                  # one row of 12 + two redo sheets
+    format: "2688x1152 row; two 1520x2688 re-draws"
+    measure: [crop boxes]
+    brief_inferred: "Twelve matching VHS spines in one row (about 1:6): worn cardboard, a small illustration at the top, the title vertical, a studio name and a boxed format mark."
+    lesson: "generated lettering failed for three spines: they were redrawn on separate sheets. Plan a redo pass for any text inside generated art."
+
+tokens: { static: { paper: "#ECE8E0", sheet: "#F3F0EA", ink: "#141414", muted: "#6D6A63", accent: "#1F3FB0", ease: "cubic-bezier(.2,.8,.2,1)" }, texture: "SVG feTurbulence paper grain, multiply .6" }
+type:
+  - { role: labels+titles, family: "Inter Tight", weights: [500, 600] }
+  - { role: synopsis, family: Newsreader, weights: [400, "400i"] }
+  - { role: native script, family: "Noto Sans JP", quirk: "a subset font for the giant halftone glyphs (text= parameter)" }
+
+chrome: [ "top bar: brand, rule, nav, burger", "giant halftone vertical glyph columns behind the shelf", "play ring on the cover corner", "caption block with mask-slide swap", "year ruler with a riding dot", "custom cursor with 3 states (open / spine / button)" ]
+intro: none
+ambient: [ "cover tilts toward the pointer (8deg / 5deg) only when on the settled cover", "hover lifts a non-active tape" ]
+
+signature:
+  - { module: arc-shelf,        params: "functions F, scl, xsc above; perspective 1400; 36 tapes" }
+  - { module: spring-to-target, params: "1-exp(-k dt), k 5.2 / 18" }
+  - { module: sprite-crop,      params: "background-size (W/w*100)%, position (x/(W-w)*100)%" }
+  - { module: clip-grow-sheet,  params: "inset() from projected cover rect to 0, 1050 ms cubic-bezier(.76,0,.18,1); close 850 ms" }
+  - { module: ink-blot-mask,    params: "7 circles under feTurbulence + feDisplacementMap scale 120, radii 0->720 over 1250 ms with delays" }
+  - { module: mask-slide-text,  params: "650 ms, text lines rise from 110% with 75 ms steps" }
+  - { module: halftone-glyph,   params: "background-clip:text over a radial-gradient dot screen 3x3 px" }
+  - { module: custom-cursor,    params: "follows 1-exp(-16dt), states scale 1.75/.72/.55" }
+motion_rules: [ "no opacity fades anywhere: every reveal is a mask slide, a clip or a scale" ]
+
+reduced_motion: "spring and lift instant; captions swap without sliding; sheet animations 1 ms; ink starts already filled"
+acceptance: absent
+numbers:
+  measurable: ["24 crop boxes (detect on alpha)", "sheet sizes"]
+  chosen_on_feature: []
+  design: ["arc constants U, 1.6 exponent, 26deg", "all type sizes", "all timings"]
+quirks: ["fully self-contained: no libraries, fonts embedded as base64", "the 'page' never scrolls: all state is the shelf position"]
+lessons: ["objects can share one transparent sheet cropped by CSS: 24 faces, 4 requests", "text inside generated art needs a redo pass"]

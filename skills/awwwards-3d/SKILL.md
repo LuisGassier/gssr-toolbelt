@@ -4,7 +4,7 @@ description: "Obtain or build the 3D models, materials and lighting that make a 
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.3.0"
+  version: "1.3.1"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -58,7 +58,7 @@ Take the first route that can reach the quality the shot needs.
 | Model in code | Man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/modeling-in-code.md`. |
 | Image-to-3D service | A specific organic object with a reference photo | Only if the user already has access; check its output licence. Inspect the mesh. |
 | Blender, if installed | Sculpting, UV work, baking | Optional. Check with `blender --version`; a PATH entry can point to a missing app. |
-| Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range | Without the asset these read as demo. Say so and offer a material you can execute. |
+| Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range | Without the asset these read as demo. Say so and offer a material you can execute. <!-- rule:3d-change-concept --> |
 
 That last row is a real route. Telling the user a concept cannot be produced well is part of
 the job; a weak render shipped quietly is not.

@@ -24,6 +24,7 @@ Do not stack every technique. Choose **one** cinematic carrier per page and ligh
 | **Pre-rendered frame sequence** (canvas scrub) | Precise film scrubbed by scroll | Product/origin story, method narrative, journey through a world | 1.5–2.5 MB frames + decode; must lazy-load | Pinned section + phase cards; rotary/drag section elsewhere |
 | **Real-time camera rail** | You fly through a continuous space | Single-world sites where chapters are camera moves | JS + textures/GLB + GPU; needs poster/fallback | DOM chapter cards, pinned/damped section, cursor/touch orbit |
 | **Rotary/space carousel driven by scroll** | A physical turntable / wheel of stations | Services/capabilities, modules, collections | Moderate; one canvas or CSS 3D | Tabs jump to scroll progress; DOM detail cards; idle gears |
+| **Decoded generated film** (every frame decoded once, canvas scrub) | A product that pours, explodes and flies, scrubbed both ways | One hero object across 3–4 beats; user has an image-to-video tool | ~10 MB frame blobs + WebCodecs; heavy on phones | Fixed nav, DOM labels over the film, holds for reading; see `decoded-film-scroll-story.md` |
 | **Scrubbed short video** | Cheap photographic motion | Texture-heavy real footage | Encode + seek reliability; use keyframe-sparse all-intra | Canvas frame-cache fallback or poster if seek stutters |
 | **Depth-parallax / layered pop-up** | Diorama depth without WebGL | Low-budget editorial/campaign | Low; DOM/CSS/images | Pointer tilt, reveals, scroll pans |
 

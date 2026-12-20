@@ -16,6 +16,9 @@
         "Includes usage snippets, props summary and accessibility/reduced-motion/performance notes",
         "Delivers a stack-agnostic spec and a vanilla HTML/CSS/JS recipe for portability",
         "Avoids heavy dependencies for simple hover/reveal effects and console/hydration issues"
+      ],
+      "rules": [
+        "components-world-fit"
       ]
     },
     {
@@ -50,6 +53,9 @@
         "Uses the lightest technique (CSS/pointer variables without adding heavy dependencies) and cleans up listeners/observers/rAF",
         "Includes a usage snippet with realistic content, a props/states table, and accessibility/reduced-motion/performance notes",
         "Provides a stack-agnostic spec and vanilla HTML/CSS/JS recipe for non-React portability"
+      ],
+      "rules": [
+        "components-world-fit"
       ]
     }
   ]

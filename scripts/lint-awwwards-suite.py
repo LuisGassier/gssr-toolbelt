@@ -8,6 +8,8 @@ Checks (beyond scripts/validate-skills.py):
   - required workflow sections and evidence/status tokens in references
   - cross-skill links (visuals <-> taste, token tooling, QA scripts)
   - trigger-catalog coverage for every awwwards skill
+  - rule markers (`<!-- rule:id -->`) vs `rules` in evals.json: no duplicates, no
+    unknown/cross-skill rule ids, every marked rule cited by at least one eval
 
 Usage:
     python3 scripts/lint-awwwards-suite.py
@@ -25,6 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 PATH_RE = re.compile(r"(?:\(|`)((?:references|scripts|assets)/[^)`\s]+)")
+RULE_MARKER_RE = re.compile(r"<!--\s*rule:([^\s>]+)\s*-->")
+RULE_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED_SECTIONS = ("non-negotiable", "workflow")
 # siblings that ship their own tooling (shoot.mjs, polyhaven.py) and version on their own
 INDEPENDENT_SKILLS = {"awwwards-3d"}
@@ -85,6 +89,10 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
     info: dict = {"skills": [], "versions": {}, "evals": {}, "trigger_coverage": {}}
+    rules_by_skill: dict[str, set[str]] = {}
+    rule_owners: dict[str, list[str]] = {}
+    rule_citations: list[tuple[str, str, list[str]]] = []
+    unmapped_evals: list[str] = []
 
     if not skills:
         errors.append("no awwwards-* skills found")
@@ -138,6 +146,18 @@ def main() -> int:
             if needle.lower() not in low:
                 errors.append(f"{name}: SKILL.md missing required token '{needle}'")
 
+        # inline rule markers (`<!-- rule:id -->`): unique ids, lowercase hyphenated
+        seen_rules: dict[str, int] = {}
+        for rid in RULE_MARKER_RE.findall(text):
+            seen_rules[rid] = seen_rules.get(rid, 0) + 1
+        for rid, count in sorted(seen_rules.items()):
+            if not RULE_ID_RE.match(rid):
+                errors.append(f"{name}: invalid rule id {rid!r} (use lowercase letters, digits and hyphens)")
+            if count > 1:
+                errors.append(f"{name}: duplicate rule marker '{rid}' ({count}x in SKILL.md)")
+            rule_owners.setdefault(rid, []).append(name)
+        rules_by_skill[name] = set(seen_rules)
+
         # path checks in SKILL.md + reference files listed
         mentioned = set()
         for m in PATH_RE.finditer(text):
@@ -186,7 +206,16 @@ def main() -> int:
                     names = [x.get("name") for x in evals]
                     if len(names) != len(set(names)):
                         errors.append(f"{name}: duplicate eval names")
-                info["evals"][name] = [{"id": e.get("id"), "name": e.get("name"), "assertions": len(e.get("assertions", []))} for e in evals]
+                    erules = e.get("rules")
+                    if erules is None:
+                        unmapped_evals.append(loc)
+                    elif not isinstance(erules, list) or not all(isinstance(r, str) for r in erules):
+                        errors.append(f"{loc}: rules must be a list of rule ids")
+                    else:
+                        if len(erules) != len(set(erules)):
+                            errors.append(f"{loc}: duplicate rule ids in rules")
+                        rule_citations.append((loc, name, erules))
+                info["evals"][name] = [{"id": e.get("id"), "name": e.get("name"), "assertions": len(e.get("assertions", [])), "rules": e.get("rules", [])} for e in evals]
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{name}: evals.json invalid: {exc}")
 
@@ -206,6 +235,40 @@ def main() -> int:
             warnings.append(f"{name}: no section in evals/trigger-catalog.md")
         entry["version"] = ver
         info["skills"].append(entry)
+
+    # rule markers vs eval citations (within the same skill only)
+    rule_hits: dict[tuple[str, str], list[str]] = {
+        (skill_name, rid): [] for skill_name, rids in rules_by_skill.items() for rid in rids
+    }
+    for loc, skill_name, cited in rule_citations:
+        own = rules_by_skill.get(skill_name, set())
+        for rid in cited:
+            if rid in own:
+                rule_hits[(skill_name, rid)].append(loc)
+            elif rid in rule_owners:
+                others = ", ".join(o for o in rule_owners[rid] if o != skill_name)
+                errors.append(f"{loc}: rule '{rid}' is marked in {others}, not in {skill_name} (cross-skill rule ids are not allowed)")
+            else:
+                errors.append(f"{loc}: cites unknown rule '{rid}' (not marked in {skill_name}/SKILL.md)")
+    for rid, owners in sorted(rule_owners.items()):
+        if len(owners) > 1:
+            errors.append(f"duplicate rule id '{rid}' across skills: {', '.join(owners)}")
+    for (skill_name, rid), hits in sorted(rule_hits.items()):
+        if not hits:
+            errors.append(f"{skill_name}: marked rule '{rid}' has no eval citing it")
+    rule_total = len(rule_owners)
+    covered_rule_ids = {rid for (_, rid), hits in rule_hits.items() if hits}
+    covered_total = len(covered_rule_ids)
+    rule_info = {
+        "total": rule_total,
+        "covered": covered_total,
+        "markers": {rid: owners for rid, owners in sorted(rule_owners.items())},
+        "coverage": {
+            rid: sorted({loc for (s, r), hits in rule_hits.items() if r == rid for loc in hits})
+            for rid in sorted(rule_owners)
+        },
+        "unmapped_evals": unmapped_evals,
+    }
 
     # cross-skill consistency (allow siblings to version independently; core must be >=1.3.0)
     for n in CORE_SKILLS:
@@ -271,11 +334,12 @@ def main() -> int:
             if c["id"].removeprefix("site-").removeprefix("own-") not in matrix and c["kind"] != "reg":
                 warnings.append(f"library INDEX: {c['id']} is not in the coverage matrix")
 
-    result = {"ok": not errors, "skills": len(skills), "versions": info["versions"], "eval_count": sum(len(v) for v in info["evals"].values()), "evals": info["evals"], "trigger_coverage": info["trigger_coverage"], "errors": errors, "warnings": warnings}
+    result = {"ok": not errors, "skills": len(skills), "versions": info["versions"], "eval_count": sum(len(v) for v in info["evals"].values()), "evals": info["evals"], "trigger_coverage": info["trigger_coverage"], "rules": rule_info, "errors": errors, "warnings": warnings}
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:
         print(f"awwwards suite lint | skills={len(skills)} versions={sorted(set(info['versions'].values()))} evals={result['eval_count']} errors={len(errors)} warnings={len(warnings)}")
+        print(f"rules={rule_total} covered={covered_total}")
         for e in errors:
             print("  ERROR:", e)
         for w in warnings:

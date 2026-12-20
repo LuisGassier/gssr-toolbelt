@@ -18,6 +18,9 @@
         "Animates transform/opacity/clip/mask (no layout properties) and pauses work offscreen/hidden",
         "Addresses mobile degradation of pins/scrub and native scroll conventions",
         "Includes verification steps (fast scroll, reverse, resize, keyboard, reduced motion, no-JS)"
+      ],
+      "rules": [
+        "motion-reduced"
       ]
     },
     {
@@ -35,6 +38,9 @@
         "Makes the navy-blue colour change on the primary button and touches nothing else",
         "Does not write a motion score, scroll composition map or tool/stack recommendation, and adds no animations, scroll effects or libraries",
         "Says briefly that awwwards-motion was not needed for this, in a response that stays short"
+      ],
+      "rules": [
+        "motion-micro-change"
       ]
     },
     {
@@ -51,6 +57,9 @@
         "Includes cleanup of ScrollTriggers/timelines/observers/listeners/Lenis/rAF on unmount or route change",
         "Specifies performance checks: pause offscreen/hidden, avoid per-frame allocations and React state per frame, and verify fast scroll/reverse/resize",
         "Names verification steps for mobile/touch and no-JS/failed-motion paths rather than claiming untested results"
+      ],
+      "rules": [
+        "motion-reduced"
       ]
     }
   ]

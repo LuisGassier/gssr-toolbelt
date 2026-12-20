@@ -4,7 +4,7 @@ description: "Direct award-level motion and scrollytelling for modern websites: 
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.1"
+  version: "1.4.2"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -27,7 +27,7 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   and renders (`awwwards-3d`), a single component's styling without page motion
   (`awwwards-components`), or interaction-model redesign of a whole flow (`awwwards-ux`). If
   the project already has a motion stack, adapt to it instead of adding a second one.
-- **A bounded micro-change to existing code is not this skill.** A variable rename, a button
+- **A bounded micro-change to existing code is not this skill.** <!-- rule:motion-micro-change --> A variable rename, a button
   colour, a border radius or a copy typo involves no motion or scroll work: reply briefly in
   the user's language, say `awwwards-motion` does not apply, name the right narrow path
   (`awwwards-components` or the normal build/refactor), and write no motion score, scroll map,
@@ -57,7 +57,7 @@ the whole thing fast, interruptible, accessible, and clean on teardown.
   `references/scroll-composition-and-handoffs.md`.
 - **Content visible without motion.** No `opacity: 0` trap waiting for JS/scroll; the page
   reads with JS disabled, reduced motion, or a failed shader.
-- **Reduced motion is a designed mode.** `prefers-reduced-motion` is honored in CSS and JS
+- **Reduced motion is a designed mode.** <!-- rule:motion-reduced --> `prefers-reduced-motion` is honored in CSS and JS
   (matchMedia/MotionConfig/useReducedMotion/GSAP matchMedia), not only a CSS animation reset.
   Swap scrub/parallax/autoplay/pins for instant or short opacity/cut states; never remove
   information.
@@ -163,6 +163,10 @@ bundle) when tooling is available; fix jank by reducing work, not by hiding symp
   `references/scroll-composition-and-handoffs.md`
 - **Scroll cinema (frame sequences, film scrub, camera rails), rotary scroll, continuous idle
   life, dynamic-life map & slow-motion QA** → `references/scroll-cinema-and-continuous-life.md`
+- **Generated-video film scrubbed on a canvas (clips chained by frames, WebCodecs decode, scroll
+  timeline tables, seams/edges/placement, scrubbed `<video>` with type behind the subject,
+  feasibility ladder)** → `references/decoded-film-scroll-story.md`; runtime recipe
+  `assets/recipes/decoded-film-scrub.js` (tested by `tests/test_film_scrub_recipe.mjs`)
 - **House motion defaults, frequency gate, 0.1× frame-step review, state/transition hygiene,
   symptom→cause table** → `references/house-motion-defaults-and-slow-motion-qa.md`
 - **Companion scripts:** `awwwards-audit/scripts/playwright_audit.js` captures scroll-frame

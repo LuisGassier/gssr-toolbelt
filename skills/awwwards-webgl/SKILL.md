@@ -4,7 +4,7 @@ description: "Create art-directed WebGL, Three.js, React Three Fiber and GLSL ex
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.5.0"
+  version: "1.5.1"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -35,7 +35,7 @@ networks.
   would make a good poster. "Generic noise gradient + chrome sphere" is not a direction unless
   it is explicitly the brand concept — and then it still needs art direction (palette, grain,
   composition, type).
-- **No primitives-kit scenes.** A protagonist built from icosahedron/torus/sphere/cylinder/box
+- **No primitives-kit scenes.** <!-- rule:webgl-primitives-ban --> A protagonist built from icosahedron/torus/sphere/cylinder/box
   primitives + generic particles + sprite glow is a rejected Three.js demo, not art direction.
   Either pick a non-primitive approach or earn primitives as a strict conceptual system meeting
   the craft floor in `references/craft-floor-and-primitives-ban.md`; pass the demo smell test.
@@ -45,10 +45,13 @@ networks.
   Full rules, craft floor and review rubric: `references/craft-floor-and-primitives-ban.md`.
 - **DOM owns content.** Headings, copy, links, CTAs, prices live in semantic HTML; the canvas
   is `aria-hidden` decoration/presentation, with a real DOM link/image for media it depicts.
-- **Poster and fallback always.** A static poster/frame captured from the **real scene** renders
+- **Poster and fallback always.** <!-- rule:webgl-poster-fallback --> A static poster/frame captured from the **real scene** renders
   before load, for WebGL failure, low-power/mobile fallback, and reduced motion. LCP must not
-  depend on the canvas. Phones, save-data and reduced motion do not download Three.js or
-  textures when the hero uses an art-directed poster/plate instead.
+  depend on the canvas. By default phones, save-data and reduced motion get the poster/plate
+  and do not download Three.js or heavy textures. A mobile live-Three exception is allowed
+  only as an explicit ratified decision in `design.md` (§12) / state with a measured
+  device/DPR cap, byte budget and fallback; it is never the default and must not be claimed
+  as one.
 - **One act done completely before a second.** A multi-act world needs a stage map with
   explicit handoffs (`references/dynamic-3d-systems-and-pipelines.md`), and is only worth
   it when the first act already holds up as a still. Quiet sections are a valid answer.
@@ -189,6 +192,9 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
   capture from the real scene, deterministic scroll-cinema frame baking, budgets and QA** →
   `references/dynamic-3d-systems-and-pipelines.md` (use `scripts/render_film_frames.js` +
   `scripts/encode_film_frames.py` for deterministic frames/WebP + budget report)
+- **One real GLB as the hero of every section** (image-to-3D without Blender, gltf-transform
+  cleanup, place→spin→model rig, per-section pose table and scroll mapping, turntable/drag, label
+  drawn in code, phone poses) → `references/pinned-product-pose-rail.md`
 - **Runtime hygiene, adaptive quality tiers, renderer/loop/resource/a11y checklist** →
   `references/runtime-hygiene-and-adaptive-quality.md`
 
@@ -236,8 +242,10 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
       bespoke composition with DOM typography, one focal motion, disciplined camera/FOV,
       designed fallback poster captured from the real scene.
 - [ ] Dynamic-life/stage map written for every 3D act; one heavy carrier budgeted; scene
-      handoffs clean; phone/reduced/save-data never download Three or heavy textures; blocked
-      Three import shows poster + `no-webgl` cleanly.
+      handoffs clean; by default phone/reduced/save-data get the poster/plate without Three or
+      heavy textures; a mobile live-Three exception only as an explicit ratified decision in
+      `design.md`/state with measured device/DPR cap, byte budget and fallback (never claimed
+      as default); blocked Three import shows poster + `no-webgl` cleanly.
 - [ ] Palette/material/grain match the site; DOM typography composed with the scene; text
       contrast verified over the busiest frames.
 - [ ] Canvas is `aria-hidden`; all content/links/CTAs exist in semantic DOM; LCP independent
@@ -249,8 +257,9 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
       `setAnimationLoop(null)`/pause offscreen+hidden; live `matchMedia`; dispose geometry/
       material/textures/renderer; resize/DPR handled; antialias only at construction.
 - [ ] Adaptive quality tiers defined (DPR, shadows, passes, particles, 30/60 cap, poster/frames
-      fallback); mobile/reduced/Save-Data skips Three/heavy frames; blocked import/context loss
-      shows poster cleanly; local FPS/time/device recorded and field CWV not claimed unless measured.
+      fallback); mobile/reduced/Save-Data default to poster/no Three or heavy frames (ratified
+      mobile exception recorded as above); blocked import/context loss shows poster cleanly;
+      local FPS/time/device recorded and field CWV not claimed unless measured.
 - [ ] Lazy mount near viewport, pause offscreen/hidden, DPR clamped, rAF/disposers/listeners
       cleaned up on unmount; no React state per frame; no per-frame allocations.
 - [ ] Budgets respected: unique transferred bytes (desktop initial, lazy film, mobile initial),

@@ -83,15 +83,25 @@ wins) and what fails. A redesign is not a blank slate.
 
 ## 3. Startup modes (support all three; pick one deliberately)
 
-`gate.py init` runs `--mode guided` unless the user explicitly asked for a one-shot / no-questions
-run; a delegated style, a "build it" request or a superlative is not a one-shot request. In
-`guided`, the intake questions and the user's choices on the decision page still happen; in
-`oneshot`, assumptions are recorded and the blind jury stands in for the user.
+**`guided` is the default; `oneshot` is NEVER selected implicitly.** `gate.py init` runs
+`--mode guided` unless the user explicitly asked for a one-shot / no-questions run ("hazlo
+directo sin preguntar", "no me preguntes", "deliver it now"); a delegated style, a "build it"
+request or a superlative ("extraordinario", "increíble", "wow") is **not** a one-shot request.
+If in doubt, use `guided`. `oneshot` is mechanical: run
+`gate.py init --mode oneshot --user-asked "<the user's exact words>"`; `init` refuses with
+exit 2 and a `HINT:` without a non-empty quote, and stores it as `oneshot_quote`. Choosing a
+direction or style yourself is not oneshot. In `guided`, the intake questions and the user's
+choices on the decision page still happen; in `oneshot`, assumptions are recorded and the
+blind jury stands in for the user.
 
 ### Mode A — Explore → Choose → Build (default for greenfield and open briefs)
 
 1. Write the intake summary + assumptions (≤ 10 lines), then name the **category rut** and
-   its predictable opposite (see `world-building.md`).
+   its predictable opposite (see `world-building.md`). For `app`/`flow`, the same message
+   carries the plan (`asking-and-intake` §2b): **metáfora de interfaz** (no efectos de scroll),
+   **datos como objeto protagonista**, **mapa de estados**, **tira de estados** (working-screen
+   comps con datos sintéticos etiquetados), **chrome del mundo**, **registries** solo como
+   referencia de comportamiento, y el camino *siete mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → **jurado***.
 2. Run world-building: list 7 concrete visual systems from the audience's real world across
    ≥3 material families; build **three complete worlds** using the format in
    `assets/templates/direction-card.md` ("Direction-set format"). The differences must be in
@@ -164,7 +174,9 @@ do not introduce a second animation library or CSS framework.
 (`@import "tailwindcss"` + `@theme` tokens), `motion` (`motion/react`) for UI/state motion,
 GSAP 3.13+ (ScrollTrigger, SplitText, Flip, etc.) + Lenis for scroll choreography, R3F + drei
 + three for protagonist WebGL, `next/font` for fonts, `next/image` for imagery. Add only what
-the direction uses. See `references/stack-and-scaffold.md` for the concrete setup skeleton.
+the direction uses. The concrete setup skeleton (project files, scripts, tokens, font loading
+and build checks) follows those defaults; keep one framework, one animation stack and one
+token source.
 
 ## 5. Engagement pipeline and artifacts
 

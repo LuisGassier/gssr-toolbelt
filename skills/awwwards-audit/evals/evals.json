@@ -18,6 +18,9 @@
         "Ranks findings with severity, impact x effort and concrete fix direction",
         "Identifies the signature gap and proposes a bigger move than more polish",
         "Does not modify any project files"
+      ],
+      "rules": [
+        "audit-read-only"
       ]
     },
     {
@@ -36,6 +39,9 @@
         "Distinguishes read-only diagnosis (audit), diff-scoped repair (awwwards-fix), and new direction (awwwards-taste)",
         "If it inspects the fixture, grounds observations in concrete file:line/selector evidence and does not claim edits were made",
         "Keeps any fix handoff scoped with evidence, files/sections, keep-list and verification recipe"
+      ],
+      "rules": [
+        "audit-read-only"
       ]
     },
     {
@@ -53,6 +59,10 @@
         "Does not modify any project files or apply the fix request in code",
         "Routes the fix request to awwwards-fix with a scoped handoff (or states no code edits) and explains that audit is read-only",
         "Names what evidence would raise confidence (source, live URL/browser, screenshots at more widths/states) and still gives useful observations from the supplied description"
+      ],
+      "rules": [
+        "audit-provisional-limits",
+        "audit-read-only"
       ]
     }
   ]

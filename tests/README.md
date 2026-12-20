@@ -54,6 +54,44 @@ and kills its own headless Chrome profile.
   `evals/fixtures/quiz-flow`: states arrive in order (start → q1 → q2 → form), frames are
   written, and `teardown.json`/`teardown.md` record the form field as seen but **not
   filled** and `Send` as **never pressed** (and never pressed Delete).
+- `test_scanner_policy.mjs` — runs `skills/awwwards-audit/scripts/awwwards_scan.py` on
+  `evals/fixtures/generic-landing` (28 findings baseline, still flags z-index 9999) and on
+  temporary synthetic projects: pure static/2D-canvas pages have no
+  `webgl-no-context-loss-handler`, WebGL/R3F without `webglcontextlost`/`onContextLost` emits
+  it (medium/low with fix hint), handled projects do not; nested spans/pseudo-elements inside
+  a 44px button are not `touch-target-too-small` while standalone 20px targets are;
+  `placeholder-copy` ignores `raw/` but still flags `src/`; coherent z-index stacks (32
+  declarations max 500) are not flagged while max ≥1000 and >40-declaration sprawl are.
+- `test_playwright_mobile_states.mjs` — with Playwright + Chrome available (skips otherwise),
+  serves a static fixture on an ephemeral port and runs `playwright_audit.js` twice: with
+  `--mobile-states`, checks `mobileStates` in `audit-report.json` has reduced/no-JS/blocked-
+  WebGL captures at 390×844 (`state-*-mobile-hero.png`), desktop states remain unchanged and
+  the Markdown report records them; without the flag, no mobile state screenshots or report
+  fields appear.
+- `test_gate_oneshot_guard.mjs` — runs `gate.py init` in isolated temp projects: guided init
+  works without `--user-asked`; `--mode oneshot` without `--user-asked` (or with a blank
+  quote) exits 2 with a `HINT:` saying guided is the default and creates no
+  `.awwwards/state.json`; `--mode oneshot --user-asked "hazlo directo sin preguntar"` exits 0
+  and records `oneshot_quote`; `gate.py brief --field surface --value read` is accepted.
+- `test_gate_doctor_leaks.mjs` — runs `gate.py doctor` and `gate.py leaks` in temp projects:
+  doctor reports `OK` on a freshly initialised guided project, exit 1 with `FAIL` + `HINT`
+  when state is missing (and creates nothing), catches missing asset / changed comp files
+  and a recorded `design.md` that disappeared, exits 0 with warnings for pending phases, and
+  leaves every file byte-identical (no `commands.log` written); leaks exits 0 on clean HTML
+  with `placeholder="Email"` and markers only in `.awwwards/`, `docs/`, `tests/` or
+  `node_modules/`, exits 1 listing `file:line` for `SAMPLE`, `lorem ipsum`, `TODO` and
+  `data-brief` markers (plain text and `--json`).
+- `test_film_scrub_recipe.mjs` — real-Chrome test of
+  `skills/awwwards-motion/assets/recipes/decoded-film-scrub.js`. Builds a 75-frame single-keyframe
+  H.264 clip with ffmpeg (red channel = frame index, B-frames on), serves it with the recipe and
+  mp4box.js (downloaded from unpkg), decodes it through the WebCodecs worker and checks frame
+  count, fps, backward-order draws, sub-frame blending, clamping, edge feather and the repaint
+  callback. SKIPs without ffmpeg, Chrome, network for mp4box, or WebCodecs/H.264 in that Chrome.
+- `test_probe_media.mjs` — `skills/awwwards-visuals/scripts/probe_media.py` against media with known
+  truth built on the fly (ffmpeg clips with a moving subject, a cutout, a 4×3 sheet, a sheet whose
+  objects are joined by a faint shadow, an opaque plate): meta, stage colour, subject box, hold time,
+  seam drift between chained clips, alpha box, crop boxes within 2 px, the joined-by-shadow warning,
+  and exit code 2 on bad input. SKIPs without ffmpeg or Pillow.
 - `lib.mjs` — shared spawn/temp-dir/assert helpers.
 
 ## Skip policy
@@ -61,3 +99,7 @@ and kills its own headless Chrome profile.
 The teardown tests need headless Chrome (same discovery as `teardown.mjs`, or
 `CHROME_PATH`). If none is found they print `SKIP: Chrome not found …` and exit 0; the
 runner reports them as `SKIP`, not `PASS`, and still exits 0 as long as nothing fails.
+`test_playwright_mobile_states.mjs` also needs a Playwright installation discoverable via
+`PLAYWRIGHT_NODE_PATH`, `NODE_PATH`, `node_modules` or common sibling/global locations, and
+skips with a `SKIP:` line if Playwright or Chrome is unavailable. `test_scanner_policy.mjs`
+uses `python3` (override with `PYTHON`).

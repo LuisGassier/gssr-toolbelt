@@ -4,7 +4,7 @@ description: "Apply diff-scoped, repair-never-redesign fixes to existing website
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.0"
+  version: "1.4.1"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -34,10 +34,10 @@ not. You repair what exists; you never quietly turn a fix pass into a redesign.
 
 ## Non-negotiables
 
-- **Diff-scoped.** Change only the findings explicitly in scope. No drive-by refactors,
+- **Diff-scoped.** <!-- rule:fix-diff-scoped --> Change only the findings explicitly in scope. No drive-by refactors,
   formatting churn, dependency swaps or "while I'm here" redesigns. Anything else becomes
   `Left for you` / out-of-scope in the report.
-- **Repair, never redesign.** Keep the world, content job, owned chrome and working
+- **Repair, never redesign.** <!-- rule:fix-refuse-redesign --> Keep the world, content job, owned chrome and working
   mechanics. Banned fake remedies: piling on effects/glow/gradients to hide weak hierarchy,
   swapping a distinctive choice for a stock skeleton, genericizing copy, or deleting working
   accessible fallbacks. If the cure would erase what makes the site distinctive, it is not

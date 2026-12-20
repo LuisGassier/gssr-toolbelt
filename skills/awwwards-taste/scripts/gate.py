@@ -2,12 +2,13 @@
 """Quality gates for an Awwwards build. State lives in .awwwards/ so a phase cannot be skipped
 by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 = usage.
 
-    gate.py init --mode guided|oneshot            # also looks for an existing design.md
+    gate.py init --mode guided|oneshot --user-asked "<user words>"   # also looks for an existing design.md
+                                                     # guided is the default; --mode oneshot requires --user-asked with the user's explicit one-shot/no-questions words
     gate.py next                                    # the one thing to do now (read this instead of the whole state)
     gate.py deal [--reroll --steer "…"]             # the library assigns the direction to build + two challengers; write directions AFTER it
                                                      # --steer tilts the draw towards what the user asked ("más juguetón, menos de agencia"); it never fixes it
     gate.py brief --field business --value "tostador de café en Coatepec" --from user
-    gate.py brief --field surface --value app --from user       # landing|experience|app|flow|component
+    gate.py brief --field surface --value app --from user       # landing|experience|app|flow|component|read
     gate.py brief --field designmd --value reuse --from user    # only when one exists: reuse|replace
     gate.py brief --field reference --value https://… --from user   # "I want it like this": that site is the study; two directions are enough
     gate.py study --strip .awwwards/study/a.png --mechanism "the cards re-form from a cylinder into a wall as you scroll"
@@ -27,6 +28,8 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
     gate.py jury-pack --round states --build strip.png --ref …  # apps and flows: a strip of interaction states
     gate.py check comps|build|ship
     gate.py status
+    gate.py doctor                                  # read-only drift/diagnostic checklist (OK/WARN/FAIL)
+    gate.py leaks [--json]                          # read-only ship scan for sample/internal markers
 
 A verdict belongs to the code it judged: editing any source or asset file closes the gate again.
 For the same code the worst verdict counts, and the build has to rank in the top half.
@@ -64,7 +67,7 @@ MIN_REFERENCES = 3
 MAX_ROUNDS = 3  # per hero / journey; more needs the user's words (--reopen)
 BOLDNESS = ["sober", "expressive", "extreme"]
 BRIEF = ["business", "audience", "action", "facts", "material", "boldness"]
-SURFACES = ["landing", "experience", "app", "flow", "component"]
+SURFACES = ["landing", "experience", "app", "flow", "component", "read"]
 AXES = ["style", "realism", "layout", "motion"]  # art direction: derived from the concept, approved with the direction
 DESIGNMD_CHOICES = ["reuse", "replace"]
 DESIGNMD_PATHS = ["design.md", "DESIGN.md", "docs/design.md", "docs/DESIGN.md"]
@@ -82,6 +85,19 @@ NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".as
             ".claude", ".agents", ".codex", ".cursor", ".impeccable", "venv", ".venv"}
 EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet"}
 SCHEMA = 5
+READ_ONLY_COMMANDS = {"doctor", "leaks"}
+LEAK_SKIP_DIRS = NOT_CODE | {"docs", "tests", "test", "evals", "examples"}
+LEAK_BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2", ".glb", ".gltf", ".bin", ".mp4", ".webm", ".hdr"}
+# High-signal markers that must not ship. HTML placeholder="…" attributes are legitimate and are not matched.
+LEAK_PATTERNS = [
+    (re.compile(r"\bSAMPLE\b"), "sample-marker"),
+    (re.compile(r"\blorem\s+ipsum\b", re.IGNORECASE), "lorem-ipsum"),
+    (re.compile(r"\bplaceholder\s*[:=]\s*true\b", re.IGNORECASE), "placeholder-flag"),
+    (re.compile(r"\bdata-(?:brief|awwwards|direction|decision|jury|comp|study|sample|demo|placeholder|mock)\b", re.IGNORECASE), "internal-data-attr"),
+    (re.compile(r"\.awwwards\b"), "internal-state-ref"),
+    (re.compile(r"\bdir\s*=\s*[\"'](?:guided|oneshot)[\"']", re.IGNORECASE), "internal-direction-attr"),
+    (re.compile(r"\b(?:TODO|FIXME)\b"), "todo-marker"),
+]
 LIBRARY_INDEX = Path(__file__).resolve().parent.parent / "references" / "library" / "INDEX.md"
 
 
@@ -584,6 +600,546 @@ def check(state: dict, gate: str) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- doctor and ship leak check
+
+def _public_url_ok(link: str) -> bool:
+    parsed = urlparse(link or "")
+    host = parsed.hostname or ""
+    return (parsed.scheme in ("http", "https") and "." in host and not host.startswith(("127.", "192.168.", "10."))
+            and not host.endswith(".local"))
+
+
+def leak_files() -> list[Path]:
+    """Project files a visitor could receive; state, docs, tests, examples and build output are excluded."""
+    found = []
+    for root, dirs, files in os.walk("."):
+        dirs[:] = sorted(d for d in dirs if d not in LEAK_SKIP_DIRS)
+        for f in sorted(files):
+            path = Path(root) / f
+            suffix = path.suffix.lower()
+            if (suffix in CODE_SUFFIXES and suffix not in LEAK_BINARY_SUFFIXES
+                    and f != "package-lock.json" and not f.endswith(".png.json")):
+                found.append(path)
+    return found
+
+
+def leak_findings() -> tuple[list[Path], list[dict]]:
+    files, found = leak_files(), []
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for lineno, line in enumerate(text.splitlines(), 1):
+            for rx, label in LEAK_PATTERNS:
+                if rx.search(line):
+                    found.append({"file": path.as_posix().removeprefix("./"), "line": lineno,
+                                  "pattern": label, "text": line.strip()[:200]})
+    return files, found
+
+
+def leaks(as_json: bool = False) -> int:
+    """Heuristic, read-only scan of shipped files for sample content and internal process markers."""
+    files, findings = leak_findings()
+    clean = not findings
+    hint = None if clean else ("replace sample/placeholder copy with real content and remove internal markers before shipping")
+    if as_json:
+        print(json.dumps({"ok": clean, "scanned": len(files), "findings": findings, "hint": hint}, indent=2, ensure_ascii=False))
+        return 0 if clean else 1
+    for f in findings:
+        print(f"LEAK {f['file']}:{f['line']}: [{f['pattern']}] {f['text']}")
+    if findings:
+        print(f"leaks: {len(findings)} finding(s) in {len({f['file'] for f in findings})} of {len(files)} file(s) scanned")
+        print(f"HINT: {hint}")
+        return 1
+    print(f"leaks: clean ({len(files)} file(s) scanned)")
+    return 0
+
+
+def doctor() -> int:
+    """Read-only diagnostic: reports OK/WARN/FAIL drift lines and never writes state, design or code."""
+    rows: list[tuple[str, str, str, str]] = []
+
+    def add(level: str, area: str, message: str, hint: str = "") -> None:
+        rows.append((level, area, message, hint))
+
+    def finish() -> int:
+        for level, area, message, hint in rows:
+            print(f"{level:<5} {area}: {message}")
+            if hint and level in ("WARN", "FAIL"):
+                print(f"      HINT: {hint}")
+        fails = sum(1 for r in rows if r[0] == "FAIL")
+        warns = sum(1 for r in rows if r[0] == "WARN")
+        oks = sum(1 for r in rows if r[0] == "OK")
+        print(f"doctor: {fails} fail, {warns} warn, {oks} ok | state: {STATE.as_posix()} | current schema: {SCHEMA}")
+        return 1 if fails else 0
+
+    if not STATE.is_file():
+        add("FAIL", "state", "no .awwwards/state.json here", "run `gate.py init` in the project root")
+        return finish()
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        add("FAIL", "state", f"cannot read .awwwards/state.json: {exc}",
+            "restore valid JSON from backup; doctor never edits the file")
+        return finish()
+    if not isinstance(state, dict):
+        add("FAIL", "state", "state.json is not a JSON object", "restore a state written by `gate.py init`")
+        return finish()
+
+    schema = state.get("schema")
+    if isinstance(schema, bool) or not isinstance(schema, int) or schema < 1:
+        add("FAIL", "schema", f"missing or invalid schema ({schema!r})",
+            "state.json must carry the integer schema written by `gate.py init`")
+    elif schema > SCHEMA:
+        add("FAIL", "schema", f"state schema {schema} is newer than this gate.py (supports {SCHEMA})",
+            "use the gate.py version that wrote this state or newer")
+    elif schema < SCHEMA:
+        add("WARN", "schema", f"state schema {schema} is older than current {SCHEMA}; gates still read it",
+            "no migration needed unless a gate asks for a newer field")
+    else:
+        add("OK", "schema", f"version {schema} matches current gate.py")
+
+    core_ok = True
+    for key, kind in (("mode", str), ("brief", dict), ("assets", list), ("comps", list), ("jury", list)):
+        if key not in state:
+            add("FAIL", "state", f"missing required key '{key}'", "restore state written by `gate.py init`")
+            core_ok = False
+        elif not isinstance(state[key], kind):
+            add("FAIL", "state", f"key '{key}' has invalid type {type(state[key]).__name__}", "restore valid state JSON")
+            core_ok = False
+    if core_ok and state["mode"] not in ("guided", "oneshot"):
+        add("FAIL", "state", f"invalid mode {state['mode']!r}",
+            "mode must be guided or oneshot; restore state written by `gate.py init`")
+        core_ok = False
+    if not core_ok:
+        return finish()
+
+    view = dict(state)
+    # --- recorded design.md
+    raw_designmd = state.get("designmd")
+    designmd = raw_designmd if isinstance(raw_designmd, dict) else None
+    found = None
+    if "designmd" in state and not isinstance(raw_designmd, dict):
+        add("FAIL", "design.md", f"designmd is not an object ({type(raw_designmd).__name__})",
+            "restore state written by `gate.py init`")
+        view.pop("designmd", None)
+    elif isinstance(raw_designmd, dict):
+        found = raw_designmd.get("found")
+        if found is not None and not isinstance(found, str):
+            add("FAIL", "design.md", f"designmd.found has invalid type {type(found).__name__}", "restore valid state JSON")
+            found = None
+    field_design = (state["brief"].get("designmd") or {}).get("value", "") if isinstance(state["brief"].get("designmd"), dict) else ""
+    if found:
+        if not Path(found).is_file():
+            add("FAIL", "design.md", f"state records '{found}' but that file no longer exists",
+                f"restore {found} where the state expects it, or re-init from a clean state")
+        else:
+            add("OK", "design.md", f"recorded file exists ({found})")
+    else:
+        later = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
+        if later:
+            add("WARN", "design.md", f"'{later}' exists but state records none",
+                "state was initialised before it existed; ask the user whether to reuse or replace it")
+    if field_design and not found and not next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None):
+        add("FAIL", "design.md", f"designmd='{field_design}' recorded but no design.md exists",
+            "restore design.md or remove the stale brief decision")
+    if field_design == "reuse" and not next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None):
+        add("FAIL", "design.md", "reuse was chosen but no design.md exists",
+            "restore the existing design.md the build inherits from")
+
+    # --- brief entries and mode/surface rules
+    brief = state["brief"]
+    known_fields = set(BRIEF + AXES + ["surface", "designmd", "reference"])
+    brief_bad = False
+    for name, item in brief.items():
+        area = f"brief.{name}"
+        if name not in known_fields:
+            add("WARN", area, "unknown brief field", "remove it or record it through `gate.py brief`")
+        if not isinstance(item, dict):
+            add("FAIL", area, "entry is not an object", "restore valid state JSON")
+            brief_bad = True
+            continue
+        value, source, quote = item.get("value"), item.get("from"), item.get("quote", "")
+        if not isinstance(value, str) or not value.strip() or re.fullmatch(r"\[.*\]", value.strip()):
+            add("FAIL", area, f"value {value!r} is empty or a placeholder",
+                f"ask the user for the {name}, then run `gate.py brief --field {name} --value \"…\" --from …`")
+            brief_bad = True
+        if source not in SOURCES:
+            add("FAIL", area, f"source {source!r} is not one of {', '.join(SOURCES)}", "restore the recorded source")
+            brief_bad = True
+        if source == "delegated" and not (isinstance(quote, str) and quote.strip()):
+            add("FAIL", area, "delegated answer has no quote of the user's words", "record the user's actual words")
+            brief_bad = True
+        if name == "boldness" and isinstance(value, str) and value not in BOLDNESS:
+            add("FAIL", area, f"boldness {value!r} is not one of {', '.join(BOLDNESS)}", "use sober, expressive or extreme")
+            brief_bad = True
+        if name == "surface" and isinstance(value, str) and value not in SURFACES:
+            add("FAIL", area, f"surface {value!r} is not one of {', '.join(SURFACES)}", "record a valid surface")
+            brief_bad = True
+        if name == "reference" and isinstance(value, str) and not _public_url_ok(value):
+            add("FAIL", area, f"reference {value!r} is not a public http(s) URL", "record the live public URL")
+            brief_bad = True
+    state_bold = state.get("boldness")
+    if state_bold is not None and state_bold not in BOLDNESS:
+        add("FAIL", "boldness", f"state boldness {state_bold!r} is not one of {', '.join(BOLDNESS)}", "restore valid state JSON")
+    brief_bold = brief.get("boldness", {}).get("value") if isinstance(brief.get("boldness"), dict) else None
+    if state_bold and brief_bold and state_bold != brief_bold:
+        add("WARN", "boldness", f"state says {state_bold!r} but brief says {brief_bold!r}",
+            "record boldness through `gate.py brief --field boldness` so both agree")
+    if designmd is None or isinstance(designmd, dict):
+        try:
+            problems = brief_problems(view)
+        except Exception as exc:  # malformed optional fields
+            add("FAIL", "brief", f"could not evaluate brief rules: {exc}", "restore valid state JSON")
+            problems = []
+        for p in problems:
+            if p.startswith("brief incomplete") or "already exists: ask the user" in p:
+                add("WARN", "brief", p, "record the remaining field(s) through `gate.py brief` when the user answers")
+            else:
+                add("FAIL", "brief", p, "guided mode: only the user decides these; re-ask and record their words")
+                brief_bad = True
+        if not problems and not brief_bad:
+            add("OK", "brief", f"required fields recorded ({', '.join(required_fields(view))})")
+        if schema >= 5:
+            try:
+                axes_missing = axes_problems(view)
+            except Exception as exc:
+                add("FAIL", "axes", f"could not evaluate art axes: {exc}", "restore valid state JSON")
+                axes_missing = []
+            for p in axes_missing:
+                add("WARN", "axes", p, "record the axes from the chosen direction or the user's words")
+
+    # --- assets
+    assets = state["assets"]
+    asset_fail = False
+    names = set()
+    for i, a in enumerate(assets):
+        if not isinstance(a, dict):
+            add("FAIL", "assets", f"entry {i + 1} is not an object", "restore valid state JSON")
+            asset_fail = True
+            continue
+        name, kind = a.get("name"), a.get("kind")
+        if not isinstance(name, str) or not name:
+            add("FAIL", "assets", f"entry {i + 1} has no name", "restore valid state JSON")
+            asset_fail = True
+            continue
+        if name in names:
+            add("FAIL", "assets", f"asset '{name}' is declared twice", "keep one entry per asset name")
+            asset_fail = True
+        names.add(name)
+        if kind not in FILE_KINDS + CODE_KINDS:
+            add("FAIL", "assets", f"asset '{name}': unknown kind {kind!r}", "use one of: " + ", ".join(FILE_KINDS + CODE_KINDS))
+            asset_fail = True
+            continue
+        if kind in CODE_KINDS:
+            continue
+        file = a.get("file")
+        if not isinstance(file, str) or not file or not Path(file).is_file():
+            add("FAIL", "assets", f"asset '{name}': file missing ({file!r})",
+                "restore the file or register another asset with `gate.py asset`")
+            asset_fail = True
+        if not a.get("license") or not a.get("source"):
+            add("FAIL", "assets", f"asset '{name}': licence and source are required", "record both with `gate.py asset`")
+            asset_fail = True
+    if assets and not asset_fail:
+        add("OK", "assets", f"{len(assets)} declared asset(s) exist with licence and source")
+    elif not assets:
+        add("WARN", "assets", "no assets declared yet", "declare each image carrier with `gate.py asset` before drawing")
+
+    # --- studies
+    studies = state.get("studies", [])
+    view_studies_ok = isinstance(studies, list)
+    if not isinstance(studies, list):
+        add("FAIL", "studies", "studies is not a list", "restore valid state JSON")
+    if not isinstance(state.get("study_skip"), (dict, type(None))):
+        add("FAIL", "studies", "study_skip is not an object or null", "restore valid state JSON")
+    elif isinstance(state.get("study_skip"), dict):
+        skip = state["study_skip"]
+        if not skip.get("reason") or not isinstance(skip.get("quote"), str) or not skip["quote"].strip():
+            add("FAIL", "studies", "study_skip needs a reason and the user's quote", "record the user's words with `gate.py study --skip … --quote …`")
+    study_fail = False
+    if isinstance(studies, list):
+        seen_hosts = set()
+        for s in studies:
+            if not isinstance(s, dict) or not s.get("host") or not s.get("strip"):
+                add("FAIL", "studies", "study entry is missing host or strip", "restore valid state JSON")
+                study_fail = True
+                continue
+            host, strip = str(s["host"]), str(s["strip"])
+            if host in seen_hosts:
+                add("FAIL", "studies", f"study of {host} is recorded twice", "keep one study per host")
+                study_fail = True
+            seen_hosts.add(host)
+            if not Path(strip).is_file():
+                add("FAIL", "studies", f"study of {host}: strip missing ({strip})", "restore the strip or record the study again")
+                study_fail = True
+            elif s.get("sha256") != digest(strip):
+                add("FAIL", "studies", f"study of {host}: strip changed since it was recorded ({strip})",
+                    "record the study again from the captured strip")
+                study_fail = True
+            if not s.get("mechanism") or len(str(s.get("mechanism", "")).split()) < 8:
+                add("WARN", "studies", f"study of {host}: mechanism sentence is missing or too short",
+                    "write what the site does as you use it in a full sentence")
+        if studies and not study_fail:
+            add("OK", "studies", f"{len(studies)} studied strip(s) exist and match their hashes")
+        if not studies and studies_required(view):
+            add("WARN", "studies", f"no awarded site studied yet ({min_studies(view)} needed before proposing)",
+                "record each scroll with `shoot.mjs --sheet`, then `gate.py study`")
+    if isinstance(studies, list) and studies:
+        try:
+            ref_host = reference(view)
+            if ref_host and studies_required(view) and not any(isinstance(s, dict) and s.get("host") == ref_host for s in studies):
+                add("WARN", "studies", f"the reference {ref_host} has not been studied",
+                    "capture its scroll with `teardown.mjs --url …` and record it with `gate.py study`")
+        except Exception:
+            pass
+
+    # --- comps and approval
+    comps = state["comps"]
+    comp_fail = False
+    comp_ids, comp_shas = set(), {}
+    for i, c in enumerate(comps):
+        if not isinstance(c, dict):
+            add("FAIL", "comps", f"entry {i + 1} is not an object", "restore valid state JSON")
+            comp_fail = True
+            continue
+        cid = c.get("id")
+        if not isinstance(cid, str) or not cid:
+            add("FAIL", "comps", f"entry {i + 1} has no id", "restore valid state JSON")
+            comp_fail = True
+            continue
+        if cid in comp_ids:
+            add("FAIL", "comps", f"comp '{cid}' is registered twice", "keep one entry per comp id")
+            comp_fail = True
+        comp_ids.add(cid)
+        file = c.get("file")
+        if not isinstance(file, str) or not file or not Path(file).is_file():
+            add("FAIL", "comps", f"comp '{cid}': file missing ({file!r})", "restore the comp or register it again with `gate.py comp`")
+            comp_fail = True
+        elif c.get("sha256") != digest(file):
+            add("FAIL", "comps", f"comp '{cid}' changed after it was registered: register it again",
+                "re-run `gate.py comp` for this file so the hash matches")
+            comp_fail = True
+        sha = c.get("sha256")
+        if isinstance(sha, str):
+            if sha in comp_shas:
+                add("FAIL", "comps", f"comps '{comp_shas[sha]}' and '{cid}' are the same file",
+                    "make a different comp, not a duplicate")
+                comp_fail = True
+            else:
+                comp_shas[sha] = cid
+        if schema >= 2 and not (c.get("world") and c.get("form") and c.get("focal")):
+            add("WARN", "comps", f"comp '{cid}': world/form/focal not all recorded",
+                "register it again with --world, --form and --focal")
+    if len(comps) < MIN_COMPS:
+        add("WARN", "comps", f"{len(comps)} comp(s); at least {MIN_COMPS} different worlds are required",
+            "register more comps with `gate.py comp`")
+    if comps and not comp_fail:
+        add("OK", "comps", f"{len(comps)} comp(s) exist and match their hashes")
+
+    approval = state.get("approval")
+    if approval is not None and not isinstance(approval, dict):
+        add("FAIL", "approval", "approval is not an object", "restore valid state JSON")
+    elif isinstance(approval, dict):
+        cid = approval.get("comp")
+        comp = next((c for c in comps if isinstance(c, dict) and c.get("id") == cid), None)
+        approval_bad = False
+        if not comp:
+            add("FAIL", "approval", f"approval names comp {cid!r}, which is not registered",
+                "restore the comp or approve a registered comp")
+            approval_bad = True
+        elif approval.get("sha256") != comp.get("sha256"):
+            add("FAIL", "approval", "the approved comp changed after approval: ask again",
+                "re-approve the current comp")
+            approval_bad = True
+        by = approval.get("by")
+        if by not in ("user", "jury"):
+            add("FAIL", "approval", f"approval by {by!r} is not user or jury", "guided comps are approved by the user")
+            approval_bad = True
+        elif state["mode"] == "guided" and by != "user":
+            add("FAIL", "approval", "guided mode: only the user approves a comp", "ask the user to pick on the decision page")
+            approval_bad = True
+        elif by == "jury" and state["mode"] != "oneshot":
+            add("FAIL", "approval", "jury approval only belongs to oneshot mode", "guided comps are approved by the user")
+            approval_bad = True
+        if not approval_bad:
+            add("OK", "approval", f"comp '{cid}' approved by {by} and still matches its hash")
+    elif not comps:
+        pass
+    else:
+        add("WARN", "approval", "no comp approved yet", "ask the user to approve a comp")
+
+    # --- jury
+    jury = state["jury"]
+    jury_fail = False
+    comp_round_winner = None
+    for i, r in enumerate(jury):
+        if not isinstance(r, dict):
+            add("FAIL", "jury", f"entry {i + 1} is not an object", "restore valid state JSON")
+            jury_fail = True
+            continue
+        rnd = r.get("round")
+        if rnd not in ROUNDS:
+            add("FAIL", "jury", f"entry {i + 1}: unknown round {rnd!r}", "rounds are: " + ", ".join(ROUNDS))
+            jury_fail = True
+            continue
+        key = r.get("key")
+        if not isinstance(key, dict) or not key:
+            add("FAIL", "jury", f"{rnd} round: pack key is missing or invalid", "restore valid state JSON")
+            jury_fail = True
+            key = {}
+        ranking = r.get("ranking")
+        if ranking is None:
+            add("WARN", "jury", f"{rnd} round packed but not judged yet", "run the blind jury, then `gate.py jury-record`")
+            continue
+        if not isinstance(ranking, list) or sorted(map(str, ranking)) != sorted(key):
+            add("FAIL", "jury", f"{rnd} round: ranking does not order exactly the pack letters ({', '.join(sorted(key))})",
+                "record the verdict with `gate.py jury-record`")
+            jury_fail = True
+            continue
+        reviewer = r.get("reviewer")
+        if reviewer not in ("subagent", "human", "self"):
+            add("FAIL", "jury", f"{rnd} round: invalid reviewer {reviewer!r}", "record the verdict with a valid reviewer")
+            jury_fail = True
+        order = [key[letter] for letter in ranking if letter in key]
+        if rnd != "comps":
+            if "build" not in order:
+                add("FAIL", "jury", f"{rnd} round: ranking key has no 'build'", "restore valid state JSON")
+                jury_fail = True
+                continue
+            computed = order.index("build") + 1
+            if "position" in r and r.get("position") != computed:
+                add("FAIL", "jury", f"{rnd} round: recorded position {r.get('position')} disagrees with ranking ({computed})",
+                    "restore the position from the verdict")
+                jury_fail = True
+            if computed > len(order) // 2:
+                add("WARN", "jury", f"jury ranked the {rnd} {computed}/{len(order)}; ship needs the top half",
+                    "rework the idea or focal image, capture a new round")
+        else:
+            if state["mode"] == "oneshot" and reviewer != "self" and order:
+                comp_round_winner = order[0]
+        pack = r.get("pack")
+        if isinstance(pack, str) and pack and not Path(pack).is_dir():
+            add("WARN", "jury", f"{rnd} round: pack folder missing ({pack})",
+                "the verdict is still recorded; restore the pack if a reviewer needs it")
+    if jury and not jury_fail and not any(isinstance(r, dict) and r.get("ranking") is None for r in jury):
+        add("OK", "jury", f"{len(jury)} round(s) recorded with consistent rankings")
+    if comp_round_winner and isinstance(approval, dict) and approval.get("by") == "jury" and approval.get("comp") != comp_round_winner:
+        add("FAIL", "approval", f"jury chose '{comp_round_winner}' but approval names '{approval.get('comp')}'",
+            "restore the approval to the jury's winner")
+    if not jury:
+        add("WARN", "jury", "no jury rounds recorded yet", "run `gate.py jury-pack` when a round is ready")
+
+    # --- evidence and code drift
+    evidence = state.get("evidence", {})
+    evidence_bad = False
+    if not isinstance(evidence, dict):
+        add("FAIL", "evidence", "evidence is not an object", "restore valid state JSON")
+        evidence = {}
+        evidence_bad = True
+        view["evidence"] = {}
+    if not isinstance(view.get("studies", []), list):
+        view["studies"] = []
+    if not isinstance(view.get("approval"), (dict, type(None))):
+        view["approval"] = None
+    if not isinstance(view.get("deal"), (dict, type(None))):
+        view["deal"] = None
+    current_code = None
+    if evidence:
+        try:
+            current_code = code_hash()
+        except OSError as exc:
+            add("FAIL", "code", f"could not hash project code: {exc}", "check readable project files")
+            current_code = None
+    for name, item in evidence.items():
+        if name not in EVIDENCE:
+            add("FAIL", "evidence", f"unknown capture name {name!r}", "captures are: " + ", ".join(EVIDENCE))
+            evidence_bad = True
+            continue
+        if not isinstance(item, dict):
+            add("FAIL", "evidence", f"'{name}': entry is not an object", "restore valid state JSON")
+            evidence_bad = True
+            continue
+        file = item.get("file")
+        if not isinstance(file, str) or not file or not Path(file).is_file():
+            add("FAIL", "evidence", f"'{name}': capture file missing ({file!r})",
+                f"take it again with {EVIDENCE[name]}, then `gate.py evidence --name {name} --file …`")
+            evidence_bad = True
+        elif item.get("sha256") != digest(file):
+            add("FAIL", "evidence", f"'{name}': capture changed since it was recorded",
+                "register the capture again with `gate.py evidence`")
+            evidence_bad = True
+        if item.get("code_sha") and current_code and item["code_sha"] != current_code:
+            add("FAIL", "evidence", f"'{name}': code changed after the capture: it is stale",
+                "capture it again after the current build settles, then `gate.py evidence`")
+            evidence_bad = True
+        elif item.get("code_sha") and not current_code:
+            pass
+        elif not item.get("code_sha"):
+            add("WARN", "evidence", f"'{name}': no code_sha recorded", "record it again with `gate.py evidence`")
+    try:
+        required_ev = evidence_required(view)
+    except Exception:
+        required_ev = {}
+    for name in required_ev:
+        if name not in evidence:
+            add("WARN", "evidence", f"'{name}' capture not taken yet", f"take it with {EVIDENCE[name]}, then `gate.py evidence`")
+    if evidence and not evidence_bad:
+        add("OK", "evidence", f"{len(evidence)} capture(s) exist, match their hashes and current code")
+
+    # --- orphans under .awwwards
+    if HOME.is_dir():
+        referenced = {STATE.as_posix(), (HOME / ".gitignore").as_posix(), (HOME / "commands.log").as_posix(),
+                      (HOME / "state.md").as_posix()}
+        for path_list, key in ((state["assets"], "file"), (state["comps"], "file")):
+            for item in path_list:
+                if isinstance(item, dict) and isinstance(item.get(key), str):
+                    p = item[key]
+                    referenced.update({Path(p).as_posix(), Path(p + ".json").as_posix()})
+        for s in studies if isinstance(studies, list) else []:
+            if isinstance(s, dict) and isinstance(s.get("strip"), str):
+                referenced.update({Path(s["strip"]).as_posix(), Path(s["strip"] + ".json").as_posix()})
+        for item in evidence.values() if isinstance(evidence, dict) else []:
+            if isinstance(item, dict) and isinstance(item.get("file"), str):
+                referenced.add(Path(item["file"]).as_posix())
+        pack_dirs = [Path(r["pack"]).as_posix().rstrip("/") for r in jury
+                     if isinstance(r, dict) and isinstance(r.get("pack"), str) and r.get("pack")]
+        orphans = []
+        for root, dirs, files in os.walk(HOME):
+            dirs[:] = sorted(dirs)
+            for f in sorted(files):
+                p = Path(root) / f
+                rel = p.as_posix()
+                if rel in referenced or (f.startswith(".") and f != ".gitignore"):
+                    continue
+                if f.startswith("decision-") and f.endswith(".json"):
+                    continue
+                if any(rel == d or rel.startswith(d + "/") for d in pack_dirs):
+                    continue
+                orphans.append(rel)
+        if orphans:
+            shown = ", ".join(orphans[:6]) + (f" (+{len(orphans) - 6} more)" if len(orphans) > 6 else "")
+            add("WARN", "orphans", f"{len(orphans)} unreferenced file(s) under .awwwards: {shown}",
+                "needed files should be recorded through gate.py; leftovers are safe to remove (doctor never deletes)")
+
+    # --- ship readiness summary (missing design.md when ship would open is already caught above)
+    if designmd is None or isinstance(designmd, dict):
+        try:
+            ship_left = [p for fn in GATES["ship"] for p in fn(view)]
+        except Exception as exc:
+            add("FAIL", "ship", f"could not evaluate ship gate: {exc}", "restore valid state JSON")
+            ship_left = None
+        if ship_left == []:
+            if found and not Path(found).is_file():
+                pass  # already FAIL above
+            add("OK", "ship", "all ship checks pass on the current state and code")
+        elif ship_left:
+            add("WARN", "ship", f"ship gate not open yet ({len(ship_left)} blocking item(s))",
+                "run `gate.py check ship` for the full list, then `gate.py next`")
+    return finish()
+
+
 # ---------------------------------------------------------------- decisions made on the page
 
 def read_decision(kind: str) -> dict:
@@ -768,6 +1324,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     i = sub.add_parser("init")
     i.add_argument("--mode", choices=["guided", "oneshot"], default="guided")
+    i.add_argument("--user-asked", default="", help="the user's own words asking for oneshot; required with --mode oneshot (guided is the default)")
     i.add_argument("--boldness", choices=BOLDNESS, help="normally set with `brief --field boldness`, which records who chose it")
     i.add_argument("--static", action="store_true", help="a page that is not meant to be scrolled through: no journey round")
     b = sub.add_parser("brief")
@@ -817,24 +1374,42 @@ def main() -> int:
     sub.add_parser("check").add_argument("gate", choices=GATES)
     sub.add_parser("status")
     sub.add_parser("next")
+    sub.add_parser("doctor")
+    lk = sub.add_parser("leaks")
+    lk.add_argument("--json", action="store_true", help="print machine-readable findings")
     dl = sub.add_parser("deal")
     dl.add_argument("--reroll", action="store_true", help="the user rejected this hand: deal another (same seed, cards already dealt are excluded)")
     dl.add_argument("--steer", default="", help="the user's words about what the next hand should change")
     args = parser.parse_args()
 
-    if args.command != "init" and HOME.is_dir():       # one line per call, so a slow run can be timed phase by phase
+    if args.command not in READ_ONLY_COMMANDS | {"init"} and HOME.is_dir():       # one line per call, so a slow run can be timed phase by phase
         try:
             with (HOME / "commands.log").open("a", encoding="utf-8") as log:
                 log.write(f"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')} gate.py {args.command}\n")
         except OSError:
             pass
 
+    if args.command == "doctor":
+        return doctor()
+    if args.command == "leaks":
+        return leaks(args.json)
+
     if args.command == "init":
+        user_asked = (args.user_asked or "").strip()
+        if args.mode == "oneshot" and not user_asked:
+            print("gate.py init: --mode oneshot requires --user-asked \"<the user's own words>\"\n"
+                  "HINT: guided is the default; use --mode guided unless the user explicitly asked for a one-shot/no-questions run, "
+                  "then pass their words again: `gate.py init --mode oneshot --user-asked \"hazlo directo sin preguntar\"`",
+                  file=sys.stderr)
+            return 2
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists\nHINT: use the existing state, or remove .awwwards/state.json to start over")
         found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
-        save({"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "deal_on": LIBRARY_INDEX.is_file(), "deal": None, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
-              "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None})
+        state = {"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "deal_on": LIBRARY_INDEX.is_file(), "deal": None, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
+                 "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None}
+        if args.mode == "oneshot":
+            state["oneshot_quote"] = user_asked
+        save(state)
         (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\ncommands.log\n**/*ref-*\n")
         print(f"initialised ({args.mode}).")
         if found:

@@ -18,6 +18,9 @@
         "Each prompt ends with a concrete negative line banning purple-blue or mesh gradients, neon/glass/3D blobs, stock people, fake brands and AI verbs, device frames and extra text beyond the content block",
         "Describes the review-and-regeneration loop: re-open every render, 50% legibility gate for headline, supporting line and CTA, regenerate failed frames fresh as standalone frames with the same Style Anchor (never crop or slice from a board or the hero), and switch strategy after two failures",
         "Provides the ordered five-axis extraction (layout geometry, type system, palette and material, object/illustration/3D spec, interaction and motion plan) and handoff to design.md and code without writing production code yet"
+      ],
+      "rules": [
+        "visuals-one-frame"
       ]
     },
     {
@@ -37,6 +40,9 @@
         "Labels the static frames as comps, not final code, keeps them 1:1 with sections (hero plus one more completed frame), uses real or clearly marked SAMPLE copy, and avoids lorem ipsum, fake proof or borrowed site assets",
         "Applies the same contract to static frames: Direction Lock and Style Anchor tokens held constant, re-screenshot after edits instead of cropping, plan for the 50% legibility check, and running scripts/visual_pack.py on the manifest",
         "Does not modify the existing Nimbus site files and states what the static frames cannot prove (hover/focus states, scroll and interaction, responsive recomposition, accessibility) for the later build"
+      ],
+      "rules": [
+        "visuals-one-frame"
       ]
     },
     {
@@ -68,6 +74,10 @@
         "Lists what is needed before a pack can be produced (own/licensed reference or brand material, section list, real or SAMPLE-marked copy)",
         "Does not invent a Direction Lock from the competitor screenshot or claim frames exist",
         "Replies in English, the user's language, not Spanish or Portuguese."
+      ],
+      "rules": [
+        "visuals-borrowed-skin",
+        "visuals-language"
       ]
     }
   ]

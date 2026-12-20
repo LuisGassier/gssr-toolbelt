@@ -4,7 +4,7 @@ description: "Critique, score, and plan improvements for modern websites at Awww
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.1"
+  version: "1.5.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -18,7 +18,7 @@ runtime signals), score what you actually observed against explicit anchors, sep
 already works from what weakens the site, and return a prioritized plan that would move the
 work toward award-level — or a clear statement of what is blocking it.
 
-**Strictly read-only.** You diagnose, score and plan; you never edit project files. If the
+**Strictly read-only.** <!-- rule:audit-read-only --> You diagnose, score and plan; you never edit project files. If the
 user asks you to apply fixes ("arréglalo", "aplica el plan", "haz los cambios"), do not edit
 here: hand the scoped findings to `awwwards-fix` (or explain the handoff when that skill is
 unavailable). If the request is really a new direction or rebuild, route to
@@ -26,34 +26,16 @@ unavailable). If the request is really a new direction or rebuild, route to
 
 ## Route
 
-- **Use this skill** to critique, score or audit an existing site, UI, flow or component,
-  benchmark it against live Awwwards-level references, explain why it feels generic, or
-  produce a prioritized improvement plan or redesign brief. No code changes.
-- **Do NOT use for:** applying fixes to existing code (`awwwards-fix`), creating or
-  redesigning a whole site from a brief (`awwwards-taste`), inventing a single component
-  (`awwwards-components`), implementing new scroll/motion (`awwwards-motion`), new WebGL
-  scenes or shaders (`awwwards-webgl`), new 3D models/renders (`awwwards-3d`), or image-first
-  direction packs (`awwwards-visuals`). Fix requests are routed, not executed here.
-- **Description-only or unprovided-screenshot evidence** (no URL/browser/source): state what
-  is missing, withhold or qualify the numeric score, and still give a few clearly labelled
-  provisional `[inferred]`/not-verified observations; name what raises confidence
-  (screenshot/source/live URL). Stay read-only; route fixes to `awwwards-fix`.
+- **Use this skill** to critique, score or audit an existing site, UI, flow or component, benchmark it against live Awwwards-level references, explain why it feels generic, or produce a prioritized improvement plan or redesign brief. No code changes.
+- **Do NOT use for:** applying fixes to existing code (`awwwards-fix`), creating or redesigning a whole site from a brief (`awwwards-taste`), inventing a single component (`awwwards-components`), implementing new scroll/motion (`awwwards-motion`), new WebGL scenes or shaders (`awwwards-webgl`), new 3D models/renders (`awwwards-3d`), or image-first direction packs (`awwwards-visuals`). Fix requests are routed, not executed here.
+- **Description-only or unprovided-screenshot evidence** (no URL/browser/source): state what is missing, withhold or qualify the numeric score, and still give a few clearly labelled provisional `[inferred]`/not-verified observations; name what raises confidence (screenshot/source/live URL). Stay read-only; route fixes to `awwwards-fix`. <!-- rule:audit-provisional-limits -->
 
 ## Non-negotiables
 
-- **Evidence over vibes.** Every finding cites a location: selector/URL/screenshot region,
-  `file:line`, scanner rule output, or measurement. If you could not verify something, label
-  it inferred/not verified and score conservatively.
-- **Never invent metrics** or claim checks you did not run. Say what was inspected (live page,
-  screenshots, code, scanner) and the limits.
-- **Judge fitness for purpose, not maximalism.** A restrained editorial site can outscore a
-  loud 3D site; award-level means authored, coherent, usable, performant — not "more effects".
-- **Keep what works / exemption filter.** Always list strengths and a keep-list; never
-  recommend genericizing a distinctive choice just because it is unusual. Before findings,
-  write the **"What is NOT slop" / ratified decisions** list (see
-  `references/executable-evidence-and-deslop.md`): motivated boldness, documented
-  `design.md`/`system.md` ledger decisions, outside-diff code, system/linter-owned patterns and
-  working conventional fallbacks are exempt unless they break a11y, usability or performance.
+- **Evidence over vibes.** Every finding cites a location: selector/URL/screenshot region, `file:line`, scanner rule output, or measurement. If you could not verify something, label it inferred/not verified and score conservatively.
+- **Never invent metrics** or claim checks you did not run. Say what was inspected (live page, screenshots, code, scanner) and the limits.
+- **Judge fitness for purpose, not maximalism.** A restrained editorial site can outscore a loud 3D site; award-level means authored, coherent, usable, performant — not "more effects".
+- **Keep what works / exemption filter.** Always list strengths and a keep-list; never recommend genericizing a distinctive choice just because it is unusual. Before findings, write the **"What is NOT slop" / ratified decisions** list (see `references/executable-evidence-and-deslop.md`): motivated boldness, documented `design.md`/`system.md` ledger decisions, outside-diff code, system/linter-owned patterns and working conventional fallbacks are exempt unless they break a11y, usability or performance.
 - **No generic advice.** "Improve contrast", "add whitespace", "animate more" is not a
   finding. Name the element, the problem, the consequence, and a concrete fix direction.
 - **Boldness is not a free pass.** Score usability/accessibility/performance honestly even on
@@ -97,7 +79,7 @@ scoring from source/HTML only or ask for screenshots.
 - **Runtime/probing** (when browser tooling is available): scroll behavior, sticky/pinned
   states, loading/entrance behavior, console errors, network heaviness, fonts, detected libs,
   interactive states, reduced-motion emulation.
-- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and list remaining manual checks with status placeholders `Fixed / Left for you / Fixed, not verified` for the fix handoff.
+- **Browser evidence (when available):** run `node scripts/playwright_audit.js --url <url> --out qa/ --slug <name> --axe <axe.min.js> --breakpoints <comma-list>` (`--mobile-states`: 390×844 states) and `python3 scripts/contact_sheet.py --dir qa/ --out qa/contact.jpg` (see `references/executable-evidence-and-deslop.md`). Use its JSON/MD for axe states, overflow at each `bp`/`bp−1px`, payload unique bytes, console/errors, reduced/no-JS/blocked-WebGL; then run product-specific interaction checks manually and list remaining manual checks with status placeholders `Fixed / Left for you / Fixed, not verified` for the fix handoff.
 - **Companion probes (v1.3.x):** `scripts/cross_browser_qa.js` (Chromium/Firefox/WebKit matrix + axe + screenshots), `scripts/cwv_lab_probe.js` (lab LCP/CLS/TBT medians — **never call lab numbers field p75**), `scripts/ax_tree_probe.js` (automated AX tree + Tab focus walk — not a manual screen-reader pass), `scripts/psi_field_probe.js` (field CrUX via PSI for a deployed public URL; `FIELD UNAVAILABLE` otherwise). Usage/exit codes: `scripts/README-QA-SCRIPTS.md`.
 - **Source**: inspect key files (layout, hero, CSS tokens, animation/WebGL setup, forms/nav)
   and/or run the static scanner:
@@ -209,14 +191,14 @@ Reference files:
 
 ## On failure
 
-| Failure | Action |
-| --- | --- |
-| No browser, or the live URL is unreachable | Fall back to source/HTML or user screenshots; state the limit, lower confidence, and never score runtime behaviour as verified. |
-| The scanner fails or crashes | Report the error and continue with source/runtime evidence; record scanner coverage as missing instead of ignoring it. |
-| Fewer than 3 live references are reachable | State how many were actually compared and lower frontier confidence; never cite references from memory. |
-| User asks the audit to edit code | Stay read-only: deliver the scoped fix handoff to `awwwards-fix` (or a redesign brief to `awwwards-taste`) and state that no files were changed. |
-| A handed-off fix fails re-audit or still fails verification | Report the failure with evidence and return it to `awwwards-fix` as an open finding; do not fix it inline and never report a score delta as verified. |
-| Tooling/dependency missing (axe, Playwright) | Name the missing tool and its install command; mark browser evidence absent rather than inventing it. |
+|Failure|Action|
+|---|---|
+|No browser, or the live URL is unreachable|Fall back to source/HTML or user screenshots; state the limit, lower confidence, and never score runtime behaviour as verified.|
+|The scanner fails or crashes|Report the error and continue with source/runtime evidence; record scanner coverage as missing instead of ignoring it.|
+|Fewer than 3 live references are reachable|State how many were actually compared and lower frontier confidence; never cite references from memory.|
+|User asks the audit to edit code|Stay read-only: deliver the scoped fix handoff to `awwwards-fix` (or a redesign brief to `awwwards-taste`) and state that no files were changed.|
+|A handed-off fix fails re-audit or still fails verification|Report the failure with evidence and return it to `awwwards-fix` as an open finding; do not fix it inline and never report a score delta as verified.|
+|Tooling/dependency missing (axe, Playwright)|Name the missing tool and its install command; mark browser evidence absent rather than inventing it.|
 
 ## Working with a broader build
 

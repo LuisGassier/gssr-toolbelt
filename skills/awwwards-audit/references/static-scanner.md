@@ -5,7 +5,7 @@
 - 1. CLI
 - 2. What it reads and skips
 - 3. Output shape
-- 4. Detector catalogue (71, grouped)
+- 4. Detector catalogue (72, grouped)
 - 5. Triage workflow (mandatory)
 - 6. Test fixtures (for maintainers)
 - 7. Optional live probe (not part of the script)
@@ -56,7 +56,10 @@ finding at/above `--fail-on`; `2` usage/IO error.
   `.vercel`, `.netlify`, `dist`, `build`, `out`, `coverage`, `vendor`, `bower_components`,
   `storybook-static`, `.git`, `.hg`, `.svn`, `.turbo`, `.cache`, `.parcel-cache`, `.astro`,
   `.docusaurus`, `__pycache__`, `.venv`, `venv`, `.idea`, `.vscode`, `.pytest_cache`, `tmp`,
-  `.tmp`.
+  `.tmp`, `raw`.
+- `raw/` is skipped to avoid fixture/spike/test-script false positives (e.g. placeholder copy
+  in capture scripts). Copy a shipped file out of `raw/` or pass its parent path if you really
+  need to scan it.
 - **Skipped files:** lockfiles, `*.min.*`, `*.d.ts`, binaries (image/video/audio/font/pdf/zip/
   wasm/3D assets), binary-looking files, other `.json` than `package.json`, generated
   single-line bundles, symlinks, files > `--max-file-kb`.
@@ -84,7 +87,7 @@ detectors emit at most `high`; `critical` is reserved.
 **Confidence:** `high` (pattern almost always meaningful), `medium` (usually meaningful but
 intent may be handled elsewhere — e.g. reduced motion via JS), `low` (lead to verify).
 
-## 4. Detector catalogue (71, grouped)
+## 4. Detector catalogue (72, grouped)
 
 | Area | Detector IDs (default severity) |
 | --- | --- |
@@ -93,15 +96,39 @@ intent may be handled elsewhere — e.g. reduced motion via JS), `low` (lead to 
 | **Layout & responsive** | `root-overflow-hidden` (M), `z-index-abuse` (L), `heading-order-skip` (L), `missing-main-landmark` (M), `viewport-height-100vh-no-dvh` (L), `viewport-meta-missing` (M), `touch-target-too-small` (M), `zoom-disabled-meta` (M), `next-image-missing-sizes` (M), `img-missing-dimensions` (M), `img-missing-lazy` (L), `img-missing-decoding` (I) |
 | **Motion & scroll** | `css-animates-layout-props` (M), `css-transition-layout-props` (L), `reduced-motion-absent` (H), `reduced-motion-ineffective` (M), `utility-animate-default` (L), `utility-transition-all` (L), `utility-hover-scale` (L), `obsolete-motion-elements` (M), `motion-no-pause-control` (L), `scroll-jacking-wheel-preventdefault` (M), `scroll-snap-mandatory-root` (L), `scroll-listener-not-passive` (L), `will-change-overuse` (L), `raf-layout-thrash` (L) |
 | **GSAP / Lenis / effects cleanup** | `gsap-no-context-cleanup` (H), `gsap-ticker-no-remove` (M), `lenis-duplicate-raf` (H), `lenis-multiple-instances` (M), `lenis-no-destroy` (M), `lenis-raf-no-cleanup` (H), `effect-listener-no-cleanup` (M), `effect-raf-no-cleanup` (H), `effect-timer-no-cleanup` (M) |
-| **WebGL / 3D / video** | `webgl-no-context-null-check` (M), `webgl-no-dpr-clamp` (M), `webgl-no-fallback` (M), `webgl-no-pause-offscreen` (M), `heavy-3d-lib-eager-import` (M), `video-no-poster` (L), `video-autoplay-not-muted` (M), `video-autoplay-no-playsinline` (M), `video-missing-dimensions` (L), `video-preload-auto` (L) |
+| **WebGL / 3D / video** | `webgl-no-context-null-check` (M), `webgl-no-dpr-clamp` (M), `webgl-no-fallback` (M), `webgl-no-context-loss-handler` (M), `webgl-no-pause-offscreen` (M), `heavy-3d-lib-eager-import` (M), `video-no-poster` (L), `video-autoplay-not-muted` (M), `video-autoplay-no-playsinline` (M), `video-missing-dimensions` (L), `video-preload-auto` (L) |
 | **Accessibility** | `icon-button-no-accessible-name` (H), `input-without-label` (H), `img-missing-alt` (M), `outline-removed-no-focus-style` (M), `outline-removed-verify-focus` (L), `positive-tabindex` (L), `html-missing-lang` (M), `user-select-none-global` (L), `custom-cursor-no-touch-fallback` (M) |
 | **Next.js images** | `next-image-priority-deprecated` (L), `next-image-priority-overuse` (M) — newer Next.js deprecates `priority` in favour of `preload`/eager + `fetchPriority`; verify against the project's Next version |
 | **Content & distinctiveness** | `emoji-as-icons` (L), `lorem-ipsum-copy` (M), `placeholder-copy` (L), `stale-copyright-year` (L) |
 
 Severity key: H high · M medium · L low · I info. Some detectors strengthen/soften by
-measured values (e.g. `z-index-abuse` escalates at ≥1000 or >30 declarations; `inline-hex-
+measured values (e.g. `z-index-abuse` fires only for clearly extreme layering — max ≥1000
+(medium) or >40 declarations (low, medium confidence) — so coherent authored stacks such as
+canvas/chrome/menu layers up to ~999 with ≤40 declarations are not flagged; `inline-hex-
 colors` escalates with 12+ hex values and zero custom properties; `root-overflow-hidden` is
 medium for `overflow: hidden` and low for `overflow-x: hidden`).
+
+Detector notes for real-run accuracy:
+
+- `webgl-no-context-loss-handler` (M): fires when project code uses WebGL/Three/R3F (a
+  `webgl`/`webgl2` context, `THREE.WebGLRenderer`, or three/R3F import) and no
+  `webglcontextlost`/`webglcontextrestored`/`onContextLost` handler or context-restore path
+  exists anywhere. Pure static pages and 2D-only `<canvas>` pages are not flagged; a try/catch
+  or canvas fallback alone does not satisfy this check (it is separate from `webgl-no-fallback`).
+  Fix: listen for `webglcontextlost` (`e.preventDefault()`, pause the loop) and
+  `webglcontextrestored` (rebuild buffers/textures), or use the framework's context-loss hook
+  plus an error boundary/poster fallback.
+- `touch-target-too-small` (M): CSS `width`/`height` rules only count when the selector's
+  final compound is the interactive target itself (a button/link/summary/input tag, interactive
+  `role`, or control-like class token). Decorative spans/icons/arrows and `::before`/`::after`
+  pseudo-elements nested inside a larger button are ignored, so a 44px/42px button with a 12px
+  inner span is not flagged; a standalone 20px button/control still is. Tailwind checks still
+  cover small `w-*`/`h-*` sizes on `<button>`/`<a>` themselves.
+- `placeholder-copy` (L): skips the `raw/` directory (test fixtures, capture scripts) but still
+  reports shipped HTML/JS/CSS content; verify fixture README prose in context.
+- `z-index-abuse` (L/M): conservative thresholds above; arbitrary Tailwind `z-[n]` values need
+  `n ≥ 1000` (low, medium at ≥5000). Intentional layered canvas/chrome stacks below those
+  thresholds are treated as authored layering, not slop.
 
 ## 5. Triage workflow (mandatory)
 
@@ -127,8 +154,9 @@ The research prototype ships tests (`test_scanner.py` + `fixtures/{risky-site,cl
 edge-site}`): a deliberately flawed Next-style fixture triggers 77 findings (9 high / 35
 medium / 31 low / 2 info, 56 detectors, exit 1); a careful fixture produces **0 findings**
 (exit 0); a partially-handled fixture produces only expected signals with no false
-high-severity leaks. When editing detectors, run the tests and keep the clean fixture at
-zero.
+high-severity leaks. This repo's `tests/test_scanner_policy.mjs` pins the policy fixes against
+`evals/fixtures/generic-landing` (28 findings) plus synthetic WebGL/touch/raw/z-index fixtures.
+When editing detectors, run the tests and keep the clean fixture at zero.
 
 ## 7. Optional live probe (not part of the script)
 

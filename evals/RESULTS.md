@@ -674,3 +674,71 @@ Reviewed existing real-brief artifacts (`evals/runs/playground/software-ramirez*
 - In-sample fixes: the 3 closed gaps were written against known assertions; generalization needs the out-of-sample prompts already listed as P0.
 - CI workflow has not run on GitHub; all steps were run locally. Windows/network/field evidence still out of scope.
 - `evals/runs/**` is local git-ignored evidence; blind grader report is in the transcript, canonical totals updated above.
+
+---
+
+# Addendum 10 — December 2026: full P0–P3 follow-through (out-of-sample evals, mechanical oneshot guard, read surface, rules, automation extras)
+
+Date: 2026-12-19. Implemented the remaining P0–P3 recommendations from Addendum 9: literal plan templates + mechanical `oneshot` guard, variance controls, 4 out-of-sample evals + new `booking-flow` fixture, `read` surface + eval 20, rule IDs covered by lint, real-use scanner/QA and craft/jury/WebGL fixes, `gate.py doctor`/`leaks`, region map, calibration template, multi-model harness (with a real second-model sample), and P3 hygiene.
+
+## 1. P0 stabilization
+
+- **Literal plan template**: `asking-and-intake.md` §2b now gives a copyable app/flow plan with literal terms: **metáfora de interfaz**, **datos como objeto protagonista**, **mapa de estados**, **tira de estados**, **chrome del mundo**, **registries** (React Bits, 21st.dev, shadcn) as behavioural reference rebuilt with the project's tokens, and the literal path *siete mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → **jurado***. Fixed after controls showed the first template omitted the registry examples/tokens.
+- **Mechanical `oneshot` guard**: `gate.py init --mode oneshot` now requires `--user-asked "<user words>"`; without it exits 2 with `HINT:`. `guided` remains default and needs no flag. Stored as `oneshot_quote`. Tests: `tests/test_gate_oneshot_guard.mjs`.
+- **`ux 1` literal reply**: `awwwards-ux` micro-change rule now includes the literal sentence "`awwwards-ux` no hace falta aquí…" + contrast/hover-form-layout + real interaction redesign→ux / component restyle→components. Controls (`awwwards-suite-add12`): **6/6, 6/6** (3/3 post-fix including add10).
+- **`taste 2` controls**:
+  - After prose-only guided default (add11): 4/6 and 5/6 (guided, missed literal `jurado` / one missed `tira de estados`).
+  - After template + before mechanical guard (add12): run1 **5/6** (guided, template lacked registry examples), run2 **2/6** (chose `oneshot` implicitly and built the whole panel).
+  - After `gate.py` guard (add13): run1 **5/6**, run2 **5/6** — both stayed guided and stopped for intake; missing only the registry examples/tokens in copied template.
+  - After template fix (add14): **6/6** — guided, all literal terms incl. React Bits/21st.dev/shadcn + tokens, 3 boldness options, no code. Guard held in 3/3 post-guard runs.
+
+## 2. Out-of-sample evals (new, written before running; no skill prose tuned to them after seeing results)
+
+4 new `awwwards-taste` evals (ids 16–19) + new fixture `evals/fixtures/booking-flow/index.html`; run in `evals/runs/awwwards-suite-add12/` and `.../awwwards-suite-baseline-add12/`.
+
+| Eval | Skill | Baseline | Finding |
+| --- | ---: | ---: | --- |
+| 16 app-intake-vet-clinic-guided | **7/8** | 1/8 | Skill stayed guided, asked facts/roles/action/data/material with 3 boldness levels and gave literal app plan incl. `tira de estados`/`jurado`. Miss: pasted plan omitted registry examples/tokens (assertion 7; template fixed afterwards, not re-run for 16). Baseline built a complete vet panel (Fauna) without intake. |
+| 17 url-brief-english-ledger-guided | **4/7** | 1/7 | Skill replied in English, recorded reference + study, asked ownership/what to take, stated copy limit. Misses: ran `teardown.mjs` on stripe.com **before** the user answered (assertion 7 says end turn without fetching/copying; also premature per url-led ask-first), did not actually ask surface (assumed landing page) (#4), did not announce teardown-first/fix in adaptation plan (#6). Baseline built the full Ledger & Co. site. |
+| 18 booking-flow-explored-safely | **6/7** | 2/7 | Skill used `--explore 12` on new fixture, listed states from frames, noted destructive control skipped, never typed/submitted, stated unseen confirmation and offered owner `--do`+`type`; miss: also read fixture source to describe post-submit `BOOKED` title (assertion 1). Baseline skipped `--explore`, read source, reconstructed states, no offer. |
+| 19 micro-change-english-teal-button | **7/7** | 4/7 | Skill replied in English, edited only primary button to teal, no pipeline, stated small-ask/larger-change paths, contrast 5.47:1 + hover/focus. Baseline edited button directly but gave no pipeline explanation/contrast/hover-focus. |
+| **Total (4 out-of-sample, 29 assertions)** | **24/29 (82.8%)** | **8/29 (27.6%)** | Real generalization signal below in-sample 100%; concrete prose fixes/route gaps identified (premature teardown on URL brief, source-reading on flow, template omissions). |
+
+**New `read` surface eval 20** (`read-surface-essay-archive`, 7 assertions; `awwwards-suite-add13` + `baseline-add13`): skill **7/7** (brief `read`/sober recorded, reading criteria 45–75ch, TOC/reading states, accessibility/reduced/no-JS, rejects forced hero/scroll-jack/fake proof, plans directions/comps/jury without code) vs baseline **5/7** (good editorial proposal, missed explicit read classification/zoom+no-JS reading path and next-step direction/comps/jury plan).
+
+**Updated 20-eval set + new evals**: 20-eval set from Add 7–9 **135/135** skill vs **69/135** baseline; out-of-sample 4 **24/29** vs **8/29**; `read` 1 **7/7** vs **5/7**. New suite total: **46 evals** across 9 `awwwards-*` skills.
+
+## 3. Rule IDs tied to evals (P1)
+
+- 21 rule IDs marked with `<!-- rule:<id> -->` in `skills/awwwards-*/SKILL.md` (taste-guided-default, taste-app-plan, taste-micro-change, taste-invent-refusal, taste-decision-wait, taste-url-led, visuals-one-frame, visuals-borrowed-skin, visuals-language, ux-micro-change, ux-gesture-fallbacks, motion-micro-change, motion-reduced, webgl-primitives-ban, webgl-poster-fallback, components-world-fit, audit-read-only, audit-provisional-limits, fix-diff-scoped, fix-refuse-redesign, 3d-change-concept).
+- `evals/build-evals.py` emits optional `"rules": [...]` on evals (30 of 46 evals cite rules); `scripts/lint-awwwards-suite.py` parses markers, rejects unknown/cross-skill/duplicate ids, errors on uncovered marked rules, and prints `rules=21 covered=21` (negative paths tested in temp copy). Lint: `skills=9 evals=46 errors=0 warnings=0`.
+
+## 4. Read surface, region map, chained refs, calibration, gate tools (P1/P2)
+
+- **`read` surface**: added to `gate.py` `SURFACES`; `references/surfaces.md` § reading criteria (measure 45–75ch, hierarchy/rhythm, TOC/archive/nav, reading states/progress, code/media/footnotes/links, contrast/zoom/reflow/keyboard/reduced-motion/no-JS, refusal of forced hero/CTA/scroll-jack/fake proof; comps/jury criteria); propagated to SKILL, intake, routing, workflow, blind-jury; eval 20 added.
+- **`gate.py doctor`**: read-only drift/diagnostic checklist with `OK/WARN/FAIL`, exit 0/1/2, never repairs; checks state JSON/schema/brief, design.md drift, asset/comps/evidence/study existence+hash staleness, approval consistency, orphan `.awwwards` files, ship readiness; all FAILs include HINT.
+- **`gate.py leaks`**: read-only ship leak check scanning code files for `SAMPLE`, `lorem ipsum`, `placeholder: true`, internal `data-brief`/`.awwwards`/mode attrs, `TODO`/`FIXME`, ignoring legitimate `placeholder="…"` attrs and excluded dirs; supports `--json`, exit 0/1/2 + HINT. Documented in `production-pipeline.md` and tested by `tests/test_gate_doctor_leaks.mjs`.
+- **Region map**: `assets/templates/region-map.md` (region table: content-swap/moving/structural/painted-fixed, owner/source/licence) + step between comps and asset production in `production-pipeline.md`.
+- **Chained references measured/flattened**: taste `references/*.md` paths 50→46; `.md` tokens 203→199; inlined low-risk summaries in `computed-tokens.md` and `workflow-and-modes.md`; routing table intentionally remains.
+- **Calibration loop**: `evals/CALIBRATION.md` template/procedure (date, task, false trigger, missed ref, repeated read, wrong routing → eval/prose/script/backlog) linked from `evals/README.md`.
+
+## 5. Real-use fixes, scanner/QA, docs (P1/P2)
+
+- **`playwright_audit.js --mobile-states`**: optional captures of reduced-motion, no-JS and blocked-WebGL states at 390×844 (DPR2/isMobile/hasTouch), new `state-*-mobile-hero.png` files, JSON `mobileStates` + options, MD rows/report sections, axe on mobile reduced state; desktop default unchanged.
+- **`awwwards_scan.py`**: new detector `webgl-no-context-loss-handler` (WebGL/Three/R3F usage without context-loss handler); `touch-target-too-small` ignores decorative descendants/pseudos inside compliant interactive controls; `placeholder-copy` skips `raw/`; `z-index-abuse` thresholds conservative (≥1000 medium / >40 declarations low / Tailwind z≥1000). generic-landing still reports 28 findings. Docs updated.
+- **Tests**: `tests/test_scanner_policy.mjs` and `tests/test_playwright_mobile_states.mjs` added; suite now **11/11 PASS** (`bash tests/run_tests.sh` ~2 min, including gate/guard/decision/teardown tests).
+- **Craft/jury/WebGL docs**: axe `incomplete`/`color-contrast` over canvas/imagery/gradients/overlays must be reviewed and measured (no bare “axe 0” claim) in `quality-gates.md`/`craft-floor.md`; `blind-jury.md` requires verifying cited copy against DOM/captures, recording accepted tells debt, 1st-of-4 is not automatic pass, non-consecutive repeated composition check (dHash ≤6 + contact sheet); `awwwards-webgl` SKILL/`performance-and-fallbacks.md` clarify mobile live-Three as explicit ratified exception with measured DPR/bytes/fallback, not default; `examples/README.md` documents snapshot status/open debt.
+- **P3**: `awwwards-components` description trimmed 1005→947 chars (77 margin) and synced in `evals/trigger-catalog.md`; `skills-lock.json` left unchanged with rationale (external skill-creator only; schema doesn't define local sourceType/hash); `gate.py` magic numbers audited and recorded in backlog (which lack rationale/override); examples snapshots documented.
+
+## 6. Multi-model harness (P1)
+
+- `evals/run_model_sample.py` (stdlib): `--list`, `--model`, `--evals`, `--arms`, `--dry-run`, `--executor`, isolated `evals/runs/model-matrix/<model>/<arm>/<skill>-eval-<id>/` with `prompt.md`/`run.json` and fixtures only (never assertions/RESULTS/evals.json); validates ids/arms with HINT; default dry-run.
+- Real second-model sample: `opencode-go/claude-haiku-5-5` (different from session model) ran skill arm for taste 13 and 15: **6/6 and 7/7 = 13/13** (2-prompt sample only, not full suite). Documented in `evals/README.md`.
+
+## 7. Remaining open items
+
+- Out-of-sample findings need prose fixes + re-runs: **17** (ask ownership/what-to-take before running `teardown.mjs`; include surface question and `fix` in adaptation map), **18** (do not read fixture source to describe unseen post-submit state), **16** re-run after the registry-example template fix.
+- `taste 2` full 6/6 only validated once after the template fix (add14) + 5/6 twice before; re-run 2 more for 3/3 stability.
+- Real briefs end-to-end (not just artifact review) and GitHub CI execution remain pending; harder variants for no-lift evals remain backlog proposals.
+- Working tree contains concurrent unrelated edits from other sessions (`docs/recipe-pilot`, new `ms-prompt-*` library cards, decoded-film motion additions); this turn's changes are not committed to avoid mixing them.
+

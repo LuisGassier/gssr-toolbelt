@@ -43,7 +43,13 @@ What it captures (all generic — no site-specific clicks hardcoded):
 - **Desktop** (`--desktop 1440x900`): hero, `--steps` scroll-fraction screenshots, footer.
 - **Mobile** (`--mobile 390x844`, DPR 2, isMobile + hasTouch, `--mobile-steps 6`; `--no-mobile` to skip).
 - **States** (`--no-states` to skip): reduced motion hero, no-JS hero, blocked-WebGL hero
-  (`--block-pattern '**/three*.js'` requests aborted).
+  (`--block-pattern '**/three*.js'` requests aborted) at the desktop viewport.
+- **Mobile states** (`--mobile-states`, optional; off by default to keep normal runs fast):
+  repeats the reduced-motion, no-JS and blocked-WebGL passes at the mobile viewport
+  (`390x844`, DPR 2, isMobile + hasTouch), writing `state-reduced-mobile-hero.png`,
+  `state-nojs-mobile-hero.png`, `state-fallback-mobile-hero.png` and recording
+  `mobileStates` in JSON plus Summary/Evidence/Console errors/State snapshots/Screenshots
+  sections in Markdown. Ignored with `--no-states`.
 - **Axe** (only with `--axe <path-to-axe.min.js>`): top, scroll steps nearest to
   `--axe-fractions` (default `0.25,0.5,0.75,1`), footer, mobile top/footer, reduced-motion hero.
   Tags default to `wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa,best-practice`.
@@ -57,13 +63,20 @@ What it captures (all generic — no site-specific clicks hardcoded):
 
 Outputs in `--out`:
 
-- `audit-report.json` — structured evidence (`meta`, `desktop`, `mobile`, `states`, `overflow`,
-  `axeSummary`, `errorsSummary`, `screenshots`, `customChecks`).
+- `audit-report.json` — structured evidence (`meta`, `desktop`, `mobile`, `states`,
+  `mobileStates` (null unless `--mobile-states`), `overflow`, `axeSummary`, `errorsSummary`,
+  `screenshots`, `customChecks`).
 - `audit-report.md` — headings: Summary (with **Fixed / Left for you / Fixed, not verified**
   status placeholders), Evidence & limits, Axe, Overflow, Payload, Console errors, Screenshots
   index, State snapshots, Custom checks, Unverified / manual checks. Evidence tier labels are
   `Measured`.
-- `screenshots/desktop-*.png`, `mobile-*.png`, `state-*.png`.
+- `screenshots/desktop-*.png`, `mobile-*.png`, `state-*.png`; with `--mobile-states` also
+  `state-reduced-mobile-hero.png`, `state-nojs-mobile-hero.png`,
+  `state-fallback-mobile-hero.png` (mode `reduced-mobile` / `nojs-mobile` / `fallback-mobile`).
+
+Optional `--mobile-states` adds the three state passes at 390×844 in addition to desktop
+(see above); omit it for the existing desktop-only state behavior. Axe also scans the
+mobile reduced-motion state when both `--axe` and `--mobile-states` are passed.
 
 Site-specific interactions (open menu, tabs, form errors, receipt) are intentionally not
 hardcoded. Add evaluate probes in `runCustomChecks()` in the script; results land in JSON

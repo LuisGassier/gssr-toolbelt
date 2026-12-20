@@ -4,7 +4,7 @@ description: "Reinvent interaction design for award-level websites: replace defa
 license: MIT
 metadata:
   author: gssr-toolbelt
-  version: "1.4.2"
+  version: "1.4.3"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -32,16 +32,20 @@ and specify it so it is **more memorable and no less usable**.
   (`awwwards-webgl`), static 3D renders (`awwwards-3d`), or purely visual styling of existing
   controls without a flow or spec (`awwwards-components`). Hand the finished interaction spec
   to `awwwards-components` to build.
-- **A bounded micro-change to existing code is not this skill.** One button colour, rounding
+- **A bounded micro-change to existing code is not this skill.** <!-- rule:ux-micro-change --> One button colour, rounding
   cards, a border radius, a copy typo or renaming a variable changes no interaction model:
   reply briefly in the user's language that `awwwards-ux` is not needed because the interaction
   model does not change. Name what a real interaction redesign would use (`awwwards-ux`) and
   `awwwards-components` for a component restyle, or the normal build/refactor. Run no teardown,
   concepts, L2/L3 interaction concept or interaction spec. Only make the requested edit
   directly when the user explicitly asked for the change itself; touch nothing else (markup,
-  copy, states, script) and check what you touched (label contrast on a colour change, and
-  hover/form/layout unaffected). Otherwise route and/or ask; if several elements could be the
-  target, name which one you took or ask.
+  copy, states, script) and report what you checked: label contrast on a colour change, and
+  hover/form/layout unaffected. Copy this reply pattern, in the user's language: «**`awwwards-ux`
+  no hace falta aquí** porque el modelo de interacción no cambia. [Cambios hechos y elemento
+  tomado.] Contraste de etiqueta [ratio]: [pasa/no pasa]; hover, formulario y layout no se ven
+  afectados. Un real interaction redesign (un rediseño real de la interacción) usaría `awwwards-ux`;
+  un restyle de componente usaría `awwwards-components`.» Otherwise route and/or ask; if several elements could be the target,
+  name which one you took or ask.
 
 ## Non-negotiables
 
@@ -52,7 +56,7 @@ and specify it so it is **more memorable and no less usable**.
 3. **Reversible and recoverable.** Undo, back, edit, and recover without losing work.
 4. **Semantic DOM + keyboard + screen reader parity.** Non-standard inputs have a direct
    input alternative; drag/gestures have single-pointer/keyboard alternatives; focus is
-   visible and managed.
+   visible and managed. <!-- rule:ux-gesture-fallbacks -->
 5. **Mobile + reduced motion parity.** Every hover/drag idea has a touch path; every motion
    idea has a reduced-motion substitution; essential flows work without JS.
 6. **Brand fit and risk awareness.** Match the boldness to the brand/context and keep a
