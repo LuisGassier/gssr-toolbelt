@@ -24,7 +24,7 @@ Open one reference at a time, at the step that needs it. Names are the file name
 | Deciding how bold and how scrolly                                              | `boldness-and-scrollytelling`                                                         |
 | Typography, colour, layout, copy decisions                                     | `typography`, `color-and-surface`, `composition-and-layout`, `copy-and-content` |
 | Before any UI edit                                                             | `craft-floor`                                                                         |
-| The user pastes a ready-made build prompt (motionsites-style), or the page's hero is a film, a pinned model or a scrubbed video | `one-shot-build-spec` §4, then `awwwards-motion/references/decoded-film-scroll-story` or `awwwards-webgl/references/pinned-product-pose-rail`; add a library card |
+| Step 4 of a landing or experience (the recipe is the default plan), the user pastes a ready-made build prompt (motionsites-style), or the page's hero is a film, a pinned model or a scrubbed video | `recipes`, then `one-shot-build-spec` §4, then `awwwards-motion/references/decoded-film-scroll-story` or `awwwards-webgl/references/pinned-product-pose-rail`; add a library card |
 | Comps, assets, what can be produced                                            | `production-pipeline`, then `awwwards-3d` for models and light                      |
 | Writing design.md or tokens                                                    | `design-md-and-teardown`, `computed-tokens`                                         |
 | Judging your own build                                                         | `blind-jury`, `quality-gates`                                                       |

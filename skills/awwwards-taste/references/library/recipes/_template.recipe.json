@@ -1,0 +1,86 @@
+{
+  "id": "_template",
+  "source": {
+    "prompt": "",
+    "card": ""
+  },
+  "tier": "static",
+  "premise": "TODO one sentence, no style words: what the visitor does and what the interface does back",
+  "genes": {
+    "subject": "TODO",
+    "stage_colour": {
+      "mode": "flat-dark",
+      "value": "TODO",
+      "origin": "chosen"
+    },
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "main",
+      "family": "static",
+      "carrier": "looping-video",
+      "render": "dom",
+      "placement": "inline",
+      "driver": [
+        "none"
+      ],
+      "state": {
+        "primary": null,
+        "secondary": []
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "hero-video",
+      "kind": "clip",
+      "format": "TODO format, fps, duration",
+      "measure": [
+        "stage colour",
+        "fps",
+        "frames",
+        "duration"
+      ],
+      "brief_inferred": "TODO the media brief for this subject (what to generate or shoot)"
+    }
+  ],
+  "frame": {
+    "design": [
+      1440,
+      900
+    ],
+    "unit": "min(100vw/1440, 100vh/900)",
+    "phones": {
+      "max_width": 820,
+      "layout": "same-with-variables"
+    }
+  },
+  "tokens": {
+    "stage": "TODO this project's stage colour",
+    "ink": "TODO",
+    "accent": "TODO",
+    "easing": "TODO"
+  },
+  "type": [
+    {
+      "role": "TODO",
+      "family": "TODO"
+    }
+  ],
+  "chrome": [
+    "TODO"
+  ],
+  "intro": {},
+  "ambient": [],
+  "signature": [],
+  "motion_rules": [],
+  "reduced_motion": "TODO what stays and what stops",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": [],
+    "chosen_on_feature": [],
+    "design": []
+  },
+  "qa_hook": ""
+}

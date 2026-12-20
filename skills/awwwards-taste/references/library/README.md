@@ -48,3 +48,14 @@ Cards describe; they never license copying. Take the mechanism, not the skin, as
 Store descriptions, measurements, the URL and the date. Do not commit screenshots of other
 people's sites (the repo is distributable); keep them in `.awwwards/refs/` locally. Images of
 this repo's own builds are fine.
+
+## Recipes
+
+`recipes/` holds worked **recipes**: the structured plan of a page (genes, acts, state, media, numbers, acceptance), one JSON file each, with
+`schema.json`, `SCHEMA.md` and a `_template.recipe.json`. A card describes what a reference does; a recipe is the plan you start your own page
+from. A recipe names its card in `source.card`, and `gate.py deal` prints `recipe: <id>` under any dealt card that has one. Step 4 of
+the workflow writes the project's own recipe from the nearest one (`../recipes.md`). Add one when a card's mechanism is carrier-heavy
+(film, pinned model, layered or sheet-based media) and you can write down its numbers; check it with
+`python3 scripts/recipes.py check --library references/library/recipes/<id>.recipe.json`. Recipes keep structure and numbers only: no URLs,
+copy or brand of the source.
+

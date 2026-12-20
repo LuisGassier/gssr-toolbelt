@@ -92,10 +92,22 @@ and kills its own headless Chrome profile.
   objects are joined by a faint shadow, an opaque plate): meta, stage colour, subject box, hold time,
   seam drift between chained clips, alpha box, crop boxes within 2 px, the joined-by-shadow warning,
   and exit code 2 on bad input. SKIPs without ffmpeg or Pillow.
-- `test_recipe_schema.mjs` — `docs/recipe-pilot/check_recipes.py` against `schema-v2.json`: every shipped `*.recipe.json` validates, and 12
-  deliberately broken copies (bad family, carrier, driver, tier, media kind, stage mode, acceptance; timeline without `time_map`; `time_map.kind`
-  without its block; missing `qa_hook`; state without `secondary`; empty `acts`) plus an id/file-name mismatch each fail with the right message.
-  Keys starting with `_` are ignored; unreadable JSON exits 1, a missing schema exits 2.
+- `test_recipe_schema.mjs` — `scripts/recipes.py check --library` against `references/library/recipes/schema.json`: the template and
+  every library recipe validate, and 12 deliberately broken copies (bad family, carrier, driver, tier, media kind, stage mode, acceptance;
+  timeline without `time_map`; `time_map.kind` without its block; missing `qa_hook`; state without `secondary`; empty `acts`) plus an
+  id/file-name mismatch each fail with the right message. Keys starting with `_` are ignored; unreadable JSON exits 1.
+- `test_recipes_cli.mjs` — `recipes.py`: `list` (template hidden), `show`, `new --from` (brand fields, source measurements and notes are
+  blanked, the mechanism is kept, an `_adapt` note is written, no overwrite), `check --strict` (rejects TODO, accepts a filled recipe), the
+  template as a static page, `table` (one row per medium, code-built models achievable here, clips "ASK THE USER") and the card → recipe
+  lookup the deal uses.
+- `test_gate_recipe.mjs` — the recipe step as a default gate: a landing is blocked until a recipe is registered; an unfilled recipe is
+  refused; registering prints the producibility table; editing it afterwards is caught; every recipe medium must be a declared asset before
+  `build`; a waiver needs the user's words; `app`, `flow` and `component` projects and states from before this step are never blocked.
+- `test_corpus.mjs` — `scripts/corpus.py`: every prompt gets a manifest row (signals, a heuristic guess, status; media counted without storing
+  URLs), a second sync changes nothing, curated verdicts and notes survive a sync, a changed prompt is flagged stale, a deleted file keeps its
+  row, recipes link by `source.prompt`, verdicts are seeded from `fit-test.md`, `draft` writes mechanical facts only (no URLs, TODO elsewhere, no
+  overwrite), and `check` fails on a recipe with a URL or one that points at nothing (an unsynced prompt is only a warning). Also runs `check`
+  on the real corpus.
 - `lib.mjs` — shared spawn/temp-dir/assert helpers.
 
 ## Skip policy

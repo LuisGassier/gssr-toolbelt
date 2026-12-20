@@ -1,5 +1,10 @@
 # Recipe pilot — can a build prompt be reduced to a schema?
 
+> **Moved:** the recipes, schema and validator now live in the skill: `skills/awwwards-taste/references/library/recipes/` (data, `SCHEMA.md`,
+> `schema.json`), `skills/awwwards-taste/scripts/recipes.py` and `skills/awwwards-taste/references/recipes.md`, and the recipe step is a
+> default gate for landings and experiences (`gate.py recipe`). This folder keeps the research notes (this file, `fit-test.md`), the corpus
+> manifest (`corpus.json`) and the ingest guide (`INGEST.md`); the file names below refer to the moved recipes.
+>
 > **Status:** eight recipes now exist in schema v2.1 (`schema-v2.md`): `ember-bun`, `kicklab`, `vasari` (migrated from v1; content
 > checked identical to the originals), and `matcha-latte`, `frostgate`, `bakery-tour`, `stride`, `saltline` (written in v2.1, the last four being
 > the ones that broke v1). All eight pass a structural check (required keys, enums, timeline needs `time_map`, set needs `items`).
@@ -95,25 +100,25 @@ shoes change as you scroll), *sprite-arc-3d × scroll*, *decoded-film × drag-sp
 
 ## Where the skill uses them
 
-**Today nothing in the skill reads a recipe.** What is wired: `probe_media`, the film-scrub recipe and its reference, and the build-spec
-template. The recipes live in this folder only. The proposal below is what to wire, in the order it pays off.
+**Update:** step 4 is now wired and is a default gate for landings and experiences (`references/recipes.md`, `gate.py recipe`,
+`scripts/recipes.py`); the deal names a card's recipe. The table below keeps the original proposal and marks what is done.
 
-Two formats for two readers: the **JSON recipe** is for scripts (`gate.py`, `probe_media`, `check_recipes.py`, a future compiler); the
+Two formats for two readers: the **JSON recipe** is for scripts (`gate.py`, `probe_media`, `recipes.py`, a future compiler); the
 **library card** (markdown, one per mechanism) is what the model reads. The model never loads all recipes: each is ~2-3 k tokens, and
 reading eight to "get inspired" would anchor it on copying. A recipe is opened only after a direction that has one is chosen.
 
 | Skill step | What a recipe does there | What is read | Status |
 | --- | --- | --- | --- |
-| 2. study + deal | the card (INDEX row) is dealt as today; a card that has a recipe names it (`recipe: <id>`). Later the deal can draw genes (carrier x driver) | INDEX rows only (one line each) | not wired |
-| 4. make it producible | each `media[]` entry becomes a row of the producibility table (image, carried by, obtained how, achievable?); `brief_inferred` is the media brief to hand the user; a medium the user cannot produce drops the option or moves it down the feasibility ladder | the chosen recipe's `media` and `genes` | not wired |
-| 5. comps | `tokens`, `type`, `frame` and `ui_beats` seed the comp; the comp must change the skin (stage colour, type voice, easing family), not the mechanism | the chosen recipe | not wired |
-| after comp, before the hero | **compile the recipe to the 12-part build spec** (`one-shot-build-spec.md`); `probe_media` replaces every `measurable` number with a measured one | recipe + probe output | compiler not written |
+| 2. study + deal | the card (INDEX row) is dealt as today; a card that has a recipe names it (`recipe: <id>`). Later the deal can draw genes (carrier x driver) | INDEX rows only (one line each) | **done** for cards that have a recipe: `gate.py deal` prints `recipe: <id>`; the genes dice is not built |
+| 4. make it producible | each `media[]` entry becomes a row of the producibility table (image, carried by, obtained how, achievable?); `brief_inferred` is the media brief to hand the user; a medium the user cannot produce drops the option or moves it down the feasibility ladder | the chosen recipe's `media` and `genes` | **done**: `gate.py recipe` registers it and prints the table; the `build` gate requires each medium declared |
+| 5. comps | `tokens`, `type`, `frame` and `ui_beats` seed the comp; the comp must change the skin (stage colour, type voice, easing family), not the mechanism | the chosen recipe | documented in `recipes.md` §4; not enforced |
+| after comp, before the hero | **compile the recipe to the 12-part build spec** (`one-shot-build-spec.md`); `probe_media` replaces every `measurable` number with a measured one | recipe + probe output | the mapping is written (`one-shot-build-spec.md` §7); no compiler script |
 | 7. build and critic | `acceptance` and `qa_hook` become the checks the audit and the blind jury run; the carrier's tested code (`film-scrub`) is used as is | recipe, audit | partly (film-scrub) |
 
 **When the skill should decide to use one** (all three must hold, otherwise it builds without a recipe):
 1. the brief has one hero object or scene and the surface is `landing` or `experience`, with boldness above `sober`;
 2. the dealt card has a recipe, or the user pasted a ready-made prompt (then distil it to a recipe first, validate it with
-   `check_recipes.py`, and only then build: distilling forces the measuring and the feasibility questions that a straight copy skips);
+   `recipes.py check`, and only then build: distilling forces the measuring and the feasibility questions that a straight copy skips);
 3. the user confirms they can produce the media the recipe needs. If not, take the next rung of the ladder (baked 3D, pinned model built
    in code, layered CSS); never build against media nobody has.
 
@@ -133,8 +138,8 @@ glass and cut-corner buttons, design-unit sizing) and belong to `awwwards-compon
    Then **done too**: the three v1 recipes migrated, and v2.1 recipes written for Stride, Saltline, Frostgate and Bakery. A first blind check of
    v2 on six prompts added later gave 0 structural breaks and four additive fields (v2.1).
 3. ~~Machine format and validator~~ **done**: recipes are JSON (`*.recipe.json`; comments kept as `_notes`), the allowed values live in
-   `schema-v2.json`, and `check_recipes.py` (stdlib) validates them; `tests/test_recipe_schema.mjs` proves it fails on 12 kinds of broken recipe.
-4. **Next:** (a) decide where the skill reads them (see "Where the skill uses them" below); (b) the compiler recipe → 12-part build spec, with a round-trip check against the original prompt's numbers;
+   `schema.json`, and `scripts/recipes.py check` (stdlib) validates them; `tests/test_recipe_schema.mjs` proves it fails on 12 kinds of broken recipe.
+4. **Next:** (a) ~~decide where the skill reads them~~ done; (b) the compiler recipe → 12-part build spec, with a round-trip check against the original prompt's numbers;
    (c) extend `probe_media` to match a clip's first and last frame against a still (Bakery's clips must start and end on the node photos);
    (d) capture reference frames for the prompts (still missing) and add the `media pack` section to the library cards;
    (e) the dice over genes, only once at least two carriers beyond `film-scrub` exist as tested code.

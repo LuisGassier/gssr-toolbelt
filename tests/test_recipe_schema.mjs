@@ -1,16 +1,16 @@
-// Test for docs/recipe-pilot/check_recipes.py: the shipped recipes validate, and a set of deliberately broken
+// Test for skills/awwwards-taste/scripts/recipes.py check: the library recipes validate, and a set of deliberately broken
 // copies each fail with the right message (a validator that cannot fail proves nothing).
 import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, assert, main, skip, withTemp } from "./lib.mjs";
 
-const DIR = join(ROOT, "docs/recipe-pilot");
-const CHECK = join(DIR, "check_recipes.py");
+const DIR = join(ROOT, "skills/awwwards-taste/references/library/recipes");
+const CHECK = join(ROOT, "skills/awwwards-taste/scripts/recipes.py");
 const PY = process.env.PYTHON || "python3";
 
 const run = (args) => {
-  const r = spawnSync(PY, [CHECK, ...args], { encoding: "utf8", timeout: 60000 });
+  const r = spawnSync(PY, [CHECK, "check", "--library", ...args], { encoding: "utf8", timeout: 60000 });
   return { status: r.status, out: r.stdout, err: r.stderr };
 };
 
@@ -19,12 +19,10 @@ await main("recipe schema", async () => {
 
   // 1) every shipped recipe is valid
   const shipped = readdirSync(DIR).filter((f) => f.endsWith(".recipe.json"));
-  assert(shipped.length >= 8, `expected at least 8 recipes, found ${shipped.length}`);
-  let r = run(["--json"]);
+  assert(shipped.length >= 9, `expected the template and at least 8 recipes, found ${shipped.length}`);
+  let r = run(shipped.map((f) => join(DIR, f)));
   assert(r.status === 0, "shipped recipes should validate:\n" + r.out + r.err);
-  const rep = JSON.parse(r.out);
-  assert(rep.invalid === 0 && rep.recipes === shipped.length, `report: ${r.out}`);
-  assert(rep.acts >= 12, `expected at least 12 acts, got ${rep.acts}`);
+  assert((r.out.match(/^ok  /gm) || []).length === shipped.length, "every shipped file should print ok:\n" + r.out);
 
   // 2) broken copies must fail, each for the right reason
   const base = JSON.parse(readFileSync(join(DIR, "ember-bun.recipe.json"), "utf8"));
@@ -68,7 +66,5 @@ await main("recipe schema", async () => {
     writeFileSync(join(dir, "bad.recipe.json"), "{ not json");
     x = run([join(dir, "bad.recipe.json")]);
     assert(x.status === 1 && /cannot read/.test(x.out), "bad JSON should be reported:\n" + x.out);
-    x = run(["--schema", join(dir, "nope.json"), join(dir, "ember-bun.recipe.json")]);
-    assert(x.status === 2, "a missing schema should exit 2, got " + x.status);
   });
 });

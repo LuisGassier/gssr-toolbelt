@@ -8,6 +8,7 @@
 - 4. When the user pastes someone else's prompt
 - 5. Heavy-carrier checklist
 - 6. Template
+- 7. From a recipe
 
 Public "motion site" prompts (motionsites.ai: a burger scroll story, a freight hero, a 3D cup page)
 recreate award-looking pages in one pass. What they share is not a style, it is a **format**: nothing is
@@ -123,3 +124,26 @@ Scroll <k>·H; s = clamp(scrollY/(<k>·H)); layers (back→front): …; fixed: �
 ## 11. Phones · reduced motion · fallback
 ## 12. Acceptance (viewport → observable result)
 ```
+
+## 7. From a recipe
+
+A landing or an experience already has a registered recipe (`recipes.md`) before the comps. The build spec is that recipe written out for
+the builder, plus the measured media. Do not retype it: copy each part from the recipe and fill what only exists after the comp.
+
+| Spec part (§2) | Comes from |
+| --- | --- |
+| 1 Premise | `premise`, `genes` |
+| 2 Assets table | `media[]` (format, `measure`); status from the producibility table; measured values from `probe_media.py` |
+| 3 Fonts | `type` |
+| 4 Colour tokens | `tokens`, `genes.stage_colour` (the stage colour of media is measured) |
+| 5 Scaling system | `frame` |
+| 6 Page structure | `acts[].state.primary.extent`, `acts[].placement`, `acts[].render`, smoothing and library from `state` |
+| 7 Chrome | `chrome` |
+| 8 Section copy and positions | the comp, with `acts[].ui_beats` for windows and anchors |
+| 9 The carrier | `acts[].carrier`, `signature` (parameters) |
+| 10 Timelines | `acts[].time_map` (segments, keyframes or anchors) and `acts[].items.transition` |
+| 11 Phones, reduced motion, fallback | `frame.phones`, `reduced_motion`, the poster medium |
+| 12 Acceptance | `acceptance`, `qa_hook`, plus the checks the comp adds |
+
+If the spec and the recipe disagree, change the recipe and register it again (`gate.py recipe`): the gate and the audit read the recipe.
+

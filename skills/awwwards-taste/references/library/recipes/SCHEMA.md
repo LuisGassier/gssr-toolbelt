@@ -1,6 +1,6 @@
 # Recipe schema v2.1
 
-Derived from 22 prompts and checked blind on 6 more (`fit-test.md`). Same keys as v1 where unchanged. Changes are marked **new** or **moved**; v2.1 additions are marked **2.1**.
+Derived from 22 prompts and checked blind on 6 more (the fit test is in `docs/recipe-pilot/fit-test.md`). Validated by `scripts/recipes.py check` against `schema.json`. Same keys as v1 where unchanged. Changes are marked **new** or **moved**; v2.1 additions are marked **2.1**.
 
 ```yaml   # shown as YAML for readability; the files are JSON, and schema-v2.json holds the allowed values
 id: ""

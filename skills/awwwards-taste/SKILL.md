@@ -217,9 +217,10 @@ never swap it for a dealt card. One-shot skips the page and goes to the comps.
 
 ### 4. Production designer: make it producible
 
-Declare what carries each image with `gate.py asset` (`production-pipeline` phase 0). Models, materials and light → `awwwards-3d`; engines
-and real-time scenes → `awwwards-webgl`. If you cannot obtain or execute something, say its cost
-and offer the nearest option.
+**Landing or experience: write the page's recipe** (`references/recipes.md`): `scripts/recipes.py new --id <name> --from <nearest>`, fill it for
+the chosen direction, `gate.py recipe --file .awwwards/recipe.json`. It prints the producibility table: ask which media the user can
+produce, declare each with `gate.py asset`. Models, materials, light → `awwwards-3d`; engines → `awwwards-webgl`. What you cannot
+obtain or execute: say its cost, offer the nearest option.
 
 ### 5. Comps: art, production and motion together
 
@@ -261,7 +262,8 @@ Load a reference at the step that uses it, not all of them.
 |`references/routing.md`|Which reference fits the situation, or what to read next|
 |`references/asking-and-intake.md`|Step 1 (including §2b, the plan), and whenever you are about to ask or decide for the user|
 |`references/production-pipeline.md`|Always, first|
-|`references/one-shot-build-spec.md`|Heavy-carrier hero; pasted build prompt|
+|`references/recipes.md`|Step 4 of a landing or experience|
+|`references/one-shot-build-spec.md`|Before the hero; a pasted build prompt|
 |`references/surfaces.md`|Surface is `app`, `flow`, `component` or `read`; comps for tools and reading sites|
 |`references/art-axes.md`|Writing directions; deriving style, realism, layout, motion|
 |`references/url-led-briefs.md`|The user gives a URL, or you are taking a site apart for the library|

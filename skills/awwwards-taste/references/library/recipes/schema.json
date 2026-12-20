@@ -1,0 +1,138 @@
+{
+  "version": "2.2",
+  "doc": "Machine-readable twin of SCHEMA.md: required keys and allowed values, read by scripts/recipes.py. Keys starting with _ are ignored.",
+  "required_top": [
+    "id",
+    "source",
+    "tier",
+    "premise",
+    "genes",
+    "acts",
+    "media",
+    "frame",
+    "tokens",
+    "type",
+    "chrome",
+    "intro",
+    "ambient",
+    "signature",
+    "motion_rules",
+    "reduced_motion",
+    "acceptance",
+    "numbers",
+    "qa_hook"
+  ],
+  "required_act": [
+    "id",
+    "family",
+    "carrier",
+    "driver",
+    "state"
+  ],
+  "enums": {
+    "tier": [
+      "static",
+      "interactive",
+      "composed"
+    ],
+    "family": [
+      "timeline",
+      "set",
+      "field",
+      "static"
+    ],
+    "carrier": [
+      "decoded-film",
+      "video-seek",
+      "stacked-cutouts",
+      "layered-cutouts",
+      "sprite-arc-3d",
+      "pinned-model",
+      "shader-composite",
+      "dom-panels",
+      "plates-with-entrance-clips",
+      "looping-video",
+      "canvas-field"
+    ],
+    "driver": [
+      "scroll",
+      "wheel-step",
+      "drag-spring",
+      "mouse-scrub",
+      "walk",
+      "pointer-paint",
+      "autoplay",
+      "hover",
+      "none",
+      "click",
+      "keys"
+    ],
+    "render": [
+      "dom",
+      "canvas2d",
+      "webgl"
+    ],
+    "placement": [
+      "fullscreen-fixed",
+      "panel",
+      "inline"
+    ],
+    "stage_mode": [
+      "flat-dark",
+      "flat-light",
+      "saturated",
+      "paper",
+      "per-item-theme",
+      "video-plate"
+    ],
+    "stage_origin": [
+      "measured",
+      "chosen"
+    ],
+    "finale": [
+      "none",
+      "handoff-to-still",
+      "detail-sheet",
+      "add-to-cart",
+      "closing-cta"
+    ],
+    "time_map_kind": [
+      "segments",
+      "keyframes",
+      "anchors",
+      "lut"
+    ],
+    "anchor_source": [
+      "screen-fraction",
+      "film-fraction",
+      "dom-rect"
+    ],
+    "media_kind": [
+      "clip",
+      "clip-on-entry",
+      "still",
+      "cutout",
+      "sprite-sheet",
+      "model"
+    ],
+    "acceptance": [
+      "present",
+      "absent"
+    ],
+    "field_source": [
+      "pointer-history",
+      "image-luminance",
+      "stroke-paint",
+      "pointer-delta"
+    ]
+  },
+  "numbers_keys": [
+    "measurable",
+    "chosen_on_feature",
+    "design"
+  ],
+  "optional_act": [
+    "controls",
+    "fallbacks"
+  ]
+}

@@ -571,7 +571,10 @@ def deal(state: dict, reroll: bool, steer: str) -> None:
             print("note: the steer matched no concept the deal knows, so the hand is not biased by it; apply the user's words when you write the directions")
     for role, c in [("ASSIGNED (the direction to build)", assigned)] + [("CHALLENGER", c) for c in chosen]:
         fit = "fits this surface" if kind and kind in c["surface"] else f"other surface ({c['surface']}): transplant the mechanism, never the page"
-        print(f"\n{role}: {c['id']}  [{fit}]\n  mechanism: {c['mechanism']}\n  axes: {c['axes']}\n  read: references/library/{c['file']}")
+        rec = _recipes()
+        has = rec.by_card(c["file"]) if rec else []
+        recipe_line = f"\n  recipe: {', '.join(has)} (references/library/recipes/; step 4 starts from the nearest recipe)" if has else ""
+        print(f"\n{role}: {c['id']}  [{fit}]\n  mechanism: {c['mechanism']}\n  axes: {c['axes']}\n  read: references/library/{c['file']}{recipe_line}")
     print("""
 How to use the hand (this is the whole procedure):
   1. Read only these cards. The card supplies the mechanism and its grammar; the product supplies every fact. Fuse, do not copy.
@@ -582,10 +585,85 @@ How to use the hand (this is the whole procedure):
   4. Offer them on the decision page. If the user says "none", `gate.py deal --reroll --steer "…"`; never average two hands.""")
 
 
+# ---------------------------------------------------------------- recipe (step 4: the page's structured plan)
+
+def _recipes():
+    """scripts/recipes.py; None if it is missing, so a partial install does not break the other gates."""
+    try:
+        import recipes
+        return recipes
+    except ImportError:
+        return None
+
+
+def recipe_required(state: dict) -> bool:
+    """Landing and experience projects started with the recipe step need a registered recipe; the user may waive it."""
+    return bool(state.get("recipe_required")) and surface(state) in ("landing", "experience") and not state.get("recipe_skip") and _recipes() is not None
+
+
+def recipe_problems(state: dict) -> list[str]:
+    if not recipe_required(state):
+        return []
+    r = state.get("recipe")
+    if not r:
+        return ["no recipe registered: write the page's recipe from the nearest library one (`python3 scripts/recipes.py list`, then "
+                "`recipes.py new --id <name> --from <id>`), fill every TODO, then `gate.py recipe --file .awwwards/recipe.json`"]
+    if not Path(r["file"]).is_file():
+        return [f"recipe file missing ({r['file']}): restore it and register it again with `gate.py recipe --file {r['file']}`"]
+    if digest(r["file"]) != r["sha256"]:
+        return [f"the recipe changed after it was registered: `gate.py recipe --file {r['file']}` again"]
+    return []
+
+
+def recipe_media_problems(state: dict) -> list[str]:
+    """Every medium the recipe lists must be declared as an asset (name = the medium's id) before building."""
+    if not recipe_required(state) or not state.get("recipe") or recipe_problems(state):
+        return []
+    try:
+        media = json.loads(Path(state["recipe"]["file"]).read_text()).get("media", [])
+    except (OSError, ValueError):
+        return []
+    declared = {a["name"] for a in state["assets"]}
+    return [f"recipe medium '{m['id']}' ({m.get('kind')}) has no `gate.py asset --name {m['id']}`: obtain it, or change the recipe and register it again"
+            for m in media if m.get("id") and m["id"] not in declared]
+
+
+def recipe_command(state: dict, args) -> int:
+    if args.skip:
+        if not args.quote.strip():
+            raise SystemExit("--skip needs --quote: only the user can waive the recipe\nHINT: pass --quote \"<the user's words>\" or register a recipe")
+        state["recipe_skip"] = {"reason": args.skip, "quote": args.quote}
+        save(state)
+        print("recipe waived by the user; the gates no longer ask for one")
+        return 0
+    if not args.file:
+        raise SystemExit("pass --file <recipe.json> (or --skip \"<reason>\" --quote \"<the user's words>\")\nHINT: `python3 scripts/recipes.py new --id <name> --from <id>` writes .awwwards/recipe.json to fill")
+    rec = _recipes()
+    if rec is None:
+        raise SystemExit("scripts/recipes.py is missing\nHINT: reinstall the awwwards-taste skill")
+    need_file(args.file)
+    try:
+        data = json.loads(Path(args.file).read_text())
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"cannot read {args.file}: {exc}\nHINT: write valid JSON (see references/library/recipes/SCHEMA.md)")
+    problems = rec.check(data, rec.load_schema(), "", strict=True)
+    if problems:
+        print("BLOCKED: recipe\n  - " + "\n  - ".join(problems))
+        print("HINT: fix these, then run `gate.py recipe --file " + args.file + "` again")
+        return 1
+    state["recipe"] = {"file": args.file, "sha256": digest(args.file), "id": data["id"], "tier": data["tier"],
+                       "genes": [f"{a['family']}/{a['carrier']}/{'+'.join(a['driver'])}" for a in data["acts"]]}
+    state.pop("recipe_skip", None)
+    save(state)
+    print(f"recipe '{data['id']}' registered ({data['tier']}; " + ", ".join(state['recipe']['genes']) + ")\n")
+    print(rec.table_text(data))
+    return 0
+
+
 GATES = {
-    "comps": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, assets_problems],
-    "build": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems],
-    "ship": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, assets_problems, comps_problems, approval_problems, ship_problems],
+    "comps": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems],
+    "build": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, recipe_media_problems, comps_problems, approval_problems],
+    "ship": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, recipe_media_problems, comps_problems, approval_problems, ship_problems],
 }
 
 
@@ -1342,6 +1420,10 @@ def main() -> int:
     d.add_argument("--from-page", action="store_true", help="take the user's pick (and its axes) from the decision page answer")
     d.add_argument("--pick")
     d.add_argument("--quote", help="the user's words, verbatim")
+    rc = sub.add_parser("recipe", help="step 4: register the page's recipe (validates it and prints the producibility table)")
+    rc.add_argument("--file", help="the filled recipe, normally .awwwards/recipe.json (see scripts/recipes.py new)")
+    rc.add_argument("--skip", help="why there is no recipe; only the user can waive it")
+    rc.add_argument("--quote", default="", help="with --skip: the user's words accepting it")
     a = sub.add_parser("asset")
     a.add_argument("--name", required=True)
     a.add_argument("--kind", required=True, choices=FILE_KINDS + CODE_KINDS)
@@ -1406,7 +1488,8 @@ def main() -> int:
             raise SystemExit(".awwwards/state.json already exists\nHINT: use the existing state, or remove .awwwards/state.json to start over")
         found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
         state = {"schema": SCHEMA, "brief": {}, "designmd": {"found": found}, "deal_on": LIBRARY_INDEX.is_file(), "deal": None, "studies": [], "study_skip": None, "direction": None, "mode": args.mode,
-                 "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None}
+                 "boldness": args.boldness, "static": args.static, "assets": [], "comps": [], "jury": [], "evidence": {}, "approval": None,
+                 "recipe": None, "recipe_required": True}
         if args.mode == "oneshot":
             state["oneshot_quote"] = user_asked
         save(state)
@@ -1480,6 +1563,8 @@ def main() -> int:
         else:
             record_study(state, args.strip or "", args.mechanism.strip())
         save(state)
+    elif args.command == "recipe":
+        return recipe_command(state, args)
     elif args.command == "asset":
         if args.kind in FILE_KINDS:
             need_file(args.file or "")
@@ -1487,7 +1572,7 @@ def main() -> int:
         state["assets"].append({k: getattr(args, k) for k in ("name", "kind", "file", "license", "source")})
         save(state)
     elif args.command == "comp":
-        if problems := brief_problems(state) + study_problems(state) + deal_problems(state) + direction_problems(state) + axes_problems(state) + assets_problems(state):
+        if problems := brief_problems(state) + study_problems(state) + deal_problems(state) + direction_problems(state) + axes_problems(state) + recipe_problems(state) + assets_problems(state):
             print("BLOCKED: comps\n  - " + "\n  - ".join(problems))
             return 1
         state["comps"] = [x for x in state["comps"] if x["id"] != args.id]
@@ -1532,7 +1617,7 @@ def main() -> int:
         axes = ", ".join(f"{a}={state.get('brief', {}).get(a, {}).get('value', '?')[:28]}" for a in AXES) if state.get("schema", 1) >= 5 else ""
         print(f"mode: {state['mode']} · surface: {surface(state) or '?'} · boldness: {state.get('boldness', '?')} · "
               f"design.md: {field(state, 'designmd') or ('none' if not state.get('designmd', {}).get('found') else '?')} · "
-              f"assets: {len(state['assets'])} · comps: {len(state['comps'])}")
+              f"assets: {len(state['assets'])} · comps: {len(state['comps'])} · recipe: {(state.get('recipe') or {}).get('id') or ('waived' if state.get('recipe_skip') else 'none')}")
         if axes:
             print(f"axes: {axes}")
         if state.get("deal"):

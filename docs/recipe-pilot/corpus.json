@@ -1,0 +1,1912 @@
+{
+ "version": 1,
+ "prompts": [
+  {
+   "id": "Abyssal-Ink-Reveal",
+   "file": "ms-prompt-Abyssal-Ink-Reveal.md",
+   "sha256": "3af5ef7483fe99bb0b49b32210c14a024c0d9010c5ee3058f6c42682c922ae3f",
+   "words": 2559,
+   "signals": {
+    "headings": 21,
+    "libs": [
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 1,
+     "wheel": 0,
+     "drag": 2,
+     "pointer": 2,
+     "hover": 0,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": false,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 3,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "unknown",
+    "carrier": "unknown",
+    "driver": [
+     "none"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "alpine-tower-ride",
+   "file": "ms-prompt-alpine-tower-ride.md",
+   "sha256": "4675705204876601c4c8832fd2d83eab425ebef3df17e2ed9fc55c81bfa3de78",
+   "words": 4027,
+   "signals": {
+    "headings": 22,
+    "libs": [
+     "mp4box"
+    ],
+    "drivers": {
+     "scroll": 16,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 0,
+     "click": 1,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "decoded-film",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "bakery-tour",
+   "file": "ms-prompt-bakery-tour.md",
+   "sha256": "7902d0c78f6a0eb919969cbe27b4e15ca88a96e8906ad9c975e8f710f7dbc8e4",
+   "words": 4168,
+   "signals": {
+    "headings": 20,
+    "libs": [
+     "mp4box",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 6,
+     "wheel": 3,
+     "drag": 8,
+     "pointer": 0,
+     "hover": 4,
+     "click": 6,
+     "autoplay": 0,
+     "keys": 1
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": false,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 6,
+     "image": 27,
+     "model": 0
+    },
+    "hosts": 5,
+    "frame": [
+     1440,
+     800
+    ]
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "shader-composite",
+    "driver": [
+     "scroll",
+     "wheel-step",
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "bakery-tour",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "key"
+  },
+  {
+   "id": "blendy",
+   "file": "ms-prompt-blendy.md",
+   "sha256": "257a767c583834e0361bfac47ae28e84752d12a820d1dec2c1f40a4f11ff98c7",
+   "words": 3900,
+   "signals": {
+    "headings": 19,
+    "libs": [],
+    "drivers": {
+     "scroll": 3,
+     "wheel": 0,
+     "drag": 6,
+     "pointer": 0,
+     "hover": 0,
+     "click": 4,
+     "autoplay": 4,
+     "keys": 1
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": false,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 5,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "unknown",
+    "driver": [
+     "scroll",
+     "drag-spring",
+     "autoplay"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "brewnight",
+   "file": "ms-prompt-brewnight.md",
+   "sha256": "c16042d7d5fbfbc994931e2a25b6cf11ef1120144c8bcdf762cd5d270c837c10",
+   "words": 3392,
+   "signals": {
+    "headings": 15,
+    "libs": [],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 4,
+     "drag": 5,
+     "pointer": 0,
+     "hover": 3,
+     "click": 4,
+     "autoplay": 5,
+     "keys": 1
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": true
+    },
+    "media": {
+     "clip": 0,
+     "image": 1,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "video-seek",
+    "driver": [
+     "wheel-step",
+     "drag-spring",
+     "autoplay"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "chainmind",
+   "file": "ms-prompt-chainmind.md",
+   "sha256": "a6dc3d9b3cff3d648132ec8a8466c2b75504be50d14e5d759fc9edbd67155945",
+   "words": 2092,
+   "signals": {
+    "headings": 16,
+    "libs": [
+     "three"
+    ],
+    "drivers": {
+     "scroll": 7,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 0,
+     "click": 3,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "pinned-model",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v2",
+   "read": "key"
+  },
+  {
+   "id": "coconut-water",
+   "file": "ms-prompt-coconut-water.md",
+   "sha256": "026474d30a9bdbc95611d60324df7e7b081061c4cbde59180d9eb4a3d700e710",
+   "words": 2893,
+   "signals": {
+    "headings": 19,
+    "libs": [
+     "mp4box"
+    ],
+    "drivers": {
+     "scroll": 13,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 3,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": false,
+     "video_tag": true,
+     "current_time": false
+    },
+    "media": {
+     "clip": 4,
+     "image": 6,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "decoded-film",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "Coffee-Spiral",
+   "file": "ms-prompt-Coffee-Spiral.md",
+   "sha256": "4ffb6d439462b1a8d55f45ca2f4f00a6bbd89e30afe4dd7ea3ad0393fc56b3e7",
+   "words": 4977,
+   "signals": {
+    "headings": 15,
+    "libs": [
+     "three",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 13,
+     "wheel": 1,
+     "drag": 2,
+     "pointer": 0,
+     "hover": 1,
+     "click": 1,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 2,
+     "model": 2
+    },
+    "hosts": 4,
+    "frame": [
+     1440,
+     668
+    ]
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "pinned-model",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "consentinel",
+   "file": "ms-prompt-consentinel.md",
+   "sha256": "1a6ffa91844e61281201035f4de186c2419c6e2ea2f56a99f5acddf29a324e1a",
+   "words": 1904,
+   "signals": {
+    "headings": 0,
+    "libs": [],
+    "drivers": {
+     "scroll": 1,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 3,
+     "click": 3,
+     "autoplay": 2,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": true
+    },
+    "media": {
+     "clip": 1,
+     "image": 2,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": [
+     1280,
+     960
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "unknown",
+    "carrier": "video-seek",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "emberbun",
+   "file": "ms-prompt-emberbun.md",
+   "sha256": "e024127e56df6002f81ea1e82d8476e21f741c0ed9f142b58df8be78cde94b79",
+   "words": 4000,
+   "signals": {
+    "headings": 13,
+    "libs": [
+     "lenis",
+     "mp4box"
+    ],
+    "drivers": {
+     "scroll": 28,
+     "wheel": 1,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 1,
+     "click": 1,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": false
+    },
+    "media": {
+     "clip": 3,
+     "image": 2,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": null
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "decoded-film",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "ember-bun",
+   "card": "site-motionsites-ember-bun.md",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "full"
+  },
+  {
+   "id": "Feltling",
+   "file": "ms-prompt-Feltling.md",
+   "sha256": "8b34ed7b740fd08b8e0cbdb1175a265fb3fcde55ccac2607d78be3253e1089b0",
+   "words": 720,
+   "signals": {
+    "headings": 0,
+    "libs": [
+     "react",
+     "tailwind"
+    ],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 1,
+     "hover": 4,
+     "click": 1,
+     "autoplay": 1,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": false,
+     "video_tag": true,
+     "current_time": true
+    },
+    "media": {
+     "clip": 1,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "static",
+    "family": "static",
+    "carrier": "unknown",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v1.1",
+   "read": "key"
+  },
+  {
+   "id": "flowpath",
+   "file": "ms-prompt-flowpath.md",
+   "sha256": "a5dc092b8bed8a8be9ca2c5f6d22c078d16b3063f890a27ffd912bdb4a0cea3a",
+   "words": 595,
+   "signals": {
+    "headings": 0,
+    "libs": [
+     "react",
+     "tailwind"
+    ],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 7,
+     "click": 0,
+     "autoplay": 1,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "static",
+    "family": "static",
+    "carrier": "looping-video",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "frostgate",
+   "file": "ms-prompt-frostgate.md",
+   "sha256": "6c99d40be3616dbd8bc9904dcf0f795b14d4c36ea4d1fb02d8679c37b43bfdb2",
+   "words": 3302,
+   "signals": {
+    "headings": 18,
+    "libs": [
+     "lenis"
+    ],
+    "drivers": {
+     "scroll": 16,
+     "wheel": 0,
+     "drag": 1,
+     "pointer": 0,
+     "hover": 1,
+     "click": 0,
+     "autoplay": 1,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 13,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "unknown",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "frostgate",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "key"
+  },
+  {
+   "id": "Gym-Flythrough",
+   "file": "ms-prompt-Gym-Flythrough.md",
+   "sha256": "b2b17b7ca532ecb7b5b8d8fe9234b60bbd2e41e064a12a35550a291829ddb8a2",
+   "words": 2130,
+   "signals": {
+    "headings": 16,
+    "libs": [
+     "mp4box"
+    ],
+    "drivers": {
+     "scroll": 10,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 2,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": false,
+     "video_tag": false,
+     "current_time": true
+    },
+    "media": {
+     "clip": 1,
+     "image": 2,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "decoded-film",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "haven",
+   "file": "ms-prompt-haven.md",
+   "sha256": "553e0d2df0bc9c9c3dd103a7f0ececf614200beecc6ae6ad7c152245a75f8139",
+   "words": 1651,
+   "signals": {
+    "headings": 18,
+    "libs": [],
+    "drivers": {
+     "scroll": 2,
+     "wheel": 0,
+     "drag": 6,
+     "pointer": 0,
+     "hover": 5,
+     "click": 4,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 7,
+     "model": 0
+    },
+    "hosts": 1,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "unknown",
+    "driver": [
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v2",
+   "read": "key"
+  },
+  {
+   "id": "iris",
+   "file": "ms-prompt-iris.md",
+   "sha256": "ad81eb8633791086c18623268a65bc917897fba21431dec66660cecaca1e19f5",
+   "words": 632,
+   "signals": {
+    "headings": 8,
+    "libs": [],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 0,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 0,
+    "frame": [
+     1440,
+     1008
+    ]
+   },
+   "guess": {
+    "tier": "static",
+    "family": "static",
+    "carrier": "looping-video",
+    "driver": [
+     "none"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "skim"
+  },
+  {
+   "id": "kicklab",
+   "file": "ms-prompt-kicklab.md",
+   "sha256": "f2e3950ee450a498f3a5abf1869012c412d0fb669c76eb10e4968e1b483c0145",
+   "words": 3573,
+   "signals": {
+    "headings": 15,
+    "libs": [],
+    "drivers": {
+     "scroll": 5,
+     "wheel": 5,
+     "drag": 3,
+     "pointer": 0,
+     "hover": 4,
+     "click": 2,
+     "autoplay": 3,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 3,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "unknown",
+    "driver": [
+     "scroll",
+     "wheel-step",
+     "drag-spring",
+     "autoplay"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "kicklab",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "full"
+  },
+  {
+   "id": "kindred",
+   "file": "ms-prompt-kindred.md",
+   "sha256": "e1272a422452c2542f82a089ed49a2f37dcdd079f65e722664470352f59bf6a6",
+   "words": 1769,
+   "signals": {
+    "headings": 17,
+    "libs": [],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 3,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 1,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "static",
+    "family": "static",
+    "carrier": "unknown",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "knitwear",
+   "file": "ms-prompt-knitwear.md",
+   "sha256": "c6853d6eee3d12067f2ea661b15e94cd2c0b61c27678e3f44c4c3ed510d98491",
+   "words": 2739,
+   "signals": {
+    "headings": 16,
+    "libs": [],
+    "drivers": {
+     "scroll": 14,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 5,
+     "click": 1,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 7,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "unknown",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "Lauberhorn",
+   "file": "ms-prompt-Lauberhorn.md",
+   "sha256": "bb51f1377bd9e651d214d531ae70df2d412c02195b9d9b4ef5f6bc4887c08e18",
+   "words": 1004,
+   "signals": {
+    "headings": 8,
+    "libs": [],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 1,
+     "click": 1,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 2,
+     "model": 0
+    },
+    "hosts": 1,
+    "frame": null
+   },
+   "guess": {
+    "tier": "static",
+    "family": "static",
+    "carrier": "unknown",
+    "driver": [
+     "none"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v2",
+   "read": "key"
+  },
+  {
+   "id": "matcha-latte",
+   "file": "ms-prompt-matcha-latte.md",
+   "sha256": "656cfeb33fd37f85906520d058b9595848848411f8ac79ff04097f3a0d65e1db",
+   "words": 3568,
+   "signals": {
+    "headings": 18,
+    "libs": [
+     "lenis",
+     "three",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 14,
+     "wheel": 0,
+     "drag": 5,
+     "pointer": 0,
+     "hover": 2,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 1,
+     "model": 1
+    },
+    "hosts": 1,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "pinned-model",
+    "driver": [
+     "scroll",
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "matcha-latte",
+   "card": "site-motionsites-kumo-cup.md",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "full"
+  },
+  {
+   "id": "medusa",
+   "file": "ms-prompts-medusa.md",
+   "sha256": "4855ea4100fbaeda26e6c3e852e022738d9dc6b6b76b725a05159e785803a733",
+   "words": 7231,
+   "signals": {
+    "headings": 10,
+    "libs": [
+     "three",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 14,
+     "pointer": 2,
+     "hover": 1,
+     "click": 2,
+     "autoplay": 0,
+     "keys": 1
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": null
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "set",
+    "carrier": "pinned-model",
+    "driver": [
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "mint-tin",
+   "file": "ms-prompt-mint-tin.md",
+   "sha256": "b621fcc1ae7676d7059b746875d83e4adde3016a1017ef9571470112f9e56a1f",
+   "words": 3793,
+   "signals": {
+    "headings": 16,
+    "libs": [
+     "gsap"
+    ],
+    "drivers": {
+     "scroll": 2,
+     "wheel": 1,
+     "drag": 1,
+     "pointer": 1,
+     "hover": 6,
+     "click": 3,
+     "autoplay": 0,
+     "keys": 2
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 14,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "unknown",
+    "carrier": "unknown",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "Moomoo",
+   "file": "ms-prompt-Moomoo.md",
+   "sha256": "6e2d83a77fe04f57fb72fdd1f520e8603d10677e68be658fb83539397e6a950d",
+   "words": 4130,
+   "signals": {
+    "headings": 24,
+    "libs": [
+     "gsap",
+     "lenis",
+     "three",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 26,
+     "wheel": 12,
+     "drag": 0,
+     "pointer": 1,
+     "hover": 3,
+     "click": 2,
+     "autoplay": 5,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 5,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": null
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "pinned-model",
+    "driver": [
+     "scroll",
+     "wheel-step",
+     "autoplay"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "norva",
+   "file": "ms-prompt-norva.md",
+   "sha256": "7dcab95e754e07d8d5da5a94b61b6583b59caae8b19ee0bec09eed29ca77da14",
+   "words": 1070,
+   "signals": {
+    "headings": 7,
+    "libs": [],
+    "drivers": {
+     "scroll": 12,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 1,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": true,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": false,
+     "video_tag": true,
+     "current_time": true
+    },
+    "media": {
+     "clip": 2,
+     "image": 1,
+     "model": 0
+    },
+    "hosts": 1,
+    "frame": [
+     1440,
+     960
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "video-seek",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v1.1",
+   "read": "key"
+  },
+  {
+   "id": "Ostara",
+   "file": "ms-prompt-Ostara.md",
+   "sha256": "89e17d9f869564ca7408ce8210c06df9d10bf20b0b94d5aacc736de8903b5291",
+   "words": 2813,
+   "signals": {
+    "headings": 13,
+    "libs": [
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 3,
+     "wheel": 13,
+     "drag": 2,
+     "pointer": 0,
+     "hover": 5,
+     "click": 1,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": false
+    },
+    "media": {
+     "clip": 3,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "unknown",
+    "driver": [
+     "scroll",
+     "wheel-step"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "pinkrider",
+   "file": "ms-prompt-pinkrider.md",
+   "sha256": "a3d2aaf5ee4f47ca2f89780689b9b56db4d7919778cf1fc46727def7386ecd6a",
+   "words": 1409,
+   "signals": {
+    "headings": 0,
+    "libs": [],
+    "drivers": {
+     "scroll": 1,
+     "wheel": 0,
+     "drag": 2,
+     "pointer": 1,
+     "hover": 8,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 2,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "unknown",
+    "carrier": "unknown",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "key"
+  },
+  {
+   "id": "pokepal",
+   "file": "ms-prompts-pokepal.md",
+   "sha256": "8ce18cf0d76641f93720c8594b2b36fb6cb4d123bd1e2fca888fd134f2c6fa52",
+   "words": 2144,
+   "signals": {
+    "headings": 9,
+    "libs": [],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 5,
+     "pointer": 0,
+     "hover": 5,
+     "click": 4,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": false,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 8,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "unknown",
+    "driver": [
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "prompt",
+   "file": "ms-prompt-prompt.md",
+   "sha256": "1a8fda7f17f348b4b71b5b78afa54245d45a99cb3f21132d4aefd3331804977c",
+   "words": 1635,
+   "signals": {
+    "headings": 8,
+    "libs": [
+     "gsap",
+     "motion",
+     "react",
+     "tailwind"
+    ],
+    "drivers": {
+     "scroll": 29,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 1,
+     "hover": 0,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": false,
+     "video_tag": true,
+     "current_time": true
+    },
+    "media": {
+     "clip": 2,
+     "image": 10,
+     "model": 0
+    },
+    "hosts": 1,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "video-seek",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "rime",
+   "file": "ms-prompt-rime.md",
+   "sha256": "66e7cfd84c5386ca958c4afa6cf09b19e69c6bbdb57064305ddf3580f8b91bc7",
+   "words": 3028,
+   "signals": {
+    "headings": 16,
+    "libs": [
+     "three",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 5,
+     "wheel": 4,
+     "drag": 8,
+     "pointer": 1,
+     "hover": 7,
+     "click": 2,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": true,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": true
+    },
+    "media": {
+     "clip": 1,
+     "image": 2,
+     "model": 1
+    },
+    "hosts": 4,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "pinned-model",
+    "driver": [
+     "scroll",
+     "wheel-step",
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v2",
+   "read": "key"
+  },
+  {
+   "id": "saltline",
+   "file": "ms-prompt-saltline.md",
+   "sha256": "4327d9fd70c4b05b39f8fc3549a2ade8cbc4a867f0b030f224352e6b8d7b87e1",
+   "words": 3847,
+   "signals": {
+    "headings": 20,
+    "libs": [
+     "lenis",
+     "mp4box"
+    ],
+    "drivers": {
+     "scroll": 15,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 1,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 4,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "decoded-film",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "saltline",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  },
+  {
+   "id": "Skytear",
+   "file": "ms-prompt-Skytear.md",
+   "sha256": "ddf72ac32e968156237153b72dbef821524c4e46c33b18d9f34c5be9cd1c9281",
+   "words": 1929,
+   "signals": {
+    "headings": 9,
+    "libs": [
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 2,
+     "wheel": 0,
+     "drag": 1,
+     "pointer": 1,
+     "hover": 5,
+     "click": 3,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": false,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 6,
+     "model": 0
+    },
+    "hosts": 1,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "unknown",
+    "carrier": "unknown",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only"
+  },
+  {
+   "id": "stride",
+   "file": "ms-prompt-stride.md",
+   "sha256": "7b8f268f82eb99dff0b25eefc81a028834f32a187191e84cbfa148f2dfe9ebe2",
+   "words": 6742,
+   "signals": {
+    "headings": 23,
+    "libs": [
+     "three",
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 14,
+     "wheel": 3,
+     "drag": 9,
+     "pointer": 2,
+     "hover": 4,
+     "click": 11,
+     "autoplay": 12,
+     "keys": 1
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 1,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": [
+     1440,
+     900
+    ]
+   },
+   "guess": {
+    "tier": "composed",
+    "family": "timeline",
+    "carrier": "pinned-model",
+    "driver": [
+     "scroll",
+     "wheel-step",
+     "drag-spring",
+     "autoplay"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "stride",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "key"
+  },
+  {
+   "id": "vasari",
+   "file": "ms-prompt-vasari.md",
+   "sha256": "be7e6d4908bd6c59aaf9bcf6042d9e4a7df1869573f36f91052e665c84a0df00",
+   "words": 3184,
+   "signals": {
+    "headings": 17,
+    "libs": [],
+    "drivers": {
+     "scroll": 1,
+     "wheel": 1,
+     "drag": 5,
+     "pointer": 0,
+     "hover": 2,
+     "click": 5,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 4,
+     "model": 0
+    },
+    "hosts": 1,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "set",
+    "carrier": "unknown",
+    "driver": [
+     "drag-spring"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "recipe",
+   "recipe": "vasari",
+   "fit": "FITS",
+   "fit_schema": "v1.1",
+   "read": "full"
+  },
+  {
+   "id": "viva",
+   "file": "ms-prompt-viva.md",
+   "sha256": "db44dee6eaecbe23810c884a0a9c9c0cdb41e9e2ab2f926b7ecf675698eff61d",
+   "words": 2256,
+   "signals": {
+    "headings": 13,
+    "libs": [
+     "webgl"
+    ],
+    "drivers": {
+     "scroll": 16,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 0,
+     "click": 0,
+     "autoplay": 0,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": true,
+     "acceptance": true,
+     "qa_hook": false,
+     "poster_or_fallback": true,
+     "noscript": false,
+     "loop": true,
+     "video_tag": false,
+     "current_time": false
+    },
+    "media": {
+     "clip": 0,
+     "image": 4,
+     "model": 0
+    },
+    "hosts": 3,
+    "frame": null
+   },
+   "guess": {
+    "tier": "interactive",
+    "family": "timeline",
+    "carrier": "unknown",
+    "driver": [
+     "scroll"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "+PARAM",
+   "fit_schema": "v2",
+   "read": "key"
+  },
+  {
+   "id": "vortx",
+   "file": "ms-prompt-vortx.md",
+   "sha256": "70070f47185e869bd7e01adbceb9cef86d2dee44070f5bd2c8e2377c2ec7c2b5",
+   "words": 863,
+   "signals": {
+    "headings": 9,
+    "libs": [
+     "react",
+     "tailwind"
+    ],
+    "drivers": {
+     "scroll": 0,
+     "wheel": 0,
+     "drag": 0,
+     "pointer": 0,
+     "hover": 5,
+     "click": 0,
+     "autoplay": 1,
+     "keys": 0
+    },
+    "flags": {
+     "reduced_motion": false,
+     "acceptance": false,
+     "qa_hook": false,
+     "poster_or_fallback": false,
+     "noscript": false,
+     "loop": true,
+     "video_tag": true,
+     "current_time": false
+    },
+    "media": {
+     "clip": 1,
+     "image": 0,
+     "model": 0
+    },
+    "hosts": 2,
+    "frame": null
+   },
+   "guess": {
+    "tier": "static",
+    "family": "static",
+    "carrier": "looping-video",
+    "driver": [
+     "hover"
+    ],
+    "confidence": "heuristic"
+   },
+   "status": "raw-only",
+   "fit": "BREAKS",
+   "fit_schema": "v1.1",
+   "read": "skim"
+  }
+ ]
+}
