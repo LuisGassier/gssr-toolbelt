@@ -1,0 +1,332 @@
+{
+  "id": "coffee-spiral",
+  "source": {"prompt": "ms-prompt-Coffee-Spiral.md", "card": "site-coffee-spiral-keyed-film.md"},
+  "tier": "composed",
+  "premise": "a splash opens the page, then scrolling scrubs a film shot on flat chroma green and keyed in the browser (a stream falls into a cup, pushes in to a spinning vortex with 3D tags flying out), dives into a circular reveal and lands on a 3D ring carousel of six products with a glowing line that redraws around the active one",
+  "genes": {
+    "subject": "beverage-product-range",
+    "stage_colour": {"mode": "flat-light", "value": "#F2ECE4", "origin": "chosen"},
+    "finale": "closing-cta"
+  },
+  "acts": [
+    {
+      "id": "film",
+      "family": "timeline",
+      "carrier": "decoded-film",
+      "render": "webgl",
+      "placement": "fullscreen-fixed",
+      "driver": ["scroll"],
+      "state": {
+        "primary": {
+          "variable": "reel t",
+          "kind": "continuous",
+          "extent": "film section 500vh with a sticky 100vh stage; p = clamp(scroll/(3 vh)) maps reel time t = 3.94 + 3.0 p; one more 100vh (q = clamp((scroll - 3 vh)/vh)) carries the dive and the circle",
+          "inputs": ["scroll"],
+          "smoothing": "none: the frame cache draws the wanted frame, or the nearest cached one"
+        },
+        "secondary": [
+          {
+            "variable": "entrance clock",
+            "kind": "continuous",
+            "driver": "autoplay",
+            "effect": "after the splash hands off the film waits until frame 21 is cached (4 s at most), then plays film 0 -> 0.84 s in real time; reduced motion jumps to 0.84"
+          },
+          {
+            "variable": "stream layer alpha",
+            "kind": "continuous",
+            "driver": "derived from film time",
+            "effect": "a second 2D canvas above the nav (z 21) repeats the top band of the keyed frame so the falling stream passes in front of the navigation; alpha = 1 - smooth(seg(ft,1.60,1.85)) and 0 once scrolling has begun"
+          }
+        ]
+      },
+      "time_map": {
+        "kind": "segments",
+        "segments": [
+          {
+            "s": [3.94, 6.94],
+            "unit": "reel seconds",
+            "film": "film seconds by linear interpolation between knots [3.94,.84] [4.50,1.10] [5.30,2.10] [5.60,2.55] [5.80,2.95] [6.05,3.25] [6.94,5.16]",
+            "note": "steady pour, push-in, crema close-up, droplet crown, amber sphere rising, low grazing view of the vortex"
+          },
+          {
+            "s": [6.94, 8.3],
+            "film": "held on the last film frames",
+            "note": "the dive: film canvas scale 1 + .22 dv, brightness 1 - .38 dv, saturate 1 + .25 dv, dv = smoothstep over the segment; the tags keep flying"
+          },
+          {
+            "s": [8.3, 9.0],
+            "film": "held",
+            "note": "circle reveal: clip-path circle centred on the projection of the centre product; radius as a share of the viewport width at knots [8.30,0] [8.38,.09] [8.50,.12] [8.62,.20] [8.74,.32] [8.86,.45] [9.00,full]; at q >= .995 the clip is removed"
+          }
+        ]
+      },
+      "ui_beats": {
+        "anchor": "world",
+        "items": [
+          {"id": "nav", "effect": "opacity 1 - smooth(seg(t,5.85,6.15)); after the reveal it follows the landing"},
+          {"id": "headline-and-spec", "effect": "enter with the entrance, out as 1 - smooth(seg(t,4.55,4.90))"},
+          {
+            "id": "outline-word",
+            "effect": "in smooth(seg(t,4.57,4.90)), out 1 - smooth(seg(t,5.80,6.00)), scale 1 + .07 seg(t,4.57,5.38)"
+          },
+          {
+            "id": "3d-tags",
+            "effect": "7 flat bars in a separate transparent WebGL canvas, set like spokes pointing at the screen centre, visible 6.30 < t < 7.30; inner-end depth Z 2600 -> 1150 (6.32-6.62), 1150 -> 700 (6.62-6.94), 700 -> 380 (6.94-7.30); spin (t - 6.6)*.35 rad; text always reads left to right and upright (flip u or v after projecting)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "carousel",
+      "family": "set",
+      "carrier": "pinned-model",
+      "render": "webgl",
+      "placement": "inline",
+      "driver": ["drag-spring", "hover"],
+      "state": {
+        "primary": {
+          "variable": "active index",
+          "kind": "discrete",
+          "extent": "6 items on a ring, start index 2; switching is a ring offset tweened 600 ms * |steps|^.5 with cubic in-out",
+          "inputs": [
+            "drag on the canvas: one step per gesture past 60 px, left drag = next",
+            "click the left or right third of the canvas",
+            "pager dots",
+            "left and right arrow keys, only once the section is fully revealed",
+            "the mouse wheel never switches (it scrolls the page)"
+          ],
+          "smoothing": "one request made during a move is queued and played next"
+        },
+        "secondary": [
+          {
+            "variable": "landing L",
+            "kind": "continuous",
+            "driver": "autoplay",
+            "effect": "time-driven 1.53 s once the circle covers the screen (reel 9.00 -> 10.83); scrolling back up rewinds it at x4.12"
+          },
+          {
+            "variable": "orbit line (lo, hi)",
+            "kind": "continuous",
+            "driver": "derived",
+            "effect": "the glowing line draws on during the circle and the landing, and at each switch its tail runs out then it redraws around the arriving item with a bright head"
+          }
+        ]
+      },
+      "items": {
+        "count": 6,
+        "fields": ["name", "notes", "bag colour", "label colour", "ink", "label ink"],
+        "transition": {
+          "duration_ms": "600 * |steps|^.5",
+          "bag_nearest_centre": "half-turn yaw",
+          "labels": "fade out over k 0-.3, back over k .55-.85",
+          "active_update": "at k .45",
+          "line": "k < .45: lo = eio(k/.45), hi = 1; then lo = 0 and hi = eio((k-.45)/.55)"
+        },
+        "geometry": {
+          "ring": "rx 720 (520 small), rz 1190, base y -266; item k at 60 deg * k; position (rx sin, base, rz (cos - 1)); rest yaw -theta*.22; visibility smooth((cos + .35)/.55)",
+          "bag": "GLB scaled to 470 tall with a label decal at 34.5% of its height",
+          "cups": "GLB scaled to 118 tall: a pair when the bag sits left, a single when it sits right, opacity by side factor"
+        }
+      },
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {
+            "id": "landing",
+            "effect": "spin = eio(seg(L,0,.60)) moves one step; labels and pager smooth(seg(L,.40,.70)); nav smooth(seg(L,.60,.80)); cta outline smooth(seg(L,.70,.83)); warm = eio(seg(L,1.17,1.53)): stage dim -> linen, exposure .62 -> 1.0, cta fill 0 -> 1"
+          },
+          {
+            "id": "curved-labels",
+            "effect": "SVG textPath arcs showing the previous and next item's notes, in frame px x RU plus an offset"
+          }
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "film",
+      "kind": "clip",
+      "format": "1920x1080, 25 fps, 130 frames, 5.2 s, no audio, flat chroma-green background keyed in WebGL",
+      "stage": "flat chroma green, replaced by the page's own stage colour",
+      "measure": [
+        "green of the border pixels and how flat it is",
+        "fps",
+        "frames",
+        "film seconds of each beat",
+        "where the subject first touches the top edge (for the stream-over-nav layer)",
+        "spill: green in the subject's soft edges"
+      ],
+      "brief_inferred": "Locked camera, flat chroma-green backdrop, no text. 0-.12 s a cup on a stone slab, no stream; .12-.6 a drop and a stream fall in from the top edge; .6-1.1 steady pour, crema starburst; 1.1-2.0 push-in; 2.1-2.4 crema fills the frame, stream stops; 2.5-2.8 a droplet crown rises; 2.9-3.25 a big amber sphere rises and settles upper left as the camera lowers; 3.25-5.16 low grazing view over a spinning vortex with bubbles, droplets and a bean passing near the lens. Keep green out of the subject."
+    },
+    {
+      "id": "start-still",
+      "kind": "still",
+      "format": "first frame of the film (cup, no stream, flat green), keyed like the film",
+      "measure": ["same green as the film"],
+      "brief_inferred": "First frame of the film."
+    },
+    {
+      "id": "pour-still",
+      "kind": "still",
+      "format": "2688x1520: a splash drop and beans, used for the splash drop and three cropped bean decorations",
+      "measure": ["bean crop boxes"],
+      "brief_inferred": "A pour scene still with beans, used as a texture inside the splash drop and cropped for decorations."
+    },
+    {
+      "id": "bag",
+      "kind": "model",
+      "format": "GLB, meshopt, 1024 webp textures, ~388 KB, embedded as base64 (raw model is much larger)",
+      "measure": ["model height after scaling (470)", "label region centred at 34.5% of the height"],
+      "brief_inferred": "A label-free three-quarter packshot of a coffee bag, then image-to-3D; the label is a canvas-texture decal added in code, so the lettering stays crisp."
+    },
+    {
+      "id": "cup",
+      "kind": "model",
+      "format": "GLB, same compression, ~339 KB, embedded",
+      "measure": ["model height after scaling (118)"],
+      "brief_inferred": "A cup packshot then image-to-3D, same treatment."
+    }
+  ],
+  "frame": {
+    "design": [1440, 668],
+    "unit": "film section --u = min(100vw/1440, 100vh/668); nav --n = min(100vw/1440, 1.25px); carousel --r = px per mockup px of a contained 1440x728 frame with offsets --ox, --oy",
+    "phones": {
+      "max_width": 819,
+      "also": "portrait up to 1024 wide",
+      "layout": "separate",
+      "note": "nav unit min(100vw/600, 1px); film focus slides from .345 (the cup) to .5 (the vortex) over film 1.1-2.1 s on portrait, vertical focus .62; tags renderer uses fov 50 and squashes x by .62; ring rx 520; pager becomes a row"
+    }
+  },
+  "tokens": {
+    "static": {
+      "stage": "#F2ECE4",
+      "stage-dim": "#D9CEC1",
+      "ink": "#2F2219",
+      "headline": "#3B2719",
+      "cta": "#8B5E3C",
+      "splash": "#1F150F"
+    }
+  },
+  "type": [
+    {"role": "logo, headline, bag labels", "family": "Fraunces", "weights": [800]},
+    {"role": "nav, spec line, labels, cta", "family": "Manrope", "weights": [400, 800], "quirk": "variable"},
+    {"role": "text on the 3D tags", "family": "Anton", "weights": [400]}
+  ],
+  "chrome": [
+    "fixed centred logo, five links, bell and search icons and a pill button",
+    "the stream canvas layer above the nav",
+    "outline word behind the headline",
+    "six-dot pager",
+    "curved labels",
+    "pill call-to-action with a fill that follows the landing",
+    "three bean decorations (multiply blend, radial mask)"
+  ],
+  "intro": {
+    "kind": "time-driven splash, 2.05 s, then the entrance",
+    "splash": {
+      "duration_s": 2.05,
+      "canvas": "full-screen 2D, z 100, on a dark screen; the CSS background becomes transparent on its first frame",
+      "beats": [
+        {"t": [0, 0.25], "what": "an amber drop comes into focus at the centre (blur 10 px -> 0)"},
+        {
+          "t": [0.42, 1.18],
+          "what": "a glossy stream falls over the top edge and spirals in around the drop, thickening into a tight ring"
+        },
+        {"t": [0.95, 1.4], "what": "the thin outer start of the stream lets go and breaks into drops"},
+        {
+          "t": [1.16, 2.05],
+          "what": "the ring bursts outward with the page showing inside it; the dark screen fades; drops are flung"
+        }
+      ],
+      "ring_radius_knots": "[1.16,.157] [1.24,.383] [1.32,.436] [1.40,.523] [1.48,.575] [1.56,.784] [1.64,.871] [1.80,1.08] [2.05,1.40] as a share of the half diagonal",
+      "look": "stream and ring are four offset filled bands along the path (dark base with a soft shadow, mid amber, light amber, a thin cream highlight)",
+      "drops": "12 tail drops and 34 ring drops from a seeded generator (seed 7) so every load looks the same",
+      "skipped_when": "reduced motion, or scrollY > 20 on load; the canvas is removed and the entrance runs at once",
+      "scroll_lock": "html overflow hidden until it ends"
+    },
+    "entrance": {
+      "effect": "WAAPI 1000 ms cubic-bezier(.16,1,.3,1), fill backwards: nav children fade from -10 px staggered 80 ms; headline lines and spec rise 18 px at 220, 340, 460 ms; the film intro starts at the same moment",
+      "hand_off": "splash t > 1.16 s"
+    },
+    "reel_mapping": "the splash plays reel seconds 1.94 -> 3.94, measured at .08 s steps from the original"
+  },
+  "ambient": ["the glowing line's travelling pulse while the carousel is on screen", "spinning vortex inside the film"],
+  "signature": [
+    {
+      "module": "chroma-key-film",
+      "params": "flat green keyed in WebGL: a = 1 - smoothstep(.06,.32, g - max(r,b)); spill clamp g = min(g, min(.96 m, (r+b)/2 + .05)); premultiplied alpha; two passes per draw (a transparent pass for the layer above the nav, then a pass on the stage colour)"
+    },
+    {
+      "module": "frame-cache-capture",
+      "params": "a hidden 2x2 px muted video plays through once; requestVideoFrameCallback grabs each presented frame (max width 1600) as a JPEG blob q .9 indexed by floor(mediaTime*25); missing frames filled by seeking (1.5 s timeout); 14-bitmap LRU; nearest cached frame when the wanted one is missing"
+    },
+    {
+      "module": "stream-over-nav-layer",
+      "params": "a second canvas z 21 repeats the top band of the keyed frame so the film passes in front of the fixed header"
+    },
+    {
+      "module": "spoke-tags-3d",
+      "params": "7 flat bars in their own transparent three.js canvas pointing at the centre, with a per-bar angle, inner and outer distance, depth offset and width; orientation-corrected text"
+    },
+    {
+      "module": "circle-reveal",
+      "params": "clip-path circle centred on the projection of a 3D object, radius from a knot table, then removed"
+    },
+    {
+      "module": "orbit-line-shader",
+      "params": "three tube layers (radius 2.4, 6, 13) with a shader for visible range lo..hi, end fades, a travelling pulse and a bright head"
+    },
+    {
+      "module": "label-decal",
+      "params": "DecalGeometry label drawn on a canvas texture in the brand font, so product lettering stays crisp"
+    },
+    {"module": "canvas-splash", "params": "seeded generative stream and ring on a 2D canvas, DPR-aware up to 2"}
+  ],
+  "motion_rules": [
+    "nothing is baked into the film: all text is HTML, SVG or canvas",
+    "the stage colour is drawn by the page, not by the video, so it can warm from dim to linen",
+    "scrolling back up reverses everything; the landing rewinds at x4.12",
+    "one rAF loop that runs only while something moves",
+    "the mouse wheel never switches carousel items"
+  ],
+  "reduced_motion": "no splash, entrance, intro or film caching; the keyed start still stays with no stream; no transitions; the landing jumps to its end; switches are instant; the line is fully drawn; the circle clip is removed past halfway",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": [
+      "flat green of the film and the still, and its spread",
+      "film fps, frames, seconds of each beat",
+      "the film's last frame subject centre (for the dive and the circle centre)",
+      "model heights (bag, cup) and the label region",
+      "bean crop boxes"
+    ],
+    "chosen_on_feature": [
+      "film second at which the stream stops crossing the nav (1.60-1.85)",
+      "reel-to-film knot table",
+      "7 tag bars (angle, inner and outer distance, depth offset, width)",
+      "orbit line control points"
+    ],
+    "design": [
+      "splash ring knots and drop counts",
+      "dive and circle knots",
+      "landing windows and the x4.12 rewind",
+      "switch 600 ms * |steps|^.5",
+      "fov 34 (50 portrait) for the tags, fov 24 for the ring",
+      "tone mapping exposure .62 -> 1.0",
+      "units and tier breakpoints"
+    ]
+  },
+  "lessons": [
+    "shoot the film on flat chroma green and key it in the page: the stage colour, the dive filters and a second layer in front of the nav all become possible",
+    "scrub limited by what is cached: draw the nearest cached frame, never a blank",
+    "product lettering should be a decal drawn in code, not baked into a generated model",
+    "a reveal can be centred on the screen position of a 3D object",
+    "a time-driven landing that rewinds faster than it plays makes scroll-back feel instant but still continuous"
+  ],
+  "quirks": [
+    "three sections share one reel clock (splash 1.94-3.94, scroll 3.94-9.00, landing 9.00-10.83)",
+    "the page uses three WebGL canvases (keyed film, tags, carousel) and one 2D canvas (splash) plus the stream layer",
+    "the prompt asks for GLBs embedded as base64 after compression, so the page is self-contained apart from three.js"
+  ],
+  "qa_hook": ""
+}

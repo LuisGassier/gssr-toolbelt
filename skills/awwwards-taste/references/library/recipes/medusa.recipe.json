@@ -1,0 +1,339 @@
+{
+  "id": "medusa",
+  "source": {"prompt": "ms-prompts-medusa.md", "card": "site-medusa-field-simulator.md"},
+  "tier": "composed",
+  "premise": "a procedural machine floats in the middle of an instrument dashboard and a looping tour opens each assembly in turn; every pose, camera move and gauge on the page is a pure function of one scrubbable playhead",
+  "genes": {
+    "subject": "machine-field-simulator",
+    "stage_colour": {"mode": "flat-light", "value": "#F1FBFA", "origin": "chosen"},
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "simulator",
+      "family": "timeline",
+      "carrier": "pinned-model",
+      "render": "webgl",
+      "placement": "fullscreen-fixed",
+      "driver": ["autoplay", "drag-spring"],
+      "state": {
+        "primary": {
+          "variable": "t",
+          "kind": "continuous",
+          "extent": "playhead 0-25 s, looped: playT = (playT + dt) % 25 with dt capped at .05 s; one value drives the machine, the camera and every HUD number",
+          "inputs": [
+            "autoplay",
+            "click or drag the timeline rail to scrub (both directions work)",
+            "assembly buttons seek to a section (6 of them; the hero one seeks to 21 s)",
+            "pause button or Space"
+          ],
+          "smoothing": "none: each channel is sampled with smoothstep between keyframes; a duplicate key time makes a step"
+        },
+        "secondary": [
+          {
+            "variable": "orbit",
+            "kind": "continuous",
+            "driver": "drag on the canvas",
+            "effect": "azimuth unbounded, pitch clamped to +-.9 rad, eased toward the target by .12 per frame; added to the tour's camera"
+          },
+          {
+            "variable": "display_toggles (4)",
+            "kind": "discrete",
+            "driver": "buttons: labels, exploded view, jet wake, free turntable",
+            "effect": "a manual toggle overrides the section's own setting and lasts until the next section starts; seeking clears them"
+          },
+          {
+            "variable": "playing",
+            "kind": "discrete",
+            "driver": "pause button, Space",
+            "effect": "stops the playhead; scrubbing still works"
+          }
+        ]
+      },
+      "time_map": {
+        "kind": "keyframes",
+        "keyframes": {
+          "curve": "smoothstep (3t^2 - 2t^3) between consecutive keys",
+          "shared_keys": false,
+          "note": "each channel has its OWN key times; the whole machine is posed from these 18 channels plus the sections table",
+          "channels": [
+            {"id": "py", "keys": [[0, -5.2], [2.6, 0.25], [22.1, 0.25], [25, 7.6]]},
+            {"id": "fol", "keys": [[0, 0.8], [2.6, 0], [21.9, 0], [23, 0.62], [24.2, 0.62], [25, 0.25]]},
+            {"id": "tilt", "keys": [[0, 0.38], [2.6, 0], [22.1, 0], [23.2, 0.3], [25, 0.42]]},
+            {"id": "roll", "keys": [[0, -0.22], [2.6, 0], [22.1, 0], [23.2, 0.18]]},
+            {"id": "curl", "keys": [[0, 0.06], [1.5, 0.08], [3, 1], [21.9, 1], [23, 0.05], [25, 0.05]]},
+            {"id": "jet", "keys": [[0, 1], [1.7, 1], [2.5, 0], [21.9, 0], [22.4, 1], [25, 1]]},
+            {
+              "id": "dist",
+              "keys": [
+                [0, 9.5],
+                [2.7, 14],
+                [3.4, 14],
+                [4.3, 7.2],
+                [5.6, 7.2],
+                [6.5, 13],
+                [9.3, 13],
+                [10.1, 14.2],
+                [12.1, 14.2],
+                [12.9, 11.6],
+                [14.9, 11.6],
+                [15.9, 18],
+                [20.3, 18],
+                [21, 14.6],
+                [22, 14.6],
+                [23, 9.8],
+                [25, 9.8]
+              ]
+            },
+            {
+              "id": "az",
+              "keys": [
+                [0, 0.55],
+                [2.7, 0],
+                [3.4, 0],
+                [4.3, -0.62],
+                [5.6, -0.18],
+                [6.5, 0.3],
+                [9.3, -0.28],
+                [10.1, 0.5],
+                [12.1, 0.72],
+                [12.9, 0],
+                [14.9, 0.3],
+                [15.9, 0],
+                [22, 0],
+                [23, -0.5],
+                [25, -0.3]
+              ]
+            },
+            {"id": "turn", "keys": [[15.9, 0], [20.4, 5.76], [21.4, 6.2832], [25, 6.2832]]},
+            {
+              "id": "el",
+              "keys": [
+                [0, 0.12],
+                [2.7, 0.06],
+                [5.6, 0.1],
+                [6.5, 0.34],
+                [9.3, 0.3],
+                [10.1, 0.12],
+                [12.1, 0.1],
+                [12.9, -0.82],
+                [14.9, -0.72],
+                [15.9, 0.1],
+                [22, 0.1],
+                [23, 0.02]
+              ]
+            },
+            {
+              "id": "ty",
+              "keys": [
+                [0, -0.3],
+                [2.7, -0.75],
+                [3.4, -0.75],
+                [4.3, 0.45],
+                [5.6, 0.45],
+                [6.5, 0.95],
+                [9.3, 0.95],
+                [10.1, -0.75],
+                [12.1, -0.75],
+                [12.9, -0.5],
+                [14.9, -0.5],
+                [15.9, 0.2],
+                [20.3, 0.2],
+                [21, -0.65],
+                [22, -0.65],
+                [23, 0.2],
+                [25, 0.5]
+              ]
+            },
+            {
+              "id": "tx",
+              "keys": [[0, 0], [3.4, 0], [4.3, 0.35], [5.6, 0.35], [6.5, 0], [10.1, 0], [10.1, -0.8], [12.1, -0.8], [12.9, 0]]
+            },
+            {"id": "optic", "keys": [[3.5, 0], [4.4, 1], [5.3, 1], [5.9, 0]]},
+            {
+              "id": "petal",
+              "keys": [[5.8, 0], [6.7, 0.92], [9.2, 0.92], [10, 0], [15.9, 0], [16.9, 0.6], [19.4, 0.6], [20.5, 0]]
+            },
+            {
+              "id": "pump",
+              "keys": [[6.7, 0], [7.8, 1], [9.1, 1], [9.9, 0], [15.9, 0], [16.9, 1], [19.4, 1], [20.5, 0]]
+            },
+            {"id": "apart", "keys": [[10, 0], [10.9, 1], [11.8, 1], [12.5, 0]]},
+            {"id": "siphon", "keys": [[12.9, 0], [13.7, 1], [14.7, 1], [15.4, 0]]},
+            {"id": "expl", "keys": [[15.9, 0], [17.3, 1], [19.2, 1], [20.6, 0]]}
+          ],
+          "channel_roles": {
+            "py": "body height",
+            "fol": "how much the camera target follows the body",
+            "tilt": "body pitch",
+            "roll": "body roll",
+            "curl": "arm coil 0 trailing -> 1 coiled",
+            "jet": "jet thrust on/off",
+            "dist": "camera distance",
+            "az": "camera azimuth",
+            "turn": "turntable angle (radians, 6.2832 = one turn)",
+            "el": "camera elevation",
+            "ty": "target y",
+            "tx": "target x",
+            "optic": "optic unscrew",
+            "petal": "bell petals hinge open",
+            "pump": "pump core lifts out",
+            "apart": "one arm's links separate",
+            "siphon": "siphon telescopes",
+            "expl": "exploded view"
+          }
+        },
+        "sections": [
+          {"t": 0, "id": "jet-in"},
+          {"t": 2.6, "id": "hold"},
+          {"t": 3.3, "id": "assembly-1-optics"},
+          {"t": 5.7, "id": "assembly-2-bell"},
+          {"t": 7.5, "id": "assembly-3-pump"},
+          {"t": 9.9, "id": "assembly-4-arm"},
+          {"t": 12.7, "id": "assembly-5-siphon"},
+          {"t": 15.8, "id": "teardown (330 deg turntable, everything apart)"},
+          {"t": 19.3, "id": "reassembly (parts return before the turn ends)"},
+          {"t": 21, "id": "hold-wide"},
+          {"t": 22, "id": "depart (jets upward and leaves the frame)"}
+        ]
+      },
+      "ui_beats": {
+        "anchor": "world",
+        "items": [
+          {
+            "id": "labels",
+            "effect": "up to 4 per section, each projected from a 3D anchor on the machine with a leader line and a dot; label offset is clamped inside the frame; opacity transition .25 s"
+          },
+          {
+            "id": "hud",
+            "effect": "every value is a function of t: pressure(t) = 18 + 1.4 sin(1.3t) + jet*beat*78; load, battery, draw, temperature, attitude, depth, arm rows and subsystem pills; in the teardown section every arm row and pill reads detached"
+          },
+          {"id": "live-chart", "effect": "pressure trace of the last 2.4 s with a grey ghost lagging .14 s"}
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "machine",
+      "kind": "model",
+      "format": "code-built: bell with 8 hinged glass sectors, pump core, optic, 3-stage siphon, 8 arms of 28 links (224 links, 7 instanced meshes), stage rings, 90 wake bubbles; no files",
+      "measure": ["none: geometry is parametric"],
+      "brief_inferred": "No generation needed: the whole machine is three.js geometry and materials."
+    }
+  ],
+  "frame": {
+    "design": [1280, 720],
+    "unit": "html font-size = min(.78125vw, 1.3889vh), so 1rem = 10 px at 1280x720 and every HUD size is in rem",
+    "phones": {
+      "max_width": 820,
+      "layout": "same-with-variables",
+      "note": "root size 10px; the side cards, load meter, meta, plus rows, rulers and the footer hide; header, mode, assembly buttons and the operation log remain; camera distance multiplied by clamp(1.35/aspect, 1, 2.1)"
+    }
+  },
+  "tokens": {
+    "static": {
+      "bg": "#F1FBFA",
+      "bg2": "#E3F4F3",
+      "ink": "#0E3A3D",
+      "mid": "#5D8284",
+      "faint": "#9DBCBC",
+      "line": "#D3E8E7",
+      "accent": "#FF5A3C",
+      "teal": "#0F9D8A",
+      "aqua": "#46C9BF"
+    },
+    "card": "white 72% with 10px backdrop blur so arms pass softly behind"
+  },
+  "type": [
+    {"role": "title, big numbers, mode", "family": "Inter", "weights": [500, 600, 700]},
+    {
+      "role": "everything else",
+      "family": "JetBrains Mono",
+      "weights": [400, 500, 600],
+      "quirk": "tiny, widely spaced labels (a contrast risk at 5.6-7 px)"
+    }
+  ],
+  "chrome": [
+    "accent block with a line icon and a unit code",
+    "header with title and two subtitle lines",
+    "50-cell load meter",
+    "three cards on the left (jet with a live chart, power, arm coil)",
+    "four cards on the right (attitude, assemblies, display toggles, subsystems)",
+    "operating mode and detail line",
+    "operation log with pause button and a scrubbable rail with section ticks",
+    "footer"
+  ],
+  "intro": {
+    "kind": "none",
+    "note": "the tour starts at t = 0 as soon as the script runs; fonts.ready triggers the first HUD paint"
+  },
+  "ambient": [
+    "idle bob and sway scaled by (1 - jet)",
+    "stage rings drift slowly and rotate with the exploded view",
+    "pump core spins",
+    "90 wake bubbles stream from the nozzle when the wake is on"
+  ],
+  "signature": [
+    {
+      "module": "playhead-keyframes",
+      "params": "18 channels sampled with smoothstep; a sections table drives modes, labels, buttons and which display flags are on"
+    },
+    {
+      "module": "arm-chain-posing",
+      "params": "8 arms x 28 links posed each frame by walking the chain and accumulating a bend per link; 7 InstancedMesh parts per link; an exploded and a separated mode"
+    },
+    {
+      "module": "fresnel-glass",
+      "params": "MeshPhysicalMaterial patched with onBeforeCompile: alpha rises from .1 facing to .72 at grazing, plus an aqua rim glow"
+    },
+    {
+      "module": "mechanical-assemblies",
+      "params": "petals hinge at the rim, optic unscrews, pump lifts out, siphon telescopes, all driven by 0-1 channels"
+    },
+    {
+      "module": "projected-labels",
+      "params": "3D anchors projected to the screen with a coral leader line, up to 4 per section"
+    },
+    {
+      "module": "playhead-hud",
+      "params": "every gauge, pill and number computed from t, text written only when it changes"
+    },
+    {"module": "orbit-damping", "params": "drag orbit eased .12 per frame, pitch clamped"}
+  ],
+  "motion_rules": [
+    "everything is a function of the playhead, so scrubbing works in both directions",
+    "one continuous machine: nothing crossfades, parts hinge, unscrew, telescope and fly apart",
+    "arms are chains, never separate animations",
+    "the page stays light and technical: pale ground, deep ink, one accent, tiny spaced mono labels"
+  ],
+  "reduced_motion": "not specified in the prompt: add a paused hero pose with the scrub rail still working",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": [],
+    "chosen_on_feature": [],
+    "design": [
+      "the 18 channels and the 11 section times",
+      "bell radius 1.34, height 1.62, 8 sectors",
+      "arms 8 x 28 links",
+      "camera fov 26, pixel ratio capped 1.75",
+      "environment intensity .62, key light 2.3, exposure 1.02",
+      "dt cap .05 s",
+      "orbit gain .006 / .004 per pixel, pitch +-.9",
+      "HUD formulas"
+    ]
+  },
+  "lessons": [
+    "a whole hero can come from code with no image, video or model files: the cheapest 3D in the library for a person without Blender",
+    "drive pose, camera and instrument panel from one time value so the page is scrubbable and deterministic",
+    "pose a chain by accumulating a bend per link instead of animating links separately",
+    "a manual override of an automatic setting should expire when the next section starts",
+    "tiny monospace labels need a contrast and size check"
+  ],
+  "quirks": [
+    "two kinds of text: the dashboard copy (fictional product, not reused) and the numbers (kept)",
+    "the timeline rail is role=slider with tabindex but only Space is wired for the keyboard",
+    "three.js 0.170 from a CDN through an import map; the rest is one file"
+  ],
+  "qa_hook": "the timeline rail and the assembly buttons jump the playhead to a deterministic pose; no URL hook"
+}

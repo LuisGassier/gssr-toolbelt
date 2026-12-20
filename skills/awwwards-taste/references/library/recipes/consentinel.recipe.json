@@ -1,0 +1,221 @@
+{
+  "id": "consentinel",
+  "source": {"prompt": "ms-prompt-consentinel.md", "card": "site-consentinel-glass-plate.md"},
+  "tier": "static",
+  "premise": "a full-viewport hero where a looping video plate never moves and only the foreground performs: a glass nav pill, a headline with two masked lines, a glass panel with a meter, two figures and a glass call-to-action pill, all placed in the units of a measured comp",
+  "genes": {
+    "subject": "software-product-hero",
+    "stage_colour": {"mode": "video-plate", "value": "#E6EDF6", "origin": "chosen"},
+    "finale": "none"
+  },
+  "acts": [
+    {
+      "id": "hero",
+      "family": "static",
+      "carrier": "looping-video",
+      "render": "dom",
+      "placement": "fullscreen-fixed",
+      "driver": ["hover"],
+      "state": {
+        "primary": null,
+        "secondary": [
+          {
+            "variable": "menu_open",
+            "kind": "discrete",
+            "driver": "burger click, any link, outside click, Escape, or the frame becoming landscape",
+            "effect": "portrait frames collapse the nav and call-to-action into a panel that fades and scales in 260 ms; focus returns to the burger on Escape"
+          },
+          {
+            "variable": "plate_playing",
+            "kind": "discrete",
+            "driver": "prefers-reduced-motion (live), tab visibility",
+            "effect": "the video is paused on frame 1 when the user asks for less motion and resumes when the preference or visibility changes"
+          }
+        ]
+      },
+      "ui_beats": {
+        "anchor": "screen",
+        "items": [
+          {
+            "id": "cta-and-meet-pills",
+            "effect": "hover lifts 2u in 350 ms cubic-bezier(.2,.7,.3,1); only when reduced motion is not requested"
+          }
+        ]
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "plate",
+      "kind": "clip",
+      "format": "1920x1080 H.264, 10.04 s, silent, 4.7 MB, played muted in a loop with a poster",
+      "stage": "pale blue-white studio backdrop",
+      "measure": [
+        "backdrop colour at the borders",
+        "fps",
+        "frames",
+        "loop seam: first frame vs last frame",
+        "sphere centre and radius in the poster (for the square thumbnail crop)"
+      ],
+      "brief_inferred": "Locked 16:9 camera on a pale blue-white studio backdrop: one crystal glass sphere intersected by a thin glass blade, an almost imperceptible push-in and slowly travelling caustics, a seamless 10 s loop, no text, centred so the foreground columns stay clear."
+    },
+    {
+      "id": "poster",
+      "kind": "still",
+      "format": "1920x1080 first frame of the plate, used before the video plays and for reduced motion",
+      "measure": ["same backdrop colour as the plate"],
+      "brief_inferred": "First frame of the plate, exported as a still."
+    },
+    {
+      "id": "thumbnail",
+      "kind": "still",
+      "format": "small square crop of the poster centred on the sphere, shown in a 64u circle",
+      "measure": ["sphere centre and radius in the poster"],
+      "brief_inferred": "A square crop of the poster around the glass sphere; no separate generation needed."
+    }
+  ],
+  "frame": {
+    "design": [1280, 960],
+    "unit": "min(100vw/1280, 100vh/960) (100dvh where supported); every dimension is calc(N*var(--u))",
+    "phones": {"max_width": 640, "layout": "separate"},
+    "tiers": [
+      {
+        "id": "desktop",
+        "when": "aspect >= 87:80 and width >= 900 and height >= 640",
+        "u": "min(100vw/1280, 100vh/960)",
+        "layout": "every element absolutely placed by frame coordinates (--x, --y) against the card"
+      },
+      {
+        "id": "compact",
+        "when": "max-aspect-ratio 87/80, or width <= 899, or height <= 639",
+        "u": "min(100vw/880, 100vh/1220); pad 52",
+        "layout": "wrappers become a flex column distributed to the frame; compact landscape (aspect >= 1:1): 1240x820, pad 46, copy and panel side by side; rotated phone (height <= 520): 900x560, pad 30"
+      },
+      {
+        "id": "mobile",
+        "when": "width <= 640 and portrait",
+        "u": "min(100vw/600, 100vh/940), plus a second scale t = max(u, min(.85px, 100vh/780)) for reading type and controls so labels stay legible and tappable",
+        "layout": "headline 66u, panel full width 212t tall, both figures stay on one line with the slash, meet pill full width"
+      }
+    ],
+    "note": "tiers are keyed to the SHAPE of the frame, not to a device width; the burger is structurally unreachable on landscape desktop"
+  },
+  "tokens": {
+    "static": {"ink": "#020C21", "frame": "#E6EDF6", "cta": "#0F1B31", "accent": "#4A78B0", "muted": "#59627E"},
+    "glass": "white 78% fill, 1u white border, 40u backdrop blur, a 1.3u ring of the plate's blue at 20%, inset highlights",
+    "weights": "unusual intermediates used exactly: 200, 360, 400, 425, 470, 500, 520, 570"
+  },
+  "type": [
+    {
+      "role": "all",
+      "family": "Inter variable 100-900",
+      "quirk": "display-block; headline 98u/360 with -0.035em tracking; figures 100u/200; per-element optical width scale (scaleX 0.8707 to 0.9858) matches the comp's metrics"
+    }
+  ],
+  "chrome": [
+    "brand mark and wordmark",
+    "glass nav pill with two icons and a divider",
+    "primary pill with a round knob",
+    "headline with eyebrow and tag row",
+    "glass panel with title, shield disc, scale and meter",
+    "two figures with labels and a drawn slash",
+    "glass pill with a sphere thumbnail"
+  ],
+  "intro": {
+    "kind": "one WAAPI timeline, once, then it deletes itself",
+    "pre_state": "class `pre` on html, added by an inline head script before first paint; foreground starts hidden (opacity 0, clip-path inset(100% 0 -14% 0), scale 0 on the meter, dot and slash); the plate never animates",
+    "self_heal": "the class is removed after 4000 ms whatever happens, so a failed script never leaves the page invisible",
+    "behaviours": {
+      "A masked rise": "headline lines and the two figures",
+      "B quiet lift": "eyebrow, tag, labels, brand",
+      "C glass settle": "pills, panel, play button, burger",
+      "D accent": "meter draw, shield, dot, divider"
+    },
+    "easings": {"EXPO": "cubic-bezier(.16,1,.3,1)", "SOFT": "cubic-bezier(.22,.7,.25,1)", "GLASS": "cubic-bezier(.2,.75,.28,1)"},
+    "scalar": "on width <= 640 both durations and delays are multiplied by .86",
+    "steps": [
+      {"t": [60, 600], "what": "brand: lift .55em"},
+      {"t": [150, 700], "what": "nav pill: settle from .99, .5em"},
+      {"t": [200, 700], "what": "call-to-action: settle from .985, .5em"},
+      {"t": [150, 700], "what": "burger: settle from .9, .4em"},
+      {"t": [300, 520], "what": "eyebrow: lift .8em"},
+      {"t": [380, 980], "what": "headline line 1: masked rise"},
+      {"t": [470, 980], "what": "headline line 2: masked rise"},
+      {"t": [720, 640], "what": "play button: settle from .88"},
+      {"t": [770, 560], "what": "tag: lift .7em"},
+      {"t": [800, 880], "what": "panel: settle from .982, 1.4em"},
+      {"t": [1020, 700], "what": "shield disc: scale .86 -> 1"},
+      {"t": [1080, 520], "what": "dot: scale 0 -> 1"},
+      {"t": [1120, 820], "what": "meter fill: scaleX 0 -> 1"},
+      {"t": [920, 860], "what": "figure 1: masked rise"},
+      {"t": [990, 860], "what": "figure 2: masked rise"},
+      {"t": [1030, 520], "what": "label 1: lift .6em"},
+      {"t": [1075, 520], "what": "label 2: lift .6em"},
+      {"t": [1010, 700], "what": "slash: scaleY 0 -> 1"},
+      {"t": [1140, 820], "what": "meet pill: settle from .985, 1.2em"}
+    ]
+  },
+  "ambient": ["the looping plate: a push-in and travelling caustics, nothing else moves"],
+  "signature": [
+    {
+      "module": "frame-coordinate-helpers",
+      "params": "top-, centre-, bottom- and right-anchored classes read inline --x and --y in frame units; on compact and mobile tiers the wrappers stop being display:contents and flow as a column"
+    },
+    {
+      "module": "optical-width-scale",
+      "params": "a per-element scaleX (0.8707, 0.9634, 0.9858, 0.9209) copied from the comp's metrics; dropped on phones"
+    },
+    {
+      "module": "shape-keyed-tiers",
+      "params": "three tiers keyed to aspect ratio and size, two scales (u for composition, t floored for reading type)"
+    },
+    {
+      "module": "glass-surface",
+      "params": "white 32-78% fill, 40u backdrop blur, inset highlights, prefixed and unprefixed backdrop-filter"
+    },
+    {
+      "module": "pre-state-entrance",
+      "params": "inline head script adds a pre class before first paint, WAAPI timeline removes it, 4 s self-heal"
+    },
+    {
+      "module": "plate-motion-preference",
+      "params": "pause on frame 1 for reduced motion, follow the preference live, resume on visibility and canplay"
+    }
+  ],
+  "motion_rules": [
+    "the background plate is the stage and never animates; only the foreground performs",
+    "four entrance behaviours, no more",
+    "every glass surface ships both -webkit-backdrop-filter and backdrop-filter",
+    "all layout in calc(N*var(--u)) or calc(N*var(--t)); no hard-coded px except the 2px video bleed"
+  ],
+  "reduced_motion": "the plate pauses on frame 1 and follows the preference live; the pre class is never added, so the page renders finished with no entrance; hover lift is off",
+  "acceptance": "absent",
+  "numbers": {
+    "measurable": [
+      "backdrop colour of the plate",
+      "plate fps, frames, duration and loop seam",
+      "sphere centre and radius in the poster (thumbnail crop)",
+      "foreground element positions against the sphere (nothing may cover it)"
+    ],
+    "chosen_on_feature": ["foreground coordinates (--x, --y) measured on the 1280x960 comp, kept clear of the sphere"],
+    "design": [
+      "weights 200/360/400/425/470/500/520/570",
+      "optical scales per element",
+      "entrance call order, delays and durations (table in intro.steps)",
+      "tier breakpoints and the two scales",
+      "hover lift 2u / 350 ms"
+    ]
+  },
+  "lessons": [
+    "the foreground is a performance over a still stage: the plate never animates, so entrance timing is fully controllable",
+    "pre-states belong in a class added before first paint and removed by the timeline, with a timed self-heal, so no-JS, no-WAAPI and reduced motion all render the finished page",
+    "key responsive tiers to the frame's shape, not to device widths, and use a second floored scale for reading type",
+    "a looping plate needs a seamless loop and a poster; for reduced motion hold frame 1"
+  ],
+  "quirks": [
+    "the page never scrolls",
+    "the source prompt lost part of its markup (the logo svg, the headline text lines, the tagline, the play button and the panel subtext are blank in the file): the recipe records the structure, not that missing markup",
+    "the prompt asks for exact intermediate font weights and per-element optical scales; both are part of the comp's fidelity"
+  ],
+  "qa_hook": ""
+}

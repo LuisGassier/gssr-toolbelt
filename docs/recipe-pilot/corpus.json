@@ -435,11 +435,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
-   "fit": "FITS",
+   "status": "recipe",
+   "recipe": "coffee-spiral",
+   "card": "site-coffee-spiral-keyed-film.md",
+   "fit": "+PARAM",
    "fit_schema": "v2",
    "read": "full",
-   "note": "composed; chroma-keyed decoded film + GLB ring; heavy production; card not added"
+   "note": "chroma-green film keyed in WebGL with the stage colour drawn by the page and a second layer in front of the nav; one reel clock across splash, scroll film, dive, circle reveal and landing; needs ui_beats.anchor 'world' (circle centred on a projected 3D object, 3D tag canvas), same additive as medusa; no card exists yet"
   },
   {
    "id": "consentinel",
@@ -489,10 +491,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
-   "fit": "BREAKS",
-   "fit_schema": "v1.1",
-   "read": "skim"
+   "status": "recipe",
+   "recipe": "consentinel",
+   "card": "site-consentinel-glass-plate.md",
+   "fit": "+PARAM",
+   "fit_schema": "v2",
+   "read": "full",
+   "note": "static hero over a looping plate; needed frame.tiers (three tiers keyed to frame shape with a second floored scale) beyond frame.phones; 'no JS renders finished' is stated here (my earlier 0-of-22 count missed it)"
   },
   {
    "id": "emberbun",
@@ -1186,11 +1191,13 @@
     ],
     "confidence": "heuristic"
    },
-   "status": "raw-only",
-   "fit": "FITS",
+   "status": "recipe",
+   "recipe": "medusa",
+   "card": "site-medusa-field-simulator.md",
+   "fit": "+PARAM",
    "fit_schema": "v2",
    "read": "full",
-   "note": "single-playhead procedural 3D + HUD; card site-medusa-field-simulator added"
+   "note": "all procedural, no media; time_map.keyframes needs per-channel key times (keyframes.channels) not only shared keys, and ui_beats.anchor needs a 'world' value (3D anchors projected to the screen); no reduced-motion section in the prompt"
   },
   {
    "id": "mint-tin",
