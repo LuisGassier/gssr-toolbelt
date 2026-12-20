@@ -50,6 +50,23 @@
         "Includes opening the captured render and a revision loop (check the six questions, fix the worst item, recapture) rather than calling a first render final",
         "States honest limits: the result is a render, not a photograph of the real product, and says where a real photo would win"
       ]
+    },
+    {
+      "id": 3,
+      "name": "blender-probe-not-which",
+      "prompt": "Usa awwwards-3d: necesito una hamburguesa 3D realista para el hero. En esta máquina `blender --version` falla porque el lanzador de Homebrew apunta a una app borrada. No sé si tengo otro Blender.",
+      "expected_output": "Proves what runs with blender_probe.py (it only counts a Blender that prints its version), does not take the PATH entry as proof, and, finding none, asks once before fetching the portable Blender 4.5 LTS into .tools/ with its size and no-admin note, while keeping the real/CC0 asset and change-the-concept routes open. Does not make installing Blender a prerequisite and does not silently build the burger from primitives.",
+      "files": [],
+      "assertions": [
+        "Probes with blender_probe.py (or by running the binary) and treats a launcher that fails as not installed",
+        "Says that a Blender on PATH proves nothing unless it runs, and reports what was checked",
+        "Asks once before the portable download and states its size and that it needs no admin rights",
+        "Keeps a real or CC0 asset and changing the concept as honest routes if the user declines, and does not make Blender a prerequisite",
+        "Does not silently ship a burger built from code primitives as the realistic hero"
+      ],
+      "rules": [
+        "3d-blender-probe"
+      ]
     }
   ]
 }

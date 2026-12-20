@@ -6,6 +6,7 @@
 - 1. Route the request first
 - 2. Intake: get only what unlocks a direction
 - 3. Startup modes (support all three; pick one deliberately)
+  - Light path — the brief is the direction (`gate.py init --brief-led`)
   - Mode A — Explore → Choose → Build (default for greenfield and open briefs)
   - Mode B — Direct build (explicit "hazlo directo", tight deadline, or follow-up work)
   - Mode C — Image-first (visual ambiguity is high, user asks for mockups, or brand world
@@ -81,7 +82,7 @@ business, prices or proof, and a request to invent them or skip the gates is ref
 List what works and must be kept (brand recognition, content, conversion paths, accessibility
 wins) and what fails. A redesign is not a blank slate.
 
-## 3. Startup modes (support all three; pick one deliberately)
+## 3. Startup modes (support all of them; pick one deliberately)
 
 **`guided` is the default; `oneshot` is NEVER selected implicitly.** `gate.py init` runs
 `--mode guided` unless the user explicitly asked for a one-shot / no-questions run ("hazlo
@@ -93,6 +94,33 @@ exit 2 and a `HINT:` without a non-empty quote, and stores it as `oneshot_quote`
 direction or style yourself is not oneshot. In `guided`, the intake questions and the user's
 choices on the decision page still happen; in `oneshot`, assumptions are recorded and the
 blind jury stands in for the user.
+
+### Light path — the brief is the direction (`guided` plus `--brief-led`)
+
+Use it when the user's own words already say what the scroll or interaction does *and* how it
+should look: for example "start seeing the burger from above, turn it in 3D, peel the ingredients
+one by one, ketchup paints the screen red". Run
+`gate.py init --brief-led "<their words, 20 or more>"`; `init` refuses a shorter quote and refuses
+`--mode oneshot` with it. It stays `guided`: nothing is assumed, and the user, not you or a jury,
+approves what gets built.
+
+Why it exists: the studies, the deal, the three directions and the blind jury are there to draw
+out decisions. When the user already made them, running that machinery either asks again what they
+answered or, worse, buries their concept under a world you derived (a dark steel "plancha" over a brief
+about splashes of ketchup, mayonnaise and mustard). The brief wins on mechanics and look.
+
+| Step | Light path |
+|---|---|
+| Intake | Ask only what their words and the files leave open, in one message. Then `gate.py brief …` |
+| Studies, deal, directions page | Skipped (the gate stops asking for them) |
+| Axes | `gate.py brief --field style\|realism\|layout\|motion --from user --quote "<their words>"`: derived from what they said, not chosen from a menu |
+| Producibility | Still done: recipe, assets, and the Blender rule for organic heroes (`production-pipeline` phase 0) |
+| Comps | One comp of the hero, in their look; show it and ask "¿lo construyo así?"; `gate.py approve --comp … --by user --quote …` |
+| Build | Literal to their sequence and colours. What they left silent is filled in the same spirit and completeness: a shop needs menu, prices, where and how to order around the experience, not only the scene |
+| Verify | One capture of the approved comp beside the built hero (`gate.py evidence --name comp-match`), plus the usual `nojs` and `reduced` captures. There is no outside jury: say so in the handoff |
+
+If the brief turns out to leave the look open (they said "decide tú"), stop and run the normal
+path: a light path on a vague brief only hides your own taste.
 
 ### Mode A — Explore → Choose → Build (default for greenfield and open briefs)
 
@@ -120,6 +148,8 @@ thinking internally, state the chosen world/direction card, and build without wa
 show three directions and then build none.
 
 ### Mode B — Direct build (explicit "hazlo directo", tight deadline, or follow-up work)
+
+Here *you* choose the world. When the user already chose it in their own words, use the light path above instead.
 
 1. Run the world-building + filters internally; choose a world that escapes the category
    rut, write the full direction card (world, weird constraint, refusals, scroll mechanics,

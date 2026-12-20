@@ -2,10 +2,10 @@
 name: awwwards-3d
 description: "Obtain or build the 3D models, materials and lighting that make a website image look real: download CC0 HDRIs, PBR textures and glTF models; build models in Blender when it is installed (sculpting, UVs, baking, GLB export) or in code for simple geometry (bevels, lathe, extrude, painted textures); light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web; también «hazme un modelo 3D realista», «renderiza este producto», «consigue texturas PBR y luz de estudio», «hazlo en Blender». Do NOT use for real-time WebGL scenes or shaders (awwwards-webgl), site auditing (awwwards-audit), or full-site art direction (awwwards-taste)."
 license: MIT
-compatibility: "Node.js 22+ and headless Chrome for shoot.mjs renders; Python 3.10+ for polyhaven.py CC0 downloads. Blender is a first-class route when installed (strongly preferred for realistic organic or hero objects); code-only modelling remains available when it is not. Network is needed for CC0 assets; code-only modelling works offline."
+compatibility: "Node.js 22+ and headless Chrome for shoot.mjs renders; Python 3.10+ for polyhaven.py and blender_probe.py. Blender 4.5 LTS (run it headless) is the preferred route for realistic organic or hero objects: blender_probe.py checks that one runs and can fetch a portable copy into .tools/ (about 350 MB, network). Code-only modelling stays available for simple man-made objects and works offline."
 metadata:
   author: gssr-toolbelt
-  version: "1.3.2"
+  version: "1.4.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -19,10 +19,11 @@ are perfect primitives with sharp edges. Fix them in that order because each ear
 dominates the look of the next. A custom shader is the last tool to reach for, not the first,
 since it cannot rescue bad light or an unconvincing surface.
 
-Blender is a first-class route, not a workaround: when it is installed (`blender --version`),
-use it for organic or hero objects (food, characters, products) that need sculpting, UVs,
-baking and real GLB export. Code modelling, CC0 downloads and headless Chrome remain
-available when Blender is not installed or the object is simple.
+Blender is a first-class route, not a workaround, for organic or hero objects (food,
+characters, plants, products that need sculpting, UVs, baking and a real GLB). Check that one
+*runs* with `python3 scripts/blender_probe.py`; a `blender` on PATH can be a dead launcher. If
+none runs, a portable copy can be fetched (`--install`, see the route table). Code modelling,
+CC0 downloads and headless Chrome cover the simple man-made objects.
 
 ## Route
 
@@ -44,9 +45,11 @@ available when Blender is not installed or the object is simple.
 - **The route comes before the model.** Every focal object gets a route from the table below,
   so that the cheapest convincing source wins; procedural noise pretending to be a material
   fails the shot and the quality gate.
-- **Don't avoid Blender.** If Blender is installed (or can be installed), prefer it over
-  code-built primitives for organic, food or hero objects; a code-only burger, face or product
-  that reads as a toy is a failed route, not a budget win.
+- **Don't avoid Blender, and don't assume it.** Probe it; if it runs, or can be fetched with the
+  user's yes, prefer it over code-built primitives for organic, food or hero objects, because a
+  code-only burger, face or plant reads as a toy and that is a failed route, not a budget win.
+  Blender is preferred, never required: the user may decline to
+  install anything, and then the honest routes are a real or CC0 asset, or changing the concept. <!-- rule:3d-blender-probe -->
 - **Honesty over a quiet weak render.** When no route can reach the needed quality, saying so
   plainly and offering "change the concept" is part of the job, because the user can only make
   an informed decision from an honest report.
@@ -81,7 +84,7 @@ Take the first route that can reach the quality the shot needs.
 | --- | --- | --- |
 | Real image | Products, people, places, software UI | A photograph or a real screenshot beats any model of it; modelling what already exists as a picture adds cost for less fidelity, so a real image wins. |
 | CC0 library | HDRIs, wood, fabric, stone, plaster, furniture, props | `scripts/polyhaven.py`, no key. Start here for every HDRI and material because measured assets beat procedural noise. |
-| Blender (when installed) | Organic or hero objects: food, characters, products needing sculpting, UVs, baking or a real GLB | **Preferred route for photorealism.** Check `blender --version`; sculpt/model, bake PBR textures and export GLB. Do not downgrade a photoreal organic brief to code primitives because Blender was not checked. |
+| Blender (runs here, or portable) | Organic or hero objects: food, characters, plants, products needing sculpting, UVs, baking or a real GLB | **Preferred route for photorealism.** `python3 scripts/blender_probe.py` proves it runs. None? Ask once (guided) before `--install`: Blender 4.5 LTS into `./.tools/`, about 350 MB, checksum-verified, no admin rights; in one-shot fetch it and report it. Build with `references/modeling-in-blender.md`. Do not downgrade a photoreal organic brief to code primitives because Blender was not checked. |
 | Image-to-3D service | A specific organic object with a reference photo | Only if the user already has access; check its output licence. Inspect the mesh. |
 | Model in code | Simple man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/modeling-in-code.md`. Not a substitute for sculpted organic or food realism. |
 | Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range, food | If neither Blender nor a real/CC0 asset is available, say so and offer installing Blender, a real image or a change of concept. <!-- rule:3d-change-concept --> |
@@ -94,6 +97,17 @@ For demanding modelling (rigged characters, mechanical assemblies, explainers) t
 one. It is optional.
 
 ### 2. Get the assets
+
+Organic hero (Blender route):
+
+```bash
+python3 scripts/blender_probe.py            # JSON; exit 0 only if a Blender really runs
+python3 scripts/blender_probe.py --install  # portable Blender 4.5 LTS into ./.tools/ (ask first when guided)
+.tools/Blender.app/Contents/MacOS/Blender -b --factory-startup --python build_models.py   # or the path the probe printed
+```
+
+`references/modeling-in-blender.md` explains how to build the parts and which export settings to use.
+Everything else:
 
 ```bash
 python3 scripts/polyhaven.py search hdri studio
@@ -175,7 +189,8 @@ node scripts/shoot.mjs --url http://localhost:5173 --steps .awwwards/states.json
 | Failure | Action |
 | --- | --- |
 | No route reaches the quality the shot needs | Say so plainly; offer "change the concept" or a real image/CSS alternative. A weak render shipped quietly is unacceptable, because the user cannot make an informed decision from it. |
-| Blender missing or not installed | State it plainly. Code/CC0 remains for simple or non-organic objects; for photoreal organic objects offer installing Blender, a real asset, image-to-3D or changing the concept instead of silently shipping a primitive-built demo. |
+| No Blender runs here | State it plainly. Code/CC0 remains for simple or non-organic objects; for photoreal organic objects offer the portable Blender (`blender_probe.py --install`), a real asset, image-to-3D or changing the concept instead of silently shipping a primitive-built demo. |
+| Blender script fails in the middle | Read the traceback, fix that function and rerun only it; export each part to its own GLB so one broken part does not lose the rest. |
 | CC0 asset download or network unavailable | Use an existing user-owned asset or a code-built/CSS fallback; record what is missing and what changed so the delivery report stays truthful. |
 | Headless Chrome unavailable or capture fails | Claiming a capture that does not exist would be false evidence, so report the error, give the exact `shoot.mjs` command, or ask the user for a screenshot. |
 | Render still reads plastic/demo after two fixes | Switch the route or simplify the concept; report the revision history and honest limits, since further blind tuning usually compounds the problem. |

@@ -4,6 +4,8 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
 
     gate.py init --mode guided|oneshot --user-asked "<user words>"   # also looks for an existing design.md
                                                      # guided is the default; --mode oneshot requires --user-asked with the user's explicit one-shot/no-questions words
+    gate.py init --brief-led "<user words that already pin the mechanic and the look>"   # light path: the brief is the direction
+                                                     # no studies, deal, direction page or outside jury; one comp the user approves, then build
     gate.py next                                    # the one thing to do now (read this instead of the whole state)
     gate.py deal [--reroll --steer "…"]             # the library assigns the direction to build + two challengers; write directions AFTER it
                                                      # --steer tilts the draw towards what the user asked ("más juguetón, menos de agencia"); it never fixes it
@@ -15,6 +17,7 @@ by forgetting it. Run from the project root. Exit 0 = gate open, 1 = blocked, 2 
     gate.py direction --from-page                   # after `decide.mjs` returned the user's pick (records its axes too)
     gate.py direction --option "Patio: …" --option "Costal: …" --option "Carta: …" --pick Patio --quote "…"
     gate.py brief --field style --value "skeuomorphic, lit by one hard sun" --from direction   # also: realism, layout, motion
+    gate.py blender --skip "why code is enough" --quote "<user words>"   # only the user can accept a code-built organic hero when Blender is installed
     gate.py asset --name oak --kind texture --file assets/oak/color.jpg --license CC0 --source URL
     gate.py comp  --id a --file shots/a.png --world "Talavera sign wall" \
                   --form "full-bleed tile wall as menu" --focal "painted phrase made of tiles"
@@ -63,6 +66,8 @@ STATE = HOME / "state.json"
 FILE_KINDS = ["photo", "screenshot", "render", "model", "texture", "hdri", "illustration"]
 CODE_KINDS = ["type", "shader", "geometry"]  # made by the code itself: no file, no licence
 MIN_COMPS = 2
+MIN_COMPS_BRIEF_LED = 1  # the brief is the direction: one comp to approve, not three worlds to choose from
+MIN_BRIEF_WORDS = 20  # fewer words than this do not pin a mechanic and a look: use the full path
 MIN_REFERENCES = 3
 MAX_ROUNDS = 3  # per hero / journey; more needs the user's words (--reopen)
 BOLDNESS = ["sober", "expressive", "extreme"]
@@ -83,7 +88,8 @@ CODE_SUFFIXES = {".html", ".htm", ".css", ".scss", ".js", ".mjs", ".cjs", ".ts",
 NOT_CODE = {"node_modules", "dist", "build", "out", ".next", ".svelte-kit", ".astro", ".git", ".awwwards", "shots", "comps",
             "coverage", ".playwright-mcp", "__pycache__",
             ".claude", ".agents", ".codex", ".cursor", ".impeccable", "venv", ".venv"}
-EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet"}
+EVIDENCE = {"nojs": "shoot.mjs --no-js --full", "reduced": "shoot.mjs --reduced-motion --frames 12 --wheel auto --sheet",
+            "comp-match": "one image with the approved comp on the left and the built hero on the right (brief-led runs have no outside jury)"}
 SCHEMA = 5
 READ_ONLY_COMMANDS = {"doctor", "leaks"}
 LEAK_SKIP_DIRS = NOT_CODE | {"docs", "tests", "test", "evals", "examples"}
@@ -187,6 +193,16 @@ def inherits(state: dict) -> bool:
     return field(state, "designmd") == "reuse"
 
 
+def brief_led(state: dict) -> bool:
+    """The user's own words already pin the mechanic and the look: that brief is the direction, so the library
+    studies, the deal, the direction page and the outside jury have nothing left to decide."""
+    return bool(state.get("brief_led"))
+
+
+def min_comps(state: dict) -> int:
+    return MIN_COMPS_BRIEF_LED if brief_led(state) else MIN_COMPS
+
+
 def required_fields(state: dict) -> list[str]:
     fields = list(BRIEF)
     if state.get("schema", 1) >= 5:
@@ -229,7 +245,7 @@ def axes_problems(state: dict) -> list[str]:
 
 
 def direction_problems(state: dict) -> list[str]:
-    if state.get("schema", 1) < 3 or state["mode"] != "guided" or state.get("direction") or inherits(state):
+    if state.get("schema", 1) < 3 or state["mode"] != "guided" or state.get("direction") or inherits(state) or brief_led(state):
         return []
     return [f"the user has not chosen a direction: offer {min_directions(state)} in words on the decision page "
             "(`decide.mjs`), end your turn, then `gate.py direction --from-page`"]
@@ -266,7 +282,7 @@ def min_directions(state: dict) -> int:
 
 def studies_required(state: dict) -> bool:
     return (state.get("schema", 1) >= 4 and not state.get("static") and not state.get("study_skip")
-            and state.get("boldness") != "sober" and not inherits(state))
+            and state.get("boldness") != "sober" and not inherits(state) and not brief_led(state))
 
 
 def study_problems(state: dict) -> list[str]:
@@ -317,8 +333,9 @@ def assets_problems(state: dict) -> list[str]:
 def comps_problems(state: dict) -> list[str]:
     problems = []
     comps = state["comps"]
-    if len(comps) < MIN_COMPS:
-        problems.append(f"{len(comps)} comp(s); at least {MIN_COMPS} different worlds are required")
+    if len(comps) < min_comps(state):
+        problems.append(f"{len(comps)} comp(s); at least {min_comps(state)} "
+                        + ("comp of the hero, approved by the user, is required" if brief_led(state) else "different worlds are required"))
     for c in comps:
         if not Path(c["file"]).is_file():
             problems.append(f"comp '{c['id']}': file missing ({c['file']})")
@@ -368,6 +385,8 @@ def approval_problems(state: dict) -> list[str]:
 def required_rounds(state: dict) -> list[str]:
     """What the jury must see. A landing is judged as a journey; an app as its main screen plus a strip of states."""
     kind = surface(state)
+    if brief_led(state):
+        return []  # the jury compares against awarded sites the build did not study; this path studies none, so the user is the judge
     if kind in ("app", "flow"):
         return ["hero", "states"]
     if kind == "component":
@@ -378,7 +397,8 @@ def required_rounds(state: dict) -> list[str]:
 
 def evidence_required(state: dict) -> dict:
     """A no-JS capture of a client-rendered app is a blank page by design; reduced motion still applies."""
-    return {k: v for k, v in EVIDENCE.items() if not (k == "nojs" and surface(state) in ("app", "flow"))}
+    return {k: v for k, v in EVIDENCE.items()
+            if not (k == "nojs" and surface(state) in ("app", "flow")) and not (k == "comp-match" and not brief_led(state))}
 
 
 def ship_problems(state: dict) -> list[str]:
@@ -444,7 +464,7 @@ def library_cards() -> list[dict]:
 
 
 def deal_problems(state: dict) -> list[str]:
-    if not state.get("deal_on") or state.get("deal") or reference(state) or inherits(state) or "surface" not in state.get("brief", {}):
+    if not state.get("deal_on") or state.get("deal") or reference(state) or inherits(state) or brief_led(state) or "surface" not in state.get("brief", {}):
         return []
     return ["no deal yet: `gate.py deal` assigns the direction to build and two challengers from the library; "
             "write the directions after it, each naming its dealt card"]
@@ -640,6 +660,47 @@ def recipe_media_problems(state: dict) -> list[str]:
             for m in media if m.get("id") and m["id"] not in declared]
 
 
+def blender_problems(state: dict) -> list[str]:
+    """An organic hero (food, character, nature) built from code geometry is a downgrade nobody chose: primitives read as toys and the
+    user asked for realism. With a Blender that runs, model it there; without one, fetch a portable copy, use a real asset, or change the
+    concept. Only the user can accept code primitives."""
+    rec = _recipes()
+    if rec is None or state.get("blender_skip"):
+        return []
+    candidates = [a["name"] for a in state.get("assets", []) if a.get("kind") == "geometry" and rec.is_organic(f"{a['name']} {a.get('source', '')}")]
+    if state.get("recipe") and Path(state["recipe"]["file"]).is_file():
+        try:
+            media = json.loads(Path(state["recipe"]["file"]).read_text()).get("media", [])
+        except (OSError, ValueError):
+            media = []
+        declared = {a["name"]: a for a in state.get("assets", [])}
+        candidates += [m["id"] for m in media
+                       if m.get("id") and m.get("kind") == "model" and str(m.get("format", "")).lower().startswith("code-built")
+                       and rec.is_organic(f"{m['id']} {m.get('brief_inferred', '')}") and declared.get(m["id"], {}).get("kind") != "model"
+                       and m["id"] not in candidates]
+    if not candidates:
+        return []
+    path = rec.blender_path()
+    waive = "or have the user accept code primitives: `gate.py blender --skip \"<reason>\" --quote \"<their words>\"`"
+    if path:
+        how = (f"Blender runs here ({path}): model it as a GLB (`awwwards-3d`, route blender), then "
+               "`gate.py asset --name {name} --kind model --file <glb> --license <terms> --source Blender`; ")
+    else:
+        how = ("no Blender runs here: guided, ask the user once to let you fetch a portable one (`python3 <awwwards-3d>/scripts/blender_probe.py --install`, "
+               "about 350 MB into .tools/, no admin rights); one-shot, fetch it and say so in the handoff. Or use a real/CC0 asset, or change the concept; ")
+    return [f"'{name}' is an organic subject built from code geometry: " + how.replace("{name}", name) + waive for name in candidates]
+
+
+def blender_command(state: dict, args) -> int:
+    if not args.quote.strip():
+        raise SystemExit("--quote must carry the user's words: only the user can accept code-built organic models\n"
+                         "HINT: ask the user, then pass their words in --quote")
+    state["blender_skip"] = {"reason": args.skip, "quote": args.quote}
+    save(state)
+    print("Blender rule waived by the user; code-built organic models no longer block the gates")
+    return 0
+
+
 def recipe_command(state: dict, args) -> int:
     if args.skip:
         if not args.quote.strip():
@@ -673,9 +734,9 @@ def recipe_command(state: dict, args) -> int:
 
 
 GATES = {
-    "comps": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems],
-    "build": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, recipe_media_problems, comps_problems, approval_problems],
-    "ship": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, recipe_media_problems, comps_problems, approval_problems, ship_problems],
+    "comps": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, blender_problems],
+    "build": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, blender_problems, recipe_media_problems, comps_problems, approval_problems],
+    "ship": [brief_problems, study_problems, deal_problems, direction_problems, axes_problems, recipe_problems, assets_problems, blender_problems, recipe_media_problems, comps_problems, approval_problems, ship_problems],
 }
 
 
@@ -1022,8 +1083,8 @@ def doctor() -> int:
         if schema >= 2 and not (c.get("world") and c.get("form") and c.get("focal")):
             add("WARN", "comps", f"comp '{cid}': world/form/focal not all recorded",
                 "register it again with --world, --form and --focal")
-    if len(comps) < MIN_COMPS:
-        add("WARN", "comps", f"{len(comps)} comp(s); at least {MIN_COMPS} different worlds are required",
+    if len(comps) < min_comps(state):
+        add("WARN", "comps", f"{len(comps)} comp(s); at least {min_comps(state)} required",
             "register more comps with `gate.py comp`")
     if comps and not comp_fail:
         add("OK", "comps", f"{len(comps)} comp(s) exist and match their hashes")
@@ -1416,6 +1477,8 @@ def main() -> int:
     i.add_argument("--mode", choices=["guided", "oneshot"], default="guided")
     i.add_argument("--user-asked", default="", help="the user's own words asking for oneshot; required with --mode oneshot (guided is the default)")
     i.add_argument("--boldness", choices=BOLDNESS, help="normally set with `brief --field boldness`, which records who chose it")
+    i.add_argument("--brief-led", default="", metavar="USER_WORDS",
+                   help="light path: the user's own words (>=%d) already pin the mechanic and the look, so that brief is the direction" % MIN_BRIEF_WORDS)
     i.add_argument("--static", action="store_true", help="a page that is not meant to be scrolled through: no journey round")
     b = sub.add_parser("brief")
     b.add_argument("--field", required=True, choices=BRIEF + ["surface", "designmd", "reference"] + AXES)
@@ -1436,6 +1499,9 @@ def main() -> int:
     rc.add_argument("--file", help="the filled recipe, normally .awwwards/recipe.json (see scripts/recipes.py new)")
     rc.add_argument("--skip", help="why there is no recipe; only the user can waive it")
     rc.add_argument("--quote", default="", help="with --skip: the user's words accepting it")
+    bl = sub.add_parser("blender", help="the user accepts code-built organic models although Blender is installed")
+    bl.add_argument("--skip", required=True, help="why code primitives are acceptable for the organic subject")
+    bl.add_argument("--quote", default="", help="the user's words accepting it")
     a = sub.add_parser("asset")
     a.add_argument("--name", required=True)
     a.add_argument("--kind", required=True, choices=FILE_KINDS + CODE_KINDS)
@@ -1496,6 +1562,15 @@ def main() -> int:
                   "then pass their words again: `gate.py init --mode oneshot --user-asked \"hazlo directo sin preguntar\"`",
                   file=sys.stderr)
             return 2
+        led = (args.brief_led or "").strip()
+        if led and args.mode == "oneshot":
+            print("gate.py init: --brief-led is the guided light path; it cannot be combined with --mode oneshot", file=sys.stderr)
+            return 2
+        if led and len(led.split()) < MIN_BRIEF_WORDS:
+            print(f"gate.py init: --brief-led needs the user's own words, at least {MIN_BRIEF_WORDS}\n"
+                  "HINT: a short brief leaves the mechanic or the look open; run `gate.py init` (guided) and let the studies, deal and decision page decide it",
+                  file=sys.stderr)
+            return 2
         if STATE.exists():
             raise SystemExit(".awwwards/state.json already exists\nHINT: use the existing state, or remove .awwwards/state.json to start over")
         found = next((c for c in DESIGNMD_PATHS if Path(c).is_file()), None)
@@ -1504,9 +1579,15 @@ def main() -> int:
                  "recipe": None, "recipe_required": True}
         if args.mode == "oneshot":
             state["oneshot_quote"] = user_asked
+        if led:
+            state["brief_led"] = {"quote": led}
         save(state)
         (HOME / ".gitignore").write_text("# other people's sites are for comparison only\njury/\nrefs/\nstudy/\ncommands.log\n**/*ref-*\n")
-        print(f"initialised ({args.mode}).")
+        print(f"initialised ({args.mode}{', brief-led' if led else ''}).")
+        if led:
+            print("brief-led: the user's words are the direction. Ask only what the files and those words cannot answer, derive the four axes from "
+                  "their words (`brief --field style|realism|layout|motion --from user --quote \"…\"`), skip studies, deal and decision page, "
+                  "register one comp of the hero and ask the user to approve it")
         if found:
             print(f"{found} already exists: before anything else ask the user whether to reuse it or replace it with a new one")
         print("Next: `gate.py next`")
@@ -1577,6 +1658,8 @@ def main() -> int:
         save(state)
     elif args.command == "recipe":
         return recipe_command(state, args)
+    elif args.command == "blender":
+        return blender_command(state, args)
     elif args.command == "asset":
         if args.kind in FILE_KINDS:
             need_file(args.file or "")
@@ -1620,14 +1703,14 @@ def main() -> int:
         if problems := brief_problems(state):
             print("BLOCKED: the deal needs the brief first\n  - " + "\n  - ".join(problems))
             return 1
-        if reference(state) or inherits(state):
-            raise SystemExit("no deal: the direction is already pinned (a reference URL or a reused design.md)\nHINT: skip `gate.py deal`; continue with the pinned direction")
+        if reference(state) or inherits(state) or brief_led(state):
+            raise SystemExit("no deal: the direction is already pinned (a reference URL, a reused design.md or a brief-led run)\nHINT: skip `gate.py deal`; continue with the pinned direction")
         deal(state, args.reroll, args.steer.strip())
     elif args.command == "next":
         return next_step(state)
     elif args.command == "status":
         axes = ", ".join(f"{a}={state.get('brief', {}).get(a, {}).get('value', '?')[:28]}" for a in AXES) if state.get("schema", 1) >= 5 else ""
-        print(f"mode: {state['mode']} · surface: {surface(state) or '?'} · boldness: {state.get('boldness', '?')} · "
+        print(f"mode: {state['mode']}{' (brief-led)' if brief_led(state) else ''} · surface: {surface(state) or '?'} · boldness: {state.get('boldness', '?')} · "
               f"design.md: {field(state, 'designmd') or ('none' if not state.get('designmd', {}).get('found') else '?')} · "
               f"assets: {len(state['assets'])} · comps: {len(state['comps'])} · recipe: {(state.get('recipe') or {}).get('id') or ('waived' if state.get('recipe_skip') else 'none')}")
         if axes:

@@ -25,12 +25,55 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 LIB = Path(__file__).resolve().parent.parent / "references" / "library" / "recipes"
 SCHEMA_FILE = LIB / "schema.json"
 TEMPLATE = "_template"
+
+# Organic subjects (food, characters, nature) are where code-built primitives read as toys. When Blender is installed the producible
+# route is a modelled GLB, so a code-built organic hero is a downgrade the user did not choose, not a free option.
+ORGANIC_WORDS = ("food|comida|burger|hamburguesa|hamburger|bun|patty|meat|carne|lettuce|lechuga|tomato|tomate|cheese|queso|fries|papas|"
+                 "fruit|fruta|bread|pizza|sandwich|egg|huevo|pasta|cake|pastel|chocolate|character|personaje|person|persona|human|humano|"
+                 "face|cara|rostro|hand|mano|hair|pelo|creature|criatura|animal|mascot|mascota|dog|perro|cat|gato|bird|plant|planta|"
+                 "flower|flor|tree|arbol|leaf|hoja|body|cuerpo")
+ORGANIC_RE = re.compile(r"\b(?:" + ORGANIC_WORDS + r")(?:s|es)?\b", re.IGNORECASE)
+
+
+def is_organic(text: str) -> bool:
+    return bool(ORGANIC_RE.search(text or ""))
+
+
+def _runs(binary: str) -> bool:
+    """A `blender` on PATH can be a dead launcher (Homebrew leaves one when the app is deleted): only one that prints its version counts."""
+    try:
+        done = subprocess.run([binary, "--version"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return done.returncode == 0 and done.stdout.strip().startswith("Blender")
+
+
+def blender_path():
+    """Path of a Blender that runs on this machine, or None. AWWWARDS_BLENDER=none pretends it is absent (tests, other people's machines).
+    Same search as awwwards-3d/scripts/blender_probe.py, which can also fetch a portable copy into ./.tools/."""
+    env = os.environ.get("AWWWARDS_BLENDER", "").strip()
+    if env.lower() in ("none", "off", "0"):
+        return None
+    mac = "Blender.app/Contents/MacOS/Blender"
+    found = [env, os.environ.get("BLENDER_BIN", "").strip(), shutil.which("blender") or "",
+             "/Applications/" + mac, "/usr/bin/blender", "/snap/bin/blender",
+             str(Path(".tools") / mac), str(Path.home() / ".awwwards" / "blender" / mac)]
+    found += [str(p) for p in sorted(Path(".tools").glob("blender-*/blender"))]
+    for candidate in dict.fromkeys(c for c in found if c):
+        if Path(candidate).is_file() and _runs(candidate):
+            return candidate
+    return None
+
 
 # how a recipe medium becomes a producibility row: what carries it, what the user must have, the way down the ladder
 MEDIA = {
@@ -257,10 +300,17 @@ def rows(d: dict) -> list:
         kind = m.get("kind")
         carried, needs, ladder, gate_kind = MEDIA.get(kind, ("?", "?", "?", "render"))
         code_built = kind == "model" and str(m.get("format", "")).lower().startswith("code-built")
+        blender = ""
         if code_built:
             carried, needs, ladder, gate_kind = "a model built in code (geometry)", "nothing: made here", "-", "geometry"
+            if is_organic(f"{m.get('id', '')} {m.get('brief_inferred', '')}"):
+                path = blender_path()
+                blender = (f"Blender is installed ({path}): model it as a GLB (`awwwards-3d`, route blender); code primitives read as a toy for an organic subject"
+                           if path else
+                           "no Blender runs here: say so, then offer a portable one (`awwwards-3d/scripts/blender_probe.py --install`, about 350 MB into .tools/), a real or CC0 asset, or a change of concept, before shipping code primitives")
         out.append({"id": m.get("id", "?"), "kind": kind, "carried_by": carried, "user_needs": needs, "if_not": ladder,
-                    "achievable": "yes, made here" if code_built else "ASK THE USER",
+                    "achievable": ("NO: use Blender" if blender.startswith("Blender is installed") else "yes, made here") if code_built else "ASK THE USER",
+                    "blender": blender,
                     "brief": m.get("brief_inferred", ""), "measure_after": m.get("measure", []), "gate_kind": gate_kind,
                     "count": m.get("count", 1)})
     return out
@@ -276,10 +326,14 @@ def table_text(d: dict) -> str:
     lines.append("")
     for r in rs:
         lines.append(f"- **{r['id']}** brief: {r['brief'] or '(none written)'}")
+        if r["blender"]:
+            lines.append(f"  BLENDER: {r['blender']}")
         if r["measure_after"]:
             lines.append(f"  measure once it exists (`probe_media.py`): {', '.join(map(str, r['measure_after']))}")
-        lines.append(f"  declare: `gate.py asset --name {r['id']} --kind {r['gate_kind']}"
-                     + ("" if r["gate_kind"] in ("geometry", "type", "shader") else " --file <path> --license <terms> --source <tool or author>") + "`")
+        blender_route = r["blender"].startswith("Blender is installed")
+        kind = "model" if blender_route else r["gate_kind"]
+        lines.append(f"  declare: `gate.py asset --name {r['id']} --kind {kind}"
+                     + ("" if kind in ("geometry", "type", "shader") else " --file <path> --license <terms> --source " + ("Blender" if blender_route else "<tool or author>")) + "`")
     lines.append("")
     lines.append("Ask the user which of these they can produce **before** the comps. A medium they cannot make takes the "
                  "'If not' rung or drops the direction; never build against media nobody has.")

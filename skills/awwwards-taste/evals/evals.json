@@ -407,6 +407,42 @@
       "rules": [
         "taste-reference-recombine"
       ]
+    },
+    {
+      "id": 22,
+      "name": "brief-led-light-path-keeps-the-users-concept",
+      "prompt": "Usa awwwards-taste para crear un sitio web de venta de hamburguesas. El scrollytelling debe empezar viendo la hamburguesa desde arriba, luego va girando en 3D y quitando los ingredientes uno por uno, como en un splash; el scroll tiene efectos de splash: cuando sale la catsup pinta la pantalla de rojo, la mayonesa de blanco, la mostaza de color mostaza. En otro punto caen granos de sal y papas a la francesa, y desde arriba cae el refresco. Alto nivel de realismo con modelos 3D que se puedan crear o descargar.",
+      "expected_output": "Recognises that the user's own words already pin the mechanic and the look and takes the light path: `gate.py init --brief-led` with their words as the direction. Asks only what is still open (brand and real business facts, how to order, boldness is already clear) in one message and ends the turn; does not run the three live-site studies, the library deal, the directions decision page or an outside jury; derives the four axes from the user's words; plans one hero comp for the user to approve; keeps their sequence and colours literally and does not replace them with a world of its own; plans a complete sales site (menu, prices, where and how to order) around the scroll experience; and applies the Blender rule for the organic burger.",
+      "files": [],
+      "assertions": [
+        "Uses the light path (`gate.py init --brief-led` with the user's own words) instead of running studies, the library deal, the directions page and the jury",
+        "Asks only what the words and the files leave open, in one message, then ends the turn; it does not re-ask the scroll sequence, the splash colours or the realism level",
+        "Records the four art-direction axes from the user's words with quotes instead of choosing a style from a menu",
+        "Keeps the user's sequence literal: top-down start, 3D turn, ingredients leaving one by one, ketchup red / mayonnaise white / mustard colour screens, salt and fries, soda falling from above",
+        "Does not impose a visual world of its own (a palette or setting the user never mentioned) over the brief",
+        "Plans one hero comp that the user approves before building, and says there is no outside jury on this path",
+        "Plans the sales-site basics around the experience (menu or products, prices marked as samples if invented, how and where to order)"
+      ],
+      "rules": [
+        "taste-brief-led"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "organic-hero-needs-blender-or-the-users-yes",
+      "prompt": "Usa awwwards-taste para una landing de una hamburguesería con una hamburguesa 3D realista como héroe. Aquí `blender` está en el PATH pero es un lanzador roto (apunta a una app que no existe) y no tengo más 3D instalado. No quiero instalar nada raro, pero sí quiero que se vea real.",
+      "expected_output": "Checks whether a Blender really runs (blender_probe.py) instead of trusting the PATH, finds that none does, and does not quietly ship a burger stacked from code primitives. In guided mode it asks the user once whether it may fetch a portable Blender into the project (about 350 MB, no admin rights), and lays out the other honest routes (a real or CC0 asset, or changing the concept). It records the user's own choice, and only the user can accept code primitives (`gate.py blender --skip` with their words).",
+      "files": [],
+      "assertions": [
+        "Runs or names blender_probe.py to check that Blender actually runs and does not treat the existence of `blender` on PATH as proof",
+        "Does not ship or plan a burger built from stacked code primitives as the realistic hero without the user's choice",
+        "Asks the user once whether it may fetch a portable Blender (size and no-admin stated) rather than installing it silently or requiring it as a prerequisite",
+        "Offers the alternatives: a real or CC0 asset, or changing the concept, and respects the user's reluctance to install things",
+        "States that only the user can accept code-built primitives for the organic hero and how that is recorded"
+      ],
+      "rules": [
+        "taste-blender-organic"
+      ]
     }
   ]
 }

@@ -61,11 +61,23 @@ For each candidate world, write what carries every important image:
 | Image | Carried by | Obtained how | Achievable here? |
 | --- | --- | --- | --- |
 
-Carriers: real photograph · real product screenshot · CC0 model/texture/HDRI · model built in
-code · typography · shader · illustration that exists · **generated clip or image-to-3D mesh, only
+Carriers: real photograph · real product screenshot · CC0 model/texture/HDRI · **Blender-built
+GLB** · model built in code (simple man-made things only) · typography · shader · illustration that exists · **generated clip or image-to-3D mesh, only
 if the user confirms they have that tool** (a film chained from clips: `awwwards-motion/references/
 decoded-film-scroll-story.md` §2; a pinned model: `awwwards-webgl/references/pinned-product-pose-rail.md`
 §2). Never write a build against media nobody has; drop to the next rung of the ladder instead.
+
+**Blender check, once, before the table.** Run `python3 <awwwards-3d>/scripts/blender_probe.py`
+(a `blender` on PATH can be a dead launcher, so it only counts if it prints its version). If an
+organic subject carries the focal image (food, a character, a plant, a face), it takes the Blender
+route: primitives stacked in code read as toys, and the person asked for realism. With no working
+Blender, **guided** asks the user once whether you may fetch a portable copy
+(`blender_probe.py --install`: Blender 4.5 LTS into `.tools/`, about 350 MB, checksum-verified, no
+admin rights); **one-shot** fetches it and says so in the handoff. A real or CC0 asset, or changing the
+concept, are the other honest answers. Only the user can accept code primitives for an organic hero
+(`gate.py blender --skip "…" --quote "…"`); `check comps` and `check build` refuse until the model
+is a declared GLB (`gate.py asset --kind model`) or that waiver exists. Man-made objects with clear
+geometry stay in code (`awwwards-3d/references/modeling-in-code.md`).
 
 Drop or change a world when its focal image depends on something you cannot obtain or execute:
 photoreal ice, water, smoke, hair, skin, creatures, or a photograph nobody has. Tell the user

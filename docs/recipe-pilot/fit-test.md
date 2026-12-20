@@ -75,8 +75,8 @@ author's pipeline, and four of the six verdicts rest on a key-sections read, not
 
 - The state-less tier is bigger than it looked: with iris, Lauberhorn, flowpath and vortx, four of 28 prompts have no scroll, wheel, drag or
   pointer words at all, and haven and consentinel add only widget-level state. That is a fifth of the corpus.
-- `chainmind` builds its robot **in code** (three.js primitives, no GLB). That is the route the suite already prefers (no Blender, no
-  image-to-3D service) and it produced a prompt of 2 k words: the cheapest "real 3D" in the folder.
+- `chainmind` builds its robot **in code** (three.js primitives, no GLB). A robot is hard-surface, so code is the right route (organic subjects now take the Blender route, `awwwards-3d`; no
+  image-to-3D service either) and it produced a prompt of 2 k words: the cheapest "real 3D" in the folder.
 - Two prompts ship a **QA hook** in the page itself (KV freight `?rec=1` with `window.__recTime`, rime `?still`). The spec should say so.
 - fly-to-cart now appears in 3 prompts (brewnight, stride, rime) plus kicklab's add-to-bag, so it is the most repeated *signature*.
 

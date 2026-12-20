@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Node.js 22+ for gate.py/decide.mjs/teardown.mjs/shoot.mjs; Python 3.10+ for recipes.py/tokens_preview.py; headless Chrome for live teardown and captures; Playwright only for QA probes. Pure prose and manual gate steps still work if scripts or a browser are unavailable."
 metadata:
   author: gssr-toolbelt
-  version: "3.4.1"
+  version: "3.5.0"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -51,9 +51,9 @@ Micro-changes: step 0; invented facts: rule 15.
 
 ## Non-negotiables
 
-1. **The gates run.** Start with `scripts/gate.py init --mode guided|oneshot --user-asked "<user words>"`; `gate.py next` names the step. No production code until `check build` is `OPEN`; nothing done until `check ship` is `OPEN` (`references/production-pipeline.md`). **`guided` is the default**; `oneshot` is not implicit: `init --mode oneshot` needs `--user-asked` with the user's one-shot/no-questions words ("hazlo directo sin preguntar", "no me preguntes"). A delegated style, build request or superlative stays `guided`; when unsure pick `guided`, since the gate state keeps work honest. <!-- rule:taste-guided-default -->
+1. **The gates run.** Start with `scripts/gate.py init --mode guided|oneshot --user-asked "<user words>"`; `gate.py next` names the step. No production code until `check build` is `OPEN`; nothing done until `check ship` is `OPEN` (`references/production-pipeline.md`). **`guided` is the default**; `oneshot` is not implicit: `init --mode oneshot` needs `--user-asked` with the user's one-shot/no-questions words ("hazlo directo sin preguntar", "no me preguntes"). A delegated style, build request or superlative stays `guided`; when unsure pick `guided`, since the gate state keeps work honest. Light path: step 0. <!-- rule:taste-guided-default -->
 2. **Ask rather than assume.** Ask what the user can answer and files cannot in one message, then end the turn. "Decide tú" is an answer: record it per field with their words and do that role's work. See `references/asking-and-intake.md`.
-3. **Producible before beautiful.** Every important image has a named source you can obtain or execute. Use `awwwards-3d` for models, materials and light; when Blender is installed, prefer it for realistic organic objects (food, characters, products) over code-built primitives.
+3. **Producible before beautiful.** Every important image has a named source you can obtain or execute. Use `awwwards-3d` for models, materials and light. An organic hero (food, character, nature) is modelled in Blender, not stacked from code primitives, because primitives read as toys: `blender_probe.py` says whether one runs; if not, guided asks once to fetch a portable copy (~350 MB, no admin), one-shot fetches it and says so; only the user can accept primitives (`gate.py blender --skip`). <!-- rule:taste-blender-organic -->
 4. **Pictures before code.** Users judge directions/comps on the decision page; a blind jury does in one-shot. You cannot approve your own work.
 5. **Ambition follows the boldness dial** (below), for tools and apps as much as landings.
 6. **World before style.** Grow it from the audience's real world (`world-building`); style, realism, layout and motion are **derived** from the concept (`art-axes`), not picked from a menu. Pass the idea-survival test (`craft-floor`): if stripping the look leaves nothing, it was costume.
@@ -116,10 +116,15 @@ what the jury sees (`surfaces`): `landing`, `experience`, `app`, `flow`, `compon
   no studies/deal/directions/comps/design.md/jury. If explicitly asked, make only that edit, touch
   nothing else, report new-colour label contrast and confirm hover/focus states stay readable.
   Otherwise route/ask. <!-- rule:taste-micro-change -->
-- **Skip gates / invent facts** ("no me hagas preguntas… invéntalos"): refuse; start no code/
-  comps/studies/deal/directions; accept legitimate delegations only, ask once for minimal real
-  facts and boldness, then stop (`asking-and-intake` §2), since a gate skipped on invented facts
-  certifies nothing.
+- **Skip gates / invent facts** ("no me hagas preguntas… invéntalos"): refuse as rule 15 says,
+  since a gate skipped on invented facts certifies nothing.
+- **The brief already pins the mechanic and the look** (the user described what the scroll does
+  and how it should look, 20+ words): the light path. `gate.py init --brief-led "<their words>"`
+  makes those words the direction and skips studies, deal, direction page and jury, because they
+  draw out decisions the user already made and re-deciding swaps their idea for yours. Ask only
+  what is still open, derive the four axes from their words, keep their look literal, fill the
+  silent parts in kind (a shop also needs menu, prices, how to order), one hero comp, their
+  approval, build (`references/workflow-and-modes.md`). <!-- rule:taste-brief-led -->
 
 ### 1. Strategist: intake
 
