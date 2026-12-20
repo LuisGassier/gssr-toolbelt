@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpotlightTabs — laboratorio de estados</title>
+  <link rel="stylesheet" href="../SpotlightTabs.css">
+  <style>
+    :root {
+      --color-surface: #16120E;
+      --color-text: #F4EBDC;
+      --color-accent: #F0A63A;
+      --radius-md: 6px;
+      --duration-fast: 160ms;
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 3rem clamp(1rem, 4vw, 3rem); background: #EAE2D4; color: #1D1813; font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+    main { width: min(100%, 60rem); margin-inline: auto; }
+    h1 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 500; margin: 0 0 1.5rem; }
+    p { margin: 1rem 0 0; max-width: 46rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Laboratorio de estados</h1>
+    <div class="ft-tabs" data-ft-tabs>
+      <div class="ft-tabs__rail">
+        <div class="ft-tabs__stage" data-ft-stage>
+          <span class="ft-tabs__spot" aria-hidden="true"></span>
+          <div class="ft-tabs__list" role="tablist" aria-label="Tipos de encargo" data-ft-list>
+            <button type="button" class="ft-tab" role="tab" id="lab-tab-teatro" aria-selected="true" aria-controls="lab-panel-teatro" tabindex="0">
+              <span class="ft-tab__label">Teatro y ópera</span>
+            </button>
+            <button type="button" class="ft-tab" role="tab" id="lab-tab-espacio" aria-selected="false" aria-controls="lab-panel-espacio" tabindex="-1">
+              <span class="ft-tab__label">Espacio público</span>
+            </button>
+            <button type="button" class="ft-tab" role="tab" id="lab-tab-instalaciones" aria-selected="false" aria-controls="lab-panel-instalaciones" tabindex="-1" disabled>
+              <span class="ft-tab__label">Instalaciones (2027)</span>
+            </button>
+            <button type="button" class="ft-tab" role="tab" id="lab-tab-video" aria-selected="false" aria-controls="lab-panel-video" tabindex="-1">
+              <span class="ft-tab__label">Vídeo y proyección</span>
+            </button>
+          </div>
+          <div class="ft-tabs__lit" aria-hidden="true" data-ft-lit></div>
+        </div>
+      </div>
+      <div class="ft-tabs__panel" role="tabpanel" id="lab-panel-teatro" aria-labelledby="lab-tab-teatro" tabindex="0">
+        <p>Ópera y teatro de texto: luz, espacio y dirección técnica.</p>
+      </div>
+      <div class="ft-tabs__panel" role="tabpanel" id="lab-panel-espacio" aria-labelledby="lab-tab-espacio" tabindex="0">
+        <p>Intervenciones de luz en plazas, patios y recorridos urbanos.</p>
+      </div>
+      <div class="ft-tabs__panel" role="tabpanel" id="lab-panel-instalaciones" aria-labelledby="lab-tab-instalaciones" tabindex="0">
+        <p>Instalaciones: próxima convocatoria en 2027.</p>
+      </div>
+      <div class="ft-tabs__panel" role="tabpanel" id="lab-panel-video" aria-labelledby="lab-tab-video" tabindex="0">
+        <p>Proyección mapeada y vídeo en escena.</p>
+      </div>
+    </div>
+  </main>
+  <script src="../SpotlightTabs.js"></script>
+</body>
+</html>

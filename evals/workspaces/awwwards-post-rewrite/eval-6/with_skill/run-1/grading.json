@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Delivers original code with one clear signature idea and a stated micro-world rather than copied library code or a stock card",
+      "passed": true,
+      "evidence": "Response defines a distinct \"regleta de seguimiento\" signature and a stated micro-world: \"portfolio de una escenógrafa / diseñadora de iluminación («Oficio Luz»)\", with the pointer tracking a spotlight that lights masked duplicate ink rather than a pill."
+    },
+    {
+      "text": "Designs a small typed API with real props, defaults, className/style passthrough and no dead props or any",
+      "passed": false,
+      "evidence": "Typed props (`tabs`, `ariaLabel`, `value`, `defaultValue`, `onValueChange`, `className`) have defaults and no `any` or dead props, but only `className` is passed through; there is no `style` prop or rest/spread passthrough."
+    },
+    {
+      "text": "Implements accessible tabs semantics and keyboard behavior (tablist/tab/tabpanel or equivalent roles, arrow keys, focus-visible, selected/disabled states)",
+      "passed": true,
+      "evidence": "Uses `role=\"tablist\"`, `button role=\"tab\"` with `aria-selected`/`aria-controls`/roving `tabIndex`, and `role=\"tabpanel\"` with `aria-labelledby`; `onKeyDown` handles ArrowLeft/ArrowRight/Home/End skipping disabled tabs, and CSS defines `:focus-visible` and disabled/selected styles."
+    },
+    {
+      "text": "Handles touch/mobile, reduced-motion substitution and no-JS/SSR-safe rendering without breaking content access",
+      "passed": true,
+      "evidence": "Ignores `pointerType === 'touch'` and non-fine pointers, disables tracking/transitions under `prefers-reduced-motion`, exposes 44px+ targets and wrapping at 390px; vanilla markup leaves panels visible without JS (JS hides inactives), with the React-only no-JS limitation explicitly disclosed."
+    },
+    {
+      "text": "Consumes semantic tokens/CSS variables and does not hardcode ad-hoc brand hex values inside the component",
+      "passed": true,
+      "evidence": "Component CSS uses `var(--color-surface)`, `var(--color-text)`, `var(--color-accent)`, `var(--radius-md)` and `var(--duration-fast)` throughout, deriving shades with `color-mix(in oklch, …)`; the only hex is `#000` in the alpha mask, not a brand color."
+    },
+    {
+      "text": "Uses the lightest technique (CSS/pointer variables without adding heavy dependencies) and cleans up listeners/observers/rAF",
+      "passed": true,
+      "evidence": "No dependencies: CSS mask/transform plus a small vanilla script and React effect using one passive `pointermove` and `requestAnimationFrame`; cleanup calls `cancelAnimationFrame`, `ResizeObserver.disconnect()`, and removes all listeners/`matchMedia` handlers."
+    },
+    {
+      "text": "Includes a usage snippet with realistic content, a props/states table, and accessibility/reduced-motion/performance notes",
+      "passed": true,
+      "evidence": "React usage loads realistic project tabs (\"La casa de los ausentes\", \"Cuerpo de agua\", \"Taller de luz escénica\"); Props and Estados tables plus dedicated keyboard/screen-reader and motion/performance/cleanup notes are included."
+    },
+    {
+      "text": "Provides a stack-agnostic spec and vanilla HTML/CSS/JS recipe for non-React portability",
+      "passed": true,
+      "evidence": "Includes a full dependency-free `SpotlightTabs.js` recipe, minimal vanilla HTML markup, and a section 6 stack-agnostic spec covering structure, tokens, state machine, motion math, fallbacks, and cleanup."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 1,
+    "total": 8,
+    "pass_rate": 0.875
+  }
+}

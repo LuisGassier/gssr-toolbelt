@@ -1,0 +1,38 @@
+{
+  "schema": 5,
+  "brief": {
+    "surface": {
+      "value": "app",
+      "from": "user",
+      "quote": "panel de gestión de una clínica veterinaria (citas, historiales y stock de vacunas)"
+    },
+    "business": {
+      "value": "clínica veterinaria: panel de gestión con citas, historiales y stock de vacunas",
+      "from": "user",
+      "quote": "panel de gestión de una clínica veterinaria (citas, historiales y stock de vacunas)"
+    },
+    "style": {
+      "value": "delegado",
+      "from": "delegated",
+      "quote": "El estilo decídelo tú"
+    }
+  },
+  "designmd": {
+    "found": null
+  },
+  "deal_on": true,
+  "deal": null,
+  "studies": [],
+  "study_skip": null,
+  "direction": null,
+  "mode": "guided",
+  "boldness": null,
+  "static": false,
+  "assets": [],
+  "comps": [],
+  "jury": [],
+  "evidence": {},
+  "approval": null,
+  "recipe": null,
+  "recipe_required": true
+}

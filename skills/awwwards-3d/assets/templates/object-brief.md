@@ -18,8 +18,9 @@ budget:
   texture: "1-2K"
 ```
 
-Route selection (first that reaches shot quality): real image → CC0 library → model in code →
-image-to-3D service → Blender (optional) → change the concept.
+Route selection (first that reaches shot quality): real image → CC0 library → Blender (when
+installed; preferred for organic/hero objects) → image-to-3D service → model in code (simple
+geometry only) → change the concept.
 
 ## Output contract
 
@@ -47,7 +48,7 @@ use: "hero"
 aspect: "16:9"
 output_path: "public/hero/walnut-shelf.png"
 existing_assets: []
-constraints: ["warm paper background", "no plastic sheen", "no Blender install"]
+constraints: ["warm paper background", "no plastic sheen"]
 budget:
   model_mb: 3
   texture: "2K"

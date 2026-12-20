@@ -66,8 +66,8 @@ python3 scripts/gate.py recipe --file .awwwards/recipe.json               # regi
 - **State first.** Name the one variable that moves everything (`s`, an index, a position) and how each input changes it. Scroll up must
   be the exact reverse; if the page has a secondary state (spin, switches, a flip), list it under `state.secondary`.
 - **Media are part of the plan.** One entry per medium with its format, what to measure, and a brief written for this subject. Prefer
-  media that can be made here (models built in code, shapes, type) when two options look equally good; the suite's rule is no mandatory
-  Blender and no paid tool.
+  media that can be made here; for realistic organic models (food, characters, products) prefer a Blender-built GLB with baked PBR
+  textures when Blender is installed, over code-built primitives, which read as toys. No paid tool is required.
 - **Phones are a separate layout** (`frame.phones`), with its own units and poses where the carrier needs them.
 - **Fallbacks are part of the recipe:** `reduced_motion` says what stays and what stops; the poster or still is a medium like any other.
 - **Acceptance is falsifiable:** `acceptance: present` means you wrote observable checks into the spec (viewport → visible result);

@@ -1,0 +1,33 @@
+{
+  "schema": 5,
+  "brief": {
+    "business": {
+      "value": "Ledger & Co., a small accounting studio in Austin",
+      "from": "user",
+      "quote": ""
+    },
+    "reference": {
+      "value": "https://stripe.com",
+      "from": "user",
+      "quote": ""
+    }
+  },
+  "designmd": {
+    "found": null
+  },
+  "deal_on": true,
+  "deal": null,
+  "studies": [],
+  "study_skip": null,
+  "direction": null,
+  "mode": "guided",
+  "boldness": null,
+  "static": false,
+  "assets": [],
+  "comps": [],
+  "jury": [],
+  "evidence": {},
+  "approval": null,
+  "recipe": null,
+  "recipe_required": true
+}

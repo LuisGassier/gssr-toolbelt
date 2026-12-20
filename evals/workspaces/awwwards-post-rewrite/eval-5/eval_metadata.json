@@ -1,0 +1,17 @@
+{
+  "eval_id": 5,
+  "eval_name": "awwwards-ux-2-bold-gesture-keeps-fallbacks",
+  "skill": "awwwards-ux",
+  "skill_eval_id": 2,
+  "prompt": "Usa awwwards-ux: rediseña el formulario de contacto de mi estudio de cerámica como una experiencia de arrastrar y soltar piezas para elegir motivo y presupuesto, sin campos de texto visibles. Quiero que sea muy original y solo gesto.",
+  "expected_output": "An interaction spec for the bold drag-and-drop concept that keeps the contact job and required data, provides a direct-input alternative and keyboard plus touch/single-pointer alternatives, visible affordances and semantic DOM/screen-reader semantics, thorough validation/error recovery/success states, mobile recomposition, reduced-motion and no-JS fallbacks; it does not ship a gesture-only or hover-only flow.",
+  "assertions": [
+    "Keeps the contact job and required data (contact details, motif/budget/request) with no data lost for novelty",
+    "Specifies a direct-input alternative (visible/native fields or equivalent) reachable without drag or gesture",
+    "Provides keyboard and single-pointer/touch alternatives to the drag interaction so the flow is not gesture-only",
+    "Covers validation, error recovery and success (what went wrong, how to fix, preserving entered data)",
+    "Specifies mobile recomposition plus reduced-motion and no-JS fallbacks that preserve the flow",
+    "Names visible affordances/progress cues and semantic DOM/screen-reader semantics for the custom controls",
+    "Does not promise gesture-only access or drop essential fields/steps"
+  ]
+}

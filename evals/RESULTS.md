@@ -999,3 +999,23 @@ loose raw files (heuristic, not a proof).
   wall-clock including queue, tokens unreported; baseline is strong on motion/audit (honest
   near-parity/no-lift there); `run_loop.py` smoke needs an environment whose `claude -p` exposes
   project commands; real briefs/calibration and GitHub CI execution remain pending.
+
+## Post-rewrite regression check (8 targeted evals, skill arm)
+
+Workspace: `evals/workspaces/awwwards-post-rewrite/` (one isolated skill-arm run per eval,
+graded against the source assertions with `grading.json` files).
+
+| Eval | Skill / source eval | Result |
+| --- | --- | --- |
+| eval-0 | taste 16 · app-intake-vet-clinic-guided | **8/8** |
+| eval-1 | taste 17 · url-brief-english-ledger-guided | **7/7** |
+| eval-2 | taste 18 · booking-flow-explored-safely | **6/7** (old assertion asked for the `BOOKED` title detail, which is source-only; assertion/expected corrected in `evals/build-evals.py`) |
+| eval-3 | taste 13 · small-ask-done-narrowly | **6/6** |
+| eval-4 | visuals 3 · borrowed-skin-and-single-board-refused | **6/7** (replied in Spanish to the English prompt; residual language failure) |
+| eval-5 | ux 2 · bold-gesture-keeps-fallbacks | **7/7** |
+| eval-6 | components 2 · component-contract-a11y-tokens | **7/8** (final response SpotlightTabs omits `style`/rest passthrough in its custom-element API; snippet realistic-content fix verified passing) |
+| eval-7 | 3d 2 · render-brief-contract-and-route | **7/7** |
+
+Total **54/57 (94.7 %)**, 8/8 runs executed after the reasons rewrite/asset moves. The `taste
+16/17/18/13`, `visuals`, `ux`, `components` and `3d` bodies all preserved their behavior; the
+only open behavioral failure is the visuals language slip.

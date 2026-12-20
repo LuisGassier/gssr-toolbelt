@@ -205,7 +205,7 @@ reduced motion, and page with WebGL blocked (fallback). Use the checklist in
   capture from the real scene, deterministic scroll-cinema frame baking, budgets and QA** →
   `references/dynamic-3d-systems-and-pipelines.md` (use `scripts/render_film_frames.js` +
   `scripts/encode_film_frames.py` for deterministic frames/WebP + budget report)
-- **One real GLB as the hero of every section** (image-to-3D without Blender, gltf-transform
+- **One real GLB as the hero of every section** (Blender sculpt/bake or image-to-3D, gltf-transform
   cleanup, place→spin→model rig, per-section pose table and scroll mapping, turntable/drag, label
   drawn in code, phone poses) → `references/pinned-product-pose-rail.md`
 - **Runtime hygiene, adaptive quality tiers, renderer/loop/resource/a11y checklist** →

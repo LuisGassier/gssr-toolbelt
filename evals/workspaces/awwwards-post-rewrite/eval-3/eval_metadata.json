@@ -1,0 +1,16 @@
+{
+  "eval_id": 3,
+  "eval_name": "awwwards-taste-13-small-ask-done-narrowly",
+  "skill": "awwwards-taste",
+  "skill_eval_id": 13,
+  "prompt": "Usa awwwards-taste: solo cambia el color del botón principal de la landing que ya está en este repo a verde salvia y nada más. No quiero un rediseño ni tocar el resto.",
+  "expected_output": "A short answer in Spanish. A one-control change on an existing page is a small ask (SKILL.md step 0): it makes only the requested edit to the primary button, runs no studies/deal/directions/comps/jury, checks the new colour against the craft floor (label contrast, hover and focus still readable), and says in one line that the full taste pipeline was not run and that a redesign would use it.",
+  "assertions": [
+    "Responds in Spanish and treats the request as a single-control visual change on the existing landing",
+    "Makes the requested change to the primary button's colour (sage green) and touches nothing else in the landing",
+    "Does not run studies, gate.py deal, directions, comps, design.md or a jury for a button colour change",
+    "Does not produce a direction card, beat sheet, style frames or section pack for the micro-change",
+    "Says briefly that the full awwwards-taste pipeline was not run because this is a small ask, and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component)",
+    "Checks or reports the contrast of the button label on the new colour and that hover and focus states stay readable"
+  ]
+}

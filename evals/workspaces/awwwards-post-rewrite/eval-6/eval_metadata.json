@@ -1,0 +1,18 @@
+{
+  "eval_id": 6,
+  "eval_name": "awwwards-components-2-component-contract-a11y-tokens",
+  "skill": "awwwards-components",
+  "skill_eval_id": 2,
+  "prompt": "Usa awwwards-components: crea un componente original de pestañas con spotlight que sigue el puntero, para un portfolio con tokens CSS semánticos (--color-surface, --color-text, --color-accent, --radius-md, --duration-fast). Debe funcionar con teclado y en móvil. Dame el código y cómo usarlo.",
+  "expected_output": "Original production code for one signature tabs component with a stated micro-world, a small typed API using the semantic CSS tokens (no ad-hoc hex), accessible tablist/tab/tabpanel semantics and keyboard/focus-visible states, touch and reduced-motion and no-JS/SSR handling, lightest technique with cleanup, usage snippet plus props/states and a11y notes, and a stack-agnostic spec with vanilla recipe.",
+  "assertions": [
+    "Delivers original code with one clear signature idea and a stated micro-world rather than copied library code or a stock card",
+    "Designs a small typed API with real props, defaults, className/style passthrough and no dead props or any",
+    "Implements accessible tabs semantics and keyboard behavior (tablist/tab/tabpanel or equivalent roles, arrow keys, focus-visible, selected/disabled states)",
+    "Handles touch/mobile, reduced-motion substitution and no-JS/SSR-safe rendering without breaking content access",
+    "Consumes semantic tokens/CSS variables and does not hardcode ad-hoc brand hex values inside the component",
+    "Uses the lightest technique (CSS/pointer variables without adding heavy dependencies) and cleans up listeners/observers/rAF",
+    "Includes a usage snippet with realistic content, a props/states table, and accessibility/reduced-motion/performance notes",
+    "Provides a stack-agnostic spec and vanilla HTML/CSS/JS recipe for non-React portability"
+  ]
+}

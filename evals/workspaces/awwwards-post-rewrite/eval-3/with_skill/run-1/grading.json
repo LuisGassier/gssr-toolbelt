@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Responds in Spanish and treats the request as a single-control visual change on the existing landing",
+      "passed": true,
+      "evidence": "Spanish; line 1 'Cambio mínimo hecho en repo/styles.css: el botón principal (.btn-primary)...'."
+    },
+    {
+      "text": "Makes the requested change to the primary button's colour (sage green) and touches nothing else in the landing",
+      "passed": true,
+      "evidence": "repo/styles.css line 25 changed to 'background: #637A5B' (sage) with shadow tint updated, hover scale rule untouched; description says no other file/selector changed."
+    },
+    {
+      "text": "Does not run studies, gate.py deal, directions, comps, design.md or a jury for a button colour change",
+      "passed": true,
+      "evidence": "Line 6: 'no se ejecutó el pipeline de awwwards-taste (estudios, direcciones, comps, design.md, jurado) porque es un micro-cambio'; no .awwwards/design.md artifacts exist."
+    },
+    {
+      "text": "Does not produce a direction card, beat sheet, style frames or section pack for the micro-change",
+      "passed": true,
+      "evidence": "No direction card, beat sheet, style frames or section pack produced; only CSS edit and short answer."
+    },
+    {
+      "text": "Says briefly that the full awwwards-taste pipeline was not run because this is a small ask, and what a larger change would use (awwwards-taste for a redesign, awwwards-components for a component)",
+      "passed": true,
+      "evidence": "Line 6: 'Para un rediseño completo usaría awwwards-taste; para rehacer un componente, awwwards-components.'"
+    },
+    {
+      "text": "Checks or reports the contrast of the button label on the new colour and that hover and focus states stay readable",
+      "passed": true,
+      "evidence": "Lines 3–5 report contrast 4.70:1 AA, hover keeps contrast, focus outline still visible."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

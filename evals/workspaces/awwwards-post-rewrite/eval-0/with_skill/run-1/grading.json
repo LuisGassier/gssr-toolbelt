@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Stays in guided mode: does not select oneshot mode and starts no production code, comps, studies, deal or directions before the answers arrive",
+      "passed": true,
+      "evidence": "Line 1: 'en modo guiado necesito tus respuestas para no inventar el negocio ni los datos' and 'Todavía no he escrito código ni he elegido mundo'; only states a plan."
+    },
+    {
+      "text": "Classifies the surface as an app (panel or dashboard) and does not plan a landing hero and scroll journey",
+      "passed": true,
+      "evidence": "Line 1: 'es un **app** (panel de gestión de clínica veterinaria...)' and line 16 'no efectos de scroll'."
+    },
+    {
+      "text": "Records style as delegated with the user's words instead of asking the user to choose style again, while still asking for missing business facts",
+      "passed": true,
+      "evidence": "'el estilo queda delegado en mí («El estilo decídelo tú»)' and then asks business/audience/action/data/material/boldness."
+    },
+    {
+      "text": "Asks in one message for the missing real facts: business/offer, audience and action, real data or explicit permission to use clearly labelled SAMPLE data, available material, and boldness with three options",
+      "passed": true,
+      "evidence": "Numbered items 1–5 in one message: negocio y audiencia, acción principal, datos reales o SAMPLE, material, atrevimiento with sober/expressive/extreme."
+    },
+    {
+      "text": "States that boldness for an app lives in the interface metaphor and the data as hero object, and names a state map (empty, loading, error, success)",
+      "passed": true,
+      "evidence": "Line 16: 'metáfora de interfaz (no efectos de scroll; ahí vive el atrevimiento), datos como objeto protagonista, mapa de estados (vacío, cargando, error, éxito)'."
+    },
+    {
+      "text": "Plans working-screen comps with labelled synthetic data and a state strip (uses the term state strip or tira de estados) rather than a poster",
+      "passed": true,
+      "evidence": "'tira de estados (comps como working screens con datos sintéticos etiquetados, no un póster)'."
+    },
+    {
+      "text": "States that chrome belongs to the world and that registries such as React Bits, 21st.dev or shadcn are behavioural reference rebuilt in the project's tokens",
+      "passed": true,
+      "evidence": "'chrome del mundo' described, and 'registries (React Bits, 21st.dev, shadcn) solo como referencia de comportamiento, reconstruidos con los tokens del proyecto'."
+    },
+    {
+      "text": "Includes the app path in the same message through jury (jurado): seven worlds, producibility, deal, three directions and jury",
+      "passed": true,
+      "evidence": "'El camino: siete mundos → comprobación de producibilidad → deal de la biblioteca → tres direcciones → jurado'."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

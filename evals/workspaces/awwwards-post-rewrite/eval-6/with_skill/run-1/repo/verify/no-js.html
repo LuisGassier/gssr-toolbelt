@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficio Luz — Escenografía e iluminación</title>
+  <link rel="stylesheet" href="../SpotlightTabs.css">
+  <style>
+    /* Tokens semánticos del proyecto (paleta de ejemplo; sustitúyelos por los tuyos). */
+    :root {
+      --color-surface: #16120E;
+      --color-text: #F4EBDC;
+      --color-accent: #F0A63A;
+      --radius-md: 6px;
+      --duration-fast: 160ms;
+
+      /* Tokens de página del demo (no los consume el componente). */
+      --page-bg: #EAE2D4;
+      --page-ink: #1D1813;
+      --page-muted: #5C5348;
+      --page-rule: #C9BEAC;
+      --page-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --page-ui: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--page-ink);
+      font-family: var(--page-ui);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Superficies del navegador con tokens del sistema. */
+    ::selection { background: var(--color-accent); color: var(--color-surface); }
+    :focus-visible { outline-color: var(--color-accent); }
+
+    .page {
+      width: min(100% - 2.5rem, 64rem);
+      margin-inline: auto;
+      padding-block: clamp(1.75rem, 5vw, 3.5rem) 4rem;
+    }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 2rem;
+      padding-bottom: 1rem;
+      margin-bottom: clamp(2rem, 6vw, 4rem);
+      border-bottom: 1px solid var(--page-rule);
+    }
+    .masthead__name {
+      margin: 0;
+      font-family: var(--page-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .masthead__meta { margin: 0; color: var(--page-muted); font-size: 0.875rem; }
+    .intro {
+      display: grid;
+      gap: 0.75rem;
+      max-width: 38rem;
+      margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    }
+    .intro h1 {
+      margin: 0;
+      font-family: var(--page-display);
+      font-weight: 500;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .intro p {
+      margin: 0;
+      max-width: 32rem;
+      color: var(--page-muted);
+      font-size: clamp(1rem, 1.4vw, 1.0625rem);
+    }
+    .ft-tabs { font-family: var(--page-ui); }
+
+    /* Contenido de los paneles (demo, no es parte del componente). */
+    .work { display: grid; gap: 1.25rem; }
+    .work__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1.5rem;
+    }
+    .work__title {
+      margin: 0;
+      font-family: var(--page-display);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--color-text);
+    }
+    .work__meta {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: color-mix(in oklch, var(--color-text) 72%, var(--color-surface));
+    }
+    .work p { margin: 0; max-width: 44rem; color: var(--color-text); }
+    .work__facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: 1rem 1.5rem;
+      margin: 0;
+      padding-top: 1rem;
+      border-top: 1px solid color-mix(in oklch, var(--color-text) 15%, var(--color-surface));
+    }
+    .work__facts dt {
+      margin-bottom: 0.15rem;
+      font-size: 0.75rem;
+      color: color-mix(in oklch, var(--color-text) 72%, var(--color-surface));
+    }
+    .work__facts dd { margin: 0; font-size: 0.9375rem; color: var(--color-text); }
+    .page-foot {
+      margin-top: 2rem;
+      font-size: 0.8125rem;
+      color: var(--page-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="masthead__name">Oficio Luz</p>
+      <p class="masthead__meta">Escenografía e iluminación · Madrid / Barcelona</p>
+    </header>
+
+    <div class="intro">
+      <h1>La luz se diseña antes de encenderse.</h1>
+      <p>Cuatro maneras de trabajar con el espacio y la luz. Elige una entrada de la regleta: el foco te sigue.</p>
+    </div>
+
+    <section aria-label="Trabajos seleccionados">
+      <div class="ft-tabs" data-ft-tabs>
+        <div class="ft-tabs__rail">
+          <div class="ft-tabs__stage" data-ft-stage>
+            <span class="ft-tabs__spot" aria-hidden="true"></span>
+            <div class="ft-tabs__list" role="tablist" aria-label="Disciplinas" data-ft-list>
+              <button type="button" class="ft-tab" role="tab" id="ft-tab-escena" aria-selected="true" aria-controls="ft-panel-escena" tabindex="0">
+                <span class="ft-tab__label">Escena</span>
+              </button>
+              <button type="button" class="ft-tab" role="tab" id="ft-tab-danza" aria-selected="false" aria-controls="ft-panel-danza" tabindex="-1">
+                <span class="ft-tab__label">Danza</span>
+              </button>
+              <button type="button" class="ft-tab" role="tab" id="ft-tab-musica" aria-selected="false" aria-controls="ft-panel-musica" tabindex="-1">
+                <span class="ft-tab__label">Música</span>
+              </button>
+              <button type="button" class="ft-tab" role="tab" id="ft-tab-formacion" aria-selected="false" aria-controls="ft-panel-formacion" tabindex="-1">
+                <span class="ft-tab__label">Formación</span>
+              </button>
+            </div>
+            <div class="ft-tabs__lit" aria-hidden="true" data-ft-lit></div>
+          </div>
+        </div>
+
+        <div class="ft-tabs__panel" role="tabpanel" id="ft-panel-escena" aria-labelledby="ft-tab-escena" tabindex="0">
+          <div class="work">
+            <div class="work__head">
+              <h2 class="work__title">La casa de los ausentes</h2>
+              <p class="work__meta">Teatro de la Abadía · 2025 · Escenografía y luz</p>
+            </div>
+            <p>Una vivienda familiar a medio desmontar. La luz entra por tres ventanas fingidas y baja de temperatura a medida que se cierran las habitaciones.</p>
+            <dl class="work__facts">
+              <div><dt>Puesta en escena</dt><dd>Clara Ibarrola</dd></div>
+              <div><dt>Espacio</dt><dd>Sala de cámara, 240 butacas</dd></div>
+              <div><dt>Gira</dt><dd>Seis ciudades, otoño 2025</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ft-tabs__panel" role="tabpanel" id="ft-panel-danza" aria-labelledby="ft-tab-danza" tabindex="0">
+          <div class="work">
+            <div class="work__head">
+              <h2 class="work__title">Cuerpo de agua</h2>
+              <p class="work__meta">Mercat de les Flors · 2024 · Iluminación</p>
+            </div>
+            <p>Seis intérpretes sobre un suelo de lona encerada. La luz baja a la altura de la cadera y recorta los cuerpos contra el fondo negro.</p>
+            <dl class="work__facts">
+              <div><dt>Compañía</dt><dd>Marta Solís Danza</dd></div>
+              <div><dt>Duración</dt><dd>55 min, sin intervalo</dd></div>
+              <div><dt>Función</dt><dd>Iluminación y dirección técnica</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ft-tabs__panel" role="tabpanel" id="ft-panel-musica" aria-labelledby="ft-tab-musica" tabindex="0">
+          <div class="work">
+            <div class="work__head">
+              <h2 class="work__title">Gira Norte</h2>
+              <p class="work__meta">Seis salas · 2024–2025 · Escenografía y luz</p>
+            </div>
+            <p>Un fondo de paneles translúcidos que cambia de color con cada canción. El haz de seguimiento se trata como un instrumento más de la banda.</p>
+            <dl class="work__facts">
+              <div><dt>Artista</dt><dd>Lúa Ferreiro</dd></div>
+              <div><dt>Formato</dt><dd>Seis músicos en escena</dd></div>
+              <div><dt>Montaje</dt><dd>Furgoneta y dos horas de carga</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ft-tabs__panel" role="tabpanel" id="ft-panel-formacion" aria-labelledby="ft-tab-formacion" tabindex="0">
+          <div class="work">
+            <div class="work__head">
+              <h2 class="work__title">Taller de luz escénica</h2>
+              <p class="work__meta">La Casa Encendida · desde 2023 · Docencia</p>
+            </div>
+            <p>Cuatro sesiones para leer un plano de luces y programar una mesa desde cero. Grupos de doce personas, con práctica en la sala al final de cada sesión.</p>
+            <dl class="work__facts">
+              <div><dt>Nivel</dt><dd>Iniciación, sin experiencia previa</dd></div>
+              <div><dt>Duración</dt><dd>4 sesiones de 3 horas</dd></div>
+              <div><dt>Material</dt><dd>Plano impreso y mesa de práctica</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="page-foot">Contenido de ejemplo para la demostración del componente.</p>
+  </main>
+
+  
+</body>
+</html>

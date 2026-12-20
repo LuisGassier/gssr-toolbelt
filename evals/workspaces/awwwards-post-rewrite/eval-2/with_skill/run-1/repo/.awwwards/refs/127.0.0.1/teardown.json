@@ -1,0 +1,838 @@
+{
+  "url": "http://127.0.0.1:51875/index.html",
+  "host": "127.0.0.1",
+  "captured": "2026-12-20",
+  "tool": "teardown.mjs",
+  "widths": {
+    "390": {
+      "menuOpenShot": null,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scroll": {
+        "height": 844,
+        "viewports": 1,
+        "htmlClasses": "",
+        "bodyOverflow": "visible",
+        "htmlOverflow": "visible",
+        "snap": "none",
+        "behavior": "auto",
+        "overflowX": false
+      },
+      "type": {
+        "byVolume": [
+          {
+            "family": "Georgia",
+            "size": "18px",
+            "weight": "400",
+            "tracking": "normal",
+            "leading": "27px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 69,
+            "tags": [
+              "p"
+            ],
+            "sample": "Pick a service, a time and how to reach you. It takes about ",
+            "contrast": "8.28"
+          },
+          {
+            "family": "Georgia",
+            "size": "14px",
+            "weight": "400",
+            "tracking": "normal",
+            "leading": "21px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 48,
+            "tags": [
+              "p"
+            ],
+            "sample": "Walk-ins are welcome when there is a free chair.",
+            "contrast": "5.23"
+          },
+          {
+            "family": "system-ui",
+            "size": "13px",
+            "weight": "600",
+            "tracking": "normal",
+            "leading": "15.6px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 30,
+            "tags": [
+              "button"
+            ],
+            "sample": "Clear my bookings (delete all)",
+            "contrast": "5.73"
+          },
+          {
+            "family": "system-ui",
+            "size": "13px",
+            "weight": "600",
+            "tracking": "1.82px",
+            "leading": "18.2px",
+            "transform": "uppercase",
+            "italic": "normal",
+            "count": 1,
+            "chars": 24,
+            "tags": [
+              "p"
+            ],
+            "sample": "Willow & Co. Hair Studio",
+            "contrast": "7.19"
+          },
+          {
+            "family": "Georgia",
+            "size": "40px",
+            "weight": "500",
+            "tracking": "normal",
+            "leading": "44px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 19,
+            "tags": [
+              "h1"
+            ],
+            "sample": "Reserve your chair.",
+            "contrast": "15.02"
+          },
+          {
+            "family": "system-ui",
+            "size": "16px",
+            "weight": "600",
+            "tracking": "normal",
+            "leading": "19.2px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 8,
+            "tags": [
+              "button"
+            ],
+            "sample": "Book now",
+            "contrast": "8.1"
+          }
+        ],
+        "distinctSizes": [
+          "40px",
+          "18px",
+          "16px",
+          "14px",
+          "13px"
+        ]
+      },
+      "layout": {
+        "sections": 1,
+        "fixed": [],
+        "landmarks": {
+          "header": false,
+          "nav": false,
+          "main": true,
+          "footer": false
+        }
+      },
+      "interaction": {
+        "menuButton": null,
+        "interactiveCount": 2
+      },
+      "content": {
+        "navLabels": []
+      },
+      "shape": {
+        "radii": [
+          [
+            "999px",
+            2
+          ]
+        ],
+        "shadows": [],
+        "gaps": [],
+        "sectionPadding": [
+          [
+            "0px / 0px",
+            2
+          ]
+        ],
+        "maxContainer": 0,
+        "blends": [],
+        "filters": []
+      }
+    },
+    "1440": {
+      "page": {
+        "title": "Willow & Co. — Appointments",
+        "lang": "en",
+        "description": "",
+        "themeColor": null,
+        "generator": null,
+        "viewport": "width=device-width, initial-scale=1"
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "removed": [],
+      "scroll": {
+        "height": 900,
+        "viewports": 1,
+        "htmlClasses": "",
+        "bodyOverflow": "visible",
+        "htmlOverflow": "visible",
+        "snap": "none",
+        "behavior": "auto",
+        "overflowX": false,
+        "wheelMoved": 0,
+        "kind": "no page scroll (single screen or virtual scroll)"
+      },
+      "type": {
+        "byVolume": [
+          {
+            "family": "Georgia",
+            "size": "18px",
+            "weight": "400",
+            "tracking": "normal",
+            "leading": "27px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 69,
+            "tags": [
+              "p"
+            ],
+            "sample": "Pick a service, a time and how to reach you. It takes about ",
+            "contrast": "8.28"
+          },
+          {
+            "family": "Georgia",
+            "size": "14px",
+            "weight": "400",
+            "tracking": "normal",
+            "leading": "21px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 48,
+            "tags": [
+              "p"
+            ],
+            "sample": "Walk-ins are welcome when there is a free chair.",
+            "contrast": "5.23"
+          },
+          {
+            "family": "system-ui",
+            "size": "13px",
+            "weight": "600",
+            "tracking": "normal",
+            "leading": "15.6px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 30,
+            "tags": [
+              "button"
+            ],
+            "sample": "Clear my bookings (delete all)",
+            "contrast": "5.73"
+          },
+          {
+            "family": "system-ui",
+            "size": "13px",
+            "weight": "600",
+            "tracking": "1.82px",
+            "leading": "18.2px",
+            "transform": "uppercase",
+            "italic": "normal",
+            "count": 1,
+            "chars": 24,
+            "tags": [
+              "p"
+            ],
+            "sample": "Willow & Co. Hair Studio",
+            "contrast": "7.19"
+          },
+          {
+            "family": "Georgia",
+            "size": "40px",
+            "weight": "500",
+            "tracking": "normal",
+            "leading": "44px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 19,
+            "tags": [
+              "h1"
+            ],
+            "sample": "Reserve your chair.",
+            "contrast": "15.02"
+          },
+          {
+            "family": "system-ui",
+            "size": "16px",
+            "weight": "600",
+            "tracking": "normal",
+            "leading": "19.2px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 8,
+            "tags": [
+              "button"
+            ],
+            "sample": "Book now",
+            "contrast": "8.1"
+          }
+        ],
+        "largest": [
+          {
+            "family": "Georgia",
+            "size": "40px",
+            "weight": "500",
+            "tracking": "normal",
+            "leading": "44px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 19,
+            "tags": [
+              "h1"
+            ],
+            "sample": "Reserve your chair.",
+            "contrast": "15.02"
+          },
+          {
+            "family": "Georgia",
+            "size": "18px",
+            "weight": "400",
+            "tracking": "normal",
+            "leading": "27px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 69,
+            "tags": [
+              "p"
+            ],
+            "sample": "Pick a service, a time and how to reach you. It takes about ",
+            "contrast": "8.28"
+          },
+          {
+            "family": "system-ui",
+            "size": "16px",
+            "weight": "600",
+            "tracking": "normal",
+            "leading": "19.2px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 8,
+            "tags": [
+              "button"
+            ],
+            "sample": "Book now",
+            "contrast": "8.1"
+          },
+          {
+            "family": "Georgia",
+            "size": "14px",
+            "weight": "400",
+            "tracking": "normal",
+            "leading": "21px",
+            "transform": "none",
+            "italic": "normal",
+            "count": 1,
+            "chars": 48,
+            "tags": [
+              "p"
+            ],
+            "sample": "Walk-ins are welcome when there is a free chair.",
+            "contrast": "5.23"
+          },
+          {
+            "family": "system-ui",
+            "size": "13px",
+            "weight": "600",
+            "tracking": "1.82px",
+            "leading": "18.2px",
+            "transform": "uppercase",
+            "italic": "normal",
+            "count": 1,
+            "chars": 24,
+            "tags": [
+              "p"
+            ],
+            "sample": "Willow & Co. Hair Studio",
+            "contrast": "7.19"
+          }
+        ],
+        "families": [
+          "system-ui",
+          "Georgia"
+        ],
+        "distinctSizes": [
+          "40px",
+          "18px",
+          "16px",
+          "14px",
+          "13px"
+        ]
+      },
+      "colors": {
+        "text": [
+          [
+            "#4b453b",
+            69
+          ],
+          [
+            "#6b6255",
+            48
+          ],
+          [
+            "#a33a2b",
+            30
+          ],
+          [
+            "#7a3e2b",
+            24
+          ],
+          [
+            "#1d1b16",
+            19
+          ],
+          [
+            "#fffdf8",
+            8
+          ]
+        ],
+        "backgrounds": [
+          [
+            "#7a3e2b",
+            8050.4765625
+          ]
+        ],
+        "borders": [
+          [
+            "#7a3e2b",
+            1
+          ],
+          [
+            "#a33a2b",
+            1
+          ]
+        ],
+        "bodyBg": "#f4efe6"
+      },
+      "shape": {
+        "radii": [
+          [
+            "999px",
+            2
+          ]
+        ],
+        "shadows": [],
+        "gaps": [],
+        "sectionPadding": [
+          [
+            "0px / 0px",
+            2
+          ]
+        ],
+        "maxContainer": 0,
+        "blends": [],
+        "filters": []
+      },
+      "layout": {
+        "sections": 1,
+        "fixed": [],
+        "landmarks": {
+          "header": false,
+          "nav": false,
+          "main": true,
+          "footer": false
+        }
+      },
+      "content": {
+        "headings": [
+          {
+            "level": "h1",
+            "text": "Reserve your chair."
+          }
+        ],
+        "navLabels": [],
+        "ctas": [
+          "Book now",
+          "Clear my bookings (delete all)"
+        ],
+        "h1Count": 1
+      },
+      "interaction": {
+        "cursors": [
+          [
+            "auto",
+            6
+          ],
+          [
+            "pointer",
+            2
+          ]
+        ],
+        "interactiveCount": 2,
+        "menuButton": null,
+        "hoverCandidates": [
+          {
+            "id": 0,
+            "kind": "action",
+            "sel": "button.primary",
+            "label": "Book now",
+            "box": {
+              "x": 452,
+              "y": 435,
+              "w": 146,
+              "h": 55
+            },
+            "inView": true
+          },
+          {
+            "id": 1,
+            "kind": "action",
+            "sel": "button#clear-bookings.clear",
+            "label": "Clear my bookings (delete all)",
+            "box": {
+              "x": 452,
+              "y": 559,
+              "w": 229,
+              "h": 40
+            },
+            "inView": true
+          }
+        ],
+        "cursorCandidates": [],
+        "customCursor": {
+          "followers": [],
+          "nativeOnBody": "auto",
+          "hidesNative": false,
+          "maybeDrawnInCanvas": false
+        },
+        "hover": [
+          {
+            "kind": "action",
+            "sel": "button.primary",
+            "label": "Book now",
+            "changed": {
+              "backgroundColor": [
+                "rgb(122, 62, 43)",
+                "rgb(92, 45, 31)"
+              ],
+              "borderTopColor": [
+                "rgb(122, 62, 43)",
+                "rgb(92, 45, 31)"
+              ]
+            },
+            "childrenChanged": 0,
+            "pseudoChanged": [],
+            "pixelsChangedPct": 22.48,
+            "transition": "all 0s ease",
+            "crops": [
+              "hover/0-before.png",
+              "hover/0-after.png"
+            ]
+          },
+          {
+            "kind": "action",
+            "sel": "button#clear-bookings.clear",
+            "label": "Clear my bookings (delete all)",
+            "changed": {
+              "color": [
+                "rgb(163, 58, 43)",
+                "rgb(255, 253, 248)"
+              ],
+              "backgroundColor": [
+                "rgba(0, 0, 0, 0)",
+                "rgb(163, 58, 43)"
+              ]
+            },
+            "childrenChanged": 0,
+            "pseudoChanged": [],
+            "pixelsChangedPct": 20.43,
+            "transition": "all 0s ease",
+            "crops": [
+              "hover/1-before.png",
+              "hover/1-after.png"
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "transitions": [],
+        "animations": [],
+        "runningAnimations": 0,
+        "gsap": null,
+        "rafPerSecondAtIdle": 0,
+        "ambientPixelsChangedPct": 0
+      },
+      "media": {
+        "canvases": [],
+        "videos": [],
+        "images": {
+          "count": 0,
+          "lazy": 0,
+          "noAlt": 0,
+          "formats": []
+        },
+        "iframes": 0,
+        "svgInline": 0
+      },
+      "fonts": [],
+      "menuTagged": false,
+      "libs": [],
+      "overlays": [],
+      "domLibs": [],
+      "a11y": {
+        "h1": 1,
+        "imgsWithoutAlt": 0,
+        "buttonsWithoutName": 0,
+        "linksWithoutName": 0,
+        "skipLink": false,
+        "htmlLang": true
+      },
+      "text": {
+        "chars": 203,
+        "h1": "Reserve your chair."
+      },
+      "probes": {
+        "listeners": {},
+        "ctx": [],
+        "matchMedia": [],
+        "rafCalls": 0,
+        "waapi": 0,
+        "audio": 0,
+        "lcp": {
+          "at": 56,
+          "tag": "h1",
+          "url": null,
+          "size": 15686
+        },
+        "cls": 0,
+        "longTasks": 0,
+        "longest": 0
+      },
+      "overlaysAfterScroll": [],
+      "keyboard": {
+        "stops": [
+          {
+            "tag": "button",
+            "label": "Book now",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "crop": "keyboard/1.png",
+            "focusPixelsChangedPct": 33.66
+          },
+          {
+            "tag": "button",
+            "label": "Clear my bookings (delete all)",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "crop": "keyboard/2.png",
+            "focusPixelsChangedPct": 31.58
+          },
+          null,
+          {
+            "tag": "button",
+            "label": "Book now",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "crop": "keyboard/4.png",
+            "focusPixelsChangedPct": 33.66
+          },
+          {
+            "tag": "button",
+            "label": "Clear my bookings (delete all)",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "crop": "keyboard/5.png",
+            "focusPixelsChangedPct": 31.58
+          },
+          null,
+          {
+            "tag": "button",
+            "label": "Book now",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "focusPixelsChangedPct": 33.66
+          },
+          {
+            "tag": "button",
+            "label": "Clear my bookings (delete all)",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "focusPixelsChangedPct": 31.58
+          },
+          null,
+          {
+            "tag": "button",
+            "label": "Book now",
+            "outline": "1px auto rgb(0, 95, 204)",
+            "boxShadow": "none",
+            "inView": true,
+            "visibleIndicator": true,
+            "focusPixelsChangedPct": 33.66
+          }
+        ],
+        "summary": {
+          "reached": 7,
+          "lostFocus": 3,
+          "withoutVisibleIndicator": 0,
+          "checkedByPixels": 7,
+          "firstStop": "Book now"
+        }
+      }
+    }
+  },
+  "note": "Strings are cut to 80 characters. Measured, not copied.",
+  "noJs": {
+    "chars": 0,
+    "h1": "",
+    "images": 0
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "rafPerSecondAtIdle": 0,
+    "pixelsChangedPct": 0,
+    "verdict": "calm"
+  },
+  "network": {
+    "requests": 2,
+    "totalKB": 6,
+    "byType": {
+      "Document": {
+        "n": 1,
+        "KB": 5
+      }
+    },
+    "heaviest": [
+      {
+        "type": "Document",
+        "KB": 5,
+        "url": "/index.html"
+      },
+      {
+        "type": "Other",
+        "KB": 0,
+        "url": "/favicon.ico"
+      }
+    ],
+    "thirdParty": [],
+    "models": [],
+    "video": []
+  },
+  "css": {
+    "bytes": 2301,
+    "customProperties": {
+      "--ink": "#1d1b16",
+      "--paper": "#f4efe6",
+      "--accent": "#7a3e2b",
+      "--line": "#d8cfc0"
+    },
+    "breakpoints": [],
+    "fontFaces": [],
+    "keyframes": [],
+    "keyframeCount": 0,
+    "durations": [],
+    "easings": [],
+    "features": [
+      ":focus-visible"
+    ]
+  },
+  "libsDetail": [],
+  "libs": [],
+  "performance": {
+    "lcp": {
+      "at": 56,
+      "tag": "h1",
+      "url": null,
+      "size": 15686
+    },
+    "cls": 0,
+    "longTasks": 0,
+    "longestTaskMs": 0,
+    "canvasContexts": []
+  },
+  "behaviour": {
+    "listeners": {},
+    "waapiCalls": 0,
+    "audioContexts": 0,
+    "mediaQueriesAsked": []
+  },
+  "explore": {
+    "steps": [
+      {
+        "n": 0,
+        "label": "(start)",
+        "file": "explore/00-start.png",
+        "changedPct": 0
+      },
+      {
+        "n": 1,
+        "label": "Book now",
+        "at": [
+          525,
+          462
+        ],
+        "why": "button, central",
+        "changedPct": 5.72,
+        "text": "STEP 1 OF 3 Choose a service What are you coming in for? Haircut 45 min · 60 USD Colour 90 min · 120 USD",
+        "file": "explore/01-book-now.png"
+      },
+      {
+        "n": 2,
+        "label": "Haircut 45 min · 60 USD",
+        "at": [
+          720,
+          471
+        ],
+        "why": "button, central",
+        "changedPct": 4.01,
+        "text": "STEP 2 OF 3 Pick a day and time These are the next open slots this week. Mon 10:00 Tue 14:30 Thu 11:15 Sat 09:45",
+        "file": "explore/02-haircut-45-min-60-usd.png"
+      },
+      {
+        "n": 3,
+        "label": "Mon 10:00",
+        "at": [
+          631,
+          483
+        ],
+        "why": "button, central",
+        "changedPct": 4.93,
+        "text": "STEP 3 OF 3 Your contact details We will send the confirmation to this address. Email address Confirm booking",
+        "file": "explore/03-mon-10-00.png"
+      }
+    ],
+    "stopped": "only a form submit is left (never pressed)",
+    "formsSeen": [
+      "you@example.com"
+    ],
+    "submitsSeen": [
+      "Confirm booking"
+    ],
+    "rule": "clicked only; never typed, never submitted a form, never left the origin"
+  }
+}

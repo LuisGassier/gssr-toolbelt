@@ -1,0 +1,165 @@
+{
+  "checks": [
+    {
+      "name": "desktop: ready + primer tab activo",
+      "pass": true,
+      "detail": "{\"active\":0,\"panels\":[\"ft-panel-escena\"]}"
+    },
+    {
+      "name": "desktop: un solo panel visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sin overflow horizontal",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "desktop: hover fino disponible en el harness",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: copia iluminada alineada al píxel",
+      "pass": true,
+      "detail": "[{\"box\":0,\"label\":0},{\"box\":0,\"label\":0},{\"box\":0,\"label\":0},{\"box\":0,\"label\":0}]"
+    },
+    {
+      "name": "desktop: foco posado en el centro de la pestaña activa",
+      "pass": true,
+      "detail": "{\"x\":44.13,\"y\":22,\"expected\":{\"x\":44.1328125,\"y\":22}}"
+    },
+    {
+      "name": "hover: tracking activo + overlay iluminado",
+      "pass": true,
+      "detail": "{\"tracking\":true,\"lit\":\"1\",\"x\":234.93,\"y\":24}"
+    },
+    {
+      "name": "hover: el charco sigue al puntero",
+      "pass": true,
+      "detail": "x=234.93"
+    },
+    {
+      "name": "leave: vuelve a la luz de sala",
+      "pass": true,
+      "detail": "{\"tracking\":false,\"lit\":\"0\",\"x\":44.13}"
+    },
+    {
+      "name": "click: Danza seleccionada y su panel visible",
+      "pass": true,
+      "detail": "{\"active\":1,\"panels\":[\"ft-panel-danza\"]}"
+    },
+    {
+      "name": "teclado: Tab entra en la pestaña activa",
+      "pass": true,
+      "detail": "{\"focused\":\"tab\",\"label\":\"Danza\"}"
+    },
+    {
+      "name": "teclado: ArrowRight → índice 2",
+      "pass": true,
+      "detail": "{\"active\":2,\"label\":\"Música\",\"tabIndexes\":[-1,-1,0,-1]}"
+    },
+    {
+      "name": "teclado: ArrowRight → índice 3",
+      "pass": true,
+      "detail": "{\"active\":3,\"label\":\"Formación\",\"tabIndexes\":[-1,-1,-1,0]}"
+    },
+    {
+      "name": "teclado: ArrowRight → índice 0",
+      "pass": true,
+      "detail": "{\"active\":0,\"label\":\"Escena\",\"tabIndexes\":[0,-1,-1,-1]}"
+    },
+    {
+      "name": "teclado: ArrowLeft → índice 3",
+      "pass": true,
+      "detail": "{\"active\":3,\"label\":\"Formación\",\"tabIndexes\":[-1,-1,-1,0]}"
+    },
+    {
+      "name": "teclado: Home → índice 0",
+      "pass": true,
+      "detail": "{\"active\":0,\"label\":\"Escena\",\"tabIndexes\":[0,-1,-1,-1]}"
+    },
+    {
+      "name": "teclado: End → índice 3",
+      "pass": true,
+      "detail": "{\"active\":3,\"label\":\"Formación\",\"tabIndexes\":[-1,-1,-1,0]}"
+    },
+    {
+      "name": "teclado: anillo focus-visible visible",
+      "pass": true,
+      "detail": "{\"matches\":true,\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(240, 166, 58)\"}"
+    },
+    {
+      "name": "reduced motion: sin tracking, overlay oculto",
+      "pass": true,
+      "detail": "{\"reduce\":true,\"tracking\":false,\"lit\":\"0\"}"
+    },
+    {
+      "name": "reduced motion: transición desactivada",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "móvil: sin overflow horizontal a 390px",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "móvil: objetivos táctiles ≥ 44px y dentro de la regleta",
+      "pass": true,
+      "detail": "[{\"w\":76,\"h\":44,\"t\":322},{\"w\":71,\"h\":44,\"t\":322},{\"w\":76,\"h\":44,\"t\":322},{\"w\":103,\"h\":44,\"t\":370}]"
+    },
+    {
+      "name": "móvil: copia alineada también cuando hay varias filas",
+      "pass": true,
+      "detail": "[{\"box\":0,\"label\":0},{\"box\":0,\"label\":0},{\"box\":0,\"label\":0},{\"box\":0,\"label\":0}]"
+    },
+    {
+      "name": "móvil: tap selecciona Formación y centra el foco",
+      "pass": true,
+      "detail": "{\"active\":3,\"x\":51.29,\"y\":70,\"expected\":{\"x\":51.2890625,\"y\":70}}"
+    },
+    {
+      "name": "lab: copia alineada con etiquetas largas/deshabilitadas",
+      "pass": true,
+      "detail": "[{\"box\":0,\"label\":0},{\"box\":0,\"label\":0},{\"box\":0,\"label\":0},{\"box\":0,\"label\":0}]"
+    },
+    {
+      "name": "lab: arranca en la primera habilitada",
+      "pass": true,
+      "detail": "{\"active\":0,\"label\":\"Teatro y ópera\"}"
+    },
+    {
+      "name": "lab: las flechas saltan la pestaña deshabilitada",
+      "pass": true,
+      "detail": "{\"active\":1,\"label\":\"Espacio público\"}"
+    },
+    {
+      "name": "lab: End va a la última habilitada",
+      "pass": true,
+      "detail": "{\"active\":3,\"label\":\"Vídeo y proyección\"}"
+    },
+    {
+      "name": "lab: estado deshabilitado con estilo propio (no opacidad global)",
+      "pass": true,
+      "detail": "{\"disabled\":true,\"textDecoration\":\"underline\",\"cursor\":\"not-allowed\"}"
+    },
+    {
+      "name": "sin JS: regleta oculta y los 4 paneles visibles",
+      "pass": true,
+      "detail": "{\"railDisplay\":\"none\",\"visiblePanels\":4,\"overflow\":0}"
+    }
+  ],
+  "shots": [
+    "verify/shots/desktop-idle.png",
+    "verify/shots/desktop-hover.png",
+    "verify/shots/desktop-click-danza.png",
+    "verify/shots/desktop-focus-end.png",
+    "verify/shots/desktop-reduced.png",
+    "verify/shots/mobile-390-idle.png",
+    "verify/shots/mobile-390-tap.png",
+    "verify/shots/lab-disabled-long-labels.png",
+    "verify/shots/no-js.png"
+  ]
+}

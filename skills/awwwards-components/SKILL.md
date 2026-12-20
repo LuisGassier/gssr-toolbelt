@@ -5,7 +5,7 @@ license: MIT
 compatibility: "No required tooling; works as a spec/code skill. An existing Node/React/TypeScript project enables typecheck/build, and headless Chrome enables rendered-state checks; otherwise say code and visuals were not executed."
 metadata:
   author: gssr-toolbelt
-  version: "1.4.3"
+  version: "1.4.4"
   updated: "2026-12"
   domain: design
   standard: agentskills.io
@@ -134,7 +134,7 @@ timelines), console, hydration, contrast, horizontal overflow. Run the QA checkl
 
 1. Complete code file(s).
 2. 3–5 line rationale: brief link, signature detail, technique choice, main trade-off.
-3. Usage snippet with realistic content.
+3. Usage snippet with realistic content (the same real content as the demo; placeholder comments inside the snippet do not count).
 4. Compact props/variants/states table.
 5. Accessibility, reduced-motion, and performance notes.
 6. **Stack-agnostic spec + vanilla recipe** (required if non-React is plausible/requested;

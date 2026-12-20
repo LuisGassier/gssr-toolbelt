@@ -3,7 +3,7 @@
 ## Contents
 
 - 1. When to use it (and the film alternative)
-- 2. Get the model without Blender
+- 2. Get the model: Blender first, then alternatives
 - 3. Clean it for the web
 - 4. Scene, lights, material
 - 5. Rig: place → spin → model
@@ -29,18 +29,22 @@ Use the film carrier instead when the subject must pour, drip, explode or fly (s
 reference). Use a camera rail (`scroll-and-3d-scenes.md`) when the subject is a world, not an object.
 Budget: one mesh, one material, 2–3 MB GLB, one draw call: this is the cheapest "real 3D" hero.
 
-## 2. Get the model without Blender
+## 2. Get the model: Blender first, then alternatives
 
-Routes, in the order of `awwwards-3d` (the user never has to install Blender):
+Routes, in the order of `awwwards-3d`:
 
+0. **Blender (when installed — preferred for organic or hero objects)**: model or sculpt the
+   product, unwrap UVs, bake base colour, ORM and normal maps, and export a GLB. This is the
+   route that reaches photorealism for food, characters and detailed products.
 1. **Image-to-3D service they already have** (Tripo, Meshy, Hunyuan3D, Trellis…): feed it **one
    packshot**: front three-quarter view, flat light-grey background, product alone, **no label or
    text** (generators mangle lettering; the label is added in code, §8). Ask for detailed geometry
    plus PBR textures. Output is large (≈ 65 MB for a 230k-triangle, 4K-texture cup): §3 shrinks it.
 2. **CC0 / licensed model** (Poly Haven, Sketchfab CC0) of the right category, restyled with the
    brand's colours, label and light.
-3. **Built in code** (lathe, extrude, bevel; `awwwards-3d` objects) when the object is simple
-   (a cup, a can, a bottle) and a generated mesh would be noisy.
+3. **Built in code** (lathe, extrude, bevel; `awwwards-3d` objects) only when the object is
+   simple (a cup, a can, a bottle) and a generated mesh would be noisy; not for photoreal food
+   or organic hero objects.
 
 Check the service's licence for web use and record generator, date and prompt in `design.md`. Inspect
 the mesh from every side: image-to-3D invents the back, and the back is visible while it spins.

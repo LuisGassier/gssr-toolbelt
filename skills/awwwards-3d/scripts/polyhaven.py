@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search and download CC0 HDRIs, PBR textures and models from Poly Haven (no key, no Blender).
+"""Search and download CC0 HDRIs, PBR textures and models from Poly Haven (no key).
 
     python3 polyhaven.py search texture linen
     python3 polyhaven.py get hdri studio_small_08 --out public/assets --res 1k

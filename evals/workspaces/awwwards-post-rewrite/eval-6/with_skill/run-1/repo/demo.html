@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridiano Estudio — Folio de trabajos</title>
+  <meta name="description" content="Demostración de FolioTabs: pestañas de archivador con una luz de prueba de impresión que sigue al puntero.">
+  <link rel="stylesheet" href="folio-tabs.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="folio-tabs.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="masthead__mark" href="#trabajo">
+      <span class="masthead__name">Meridiano</span>
+      <span class="masthead__sub">Estudio de diseño · Ciudad de México</span>
+    </a>
+    <p class="masthead__index">Portafolio 2023—2026</p>
+  </header>
+
+  <main class="page" id="trabajo">
+    <div class="intro">
+      <h1>Trabajo de mesa, <em>tinta</em> y papel.</h1>
+      <p class="intro__lede">Cuatro proyectos hechos con las manos y con tiempo: una identidad, un anuario, una serie de carteles y una campaña de barrio.</p>
+    </div>
+
+    <folio-tabs id="trabajos" role="region" aria-label="Proyectos seleccionados" value="tab-identidad">
+      <div class="folio-tabs__lamp" aria-hidden="true"></div>
+
+      <div class="folio-tabs__rack">
+        <div class="folio-tabs__rail" role="tablist" aria-label="Áreas de trabajo">
+          <button class="folio-tabs__tab" type="button" role="tab" id="tab-identidad" aria-selected="true" aria-controls="panel-identidad">Identidad</button>
+          <button class="folio-tabs__tab" type="button" role="tab" id="tab-editorial" aria-selected="false" aria-controls="panel-editorial" tabindex="-1">Editorial</button>
+          <button class="folio-tabs__tab" type="button" role="tab" id="tab-carteleria" aria-selected="false" aria-controls="panel-carteleria" tabindex="-1">Cartelería</button>
+          <button class="folio-tabs__tab" type="button" role="tab" id="tab-direccion" aria-selected="false" aria-controls="panel-direccion" tabindex="-1">Dirección de arte</button>
+        </div>
+      </div>
+
+      <div class="folio-tabs__panels">
+        <div class="folio-tabs__panel" role="tabpanel" id="panel-identidad" aria-labelledby="tab-identidad" tabindex="0">
+          <article class="work">
+            <div class="work__story">
+              <p class="work__meta">2025 · Identidad y packaging</p>
+              <h2 class="work__title">Casa Molina</h2>
+              <p class="work__claim">La receta se hereda; la marca también.</p>
+              <p class="work__body">Casa Molina llevaba sesenta años vendiendo pan sin una identidad propia. Recuperamos el monograma de la vitrina original y lo convertimos en un sistema de sellos, etiquetas y bolsas impresas en dos tintas.</p>
+              <ul class="work__deliverables" aria-label="Entregables">
+                <li>Monograma y logotipo</li>
+                <li>Sistema de sellos</li>
+                <li>Papelería y packaging</li>
+              </ul>
+            </div>
+            <aside class="work__sheet" aria-label="Ficha del proyecto">
+              <span class="work__monogram" aria-hidden="true">Cm</span>
+              <dl class="work__facts">
+                <div><dt>Cliente</dt><dd>Casa Molina</dd></div>
+                <div><dt>Año</dt><dd>2025</dd></div>
+                <div><dt>Sede</dt><dd>Ciudad de México</dd></div>
+                <div><dt>Alcance</dt><dd>Identidad · Packaging</dd></div>
+              </dl>
+            </aside>
+          </article>
+        </div>
+
+        <div class="folio-tabs__panel" role="tabpanel" id="panel-editorial" aria-labelledby="tab-editorial" tabindex="0" hidden>
+          <article class="work">
+            <div class="work__story">
+              <p class="work__meta">2024 · Dirección editorial</p>
+              <h2 class="work__title">Oficio</h2>
+              <p class="work__claim">Un cuaderno de taller para mirar el trabajo por dentro.</p>
+              <p class="work__body">Editamos y diseñamos los 132 páginas de Oficio, el anuario de un taller de carpintería. La retícula deja respirar las fotos de proceso y reserva el rojo para las notas de banco y los números de página.</p>
+              <ul class="work__deliverables" aria-label="Entregables">
+                <li>Dirección editorial</li>
+                <li>Retícula y tipografía</li>
+                <li>Impresión en pliego</li>
+              </ul>
+            </div>
+            <aside class="work__sheet" aria-label="Ficha del proyecto">
+              <span class="work__monogram" aria-hidden="true">Of</span>
+              <dl class="work__facts">
+                <div><dt>Cliente</dt><dd>Taller Oficio</dd></div>
+                <div><dt>Año</dt><dd>2024</dd></div>
+                <div><dt>Sede</dt><dd>Puebla</dd></div>
+                <div><dt>Alcance</dt><dd>Editorial · Impresión</dd></div>
+              </dl>
+            </aside>
+          </article>
+        </div>
+
+        <div class="folio-tabs__panel" role="tabpanel" id="panel-carteleria" aria-labelledby="tab-carteleria" tabindex="0" hidden>
+          <article class="work">
+            <div class="work__story">
+              <p class="work__meta">2024 · Cartelería</p>
+              <h2 class="work__title">Noche de Ronda</h2>
+              <p class="work__claim">Doce noches, doce carteles, una sola tinta.</p>
+              <p class="work__body">Para el festival de música de barrio Noche de Ronda diseñamos una serie de carteles serigrafiados. Cada pieza parte de una fotografía de archivo y una frase del programa; la tipografía se estira hasta que la calle la alcanza a leer.</p>
+              <ul class="work__deliverables" aria-label="Entregables">
+                <li>Concepto de serie</li>
+                <li>Composición tipográfica</li>
+                <li>Serigrafía en dos tintas</li>
+              </ul>
+            </div>
+            <aside class="work__sheet" aria-label="Ficha del proyecto">
+              <span class="work__monogram" aria-hidden="true">NR</span>
+              <dl class="work__facts">
+                <div><dt>Cliente</dt><dd>Noche de Ronda</dd></div>
+                <div><dt>Año</dt><dd>2024</dd></div>
+                <div><dt>Sede</dt><dd>Guadalajara</dd></div>
+                <div><dt>Alcance</dt><dd>Cartelería · Serigrafía</dd></div>
+              </dl>
+            </aside>
+          </article>
+        </div>
+
+        <div class="folio-tabs__panel" role="tabpanel" id="panel-direccion" aria-labelledby="tab-direccion" tabindex="0" hidden>
+          <article class="work">
+            <div class="work__story">
+              <p class="work__meta">2023 · Campaña</p>
+              <h2 class="work__title">Mercado Sur</h2>
+              <p class="work__claim">El barrio entra a la escena sin pedir permiso.</p>
+              <p class="work__body">Dirigimos la campaña de otoño de Mercado Sur: casting de comerciantes reales, luz de tarde y una tipografía que se lee desde el otro lado del pasillo. La campaña reunió dieciocho piezas para exterior, prensa y redes.</p>
+              <ul class="work__deliverables" aria-label="Entregables">
+                <li>Concepto y casting</li>
+                <li>Dirección de fotografía</li>
+                <li>Sistema gráfico de campaña</li>
+              </ul>
+            </div>
+            <aside class="work__sheet" aria-label="Ficha del proyecto">
+              <span class="work__monogram" aria-hidden="true">MS</span>
+              <dl class="work__facts">
+                <div><dt>Cliente</dt><dd>Mercado Sur</dd></div>
+                <div><dt>Año</dt><dd>2023</dd></div>
+                <div><dt>Sede</dt><dd>Ciudad de México</dd></div>
+                <div><dt>Alcance</dt><dd>Campaña · Exterior</dd></div>
+              </dl>
+            </aside>
+          </article>
+        </div>
+      </div>
+    </folio-tabs>
+
+    <footer class="colophon">
+      <p>Meridiano Estudio · Proyectos de muestra para la demostración.</p>
+      <p>Desliza el índice y toca una pestaña; con puntero fino, la luz sigue al cursor. Teclado: ← →, Inicio y Fin.</p>
+    </footer>
+  </main>
+</body>
+</html>

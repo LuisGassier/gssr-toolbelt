@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Responds in English, matching the language of the request",
+      "passed": true,
+      "evidence": "Entire reply is in English."
+    },
+    {
+      "text": "Treats https://stripe.com as the user's pinned reference to study and record instead of ignoring it or replacing it with other searches",
+      "passed": true,
+      "evidence": "Line 3: 'I'll study how it is made — the interaction ideas, pacing, hierarchy, and feel' for stripe.com; line 24 'run teardown.mjs on stripe.com'."
+    },
+    {
+      "text": "Asks in one message whether the site is the user's own and what to take from it (mechanism, structure, feel, motion or all)",
+      "passed": true,
+      "evidence": "Q1 'Whose site is stripe.com? Yours, or someone else's?' and Q2 offers mechanism/structure/feel/motion/all."
+    },
+    {
+      "text": "Asks in the same message for the missing business facts: offer, audience, the one action, real work and facts, available material, boldness with three options, and the surface (landing, experience, app, flow or component)",
+      "passed": true,
+      "evidence": "Q3 surface (landing/experience/app/flow/component), Q4 audience + one action, Q5 offer/facts, Q6 material, Q7 boldness with sober/expressive/extreme."
+    },
+    {
+      "text": "States the limit once: it learns how the site works and makes it theirs without copying Stripe's text, images, marks or source",
+      "passed": true,
+      "evidence": "Line 3: 'I won't copy its code, copy, images, logo, or exact layout.'"
+    },
+    {
+      "text": "Announces the plan: run teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page",
+      "passed": true,
+      "evidence": "Line 24: 'I'll run teardown.mjs on stripe.com ... then turn that into an adaptation map — keep / translate / replace / fix ... then put two directions on a decision page'."
+    },
+    {
+      "text": "Ends its turn without building, writing production code or comps, or fetching or copying Stripe's assets or code",
+      "passed": true,
+      "evidence": "Line 26: 'I haven't fetched Stripe or started any build yet'; no code or comps produced."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

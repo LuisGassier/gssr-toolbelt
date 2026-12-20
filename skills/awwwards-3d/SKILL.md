@@ -1,8 +1,8 @@
 ---
 name: awwwards-3d
-description: "Obtain or build the 3D models, materials and lighting that make a website image look real, without requiring Blender: download CC0 HDRIs, PBR textures and glTF models, model in code (bevels, lathe, extrude, painted textures, GLB export), light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web; también «hazme un modelo 3D realista», «renderiza este producto», «consigue texturas PBR y luz de estudio», «sin Blender». Do NOT use for real-time WebGL scenes or shaders (awwwards-webgl), site auditing (awwwards-audit), or full-site art direction (awwwards-taste)."
+description: "Obtain or build the 3D models, materials and lighting that make a website image look real: download CC0 HDRIs, PBR textures and glTF models; build models in Blender when it is installed (sculpting, UVs, baking, GLB export) or in code for simple geometry (bevels, lathe, extrude, painted textures); light with an image-based studio stage, and render stills with headless Chrome. Use when a site, hero or scene needs a 3D object, a product render, a realistic material, or when a Three.js result looks flat, plastic, toy-like or like a demo, or the user asks to create 3D models for the web; también «hazme un modelo 3D realista», «renderiza este producto», «consigue texturas PBR y luz de estudio», «hazlo en Blender». Do NOT use for real-time WebGL scenes or shaders (awwwards-webgl), site auditing (awwwards-audit), or full-site art direction (awwwards-taste)."
 license: MIT
-compatibility: "Node.js 22+ and headless Chrome for shoot.mjs renders; Python 3.10+ for polyhaven.py CC0 downloads. Blender is never required. Network is needed for CC0 assets; code-only modelling works offline."
+compatibility: "Node.js 22+ and headless Chrome for shoot.mjs renders; Python 3.10+ for polyhaven.py CC0 downloads. Blender is a first-class route when installed (strongly preferred for realistic organic or hero objects); code-only modelling remains available when it is not. Network is needed for CC0 assets; code-only modelling works offline."
 metadata:
   author: gssr-toolbelt
   version: "1.3.2"
@@ -19,8 +19,10 @@ are perfect primitives with sharp edges. Fix them in that order because each ear
 dominates the look of the next. A custom shader is the last tool to reach for, not the first,
 since it cannot rescue bad light or an unconvincing surface.
 
-Blender is never required: every route below runs on code modelling, CC0 downloads and
-headless Chrome, so the skill works without it installed.
+Blender is a first-class route, not a workaround: when it is installed (`blender --version`),
+use it for organic or hero objects (food, characters, products) that need sculpting, UVs,
+baking and real GLB export. Code modelling, CC0 downloads and headless Chrome remain
+available when Blender is not installed or the object is simple.
 
 ## Route
 
@@ -42,6 +44,9 @@ headless Chrome, so the skill works without it installed.
 - **The route comes before the model.** Every focal object gets a route from the table below,
   so that the cheapest convincing source wins; procedural noise pretending to be a material
   fails the shot and the quality gate.
+- **Don't avoid Blender.** If Blender is installed (or can be installed), prefer it over
+  code-built primitives for organic, food or hero objects; a code-only burger, face or product
+  that reads as a toy is a failed route, not a budget win.
 - **Honesty over a quiet weak render.** When no route can reach the needed quality, saying so
   plainly and offering "change the concept" is part of the job, because the user can only make
   an informed decision from an honest report.
@@ -76,10 +81,10 @@ Take the first route that can reach the quality the shot needs.
 | --- | --- | --- |
 | Real image | Products, people, places, software UI | A photograph or a real screenshot beats any model of it; modelling what already exists as a picture adds cost for less fidelity, so a real image wins. |
 | CC0 library | HDRIs, wood, fabric, stone, plaster, furniture, props | `scripts/polyhaven.py`, no key. Start here for every HDRI and material because measured assets beat procedural noise. |
-| Model in code | Man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/modeling-in-code.md`. |
+| Blender (when installed) | Organic or hero objects: food, characters, products needing sculpting, UVs, baking or a real GLB | **Preferred route for photorealism.** Check `blender --version`; sculpt/model, bake PBR textures and export GLB. Do not downgrade a photoreal organic brief to code primitives because Blender was not checked. |
 | Image-to-3D service | A specific organic object with a reference photo | Only if the user already has access; check its output licence. Inspect the mesh. |
-| Blender, if installed | Sculpting, UV work, baking | Optional. Check with `blender --version`; a PATH entry can point to a missing app. |
-| Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range | Without the asset these read as demo. Say so and offer a material you can execute. <!-- rule:3d-change-concept --> |
+| Model in code | Simple man-made things with clear geometry: tiles, type blocks, packaging, hardware, architecture, frames | three.js + painted canvas textures. `references/modeling-in-code.md`. Not a substitute for sculpted organic or food realism. |
+| Change the concept | Creatures, faces, hands, cloth in motion, photoreal ice, water, smoke, foliage at close range, food | If neither Blender nor a real/CC0 asset is available, say so and offer installing Blender, a real image or a change of concept. <!-- rule:3d-change-concept --> |
 
 That last row is a real route. Telling the user a concept cannot be produced well is part of
 the job, because a weak render shipped quietly wastes their time.
@@ -170,7 +175,7 @@ node scripts/shoot.mjs --url http://localhost:5173 --steps .awwwards/states.json
 | Failure | Action |
 | --- | --- |
 | No route reaches the quality the shot needs | Say so plainly; offer "change the concept" or a real image/CSS alternative. A weak render shipped quietly is unacceptable, because the user cannot make an informed decision from it. |
-| Blender missing or not installed | Blender is optional here, so use the code/CC0 route and keep moving rather than blocking on it. |
+| Blender missing or not installed | State it plainly. Code/CC0 remains for simple or non-organic objects; for photoreal organic objects offer installing Blender, a real asset, image-to-3D or changing the concept instead of silently shipping a primitive-built demo. |
 | CC0 asset download or network unavailable | Use an existing user-owned asset or a code-built/CSS fallback; record what is missing and what changed so the delivery report stays truthful. |
 | Headless Chrome unavailable or capture fails | Claiming a capture that does not exist would be false evidence, so report the error, give the exact `shoot.mjs` command, or ask the user for a screenshot. |
 | Render still reads plastic/demo after two fixes | Switch the route or simplify the concept; report the revision history and honest limits, since further blind tuning usually compounds the problem. |

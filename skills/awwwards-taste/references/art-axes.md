@@ -16,7 +16,7 @@ underneath them. Use both only after the world is chosen.
 
 ## 1. Style: the material philosophy
 
-| Style | Choose it when the world… | Made without Blender by | The slop version to avoid |
+| Style | Choose it when the world… | Made in code (when no Blender) by | The slop version to avoid |
 | --- | --- | --- | --- |
 | Flat graphic / poster | is printed, signed, stamped: the image *is* the type and shapes | SVG, CSS, one strong grid, real print texture as a CC0 scan | flat shapes + gradient blobs |
 | Editorial print | is read: long-form, catalogue, archive | type system, rules, captions, halftone/grain scans | cream background + italic serif + small caps labels |

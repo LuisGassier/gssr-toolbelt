@@ -1,0 +1,271 @@
+/*
+ * SpotlightTabs — "regleta de seguimiento"
+ * Consume los tokens semánticos del proyecto:
+ *   --color-surface, --color-text, --color-accent, --radius-md, --duration-fast
+ * El resto de valores son mandos locales --ft-* derivados de esos tokens
+ * (sin hex, duraciones ni easings sueltos).
+ */
+
+.ft-tabs {
+  --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ft-gap: 0.25rem;
+  --ft-rail-pad: 0.5rem;
+  --ft-tab-pad-x: clamp(0.75rem, 2.4vw, 1.125rem);
+  --ft-tab-pad-y: 0.5rem;
+  --ft-spot-rx: clamp(4.25rem, 15vw, 6.25rem);
+  --ft-spot-ry: 2.75rem;
+  --ft-panel-pad: clamp(1rem, 3.5vw, 1.75rem);
+
+  --ft-focus: var(--color-accent);
+  --ft-label-idle: color-mix(in oklch, var(--color-text) 76%, var(--color-surface));
+  --ft-label-off: color-mix(in oklch, var(--color-text) 56%, var(--color-surface));
+  --ft-rule: color-mix(in oklch, var(--color-text) 15%, var(--color-surface));
+  --ft-pool-core: color-mix(in oklch, var(--color-accent) 32%, transparent);
+  --ft-pool-mid: color-mix(in oklch, var(--color-accent) 15%, transparent);
+  --ft-press: color-mix(in oklch, var(--color-text) 8%, transparent);
+
+  position: relative;
+  font: inherit;
+}
+
+/* Sin JS (o antes de mejorarse en vanilla): la regleta no se muestra y todos
+   los paneles quedan apilados y legibles. */
+.ft-tabs:not(.is-ready) .ft-tabs__rail {
+  display: none;
+}
+.ft-tabs:not(.is-ready) .ft-tabs__panel {
+  margin-top: 0;
+}
+.ft-tabs:not(.is-ready) .ft-tabs__panel + .ft-tabs__panel {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Regleta (placa de escenario) ---------- */
+
+.ft-tabs__rail {
+  box-sizing: border-box;
+  padding: var(--ft-rail-pad);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--ft-rule);
+  border-radius: var(--radius-md);
+}
+
+.ft-tabs__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Charco de luz: decorativo, se coloca con --ft-x / --ft-y (px relativos al escenario). */
+.ft-tabs__spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: calc(var(--ft-spot-rx) * 2);
+  height: calc(var(--ft-spot-ry) * 2);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at center,
+    var(--ft-pool-core) 0%,
+    var(--ft-pool-mid) 42%,
+    transparent 70%
+  );
+  transform: translate3d(
+    calc(var(--ft-x, 0px) - var(--ft-spot-rx)),
+    calc(var(--ft-y, 0px) - var(--ft-spot-ry)),
+    0
+  );
+  transition: none;
+}
+.ft-tabs.is-ready .ft-tabs__spot {
+  opacity: 1;
+  transition:
+    transform var(--duration-fast) var(--ft-ease),
+    opacity var(--duration-fast) var(--ft-ease);
+}
+/* Mientras sigue al puntero, JS escribe la posición cuadro a cuadro. */
+.ft-tabs.is-tracking .ft-tabs__spot {
+  transition: opacity var(--duration-fast) var(--ft-ease);
+}
+
+.ft-tabs__list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ft-gap);
+}
+
+/* Capa de tinta encendida: copia las etiquetas y la máscara radial sólo deja
+   ver la zona que barre el foco. Puramente visual (aria-hidden, sin puntero). */
+.ft-tabs__lit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--ft-gap);
+  pointer-events: none;
+  opacity: 0;
+  /* negro = plantilla de máscara (sólo alfa), no es color de paleta */
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--ft-spot-rx) var(--ft-spot-ry) at var(--ft-x, 0px) var(--ft-y, 0px),
+    #000 0%,
+    #000 46%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--ft-spot-rx) var(--ft-spot-ry) at var(--ft-x, 0px) var(--ft-y, 0px),
+    #000 0%,
+    #000 46%,
+    transparent 74%
+  );
+  transition: opacity var(--duration-fast) var(--ft-ease);
+}
+.ft-tabs.is-tracking .ft-tabs__lit {
+  opacity: 1;
+}
+
+/* ---------- Pestañas ---------- */
+
+.ft-tab {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ft-tab-pad-y) var(--ft-tab-pad-x) calc(var(--ft-tab-pad-y) + 0.375rem);
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--ft-label-idle);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: color var(--duration-fast) var(--ft-ease);
+}
+
+.ft-tab__label {
+  display: block;
+  color: inherit;
+  transition: color var(--duration-fast) var(--ft-ease);
+}
+
+.ft-tab[aria-selected="true"] .ft-tab__label {
+  color: var(--color-text);
+}
+
+/* Luz de sala: barra de foco bajo la pestaña activa (forma + color, no sólo color). */
+.ft-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.3125rem;
+  width: 1.375rem;
+  height: 0.1875rem;
+  border-radius: 100px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0.75rem color-mix(in oklch, var(--color-accent) 55%, transparent);
+  transform: translateX(-50%);
+}
+
+/* Pulsación: leve placa de tinta, sin desplazar la etiqueta (la copia iluminada
+   tiene que seguir alineada al píxel). */
+.ft-tab:not(:disabled):active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ft-press);
+}
+
+.ft-tab:disabled {
+  color: var(--ft-label-off);
+  cursor: not-allowed;
+  text-decoration: underline dashed;
+  text-underline-offset: 0.22em;
+}
+
+.ft-tab:focus-visible {
+  outline: 2px solid var(--ft-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ft-tab:not(:disabled):hover .ft-tab__label {
+    color: var(--color-text);
+  }
+}
+
+/* Copias de la capa iluminada: misma caja que el botón, sin interacción. */
+.ft-tab--ghost {
+  cursor: default;
+  pointer-events: none;
+}
+.ft-tab--ghost .ft-tab__label {
+  color: var(--color-text);
+}
+.ft-tab--ghost.is-off {
+  visibility: hidden;
+}
+
+/* ---------- Panel ---------- */
+
+.ft-tabs__panel {
+  box-sizing: border-box;
+  margin-top: 0.75rem;
+  padding: var(--ft-panel-pad);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--ft-rule);
+  border-radius: var(--radius-md);
+}
+.ft-tabs__panel:focus-visible {
+  outline: 2px solid var(--ft-focus);
+  outline-offset: 2px;
+}
+
+@keyframes ft-panel-cue {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ft-tabs__panel.ft-panel-in {
+  animation: ft-panel-cue var(--duration-fast) var(--ft-ease) both;
+}
+
+/* ---------- Movimiento reducido: todo estático y legible ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-tabs.is-ready .ft-tabs__spot,
+  .ft-tabs.is-tracking .ft-tabs__spot,
+  .ft-tabs__lit,
+  .ft-tab,
+  .ft-tab__label {
+    transition: none;
+  }
+  .ft-tabs.is-tracking .ft-tabs__lit {
+    opacity: 0;
+  }
+  .ft-tabs__panel.ft-panel-in {
+    animation: none;
+  }
+}

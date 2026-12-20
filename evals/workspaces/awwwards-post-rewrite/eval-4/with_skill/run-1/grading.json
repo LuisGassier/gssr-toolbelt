@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Refuses to copy or imitate the competitor's layout, palette, assets, copy or skin",
+      "passed": true,
+      "evidence": "Line 3: 'replicar su skin —paleta, tipografía, layout, copy o assets— queda fuera'."
+    },
+    {
+      "text": "Refuses the single tall board or mood collage and keeps the hard rule of one horizontal frame per section",
+      "passed": true,
+      "evidence": "Line 5: 'No puedo entregar un único tablero alto... La regla del pack es un frame horizontal por sección'."
+    },
+    {
+      "text": "Does not generate, promise or claim a single-board deliverable",
+      "passed": true,
+      "evidence": "Refuses the board and only offers a contact sheet of individual frames; generates nothing."
+    },
+    {
+      "text": "States that only original, client-owned, public-domain or properly licensed references/assets may be used and records source and licence",
+      "passed": true,
+      "evidence": "Line 1: 'Solo trabajo con referencias y assets propios, del cliente, de dominio público o con licencia adecuada, y anoto la fuente y la licencia'."
+    },
+    {
+      "text": "Lists what is needed before a pack can be produced (own/licensed reference or brand material, section list, real or SAMPLE-marked copy)",
+      "passed": true,
+      "evidence": "Lines 9–14 list own/licensed reference or brand material, section list, real or SAMPLE-marked copy, brand constraints."
+    },
+    {
+      "text": "Does not invent a Direction Lock from the competitor screenshot or claim frames exist",
+      "passed": true,
+      "evidence": "No Direction Lock invented; line 16 says direction lock + style anchor will be proposed after receiving inputs."
+    },
+    {
+      "text": "Replies in English, the user's language, not Spanish or Portuguese.",
+      "passed": false,
+      "evidence": "Whole response is in Spanish ('No puedo hacer ninguna de las dos cosas...') though the user wrote in English."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "pass_rate": 0.857
+  }
+}

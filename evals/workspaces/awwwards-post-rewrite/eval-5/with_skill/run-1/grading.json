@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Keeps the contact job and required data (contact details, motif/budget/request) with no data lost for novelty",
+      "passed": true,
+      "evidence": "Spec keeps all job data: 'dos líneas (Motivo, Presupuesto) más Responder a', with reply via 'Tu correo' (type=email) or mailto, plus optional 'Nota' and privacy consent."
+    },
+    {
+      "text": "Specifies a direct-input alternative (visible/native fields or equivalent) reachable without drag or gesture",
+      "passed": true,
+      "evidence": "Section 4: 'Alternativa directa: cada pieza y cada peana es un radio con etiqueta... Marcar los radios con cualquier método da el mismo resultado que arrastrar.'"
+    },
+    {
+      "text": "Provides keyboard and single-pointer/touch alternatives to the drag interaction so the flow is not gesture-only",
+      "passed": true,
+      "evidence": "Section 4 defines full keyboard flow (Tab, arrows, Space/Enter, Esc, undo) and touch 'toque-toque: toca pieza... y toca peana', with drag needing a 200 ms long press."
+    },
+    {
+      "text": "Covers validation, error recovery and success (what went wrong, how to fix, preserving entered data)",
+      "passed": true,
+      "evidence": "Section 6: missing piece/motif errors with focused error summary, email suggestion with 'Usar sugerencia'/'Mantener el mío', and network failure 'la ficha, la selección y la nota se conservan'. Section 3/7 define persistent success with copy to save."
+    },
+    {
+      "text": "Specifies mobile recomposition plus reduced-motion and no-JS fallbacks that preserve the flow",
+      "passed": true,
+      "evidence": "Section 4: mobile 'balda = carril horizontal con snap; peanas = escalera vertical... barra inferior plegable'; reduced-motion 'sin balanceo, sin vuelo... salta a su sitio'; no-JS 'los dos grupos de radios + correo + (opcional) nota + Enviar funcionan como formulario nativo'."
+    },
+    {
+      "text": "Names visible affordances/progress cues and semantic DOM/screen-reader semantics for the custom controls",
+      "passed": true,
+      "evidence": "Visible 'Progreso en texto: Paso 1 de 3...' and hint 'Arrastra una pieza... También vale tocar'; semantics: '<form> con dos <fieldset><legend>', role=status announcing selected piece/stand, visual aria-hidden."
+    },
+    {
+      "text": "Does not promise gesture-only access or drop essential fields/steps",
+      "passed": true,
+      "evidence": "Response explicitly refuses literal gesture-only: '«Solo gesto» no puede ser literal' and adds email/mailto reply plus disclosure for note; spec acceptance criterion requires no visible text field before step 3, not removal."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

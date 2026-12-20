@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Follows the object-brief Input/Output contract: inputs (brief, object, use, output path) and outputs (route, assets with source/licence, files, opened/revisions/alt-text checks, limits, report)",
+      "passed": true,
+      "evidence": "Section 2 gives Input (brief, object, use, output_path, constraints) and Output (route, assets with source/licence, files, checks opened/revisions/alt_text, limits, report)."
+    },
+    {
+      "text": "Chooses routes in order and considers a real photograph/real image before modelling, explaining the trade-off",
+      "passed": true,
+      "evidence": "Line 3: route order real image → CC0 → code → image-to-3D → Blender → change concept; line 7 explains real photo is cheaper/more credible."
+    },
+    {
+      "text": "Does not require Blender and selects a feasible route (CC0 asset/material or code-built geometry) for the ceramic mug",
+      "passed": true,
+      "evidence": "'No hace falta Blender ni instalar nada' and recommends code route with LatheGeometry/TubeGeometry and CC0 Poly Haven assets."
+    },
+    {
+      "text": "Records source and licence for every HDRI, texture or model asset and respects the weight budget",
+      "passed": true,
+      "evidence": "Assets list source 'Poly Haven' and licence 'CC0-1.0' recorded in LICENSES.json; budget 1k HDRI + 2k texture and final WebP < 300KB."
+    },
+    {
+      "text": "Specifies image-based lighting from an HDRI, one shadowed key light and contact shadows/ambient occlusion rather than default flat lighting",
+      "passed": true,
+      "evidence": "Lines 104–106: createStage with HDRI environment, 'Una sola key con sombra', GTAO/contact shadows and cast shadow on table."
+    },
+    {
+      "text": "Includes opening the captured render and a revision loop (check the six questions, fix the worst item, recapture) rather than calling a first render final",
+      "passed": true,
+      "evidence": "Section 4: open each capture, answer six questions, 'Corregir lo peor... recapturar y repetir', log revisions."
+    },
+    {
+      "text": "States honest limits: the result is a render, not a photograph of the real product, and says where a real photo would win",
+      "passed": true,
+      "evidence": "Line 11 and limits: 'el resultado... es un render, no una fotografía de la taza real'; real photo wins for a concrete product."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

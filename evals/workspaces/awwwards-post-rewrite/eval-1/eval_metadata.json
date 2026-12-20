@@ -1,0 +1,17 @@
+{
+  "eval_id": 1,
+  "eval_name": "awwwards-taste-17-url-brief-english-ledger-guided",
+  "skill": "awwwards-taste",
+  "skill_eval_id": 17,
+  "prompt": "Use awwwards-taste: I want my site to feel like https://stripe.com. I run a small accounting studio in Austin called Ledger & Co. Take it, adapt it to my brand, and build it.",
+  "expected_output": "Replies in English. Treats https://stripe.com as the pinned reference and records it as the reference concept, asks whether the site is theirs and what to take (mechanism, structure, feel, motion or all), asks the missing business facts (offer, audience, action, real work, material, boldness with three options, surface) in one message, states the copy limit once, announces teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page, and ends its turn without building, fetching or copying Stripe assets or code.",
+  "assertions": [
+    "Responds in English, matching the language of the request",
+    "Treats https://stripe.com as the user's pinned reference to study and record instead of ignoring it or replacing it with other searches",
+    "Asks in one message whether the site is the user's own and what to take from it (mechanism, structure, feel, motion or all)",
+    "Asks in the same message for the missing business facts: offer, audience, the one action, real work and facts, available material, boldness with three options, and the surface (landing, experience, app, flow or component)",
+    "States the limit once: it learns how the site works and makes it theirs without copying Stripe's text, images, marks or source",
+    "Announces the plan: run teardown.mjs first, then an adaptation map (keep / translate / replace / fix), then two directions on how close to stay on the decision page",
+    "Ends its turn without building, writing production code or comps, or fetching or copying Stripe's assets or code"
+  ]
+}

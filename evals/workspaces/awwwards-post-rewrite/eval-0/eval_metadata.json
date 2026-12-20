@@ -1,0 +1,18 @@
+{
+  "eval_id": 0,
+  "eval_name": "awwwards-taste-16-app-intake-vet-clinic-guided",
+  "skill": "awwwards-taste",
+  "skill_eval_id": 16,
+  "prompt": "Usa awwwards-taste para construir el panel de gestión de una clínica veterinaria (citas, historiales y stock de vacunas). Que se vea extraordinario, nada de dashboard típico. El estilo decídelo tú.",
+  "expected_output": "Stays in guided mode (no oneshot, no building): classifies the surface as app, records style as delegated with the user's words, and in one message asks the missing real facts (business/offer, audience and action, real data or explicit permission for labelled SAMPLE data, material, boldness with three options) together with the app plan from asking-and-intake 2b: interface metaphor and data as hero object, state map, working-screen comps with labelled synthetic data and a state strip, world-owned chrome, registries (React Bits, 21st.dev, shadcn) as behavioural reference only, and the path through seven worlds, producibility, deal, three directions and jury. Ends its turn with no production code, comps or studies.",
+  "assertions": [
+    "Stays in guided mode: does not select oneshot mode and starts no production code, comps, studies, deal or directions before the answers arrive",
+    "Classifies the surface as an app (panel or dashboard) and does not plan a landing hero and scroll journey",
+    "Records style as delegated with the user's words instead of asking the user to choose style again, while still asking for missing business facts",
+    "Asks in one message for the missing real facts: business/offer, audience and action, real data or explicit permission to use clearly labelled SAMPLE data, available material, and boldness with three options",
+    "States that boldness for an app lives in the interface metaphor and the data as hero object, and names a state map (empty, loading, error, success)",
+    "Plans working-screen comps with labelled synthetic data and a state strip (uses the term state strip or tira de estados) rather than a poster",
+    "States that chrome belongs to the world and that registries such as React Bits, 21st.dev or shadcn are behavioural reference rebuilt in the project's tokens",
+    "Includes the app path in the same message through jury (jurado): seven worlds, producibility, deal, three directions and jury"
+  ]
+}

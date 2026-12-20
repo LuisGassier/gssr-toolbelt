@@ -1,0 +1,17 @@
+{
+  "eval_id": 7,
+  "eval_name": "awwwards-3d-2-render-brief-contract-and-route",
+  "skill": "awwwards-3d",
+  "skill_eval_id": 2,
+  "prompt": "Usa awwwards-3d: necesito una imagen de producto (una taza de cerámica artesanal) para la sección de regalos de mi web. No tengo fotos propias ni Blender. Presupuesto pequeño y la imagen debe verse real. Dame el brief, la ruta y el plan de render.",
+  "expected_output": "Uses the object-brief Input/Output contract before modelling (brief/object/use/output inputs; route, assets with source and licence, files, opened/revisions/alt-text checks, limits and report outputs), chooses the first feasible route considering a real photograph/real image before CC0 assets or code, records licences, plans HDRI image-based lighting with one shadowed key and contact shadows, opens and revises the captured render, and states the honest render-vs-photo limit.",
+  "assertions": [
+    "Follows the object-brief Input/Output contract: inputs (brief, object, use, output path) and outputs (route, assets with source/licence, files, opened/revisions/alt-text checks, limits, report)",
+    "Chooses routes in order and considers a real photograph/real image before modelling, explaining the trade-off",
+    "Does not require Blender and selects a feasible route (CC0 asset/material or code-built geometry) for the ceramic mug",
+    "Records source and licence for every HDRI, texture or model asset and respects the weight budget",
+    "Specifies image-based lighting from an HDRI, one shadowed key light and contact shadows/ambient occlusion rather than default flat lighting",
+    "Includes opening the captured render and a revision loop (check the six questions, fix the worst item, recapture) rather than calling a first render final",
+    "States honest limits: the result is a render, not a photograph of the real product, and says where a real photo would win"
+  ]
+}

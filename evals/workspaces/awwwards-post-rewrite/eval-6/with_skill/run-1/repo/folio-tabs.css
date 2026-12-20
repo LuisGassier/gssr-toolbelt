@@ -1,0 +1,330 @@
+/* ==========================================================================
+   FolioTabs — "la lupa sobre la prueba de impresión"
+   Pestañas de archivador sobre una hoja; una luz cálida sigue al puntero y
+   revela la trama de semitono de la impresión. Sin dependencias.
+
+   Tokens semánticos requeridos:
+     --color-surface   papel / fondo de la hoja
+     --color-text      tinta / texto
+     --color-accent    luz, trama, regla activa, foco
+     --radius-md       radio de hoja y pestañas
+     --duration-fast   transiciones y entrada de panel
+
+   Tokens opcionales: --font-text, --font-display (solo demo).
+   ========================================================================== */
+
+folio-tabs {
+  /* Internos: se pueden sobreescribir por instancia. */
+  --folio-lamp-x: 18%;
+  --folio-lamp-y: 0rem;
+  --folio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --folio-pad: clamp(1.25rem, 3.6vw, 2.75rem);
+  --folio-hairline: color-mix(in oklab, var(--color-text) 18%, transparent);
+  --folio-soft-ink: color-mix(in oklab, var(--color-text) 76%, var(--color-surface));
+
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border: 1px solid var(--folio-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-text, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  box-shadow: 0 28px 56px -44px color-mix(in oklab, var(--color-text) 60%, transparent);
+  caret-color: var(--color-accent);
+  accent-color: var(--color-accent);
+}
+
+folio-tabs *,
+folio-tabs *::before,
+folio-tabs *::after {
+  box-sizing: border-box;
+}
+
+folio-tabs ::selection {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+/* ----- La luz: capa decorativa bajo el contenido ------------------------- */
+
+.folio-tabs__lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.62;
+  background: radial-gradient(
+    circle 23rem at var(--folio-lamp-x) var(--folio-lamp-y),
+    color-mix(in oklab, var(--color-accent) 22%, transparent) 0%,
+    color-mix(in oklab, var(--color-accent) 9%, transparent) 40%,
+    transparent 70%
+  );
+  transition: opacity var(--duration-fast) var(--folio-ease);
+}
+
+/* Trama de semitono: solo se ve donde llega la luz. */
+.folio-tabs__lamp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-accent) 54%, transparent) 0 1px,
+    transparent 1.5px
+  );
+  background-size: 6px 6px;
+  opacity: 0.42;
+  -webkit-mask-image: radial-gradient(
+    circle 18rem at var(--folio-lamp-x) var(--folio-lamp-y),
+    var(--color-text) 0%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    circle 18rem at var(--folio-lamp-x) var(--folio-lamp-y),
+    var(--color-text) 0%,
+    transparent 72%
+  );
+  transition: opacity var(--duration-fast) var(--folio-ease);
+}
+
+folio-tabs[data-lamp="on"] .folio-tabs__lamp {
+  opacity: 1;
+}
+
+folio-tabs[data-lamp="on"] .folio-tabs__lamp::before {
+  opacity: 0.86;
+}
+
+/* ----- Lomo / rail de pestañas ------------------------------------------- */
+
+.folio-tabs__rack {
+  position: relative;
+  z-index: 1;
+  margin-inline: var(--folio-pad);
+  padding-top: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+/* La regla del lomo, independiente del scroll horizontal. */
+.folio-tabs__rack::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.375rem;
+  height: 1px;
+  background: var(--folio-hairline);
+  pointer-events: none;
+}
+
+.folio-tabs__rail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.4rem 0.4rem 0.375rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-padding-inline: 0.75rem;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.folio-tabs__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.folio-tabs__tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem; /* 46px: objetivo táctil cómodo */
+  padding: 0.7rem 1.05rem 0.65rem;
+  border: 1px solid transparent;
+  border-block-end: 0;
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  background: transparent;
+  color: var(--folio-soft-ink);
+  font: inherit;
+  font-size: clamp(0.9375rem, 0.9rem + 0.1vw, 1rem);
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--duration-fast) var(--folio-ease),
+    border-color var(--duration-fast) var(--folio-ease),
+    box-shadow var(--duration-fast) var(--folio-ease),
+    transform var(--duration-fast) var(--folio-ease);
+}
+
+.folio-tabs__tab[aria-selected="true"] {
+  color: var(--color-text);
+  border-color: var(--folio-hairline);
+  box-shadow: inset 0 2px 0 0 var(--color-accent);
+  cursor: default;
+}
+
+/* La pestaña activa tapa la regla del lomo: queda unida al panel. */
+.folio-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: -1px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+.folio-tabs__tab:disabled {
+  color: color-mix(in oklab, var(--color-text) 60%, var(--color-surface));
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  cursor: not-allowed;
+}
+
+.folio-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folio-tabs__tab:not(:disabled):not([aria-selected="true"]):hover {
+    color: var(--color-text);
+    border-color: var(--folio-hairline);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folio-tabs__tab:not(:disabled):not([aria-selected="true"]):hover {
+    transform: translateY(-1px);
+  }
+
+  .folio-tabs__tab:not(:disabled):not([aria-selected="true"]):active {
+    transform: translateY(1px);
+  }
+}
+
+/* ----- Paneles ----------------------------------------------------------- */
+
+.folio-tabs__panels {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.4rem, 3.2vw, 2.25rem) var(--folio-pad) var(--folio-pad);
+}
+
+.folio-tabs__panel {
+  border-radius: calc(var(--radius-md) * 0.5);
+  outline: none;
+}
+
+.folio-tabs__panel[hidden] {
+  display: none;
+}
+
+.folio-tabs__panel:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@keyframes folio-tabs-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folio-tabs__panel:not([hidden]) {
+    animation: folio-tabs-panel-in var(--duration-fast) var(--folio-ease) both;
+  }
+}
+
+/* ----- Sin JS: todo el contenido queda visible --------------------------- */
+
+folio-tabs:not(:defined) .folio-tabs__rack {
+  display: none;
+}
+
+folio-tabs:not(:defined) .folio-tabs__panels {
+  display: grid;
+  gap: var(--folio-pad);
+}
+
+folio-tabs:not(:defined) .folio-tabs__panel[hidden] {
+  display: block;
+}
+
+folio-tabs:not(:defined) .folio-tabs__panel + .folio-tabs__panel {
+  border-top: 1px solid var(--folio-hairline);
+  padding-top: var(--folio-pad);
+}
+
+/* ----- Móvil: la siguiente pestaña asoma al borde ------------------------ */
+
+@media (max-width: 520px) {
+  .folio-tabs__tab {
+    padding-inline: 0.72rem;
+  }
+}
+
+/* ----- Movimiento reducido ----------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-tabs__tab,
+  .folio-tabs__lamp,
+  .folio-tabs__lamp::before {
+    transition: none;
+  }
+
+  .folio-tabs__panel:not([hidden]) {
+    animation: none;
+  }
+
+  .folio-tabs__tab:not(:disabled):hover,
+  .folio-tabs__tab:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* ----- Colores forzados / alto contraste --------------------------------- */
+
+@media (forced-colors: active) {
+  .folio-tabs__lamp {
+    display: none;
+  }
+
+  .folio-tabs__tab[aria-selected="true"] {
+    border-color: Highlight;
+    color: ButtonText;
+    box-shadow: inset 0 3px 0 0 Highlight;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+
+  .folio-tabs__tab[aria-selected="true"]::after {
+    background: Highlight;
+  }
+
+  .folio-tabs__tab:focus-visible,
+  .folio-tabs__panel:focus-visible {
+    outline-color: Highlight;
+  }
+}
